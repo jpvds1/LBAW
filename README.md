@@ -84,8 +84,9 @@ Changes made to the first submission:
 1. ...
 
 ***
-GROUPYYgg, DD/MM/20YY
+GROUP23145, 22/09/2023
 
-* Group member 1 name, email (Editor)
-* Group member 2 name, email
-* ...
+* Bruno Pinto da Silva Drumond - up201202666@up.pt
+* Gonçalo Pedro Nadais de Pinho - up202108672@up.pt
+* João Pacheco Veiga Dias da Silva - up202108713@up.pt
+* Maria Sofia Vasconcelos e Sousa Minnemann - up202007342@up.pt
