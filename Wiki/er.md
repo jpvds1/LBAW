@@ -280,7 +280,7 @@
 <tr>
 <td>TR02</td>
 <td>Accessibility</td>
-<td>The system must ensure that everyone can access the pages, regarless of wether they have any handicap or not, the web browser they use.</td>
+<td>The system must ensure that everyone can access the pages, regardless of whether they have any handicap or not, or the web browser they use.</td>
 </tr>
 <tr>
 <td>
