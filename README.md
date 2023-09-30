@@ -1,6 +1,6 @@
 # ER: Requirements Specification Component
 
-> Project vision.
+> The TeamUP is a project management website that is dedicated to simplifying the way teams collaborate, plan, and execute projects. By combining intuitive design with powerful features, we aim to be the go-to platform for businesses of all sizes, from startups to enterprises, across all industries.
 
 ## A1: TeamUP
 
