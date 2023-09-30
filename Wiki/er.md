@@ -257,7 +257,6 @@
 
 <table>
 <tr>
-
 <td>
 
 **Identifier**
@@ -271,16 +270,102 @@
 **Description**
 </td>
 </tr>
-
 <tr>
-<td>TR</td>
-<td>Nome</td>
-<td>Description cisasasdasmodna asdjinasd asdjn</td>
+
+<td>TR01</td>
+<td>Availability</td>
+<td>The system must be available 99 percent of the time in each 24-hour period.</td>
 </tr>
 
+<tr>
+<td>TR02</td>
+<td>Accessibility</td>
+<td>The system must ensure that everyone can access the pages, regarless of wether they have any handicap or not, the web browser they use.</td>
+</tr>
+<tr>
+<td>
+
+**TR03**
+</td>
+<td>
+
+**Usability**
+</td>
+<td>
+
+**The system should prioritize simplicity and ease of use. The TeamUp system should offer an intuitive learning curve, enabling project members to optimize their time utilization effectively.**
+</td>
+</tr>
+
+<tr>
+<td>TR04</td>
+<td>Performance</td>
+<td>The system should deliver responsive performance, ensuring that users' interactions with the product are not hindered by slow response times.</td>
+</tr>
+
+<tr>
+<td>TR05</td>
+<td>Web application</td>
+<td>The system should be implemented as a web application using HTML, CSS, JavaScript and PHP.</td>
+</tr>
+<tr>
+
+<td>
+
+**TR06**
+</td>
+<td>
+
+**Portability**
+</td>
+<td>
+
+**The server-side system should exhibit cross-platform compatibility, catering to various platforms such as Linux and Mac OS. Given its role as a project management application, the TeamUp system should be inherently platform-agnostic, ensuring a seamless user experience across all environments.**
+</td>
+</tr>
+<tr>
+
+<td>TR07</td>
+<td>Database</td>
+<td>The system should store data in a reliable and non-redundant database.</td>
+</tr>
+<tr>
+<td>
+
+**TR08**
+</td>
+<td>
+
+**Security**
+</td>
+<td>
+
+**The system shall enforce stringent security measures to safeguard information from unauthorized access, thereby guaranteeing the confidentiality of project-related data, accessible solely to authorized project members.**
+</td>
+</tr>
+<tr>
+<td>TR09</td>
+<td>Robustness</td>
+<td>The system must be prepared to handle and continue operating when runtime errors occur.</td>
+</tr>
+<tr>
+<td>TR10</td>
+<td>Scalability</td>
+<td>The system must be prepared to deal with the growth in the number of users, and the number os projects to be stored.</td>
+</tr>
+<tr>
+<td>TR11</td>
+<td>Ethics</td>
+<td>The system must respect the ethical principles in software development (for example, personal user details, or usage data, should not be collected nor shared without full acknowledgement and authorization from its owner).</td>
+</tr>
 </table>
 
 <p style="text-align: center"> Table 8: TeamUp Technical Requirements 
+
+The most critical technical requirements chosen were:
+- Usability: Given its role as a project management system, it is imperative that the system offers a user-friendly and intuitive interface.
+- Portability: As a project management system, it is essential that it demonstrates compatibility across various operating systems.
+- Security: Ensuring data integrity is of utmost importance, as the system will handle sensitive project information. Robust security measures must be in place to prevent unauthorized access to project data.
 
 #### 3.3. Restrictions
 
