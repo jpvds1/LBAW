@@ -33,7 +33,7 @@
 | Identifier | Descriptions |
 |------------|--------------|
 | Administrator | Authenticated user that is responsible for the supervision and moderation of projects |
-| User | Generic user that can register itself or log in to the system | 
+| Visitor | Generic user that can register itself or log in to the system | 
 | Authenticated | User that can participate in projects, becoming a project member, or create projects, becoming a project coordinator |
 | Project Coordinator | Authenticated user that can manage their projects members. (Promoting, depromoting or removing them from the project) |
 | Project Member | Authenticated user that participates in project development, therefore being able to view project information, check items on the to do list, etc... |
