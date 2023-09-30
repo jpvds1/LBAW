@@ -1,16 +1,27 @@
 # ER: Requirements Specification Component
 
-> The TeamUP is a project management website that is dedicated to simplifying the way teams collaborate, plan, and execute projects. By combining intuitive design with powerful features, we aim to be the go-to platform for businesses of all sizes, from startups to enterprises, across all industries.
+## Product Vision
+
+> The TeamUP is a project management website that is dedicated to simplify the way teams collaborate, plan and execute projects. Our intuitive design and powerfull features will make team management effortless as team members will be able to share information and communicate with ease while keeping track of their tasks, ensuring the workflow is as straightforward as possible.
 
 ## A1: TeamUP
 
+### Goals
+
+### Business Context
+
+### Environment
+
+### Motivation
+
+### Main Features
+
+### User Profiles
+
 > Goals, business context and environment.  
 > Motivation.  
-> Main features.  
+> Main features.
 > User profiles.
-
-
----
 
 
 ## A2: Actors and User stories
