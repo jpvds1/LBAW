@@ -30,7 +30,7 @@
 
 
 
-| Identifier | Descriptions |
+| Identifier | Description |
 |------------|--------------|
 | Administrator | Authenticated user that is responsible for the supervision and moderation of projects |
 | Visitor | Generic user that can register itself or log in to the system | 
@@ -55,7 +55,7 @@
 
 <td>
 
-**Number**
+**Identifier**
 </td>
 <td>
 
@@ -82,14 +82,14 @@
 
 <p style="text-align: center"> Table 2: Administrator User Stories
 
-#### 2.2. User
+#### 2.2. Visitor
 
 <table>
 <tr>
 
 <td>
 
-**Number**
+**Identifier**
 </td>
 <td>
 
@@ -114,7 +114,7 @@
 
 </table>
 
-<p style="text-align: center"> Table 3: User User Stories
+<p style="text-align: center"> Table 3: Visitor User Stories
 
 #### 2.3. Authenticated
 
@@ -123,7 +123,7 @@
 
 <td>
 
-**Number**
+**Identifier**
 </td>
 <td>
 
@@ -157,7 +157,7 @@
 
 <td>
 
-**Number**
+**Identifier**
 </td>
 <td>
 
@@ -191,7 +191,7 @@
 
 <td>
 
-**Number**
+**Identifier**
 </td>
 <td>
 
@@ -231,7 +231,7 @@
 
 <td>
 
-**Number**
+**Identifier**
 </td>
 <td>
 
@@ -260,7 +260,7 @@
 
 <td>
 
-**Number**
+**Identifier**
 </td>
 <td>
 
@@ -289,7 +289,7 @@
 
 <td>
 
-**Number**
+**Identifier**
 </td>
 <td>
 
@@ -302,10 +302,47 @@
 </tr>
 
 <tr>
-<td>R</td>
-<td>Nome</td>
-<td>Description cisasasdasmodna asdjinasd asdjn</td>
+<td>R01</td>
+<td>Deadline</td>
+<td>The system needs to be operational by the semester's end</td>
 </tr>
+
+<tr>
+<td>R02</td>
+<td>Database</td>
+<td>The database management system used should be PostgreSQL</td>
+</tr>
+
+<tr>
+<td>R03</td>
+<td>Server Language</td>
+<td>The programming language used on the server should be PHP</td>
+</tr>
+
+<tr>
+<td>R04</td>
+<td>Virtualizition environment</td>
+<td>The virtualization enviroment should be Docker</td>
+</tr>
+
+<tr>
+<td>R05</td>
+<td>Framework</td>
+<td>The server web framework should be Laravel</td>
+</tr>
+
+<tr>
+<td>R06</td>
+<td>Web Server</td>
+<td>The web server should be NGINX</td>
+</tr>
+
+<tr>
+<td>R07</td>
+<td>Client Languages</td>
+<td>The client languages should be HTML, CSS and JavaScript</td>
+</tr>
+
 
 </table>
 
