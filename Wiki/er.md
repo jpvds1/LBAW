@@ -1,0 +1,319 @@
+# ER: Requirements Specification Component
+
+> Project vision.
+
+## A1: TeamUP
+
+> Goals, business context and environment.  
+> Motivation.  
+> Main features.  
+> User profiles.
+
+
+---
+
+
+## A2: Actors and User stories
+
+> Brief presentation of the artifact goals.
+
+
+### 1. Actors
+
+> Diagram identifying actors and their relationships.  
+> Table identifying actors, including a brief description.
+<center>
+
+![Actors](../Images/Actors.png)
+
+#### FIgure 1: TeamUp actors
+
+
+
+| Identifier | Descriptions |
+|------------|--------------|
+| Administrator | coisas sobre admin |
+| User | coisas sobre o user | 
+| Authenticated | coisas |
+| Project Coordinator | coisas |
+| Project Member | coisas |
+
+#### Table 1: TeamUp actors description
+
+</center>
+
+
+### 2. User Stories
+
+> User stories organized by actor.  
+> For each actor, a table containing a line for each user story, and for each user story: an identifier, a name, a priority, and a description (following the recommended pattern).
+
+#### 2.1. Administrator
+
+<table>
+<tr>
+
+<td>
+
+**Number**
+</td>
+<td>
+
+**Name**
+</td>
+<td>
+
+**Priority**
+</td>
+<td>
+
+**Description**
+</td>
+</tr>
+
+<tr>
+<td>US1</td> 
+<td>Nome</td>
+<td>High</td>
+<td>Description cisasasdasmodna asdjinasd asdjn</td>
+</tr>
+
+</table>
+
+<p style="text-align: center"> Table 2: Administrator User Stories
+
+#### 2.2. User
+
+<table>
+<tr>
+
+<td>
+
+**Number**
+</td>
+<td>
+
+**Name**
+</td>
+<td>
+
+**Priority**
+</td>
+<td>
+
+**Description**
+</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Nome</td>
+<td>High</td>
+<td>Description cisasasdasmodna asdjinasd asdjn</td>
+</tr>
+
+</table>
+
+<p style="text-align: center"> Table 3: User User Stories
+
+#### 2.3. Authenticated
+
+<table>
+<tr>
+
+<td>
+
+**Number**
+</td>
+<td>
+
+**Name**
+</td>
+<td>
+
+**Priority**
+</td>
+<td>
+
+**Description**
+</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Nome</td>
+<td>High</td>
+<td>Description cisasasdasmodna asdjinasd asdjn</td>
+</tr>
+
+</table>
+
+<p style="text-align: center"> Table 4: Authenticated User Stories
+
+#### 2.4. Project Coordinator
+
+<table>
+<tr>
+
+<td>
+
+**Number**
+</td>
+<td>
+
+**Name**
+</td>
+<td>
+
+**Priority**
+</td>
+<td>
+
+**Description**
+</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Nome</td>
+<td>High</td>
+<td>Description cisasasdasmodna asdjinasd asdjn</td>
+</tr>
+
+</table>
+
+<p style="text-align: center"> Table 5: Project Coordinator User Stories
+
+#### 2.5. Project Member
+
+<table>
+<tr>
+
+<td>
+
+**Number**
+</td>
+<td>
+
+**Name**
+</td>
+<td>
+
+**Priority**
+</td>
+<td>
+
+**Description**
+</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Nome</td>
+<td>High</td>
+<td>Description cisasasdasmodna asdjinasd asdjn</td>
+</tr>
+
+</table>
+
+
+<p style="text-align: center"> Table 6: Project Member User Stories
+
+### 3. Supplementary Requirements
+
+> Section including business rules, technical requirements, and restrictions.  
+> For each subsection, a table containing identifiers, names, and descriptions for each requirement.
+
+#### 3.1. Business rules
+
+<table>
+<tr>
+
+<td>
+
+**Number**
+</td>
+<td>
+
+**Name**
+</td>
+<td>
+
+**Description**
+</td>
+</tr>
+
+<tr>
+<td>BR</td>
+<td>Nome</td>
+<td>Description cisasasdasmodna asdjinasd asdjn</td>
+</tr>
+
+</table>
+
+<p style="text-align: center"> Table 7: TeamUp Business Rules 
+
+#### 3.2. Technical requirements
+
+<table>
+<tr>
+
+<td>
+
+**Number**
+</td>
+<td>
+
+**Name**
+</td>
+<td>
+
+**Description**
+</td>
+</tr>
+
+<tr>
+<td>TR</td>
+<td>Nome</td>
+<td>Description cisasasdasmodna asdjinasd asdjn</td>
+</tr>
+
+</table>
+
+<p style="text-align: center"> Table 8: TeamUp Technical Requirements 
+
+#### 3.3. Restrictions
+
+<table>
+<tr>
+
+<td>
+
+**Number**
+</td>
+<td>
+
+**Name**
+</td>
+<td>
+
+**Description**
+</td>
+</tr>
+
+<tr>
+<td>R</td>
+<td>Nome</td>
+<td>Description cisasasdasmodna asdjinasd asdjn</td>
+</tr>
+
+</table>
+
+<p style="text-align: center"> Table 9: TeamUp Restrictions
+
+---
+
+
+## A3: Information Architecture
+
+> Brief presentation of the artifact goals.
