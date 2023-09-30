@@ -15,13 +15,12 @@
 
 ## A2: Actors and User stories
 
-> Brief presentation of the artifact goals.
+Actors and user stories contain specifications regarding which users will utilize TeamUp and how they will utilize it, serving as an agile documentation of the project.
 
 
 ### 1. Actors
 
-> Diagram identifying actors and their relationships.  
-> Table identifying actors, including a brief description.
+For the TeamUp system, the actors represented in Figure 1 and described in Table 1.
 <center>
 
 ![Actors](../Images/Actors.png)
@@ -45,8 +44,7 @@
 
 ### 2. User Stories
 
-> User stories organized by actor.  
-> For each actor, a table containing a line for each user story, and for each user story: an identifier, a name, a priority, and a description (following the recommended pattern).
+For The TeamUp system, consider the user stories presented in the following sections.
 
 #### 2.1. Administrator
 
@@ -221,8 +219,7 @@
 
 ### 3. Supplementary Requirements
 
-> Section including business rules, technical requirements, and restrictions.  
-> For each subsection, a table containing identifiers, names, and descriptions for each requirement.
+This section contains business rules, technical requirements and other non-functional requirements on the project.
 
 #### 3.1. Business rules
 
