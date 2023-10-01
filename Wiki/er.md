@@ -333,6 +333,20 @@ For The TeamUp system, consider the user stories presented in the following sect
 <td>As a project coordinator, I want to be able to look at the statistics of a project, so that I can keep track of its progress.</td>
 </tr>
 
+<tr>
+<td>US1</td>
+<td>Notification of Completed Task in Managed Project</td>
+<td>Medium</td>
+<td>As a project coordinator, I want to receive a notification when a task, belonging to a project I manage, gets completed, so that I can stay up-to-date with the progress of the project and take necessary actions if needed.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Notification of Accepted Invitation to Project</td>
+<td>Medium</td>
+<td>As a project coordinator, I want to receive a notification when an invitation to the project has been accepted, so that I can keep track of new members joining the project and delegate work as needed.</td>
+</tr>
+
 </table>
 
 <p style="text-align: center"> Table 5: Project Coordinator User Stories
@@ -463,6 +477,41 @@ For The TeamUp system, consider the user stories presented in the following sect
 <td>Search Projects</td>
 <td>Low</td>
 <td>As a project member, I want to be able to search for projects, so that I can easily find the project I’m looking for.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Edit Post</td>
+<td>Low</td>
+<td>As a project member who has posted before, I want to be able to edit a post I've made, so that I can correct any mistakes or update the information in my post.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Delete Post</td>
+<td>Low</td>
+<td>As a project member who has posted before, I want to be able to delete a post I’ve made, so that I can remove any outdated or incorrect information from the forum.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Notification of Completed Task in Participating Task</td>
+<td>Medium</td>
+<td>As a project member, I want to receive a notification when a task I participate in gets completed, so that I can stay up-to-date with the progress of the project and adjust my plans if needed.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Task Assignement Notification</td>
+<td>Medium</td>
+<td>As a project member, I want to receive a notification whenever I get assigned a task, so that I can stay informed about my responsibilities and adjust my plans acordingly.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Change Coordinator Notification</td>
+<td>Medium</td>
+<td>As a project member, I want to receive a notification when there is a change in project coordinator, so that I can stay informed about the new point of contact for the project.</td>
 </tr>
 
 
