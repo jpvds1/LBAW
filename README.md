@@ -10,6 +10,8 @@
 
 ### Motivation
 
+We are driven by the belief that effective project management is the cornerstone of success. We have projected TeamUp to empower teams and individuals, to simplify the complexities of project coordination and to foster seamless collaboration. Our motivation is to provide you with a platform that not only streamlines project management but also unites teams, enabling them to achieve their goals with ease. We are committed to ensuring that every user experiences the power of simplicity, accountability and efficient teamwork through TeamUp.
+
 ### User Profiles
 
 ### Main Features
