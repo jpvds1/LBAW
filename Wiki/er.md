@@ -77,10 +77,17 @@ For The TeamUp system, consider the user stories presented in the following sect
 </tr>
 
 <tr>
-<td>US1</td> 
+<td>US2</td> 
 <td>View Project Details</td>
 <td>Medium</td>
 <td>As an administrator, I want to view the detials of a project, so that I can access all the information related to said project and manage it more effectively.</td>
+</tr>
+
+<tr>
+<td>US3</td> 
+<td>Ban Users</td>
+<td>Low</td>
+<td>As an administrator, I want to be able to ban a user, so that I can keep the behavior on the website appropriate.</td>
 </tr>
 
 </table>
@@ -111,10 +118,17 @@ For The TeamUp system, consider the user stories presented in the following sect
 </tr>
 
 <tr>
-<td>US1</td>
-<td>Nome</td>
+<td>US4</td>
+<td>Authentication</td>
 <td>High</td>
-<td>Description cisasasdasmodna asdjinasd asdjn</td>
+<td>As a user, I want to be able to authenticate into the website, so that I can browse the projects I am a part of.</td>
+</tr>
+
+<tr>
+<td>US5</td>
+<td>Registration</td>
+<td>High</td>
+<td>As a user, I want to be able to register an account into the system, so that I can authenticate myself and access the features of the system.</td>
 </tr>
 
 </table>
@@ -170,6 +184,55 @@ For The TeamUp system, consider the user stories presented in the following sect
 <td>Manage Project Invitation</td>
 <td>Low</td>
 <td>As an authenticated user, I want to manage project invitations, so that I can accept or deny invitations from other users. </td>
+</tr>
+
+<tr>
+<td>US</td>
+<td>Home Page</td>
+<td>Low</td>
+<td>As an authenticated user, I want to be able to go to a home page, so that I can access different parts of the system more easily. </td>
+</tr>
+
+<tr>
+<td>US</td>
+<td>About Page</td>
+<td>Low</td>
+<td>As an authenticated user, I want to be able to see the about page, so that I can read up on the description of the website.</td>
+</tr>
+
+<tr>
+<td>US</td>
+<td>Services Page</td>
+<td>Low</td>
+<td>As an authenticated user, I want to be able to consult the services information, so that I can see what services the website provides.</td>
+</tr>
+
+<tr>
+<td>US</td>
+<td>FAQ Page</td>
+<td>Low</td>
+<td>As an authenticated user, I want to be able to access a FAQ page, so that I can get answers to commonly asked questions.</td>
+</tr>
+
+<tr>
+<td>US</td>
+<td>Contacts Page</td>
+<td>Low</td>
+<td>As an authenticated user, I want to be able to access a list of contacts, so that I can get in contact with the creators of the website.</td>
+</tr>
+
+<tr>
+<td>US</td>
+<td>Edit Profile Page</td>
+<td>Low</td>
+<td>As an authenticated user, I want to be able to change the details of my profile, so that I can keep it up-to-date with relevant information.</td>
+</tr>
+
+<tr>
+<td>US</td>
+<td>Statistics Page</td>
+<td>Low</td>
+<td>As an authenticated user, I want to be able to look at my statistics, so that I can keep track of my progress.</td>
 </tr>
 
 </table>
@@ -261,6 +324,13 @@ For The TeamUp system, consider the user stories presented in the following sect
 <td>Low</td>
 <td>As a project coordinator, I want to be able to invite members to the project by email, so that I can easily add new members to the project and keep them informed about project updates.
 </td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>View Project Statistics</td>
+<td>Low</td>
+<td>As a project coordinator, I want to be able to look at the statistics of a project, so that I can keep track of its progress.</td>
 </tr>
 
 </table>
@@ -386,6 +456,13 @@ For The TeamUp system, consider the user stories presented in the following sect
 <td>Post Message to Project Forum</td>
 <td>Low</td>
 <td>As a project member, I want to be able to post messages to the project forum, so that I can communicate with other team members and share information related to the project.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Search Projects</td>
+<td>Low</td>
+<td>As a project member, I want to be able to search for projects, so that I can easily find the project I’m looking for.</td>
 </tr>
 
 
