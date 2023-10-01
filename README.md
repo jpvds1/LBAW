@@ -2,17 +2,26 @@
 
 ## Product Vision
 
->The TeamUP is a project management website that is dedicated to simplify the way teams collaborate, plan and execute projects. Our intuitive design and powerfull features will make team management effortless as team members will be able to share information and communicate with ease while keeping track of their tasks, ensuring the workflow is as straightforward as possible.
+The TeamUP is a project management website that is dedicated to simplify the way teams collaborate, plan and execute projects. Our intuitive design and powerfull features will make team management effortless as team members will be able to share information and communicate with ease while keeping track of their tasks, ensuring the workflow is as straightforward as possible.   
 
 ## A1: TeamUP
 
 ### Goals, Business Context and Environment
+
+The main goals
+
+A team of administrators is defined in order to manage the system and provide technical support to the different project teams using our platform.
 
 ### Motivation
 
 We are driven by the belief that effective project management is the cornerstone of success. We have projected TeamUp to empower teams and individuals, to simplify the complexities of project coordination and to foster seamless collaboration. Our motivation is to provide you with a platform that not only streamlines project management but also unites teams, enabling them to achieve their goals with ease. We are committed to ensuring that every user experiences the power of simplicity, accountability and efficient teamwork through TeamUp.
 
 ### User Profiles
+
+- Project driven companys
+- Project leaders / managers
+- Team members
+
 
 ### Main Features
 
