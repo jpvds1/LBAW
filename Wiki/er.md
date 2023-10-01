@@ -151,18 +151,21 @@ For The TeamUp system, consider the user stories presented in the following sect
 <td>As an authenticated user, I want to be able to create a new project, so that I can organize my work and collaborate with my team.</td>
 </tr>
 
+<tr>
 <td>US</td>
 <td>View Project</td>
 <td>High</td>
 <td>As an authenticated user, I want to view my projects, so that I can keep track of their progress and stay up-to-date with their status.</td>
 </tr>
 
+<tr>
 <td>US</td>
 <td>Mark Project As Favorite</td>
 <td>Medium</td>
 <td>As an authenticated user, I want to mark projects as favorites, so that I can easily access them later. </td>
 </tr>
 
+<tr>
 <td>US</td>
 <td>Manage Project Invitation</td>
 <td>Low</td>
