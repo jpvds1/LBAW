@@ -71,9 +71,16 @@ For The TeamUp system, consider the user stories presented in the following sect
 
 <tr>
 <td>US1</td> 
-<td>Nome</td>
-<td>High</td>
-<td>Description cisasasdasmodna asdjinasd asdjn</td>
+<td>Browse Projects</td>
+<td>Medium</td>
+<td>As an administrator, I want to browse projects, so that I can view all the projects in the system, in orther to manage them effectively.</td>
+</tr>
+
+<tr>
+<td>US1</td> 
+<td>View Project Details</td>
+<td>Medium</td>
+<td>As an administrator, I want to view the detials of a project, so that I can access all the information related to said project and manage it more effectively.</td>
 </tr>
 
 </table>
@@ -138,10 +145,28 @@ For The TeamUp system, consider the user stories presented in the following sect
 </tr>
 
 <tr>
-<td>US1</td>
-<td>Nome</td>
+<td>USn</td>
+<td>Create Project</td>
 <td>High</td>
-<td>Description cisasasdasmodna asdjinasd asdjn</td>
+<td>As an authenticated user, I want to be able to create a new project, so that I can organize my work and collaborate with my team.</td>
+</tr>
+
+<td>US</td>
+<td>View Project</td>
+<td>High</td>
+<td>As an authenticated user, I want to view my projects, so that I can keep track of their progress and stay up-to-date with their status.</td>
+</tr>
+
+<td>US</td>
+<td>Mark Project As Favorite</td>
+<td>Medium</td>
+<td>As an authenticated user, I want to mark projects as favorites, so that I can easily access them later. </td>
+</tr>
+
+<td>US</td>
+<td>Manage Project Invitation</td>
+<td>Low</td>
+<td>As an authenticated user, I want to manage project invitations, so that I can accept or deny invitations from other users. </td>
 </tr>
 
 </table>
@@ -173,9 +198,66 @@ For The TeamUp system, consider the user stories presented in the following sect
 
 <tr>
 <td>US1</td>
-<td>Nome</td>
+<td>Add User to Project</td>
 <td>High</td>
-<td>Description cisasasdasmodna asdjinasd asdjn</td>
+<td>As a project coordinator, I want to be able to add an user to a project, so that I delegate work to new team members.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Assign New Coordinator</td>
+<td>Medium</td>
+<td>As a project coordinator, I want to be able to assign new coordinators, so that other members are also able to delegate tasks and responsibilities to other team members.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Edit Project Details</td>
+<td>Medium</td>
+<td>As a project coordinator, I want to be able to edit project details, so that I can keep the project information up-to-date and accurate.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Assign Task to Member</td>
+<td>Medium</td>
+<td>As a project coordinator, I want to be able to assign tasks to members, so that I can delegate work and ensure that the project is moving forward efficiently.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Assign Task to Member</td>
+<td>Medium</td>
+<td>As a project coordinator, I want to be able to assign tasks to members, so that I can delegate work and ensure that the project is moving forward efficiently.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Remove Project Member</td>
+<td>Medium</td>
+<td>As a project coordinator, I need to be able to remove project members, so that I can manage the project team effectively.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Archive Project</td>
+<td>Medium</td>
+<td>As a project coordinator, I want to be able to archive a project, so that I can keep track of completed projects and their details.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Manage Members Permissions</td>
+<td>Low</td>
+<td>As a project coordinator, I want to be able to manage members’ permissions, so that I can control who has access to the project and what they can do.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Invite to Project by Email</td>
+<td>Low</td>
+<td>As a project coordinator, I want to be able to invite members to the project by email, so that I can easily add new members to the project and keep them informed about project updates.
+</td>
 </tr>
 
 </table>
@@ -207,10 +289,102 @@ For The TeamUp system, consider the user stories presented in the following sect
 
 <tr>
 <td>US1</td>
-<td>Nome</td>
+<td>Create Task</td>
 <td>High</td>
-<td>Description cisasasdasmodna asdjinasd asdjn</td>
+<td>As a project member, I want to be able to create tasks, so that I can organize the work and keep track of everyone's progress.</td>
 </tr>
+
+<tr>
+<td>US1</td>
+<td>Manage Tasks</td>
+<td>High</td>
+<td>As a project member, I want to manage tasks, so that I can update them and keep them up-to-date.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Assign Users to Tasks</td>
+<td>Medium</td>
+<td>As a project member, I want to be able to assign users to tasks, so that I delegate work, and collaborate with my team more effectively.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>View Task Details</td>
+<td>High</td>
+<td>As a project member, I want to be able to view task details, so that I can get more information about the tasks assigned to me and understand their requirements better.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>View Task Details</td>
+<td>High</td>
+<td>As a project member, I want to be able to view task details, so that I can get more information about the tasks assigned to me and understand their requirements better.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Comment on Task</td>
+<td>Medium</td>
+<td>As a project member, I want to be able to comment on a task, so that I can provide additional information, ask questions, and collaborate with my team more effectively.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Complete an Assigned Task</td>
+<td>High</td>
+<td>As a project member, I want to be able to complete an assigned task, so that I can keep track of my progress and ensure that the project is moving forward.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Leave Project</td>
+<td>Medium</td>
+<td>As a project member, I want to be able to leave a project, so that I can discontinue my involvement in said project.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>View Project Team</td>
+<td>Medium</td>
+<td>As a project member, I want to be able to view the project team, so that I can see who is working on the project and their roles.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>View Team Members Profiles</td>
+<td>Medium</td>
+<td>As a project member, I want to be able to view a profiles of team members, so that I can get to know my team members better and understand their roles and responsibilities.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Search Tasks</td>
+<td>High</td>
+<td>As a project member, I want to be able to search for tasks, so that I can quickly find the tasks I need to work on and stay organized.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>View Project Timeline</td>
+<td>Low</td>
+<td>As a project member, I want to be able to view the timeline of a project, so that I can understand and keep track of the project schedule and deadlines.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Browse the Project Message Forum</td>
+<td>Low</td>
+<td>As a project member, I want to be able to browse the project message forum, so that I can view and participate in discussions related to the project.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Post Message to Project Forum</td>
+<td>Low</td>
+<td>As a project member, I want to be able to post messages to the project forum, so that I can communicate with other team members and share information related to the project.</td>
+</tr>
+
 
 </table>
 
