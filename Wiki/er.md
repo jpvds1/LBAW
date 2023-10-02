@@ -225,6 +225,14 @@ For The TeamUp system, consider the user stories presented in the following sect
 </tr>
 
 <tr>
+<td>USn</td>
+<td>Logout</td>
+<td>Medium</td>
+<td>As an authenticated user, I want to log out of my account, so that I can protect my privacy and security.</td>
+</tr>
+
+
+<tr>
 <td>US</td>
 <td>Manage Project Invitation</td>
 <td>Low</td>
@@ -292,13 +300,6 @@ For The TeamUp system, consider the user stories presented in the following sect
 <td>View Other's Profile Page</td>
 <td>Low</td>
 <td>As an authenticated user, I want to view other users’ profile pages, so that I can learn more about their skills, interests, and projects.</td>
-</tr>
-
-<tr>
-<td>USn</td>
-<td>Logout</td>
-<td>Medium</td>
-<td>As an authenticated user, I want to log out of my account, so that I can protect my privacy and security.</td>
 </tr>
 
 <tr>
@@ -498,6 +499,20 @@ For The TeamUp system, consider the user stories presented in the following sect
 
 <tr>
 <td>US1</td>
+<td>Notification of Completed Task in Managed Project</td>
+<td>Medium</td>
+<td>As a project coordinator, I want to receive a notification when a task, belonging to a project I manage, gets completed, so that I can stay up-to-date with the progress of the project and take necessary actions if needed.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Notification of Accepted Invitation to Project</td>
+<td>Medium</td>
+<td>As a project coordinator, I want to receive a notification when an invitation to the project has been accepted, so that I can keep track of new members joining the project and delegate work as needed.</td>
+</tr>
+
+<tr>
+<td>US1</td>
 <td>Manage Members Permissions</td>
 <td>Low</td>
 <td>As a project coordinator, I want to be able to manage members’ permissions, so that I can control who has access to the project and what they can do.</td>
@@ -516,20 +531,6 @@ For The TeamUp system, consider the user stories presented in the following sect
 <td>View Project Statistics</td>
 <td>Low</td>
 <td>As a project coordinator, I want to be able to look at the statistics of a project, so that I can keep track of its progress.</td>
-</tr>
-
-<tr>
-<td>US1</td>
-<td>Notification of Completed Task in Managed Project</td>
-<td>Medium</td>
-<td>As a project coordinator, I want to receive a notification when a task, belonging to a project I manage, gets completed, so that I can stay up-to-date with the progress of the project and take necessary actions if needed.</td>
-</tr>
-
-<tr>
-<td>US1</td>
-<td>Notification of Accepted Invitation to Project</td>
-<td>Medium</td>
-<td>As a project coordinator, I want to receive a notification when an invitation to the project has been accepted, so that I can keep track of new members joining the project and delegate work as needed.</td>
 </tr>
 
 <tr>
