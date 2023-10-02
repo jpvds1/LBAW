@@ -169,6 +169,13 @@ For The TeamUp system, consider the user stories presented in the following sect
 <td>As a user, I want to be able to register an account into the system, so that I can authenticate myself and access the features of the system.</td>
 </tr>
 
+<tr>
+<td>US5</td>
+<td>Recover Password</td>
+<td>Low</td>
+<td>As a user, I want to be able to recover my password, so that I can access my account in case I forget or lose my password.</td>
+</tr>
+
 </table>
 
 <p style="text-align: center"> Table 3: Visitor User Stories
@@ -271,6 +278,97 @@ For The TeamUp system, consider the user stories presented in the following sect
 <td>Statistics Page</td>
 <td>Low</td>
 <td>As an authenticated user, I want to be able to look at my statistics, so that I can keep track of my progress.</td>
+</tr>
+
+<tr>
+<td>USn</td>
+<td>View Profile Page</td>
+<td>Low</td>
+<td>As an authenticated user, I want to have access to a profile page, so that I can view my personal information, preferences, and settings.</td>
+</tr>
+
+<tr>
+<td>USn</td>
+<td>View Other's Profile Page</td>
+<td>Low</td>
+<td>As an authenticated user, I want to view other users’ profile pages, so that I can learn more about their skills, interests, and projects.</td>
+</tr>
+
+<tr>
+<td>USn</td>
+<td>Logout</td>
+<td>Medium</td>
+<td>As an authenticated user, I want to log out of my account, so that I can protect my privacy and security.</td>
+</tr>
+
+<tr>
+<td>USn</td>
+<td>Filter Projects</td>
+<td>Low</td>
+<td>As an authenticated user, I want to have the ability to filter the projects I belong to, so that I can easily find and access the projects im looking for, more easily.</td>
+</tr>
+
+<tr>
+<td>USn</td>
+<td>Main Feautures Page</td>
+<td>Low</td>
+<td>As an authenticated user, I want to have access to a main features page, so that I can explore and use the different functionalities and services offered by the website.</td>
+</tr>
+
+<tr>
+<td>USn</td>
+<td>Delete Account</td>
+<td>Low</td>
+<td>As an authenticated user, I want to be able to delete my own account, so that I can permanently remove my personal data and information from the website.</td>
+</tr>
+
+<tr>
+<td>USn</td>
+<td>Delete Account</td>
+<td>Low</td>
+<td>As an authenticated user, I want to be able to delete my own account, so that I can permanently remove my personal data and information from the website.</td>
+</tr>
+
+<tr>
+<td>USn</td>
+<td>Follow User</td>
+<td>Low</td>
+<td>As an authenticated user, I want to have the ability to follow other users, so that I can stay updated on their activities and projects.</td>
+</tr>
+
+<tr>
+<td>USn</td>
+<td>Accept Follow Request</td>
+<td>Low</td>
+<td>As an authenticated user, I want to accept follow requests sent by other users, so that I can expand my social network and connect with more people who share my interests or goals.</td>
+</tr>
+
+<tr>
+<td>USn</td>
+<td>Unfollow</td>
+<td>Low</td>
+<td>As an authenticated user, I want to be able to unfollow users I follow, so that I can manage my follows.</td>
+</tr>
+
+<tr>
+<td>USn</td>
+<td>Started Following Notification</td>
+<td>Low</td>
+<td>As an authenticated user, I want to receive a notification when another user follows me, so that I can stay up-to-date with who's following my account.</td>
+</tr>
+
+<tr>
+<td>USn</td>
+<td>Follow Request Notification</td>
+<td>Low</td>
+<td>As an authenticated user, I want to receive a notification when another user requests to follow me, so that I know when I have a request to accept or deny.</td>
+</tr>
+
+<tr>
+<td>USn</td>
+<td>Accept Follow Request Notification</td>
+<td>Low</td>
+<td>As an authenticated user, I want to receive a notification when another user accepts one of my follow requests, so that I can start following their activities and projects.</td>
 </tr>
 
 </table>
@@ -376,6 +474,13 @@ For The TeamUp system, consider the user stories presented in the following sect
 <td>Notification of Accepted Invitation to Project</td>
 <td>Medium</td>
 <td>As a project coordinator, I want to receive a notification when an invitation to the project has been accepted, so that I can keep track of new members joining the project and delegate work as needed.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Delete comments</td>
+<td>Low</td>
+<td>As a project coordinator, I want to have the ability to delete others’ comments, so that I can maintain the quality and relevance of the project discussion.</td>
 </tr>
 
 </table>
@@ -543,6 +648,34 @@ For The TeamUp system, consider the user stories presented in the following sect
 <td>Change Coordinator Notification</td>
 <td>Medium</td>
 <td>As a project member, I want to receive a notification when there is a change in project coordinator, so that I can stay informed about the new point of contact for the project.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Checklist</td>
+<td>Low</td>
+<td>As a project member, I want to have a checklist, so that I can keep track of my tasks and progress.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Delete own comments</td>
+<td>Low</td>
+<td>As a project member who has commented before, I want to be able to delete the comments I’ve made, so that I can correct my mistakes or avoid misunderstandings.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Filter Tasks</td>
+<td>Low</td>
+<td>As a project member, I want to be able to filter tasks, so that I can focus on the most relevant or urgent tasks for me.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Filter Tasks by pryority</td>
+<td>Low</td>
+<td>As a project member, I want to filter tasks by priority, so that I can prioritize the most important or urgent tasks for me and my project.</td>
 </tr>
 
 
