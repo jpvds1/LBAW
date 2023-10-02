@@ -58,7 +58,7 @@ Actors and user stories contain specifications regarding which users will utiliz
 
 ### 1. Actors
 
-For the TeamUp system, the actors represented in Figure 1 and described in Table 1.
+For the TeamUp system, the actors are represented in Figure 1 and described in Table 1.
 <center>
 
 ![Actors](../Images/Actors.png)
