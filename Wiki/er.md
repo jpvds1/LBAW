@@ -371,6 +371,62 @@ For The TeamUp system, consider the user stories presented in the following sect
 <td>As an authenticated user, I want to receive a notification when another user accepts one of my follow requests, so that I can start following their activities and projects.</td>
 </tr>
 
+<tr>
+<td>USn</td>
+<td>Unfollow Notification</td>
+<td>Low</td>
+<td>As an authenticated user, I want to receive a notification when another user unfollows me, so that I can be aware of the changes in my social network.</td>
+</tr>
+
+<tr>
+<td>USn</td>
+<td>Users Follow Page</td>
+<td>Low</td>
+<td>As an authenticated user, I want to see another user follow page, so that I can discover new people who have similar interests or goals as the user I am interested in.</td>
+</tr>
+
+<tr>
+<td>USn</td>
+<td>Follow Page</td>
+<td>Low</td>
+<td>As an authenticated user, I want to view my follow page, so that I can see who has similiar interests to mine.</td>
+</tr>
+
+<tr>
+<td>USn</td>
+<td>Private Message</td>
+<td>Low</td>
+<td>As an authenticated user, I want to be able to send private messages to other users, so that I can communicate with them directly and privately about any topic or issue.</td>
+</tr>
+
+<tr>
+<td>USn</td>
+<td>Message Status</td>
+<td>Low</td>
+<td>As an authenticated user, I want to be able to check the status of a message, so that I can know if the message has been successfully sent, delivered, or read by the recipient.</td>
+</tr>
+
+<tr>
+<td>USn</td>
+<td>Ban Notification</td>
+<td>Low</td>
+<td>As an authenticated user, I want to receive a notification in case I’m banned, so that I can know the reason and duration of the ban and appeal if necessary.</td>
+</tr>
+
+<tr>
+<td>USn</td>
+<td>Private Profile</td>
+<td>Low</td>
+<td>As an authenticated user, I want to be able to set my profile as private, so that only the members of the projects I am involved in or followers can see my personal information and activity.</td>
+</tr>
+
+<tr>
+<td>USn</td>
+<td>Public Profile</td>
+<td>Low</td>
+<td>As an authenticated user, I want to be able to set my profile as public, so that anyone can see my personal information and activity.</td>
+</tr>
+
 </table>
 
 <p style="text-align: center"> Table 4: Authenticated User Stories
@@ -478,9 +534,23 @@ For The TeamUp system, consider the user stories presented in the following sect
 
 <tr>
 <td>US1</td>
-<td>Delete comments</td>
+<td>Delete Domments</td>
 <td>Low</td>
 <td>As a project coordinator, I want to have the ability to delete others’ comments, so that I can maintain the quality and relevance of the project discussion.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Remove Tasks</td>
+<td>Low</td>
+<td>As a project coordinator, I want to have the ability to remove any task on the project, so that I can ensure the project is up to date and aligned with the project goals and scope.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Step Down</td>
+<td>Low</td>
+<td>As a project coordinator, I want to be able to step down as a coordinator, so that I can transfer the responsibility and authority of managing the project to another qualified member.</td>
 </tr>
 
 </table>
@@ -673,9 +743,51 @@ For The TeamUp system, consider the user stories presented in the following sect
 
 <tr>
 <td>US1</td>
-<td>Filter Tasks by pryority</td>
+<td>Filter Tasks by priority</td>
 <td>Low</td>
 <td>As a project member, I want to filter tasks by priority, so that I can prioritize the most important or urgent tasks for me and my project.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Delete Task</td>
+<td>Low</td>
+<td>As a project member, I want to have the ability to delete a task I’ve made, so that I can remove unnecessary or outdated tasks from my project.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Coordinator Notification</td>
+<td>Low</td>
+<td>As a project member, I want to receive a notification in case I’m promoted to a coordinator, so that I keep myself informed about my current status on the project.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Media On Posts</td>
+<td>Low</td>
+<td>As a project member, I want the ability to attach photos and videos to posts, so that I can share visual information or feedback with other project members.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Files On Posts</td>
+<td>Low</td>
+<td>As a project member, I want to have the ability to attach files to a post, so that I can share documents or resources with other project members. </td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Dates On Posts</td>
+<td>Low</td>
+<td>As a project member, I want to be able to check the date of a post, so that I can keep track of the progress of the project.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Dates On Comments</td>
+<td>Low</td>
+<td>As a project member, I want to be able to see when a comment was made, so that I can keep track of the progress of the project.</td>
 </tr>
 
 
