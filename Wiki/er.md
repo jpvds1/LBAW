@@ -803,7 +803,7 @@ For The TeamUp system, consider the user stories presented in the following sect
 
 <tr>
 <td>US84</td>
-<td>Step Down</td>
+<td>Coordinator Blackboard</td>
 <td>Low</td>
 <td>As a project coordinator, I want to have access to a project blackboard, so that I can assign tasks and check the progess of the project more easily.</td>
 </tr>
