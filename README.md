@@ -8,9 +8,13 @@ The TeamUP is a project management website that is dedicated to simplify the way
 
 ### Goals, Business Context and Environment
 
-The main goals
+TeamUP is a web-based project manager tool that is designed to plan, execute and monitor projects efectively and with ease. Its primary goals are to enhance collaboration, streamline processes and facilitate a successful project completion, being suited for any project driven company.
 
 A team of administrators is defined in order to manage the system and provide technical support to the different project teams using our platform.
+
+Users are separated into groups with different functions and permissions. These groups comprise the administrators mentioned earlier, the project manager and the team members.
+
+The website will have a simple, organized and intuitive design, regardless the device (pc, smartphone or tablet), that will provide a pleasent user experience and boost team productivity, allowing businesses to deliver projects efficiently and in time.
 
 ### Motivation
 
@@ -18,10 +22,8 @@ We are driven by the belief that effective project management is the cornerstone
 
 ### User Profiles
 
-- Project driven companys
-- Project leaders / managers
+- Project managers
 - Team members
-
 
 ### Main Features
 
@@ -46,77 +48,6 @@ We are driven by the belief that effective project management is the cornerstone
 **Project Coordinator**
 
 - Add / Delete project members
-
-
-## A2: Actors and User stories
-
-> Brief presentation of the artifact goals.
-
-
-### 1. Actors
-
-> Diagram identifying actors and their relationships.  
-> Table identifying actors, including a brief description.
-
-
-### 2. User Stories
-
-> User stories organized by actor.  
-> For each actor, a table containing a line for each user story, and for each user story: an identifier, a name, a priority, and a description (following the recommended pattern).
-
-#### 2.1. Actor 1
-
-#### 2.2. Actor 2
-
-#### 2.N. Actor n
-
-
-### 3. Supplementary Requirements
-
-> Section including business rules, technical requirements, and restrictions.  
-> For each subsection, a table containing identifiers, names, and descriptions for each requirement.
-
-#### 3.1. Business rules
-
-#### 3.2. Technical requirements
-
-#### 3.3. Restrictions
-
-
----
-
-
-## A3: Information Architecture
-
-> Brief presentation of the artifact goals.
-
-
-### 1. Sitemap
-
-> Sitemap presenting the overall structure of the web application.  
-> Each page must be identified in the sitemap.  
-> Multiple instances of the same page (e.g. student profile in SIGARRA) are presented as page stacks.
-
-
-### 2. Wireframes
-
-> Wireframes for, at least, two main pages of the web application.
-> Do not include trivial use cases.
-
-
-#### UIxx: Page Name
-
-#### UIxx: Page Name
-
-
----
-
-
-## Revision history
-
-Changes made to the first submission:
-1. Item 1
-1. ...
 
 ***
 GROUP23145, 22/09/2023
