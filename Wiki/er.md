@@ -618,30 +618,9 @@ For The TeamUp system, consider the user stories presented in the following sect
 
 <tr>
 <td>US1</td>
-<td>Assign Users to Tasks</td>
-<td>Medium</td>
-<td>As a project member, I want to be able to assign users to tasks, so that I delegate work, and collaborate with my team more effectively.</td>
-</tr>
-
-<tr>
-<td>US1</td>
 <td>View Task Details</td>
 <td>High</td>
 <td>As a project member, I want to be able to view task details, so that I can get more information about the tasks assigned to me and understand their requirements better.</td>
-</tr>
-
-<tr>
-<td>US1</td>
-<td>View Task Details</td>
-<td>High</td>
-<td>As a project member, I want to be able to view task details, so that I can get more information about the tasks assigned to me and understand their requirements better.</td>
-</tr>
-
-<tr>
-<td>US1</td>
-<td>Comment on Task</td>
-<td>Medium</td>
-<td>As a project member, I want to be able to comment on a task, so that I can provide additional information, ask questions, and collaborate with my team more effectively.</td>
 </tr>
 
 <tr>
@@ -649,6 +628,27 @@ For The TeamUp system, consider the user stories presented in the following sect
 <td>Complete an Assigned Task</td>
 <td>High</td>
 <td>As a project member, I want to be able to complete an assigned task, so that I can keep track of my progress and ensure that the project is moving forward.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Search Tasks</td>
+<td>High</td>
+<td>As a project member, I want to be able to search for tasks, so that I can quickly find the tasks I need to work on and stay organized.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Assign Users to Tasks</td>
+<td>Medium</td>
+<td>As a project member, I want to be able to assign users to tasks, so that I delegate work, and collaborate with my team more effectively.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Comment on Task</td>
+<td>Medium</td>
+<td>As a project member, I want to be able to comment on a task, so that I can provide additional information, ask questions, and collaborate with my team more effectively.</td>
 </tr>
 
 <tr>
@@ -674,13 +674,6 @@ For The TeamUp system, consider the user stories presented in the following sect
 
 <tr>
 <td>US1</td>
-<td>Search Tasks</td>
-<td>High</td>
-<td>As a project member, I want to be able to search for tasks, so that I can quickly find the tasks I need to work on and stay organized.</td>
-</tr>
-
-<tr>
-<td>US1</td>
 <td>View Project Timeline</td>
 <td>Low</td>
 <td>As a project member, I want to be able to view the timeline of a project, so that I can understand and keep track of the project schedule and deadlines.</td>
@@ -702,13 +695,6 @@ For The TeamUp system, consider the user stories presented in the following sect
 
 <tr>
 <td>US1</td>
-<td>Search Projects</td>
-<td>Low</td>
-<td>As a project member, I want to be able to search for projects, so that I can easily find the project I’m looking for.</td>
-</tr>
-
-<tr>
-<td>US1</td>
 <td>Edit Post</td>
 <td>Low</td>
 <td>As a project member who has posted before, I want to be able to edit a post I've made, so that I can correct any mistakes or update the information in my post.</td>
@@ -723,23 +709,16 @@ For The TeamUp system, consider the user stories presented in the following sect
 
 <tr>
 <td>US1</td>
-<td>Notification of Completed Task in Participating Task</td>
-<td>Medium</td>
-<td>As a project member, I want to receive a notification when a task I participate in gets completed, so that I can stay up-to-date with the progress of the project and adjust my plans if needed.</td>
+<td>Delete Own Comments</td>
+<td>Low</td>
+<td>As a project member who has commented before, I want to be able to delete the comments I’ve made, so that I can correct my mistakes or avoid misunderstandings.</td>
 </tr>
 
 <tr>
 <td>US1</td>
-<td>Task Assignement Notification</td>
-<td>Medium</td>
-<td>As a project member, I want to receive a notification whenever I get assigned a task, so that I can stay informed about my responsibilities and adjust my plans acordingly.</td>
-</tr>
-
-<tr>
-<td>US1</td>
-<td>Change Coordinator Notification</td>
-<td>Medium</td>
-<td>As a project member, I want to receive a notification when there is a change in project coordinator, so that I can stay informed about the new point of contact for the project.</td>
+<td>Search Projects</td>
+<td>Low</td>
+<td>As a project member, I want to be able to search for projects, so that I can easily find the project I’m looking for.</td>
 </tr>
 
 <tr>
@@ -747,13 +726,6 @@ For The TeamUp system, consider the user stories presented in the following sect
 <td>Checklist</td>
 <td>Low</td>
 <td>As a project member, I want to have a checklist, so that I can keep track of my tasks and progress.</td>
-</tr>
-
-<tr>
-<td>US1</td>
-<td>Delete Own Comments</td>
-<td>Low</td>
-<td>As a project member who has commented before, I want to be able to delete the comments I’ve made, so that I can correct my mistakes or avoid misunderstandings.</td>
 </tr>
 
 <tr>
@@ -775,13 +747,6 @@ For The TeamUp system, consider the user stories presented in the following sect
 <td>Delete Task</td>
 <td>Low</td>
 <td>As a project member, I want to have the ability to delete a task I’ve made, so that I can remove unnecessary or outdated tasks from my project.</td>
-</tr>
-
-<tr>
-<td>US1</td>
-<td>Coordinator Notification</td>
-<td>Low</td>
-<td>As a project member, I want to receive a notification in case I’m promoted to a coordinator, so that I keep myself informed about my current status on the project.</td>
 </tr>
 
 <tr>
@@ -824,6 +789,34 @@ For The TeamUp system, consider the user stories presented in the following sect
 <td>Blackboard Timeline</td>
 <td>Low</td>
 <td>As a project member, I want to have a timeline in the project blackboard, so that I can visualize the milestones, deadlines, and dependencies of the project tasks in a more iteractive manner.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Coordinator Notification</td>
+<td>Low</td>
+<td>As a project member, I want to receive a notification in case I’m promoted to a coordinator, so that I keep myself informed about my current status on the project.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Notification of Completed Task in Participating Task</td>
+<td>Low</td>
+<td>As a project member, I want to receive a notification when a task I participate in gets completed, so that I can stay up-to-date with the progress of the project and adjust my plans if needed.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Task Assignement Notification</td>
+<td>Low</td>
+<td>As a project member, I want to receive a notification whenever I get assigned a task, so that I can stay informed about my responsibilities and adjust my plans acordingly.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Change Coordinator Notification</td>
+<td>Low</td>
+<td>As a project member, I want to receive a notification when there is a change in project coordinator, so that I can stay informed about the new point of contact for the project.</td>
 </tr>
 
 
