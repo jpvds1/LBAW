@@ -330,13 +330,6 @@ For The TeamUp system, consider the user stories presented in the following sect
 
 <tr>
 <td>US1</td>
-<td>Assign Task to Member</td>
-<td>Medium</td>
-<td>As a project coordinator, I want to be able to assign tasks to members, so that I can delegate work and ensure that the project is moving forward efficiently.</td>
-</tr>
-
-<tr>
-<td>US1</td>
 <td>Remove Project Member</td>
 <td>Medium</td>
 <td>As a project coordinator, I need to be able to remove project members, so that I can manage the project team effectively.</td>
