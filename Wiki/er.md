@@ -553,6 +553,27 @@ For The TeamUp system, consider the user stories presented in the following sect
 <td>As a project coordinator, I want to be able to step down as a coordinator, so that I can transfer the responsibility and authority of managing the project to another qualified member.</td>
 </tr>
 
+<tr>
+<td>US1</td>
+<td>Step Down</td>
+<td>Low</td>
+<td>As a project coordinator, I want to have access to a project blackboard, so that I can assign tasks and check the progess of the project more easily.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Manage Invites</td>
+<td>Low</td>
+<td>As a project coordinator, I want to be able to manage the invitations I’ve sent, so that I can see who has accepted, declined, or ignored my invitations and take appropriate actions accordingly.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Remove Invites</td>
+<td>Low</td>
+<td>As a project coordinator, I want to have the ability to remove invitations I’ve sent, so that I can cancel or modify the invitations if I made a mistake or changed my mind.</td>
+</tr>
+
 </table>
 
 <p style="text-align: center"> Table 5: Project Coordinator User Stories
@@ -729,7 +750,7 @@ For The TeamUp system, consider the user stories presented in the following sect
 
 <tr>
 <td>US1</td>
-<td>Delete own comments</td>
+<td>Delete Own Comments</td>
 <td>Low</td>
 <td>As a project member who has commented before, I want to be able to delete the comments I’ve made, so that I can correct my mistakes or avoid misunderstandings.</td>
 </tr>
@@ -788,6 +809,20 @@ For The TeamUp system, consider the user stories presented in the following sect
 <td>Dates On Comments</td>
 <td>Low</td>
 <td>As a project member, I want to be able to see when a comment was made, so that I can keep track of the progress of the project.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Blackboard</td>
+<td>Low</td>
+<td>As a project member, I want to have access to a project blackboard, so that I can more easily see what tasks have been done and are yet to be done.</td>
+</tr>
+
+<tr>
+<td>US1</td>
+<td>Blackboard Timeline</td>
+<td>Low</td>
+<td>As a project member, I want to have a timeline in the project blackboard, so that I can visualize the milestones, deadlines, and dependencies of the project tasks in a more iteractive manner.</td>
 </tr>
 
 
