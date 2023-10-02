@@ -170,7 +170,7 @@ For The TeamUp system, consider the user stories presented in the following sect
 </tr>
 
 <tr>
-<td>US5</td>
+<td>US6</td>
 <td>Recover Password</td>
 <td>Low</td>
 <td>As a user, I want to be able to recover my password, so that I can access my account in case I forget or lose my password.</td>
@@ -204,28 +204,28 @@ For The TeamUp system, consider the user stories presented in the following sect
 </tr>
 
 <tr>
-<td>USn</td>
+<td>US7</td>
 <td>Create Project</td>
 <td>High</td>
 <td>As an authenticated user, I want to be able to create a new project, so that I can organize my work and collaborate with my team.</td>
 </tr>
 
 <tr>
-<td>US</td>
+<td>US8</td>
 <td>View Project</td>
 <td>High</td>
 <td>As an authenticated user, I want to view my projects, so that I can keep track of their progress and stay up-to-date with their status.</td>
 </tr>
 
 <tr>
-<td>US</td>
+<td>US9</td>
 <td>Mark Project As Favorite</td>
 <td>Medium</td>
 <td>As an authenticated user, I want to mark projects as favorites, so that I can easily access them later. </td>
 </tr>
 
 <tr>
-<td>USn</td>
+<td>US10</td>
 <td>Logout</td>
 <td>Medium</td>
 <td>As an authenticated user, I want to log out of my account, so that I can protect my privacy and security.</td>
@@ -233,196 +233,196 @@ For The TeamUp system, consider the user stories presented in the following sect
 
 
 <tr>
-<td>US</td>
+<td>US11</td>
 <td>Manage Project Invitation</td>
 <td>Low</td>
 <td>As an authenticated user, I want to manage project invitations, so that I can accept or deny invitations from other users. </td>
 </tr>
 
 <tr>
-<td>US</td>
+<td>US12</td>
 <td>Home Page</td>
 <td>Low</td>
 <td>As an authenticated user, I want to be able to go to a home page, so that I can access different parts of the system more easily. </td>
 </tr>
 
 <tr>
-<td>US</td>
+<td>US13</td>
 <td>About Page</td>
 <td>Low</td>
 <td>As an authenticated user, I want to be able to see the about page, so that I can read up on the description of the website.</td>
 </tr>
 
 <tr>
-<td>US</td>
+<td>US14</td>
 <td>Services Page</td>
 <td>Low</td>
 <td>As an authenticated user, I want to be able to consult the services information, so that I can see what services the website provides.</td>
 </tr>
 
 <tr>
-<td>US</td>
+<td>US15</td>
 <td>FAQ Page</td>
 <td>Low</td>
 <td>As an authenticated user, I want to be able to access a FAQ page, so that I can get answers to commonly asked questions.</td>
 </tr>
 
 <tr>
-<td>US</td>
+<td>US16</td>
 <td>Contacts Page</td>
 <td>Low</td>
 <td>As an authenticated user, I want to be able to access a list of contacts, so that I can get in contact with the creators of the website.</td>
 </tr>
 
 <tr>
-<td>US</td>
+<td>US17</td>
 <td>Edit Profile Page</td>
 <td>Low</td>
 <td>As an authenticated user, I want to be able to change the details of my profile, so that I can keep it up-to-date with relevant information.</td>
 </tr>
 
 <tr>
-<td>US</td>
+<td>US18</td>
 <td>Statistics Page</td>
 <td>Low</td>
 <td>As an authenticated user, I want to be able to look at my statistics, so that I can keep track of my progress.</td>
 </tr>
 
 <tr>
-<td>USn</td>
+<td>US19</td>
 <td>View Profile Page</td>
 <td>Low</td>
 <td>As an authenticated user, I want to have access to a profile page, so that I can view my personal information, preferences, and settings.</td>
 </tr>
 
 <tr>
-<td>USn</td>
+<td>US20</td>
 <td>View Other's Profile Page</td>
 <td>Low</td>
 <td>As an authenticated user, I want to view other users’ profile pages, so that I can learn more about their skills, interests, and projects.</td>
 </tr>
 
 <tr>
-<td>USn</td>
+<td>US21</td>
 <td>Filter Projects</td>
 <td>Low</td>
 <td>As an authenticated user, I want to have the ability to filter the projects I belong to, so that I can easily find and access the projects im looking for, more easily.</td>
 </tr>
 
 <tr>
-<td>USn</td>
+<td>US22</td>
 <td>Main Feautures Page</td>
 <td>Low</td>
 <td>As an authenticated user, I want to have access to a main features page, so that I can explore and use the different functionalities and services offered by the website.</td>
 </tr>
 
 <tr>
-<td>USn</td>
+<td>US23</td>
 <td>Delete Account</td>
 <td>Low</td>
 <td>As an authenticated user, I want to be able to delete my own account, so that I can permanently remove my personal data and information from the website.</td>
 </tr>
 
 <tr>
-<td>USn</td>
+<td>US24</td>
 <td>Delete Account</td>
 <td>Low</td>
 <td>As an authenticated user, I want to be able to delete my own account, so that I can permanently remove my personal data and information from the website.</td>
 </tr>
 
 <tr>
-<td>USn</td>
+<td>US25</td>
 <td>Follow User</td>
 <td>Low</td>
 <td>As an authenticated user, I want to have the ability to follow other users, so that I can stay updated on their activities and projects.</td>
 </tr>
 
 <tr>
-<td>USn</td>
+<td>US26</td>
 <td>Accept Follow Request</td>
 <td>Low</td>
 <td>As an authenticated user, I want to accept follow requests sent by other users, so that I can expand my social network and connect with more people who share my interests or goals.</td>
 </tr>
 
 <tr>
-<td>USn</td>
+<td>US27</td>
 <td>Unfollow</td>
 <td>Low</td>
 <td>As an authenticated user, I want to be able to unfollow users I follow, so that I can manage my follows.</td>
 </tr>
 
 <tr>
-<td>USn</td>
+<td>US28</td>
 <td>Started Following Notification</td>
 <td>Low</td>
 <td>As an authenticated user, I want to receive a notification when another user follows me, so that I can stay up-to-date with who's following my account.</td>
 </tr>
 
 <tr>
-<td>USn</td>
+<td>US29</td>
 <td>Follow Request Notification</td>
 <td>Low</td>
 <td>As an authenticated user, I want to receive a notification when another user requests to follow me, so that I know when I have a request to accept or deny.</td>
 </tr>
 
 <tr>
-<td>USn</td>
+<td>US30</td>
 <td>Accept Follow Request Notification</td>
 <td>Low</td>
 <td>As an authenticated user, I want to receive a notification when another user accepts one of my follow requests, so that I can start following their activities and projects.</td>
 </tr>
 
 <tr>
-<td>USn</td>
+<td>US31</td>
 <td>Unfollow Notification</td>
 <td>Low</td>
 <td>As an authenticated user, I want to receive a notification when another user unfollows me, so that I can be aware of the changes in my social network.</td>
 </tr>
 
 <tr>
-<td>USn</td>
+<td>US32</td>
 <td>Users Follow Page</td>
 <td>Low</td>
 <td>As an authenticated user, I want to see another user follow page, so that I can discover new people who have similar interests or goals as the user I am interested in.</td>
 </tr>
 
 <tr>
-<td>USn</td>
+<td>US33</td>
 <td>Follow Page</td>
 <td>Low</td>
 <td>As an authenticated user, I want to view my follow page, so that I can see who has similiar interests to mine.</td>
 </tr>
 
 <tr>
-<td>USn</td>
+<td>US34</td>
 <td>Private Message</td>
 <td>Low</td>
 <td>As an authenticated user, I want to be able to send private messages to other users, so that I can communicate with them directly and privately about any topic or issue.</td>
 </tr>
 
 <tr>
-<td>USn</td>
+<td>US35</td>
 <td>Message Status</td>
 <td>Low</td>
 <td>As an authenticated user, I want to be able to check the status of a message, so that I can know if the message has been successfully sent, delivered, or read by the recipient.</td>
 </tr>
 
 <tr>
-<td>USn</td>
+<td>US36</td>
 <td>Ban Notification</td>
 <td>Low</td>
 <td>As an authenticated user, I want to receive a notification in case I’m banned, so that I can know the reason and duration of the ban and appeal if necessary.</td>
 </tr>
 
 <tr>
-<td>USn</td>
+<td>US37</td>
 <td>Private Profile</td>
 <td>Low</td>
 <td>As an authenticated user, I want to be able to set my profile as private, so that only the members of the projects I am involved in or followers can see my personal information and activity.</td>
 </tr>
 
 <tr>
-<td>USn</td>
+<td>US38</td>
 <td>Public Profile</td>
 <td>Low</td>
 <td>As an authenticated user, I want to be able to set my profile as public, so that anyone can see my personal information and activity.</td>
@@ -432,7 +432,7 @@ For The TeamUp system, consider the user stories presented in the following sect
 
 <p style="text-align: center"> Table 4: Authenticated User Stories
 
-#### 2.4. Project Coordinator
+#### 2.4. Project Member
 
 <table>
 <tr>
@@ -456,364 +456,217 @@ For The TeamUp system, consider the user stories presented in the following sect
 </tr>
 
 <tr>
-<td>US1</td>
-<td>Add User to Project</td>
-<td>High</td>
-<td>As a project coordinator, I want to be able to add an user to a project, so that I delegate work to new team members.</td>
-</tr>
-
-<tr>
-<td>US1</td>
-<td>Assign New Coordinator</td>
-<td>Medium</td>
-<td>As a project coordinator, I want to be able to assign new coordinators, so that other members are also able to delegate tasks and responsibilities to other team members.</td>
-</tr>
-
-<tr>
-<td>US1</td>
-<td>Edit Project Details</td>
-<td>Medium</td>
-<td>As a project coordinator, I want to be able to edit project details, so that I can keep the project information up-to-date and accurate.</td>
-</tr>
-
-<tr>
-<td>US1</td>
-<td>Assign Task to Member</td>
-<td>Medium</td>
-<td>As a project coordinator, I want to be able to assign tasks to members, so that I can delegate work and ensure that the project is moving forward efficiently.</td>
-</tr>
-
-<tr>
-<td>US1</td>
-<td>Remove Project Member</td>
-<td>Medium</td>
-<td>As a project coordinator, I need to be able to remove project members, so that I can manage the project team effectively.</td>
-</tr>
-
-<tr>
-<td>US1</td>
-<td>Archive Project</td>
-<td>Medium</td>
-<td>As a project coordinator, I want to be able to archive a project, so that I can keep track of completed projects and their details.</td>
-</tr>
-
-<tr>
-<td>US1</td>
-<td>Notification of Completed Task in Managed Project</td>
-<td>Medium</td>
-<td>As a project coordinator, I want to receive a notification when a task, belonging to a project I manage, gets completed, so that I can stay up-to-date with the progress of the project and take necessary actions if needed.</td>
-</tr>
-
-<tr>
-<td>US1</td>
-<td>Notification of Accepted Invitation to Project</td>
-<td>Medium</td>
-<td>As a project coordinator, I want to receive a notification when an invitation to the project has been accepted, so that I can keep track of new members joining the project and delegate work as needed.</td>
-</tr>
-
-<tr>
-<td>US1</td>
-<td>Manage Members Permissions</td>
-<td>Low</td>
-<td>As a project coordinator, I want to be able to manage members’ permissions, so that I can control who has access to the project and what they can do.</td>
-</tr>
-
-<tr>
-<td>US1</td>
-<td>Invite to Project by Email</td>
-<td>Low</td>
-<td>As a project coordinator, I want to be able to invite members to the project by email, so that I can easily add new members to the project and keep them informed about project updates.
-</td>
-</tr>
-
-<tr>
-<td>US1</td>
-<td>View Project Statistics</td>
-<td>Low</td>
-<td>As a project coordinator, I want to be able to look at the statistics of a project, so that I can keep track of its progress.</td>
-</tr>
-
-<tr>
-<td>US1</td>
-<td>Delete Domments</td>
-<td>Low</td>
-<td>As a project coordinator, I want to have the ability to delete others’ comments, so that I can maintain the quality and relevance of the project discussion.</td>
-</tr>
-
-<tr>
-<td>US1</td>
-<td>Remove Tasks</td>
-<td>Low</td>
-<td>As a project coordinator, I want to have the ability to remove any task on the project, so that I can ensure the project is up to date and aligned with the project goals and scope.</td>
-</tr>
-
-<tr>
-<td>US1</td>
-<td>Step Down</td>
-<td>Low</td>
-<td>As a project coordinator, I want to be able to step down as a coordinator, so that I can transfer the responsibility and authority of managing the project to another qualified member.</td>
-</tr>
-
-<tr>
-<td>US1</td>
-<td>Step Down</td>
-<td>Low</td>
-<td>As a project coordinator, I want to have access to a project blackboard, so that I can assign tasks and check the progess of the project more easily.</td>
-</tr>
-
-<tr>
-<td>US1</td>
-<td>Manage Invites</td>
-<td>Low</td>
-<td>As a project coordinator, I want to be able to manage the invitations I’ve sent, so that I can see who has accepted, declined, or ignored my invitations and take appropriate actions accordingly.</td>
-</tr>
-
-<tr>
-<td>US1</td>
-<td>Remove Invites</td>
-<td>Low</td>
-<td>As a project coordinator, I want to have the ability to remove invitations I’ve sent, so that I can cancel or modify the invitations if I made a mistake or changed my mind.</td>
-</tr>
-
-</table>
-
-<p style="text-align: center"> Table 5: Project Coordinator User Stories
-
-#### 2.5. Project Member
-
-<table>
-<tr>
-
-<td>
-
-**Identifier**
-</td>
-<td>
-
-**Name**
-</td>
-<td>
-
-**Priority**
-</td>
-<td>
-
-**Description**
-</td>
-</tr>
-
-<tr>
-<td>US1</td>
+<td>US39</td>
 <td>Create Task</td>
 <td>High</td>
 <td>As a project member, I want to be able to create tasks, so that I can organize the work and keep track of everyone's progress.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US40</td>
 <td>Manage Tasks</td>
 <td>High</td>
 <td>As a project member, I want to manage tasks, so that I can update them and keep them up-to-date.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US41</td>
 <td>View Task Details</td>
 <td>High</td>
 <td>As a project member, I want to be able to view task details, so that I can get more information about the tasks assigned to me and understand their requirements better.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US42</td>
 <td>Complete an Assigned Task</td>
 <td>High</td>
 <td>As a project member, I want to be able to complete an assigned task, so that I can keep track of my progress and ensure that the project is moving forward.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US43</td>
 <td>Search Tasks</td>
 <td>High</td>
 <td>As a project member, I want to be able to search for tasks, so that I can quickly find the tasks I need to work on and stay organized.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US44</td>
 <td>Assign Users to Tasks</td>
 <td>Medium</td>
 <td>As a project member, I want to be able to assign users to tasks, so that I delegate work, and collaborate with my team more effectively.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US45</td>
 <td>Comment on Task</td>
 <td>Medium</td>
 <td>As a project member, I want to be able to comment on a task, so that I can provide additional information, ask questions, and collaborate with my team more effectively.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US46</td>
 <td>Leave Project</td>
 <td>Medium</td>
 <td>As a project member, I want to be able to leave a project, so that I can discontinue my involvement in said project.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US47</td>
 <td>View Project Team</td>
 <td>Medium</td>
 <td>As a project member, I want to be able to view the project team, so that I can see who is working on the project and their roles.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US48</td>
 <td>View Team Members Profiles</td>
 <td>Medium</td>
 <td>As a project member, I want to be able to view a profiles of team members, so that I can get to know my team members better and understand their roles and responsibilities.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US49</td>
 <td>View Project Timeline</td>
 <td>Low</td>
 <td>As a project member, I want to be able to view the timeline of a project, so that I can understand and keep track of the project schedule and deadlines.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US50</td>
 <td>Browse the Project Message Forum</td>
 <td>Low</td>
 <td>As a project member, I want to be able to browse the project message forum, so that I can view and participate in discussions related to the project.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US51</td>
 <td>Post Message to Project Forum</td>
 <td>Low</td>
 <td>As a project member, I want to be able to post messages to the project forum, so that I can communicate with other team members and share information related to the project.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US52</td>
 <td>Edit Post</td>
 <td>Low</td>
 <td>As a project member who has posted before, I want to be able to edit a post I've made, so that I can correct any mistakes or update the information in my post.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US53</td>
 <td>Delete Post</td>
 <td>Low</td>
 <td>As a project member who has posted before, I want to be able to delete a post I’ve made, so that I can remove any outdated or incorrect information from the forum.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US54</td>
 <td>Delete Own Comments</td>
 <td>Low</td>
 <td>As a project member who has commented before, I want to be able to delete the comments I’ve made, so that I can correct my mistakes or avoid misunderstandings.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US55</td>
 <td>Search Projects</td>
 <td>Low</td>
 <td>As a project member, I want to be able to search for projects, so that I can easily find the project I’m looking for.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US56</td>
 <td>Checklist</td>
 <td>Low</td>
 <td>As a project member, I want to have a checklist, so that I can keep track of my tasks and progress.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US57</td>
 <td>Filter Tasks</td>
 <td>Low</td>
 <td>As a project member, I want to be able to filter tasks, so that I can focus on the most relevant or urgent tasks for me.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US58</td>
 <td>Filter Tasks by priority</td>
 <td>Low</td>
 <td>As a project member, I want to filter tasks by priority, so that I can prioritize the most important or urgent tasks for me and my project.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US59</td>
 <td>Delete Task</td>
 <td>Low</td>
 <td>As a project member, I want to have the ability to delete a task I’ve made, so that I can remove unnecessary or outdated tasks from my project.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US60</td>
 <td>Media On Posts</td>
 <td>Low</td>
 <td>As a project member, I want the ability to attach photos and videos to posts, so that I can share visual information or feedback with other project members.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US61</td>
 <td>Files On Posts</td>
 <td>Low</td>
 <td>As a project member, I want to have the ability to attach files to a post, so that I can share documents or resources with other project members. </td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US62</td>
 <td>Dates On Posts</td>
 <td>Low</td>
 <td>As a project member, I want to be able to check the date of a post, so that I can keep track of the progress of the project.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US63</td>
 <td>Dates On Comments</td>
 <td>Low</td>
 <td>As a project member, I want to be able to see when a comment was made, so that I can keep track of the progress of the project.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US64</td>
 <td>Blackboard</td>
 <td>Low</td>
 <td>As a project member, I want to have access to a project blackboard, so that I can more easily see what tasks have been done and are yet to be done.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US65</td>
 <td>Blackboard Timeline</td>
 <td>Low</td>
 <td>As a project member, I want to have a timeline in the project blackboard, so that I can visualize the milestones, deadlines, and dependencies of the project tasks in a more iteractive manner.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US66</td>
 <td>Coordinator Notification</td>
 <td>Low</td>
 <td>As a project member, I want to receive a notification in case I’m promoted to a coordinator, so that I keep myself informed about my current status on the project.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US67</td>
 <td>Notification of Completed Task in Participating Task</td>
 <td>Low</td>
 <td>As a project member, I want to receive a notification when a task I participate in gets completed, so that I can stay up-to-date with the progress of the project and adjust my plans if needed.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US68</td>
 <td>Task Assignement Notification</td>
 <td>Low</td>
 <td>As a project member, I want to receive a notification whenever I get assigned a task, so that I can stay informed about my responsibilities and adjust my plans acordingly.</td>
 </tr>
 
 <tr>
-<td>US1</td>
+<td>US69</td>
 <td>Change Coordinator Notification</td>
 <td>Low</td>
 <td>As a project member, I want to receive a notification when there is a change in project coordinator, so that I can stay informed about the new point of contact for the project.</td>
@@ -824,6 +677,154 @@ For The TeamUp system, consider the user stories presented in the following sect
 
 
 <p style="text-align: center"> Table 6: Project Member User Stories
+
+
+#### 2.5. Project Coordinator
+
+<table>
+<tr>
+
+<td>
+
+**Identifier**
+</td>
+<td>
+
+**Name**
+</td>
+<td>
+
+**Priority**
+</td>
+<td>
+
+**Description**
+</td>
+</tr>
+
+<tr>
+<td>US70</td>
+<td>Add User to Project</td>
+<td>High</td>
+<td>As a project coordinator, I want to be able to add an user to a project, so that I delegate work to new team members.</td>
+</tr>
+
+<tr>
+<td>US71</td>
+<td>Assign New Coordinator</td>
+<td>Medium</td>
+<td>As a project coordinator, I want to be able to assign new coordinators, so that other members are also able to delegate tasks and responsibilities to other team members.</td>
+</tr>
+
+<tr>
+<td>US72</td>
+<td>Edit Project Details</td>
+<td>Medium</td>
+<td>As a project coordinator, I want to be able to edit project details, so that I can keep the project information up-to-date and accurate.</td>
+</tr>
+
+<tr>
+<td>US73</td>
+<td>Assign Task to Member</td>
+<td>Medium</td>
+<td>As a project coordinator, I want to be able to assign tasks to members, so that I can delegate work and ensure that the project is moving forward efficiently.</td>
+</tr>
+
+<tr>
+<td>US74</td>
+<td>Remove Project Member</td>
+<td>Medium</td>
+<td>As a project coordinator, I need to be able to remove project members, so that I can manage the project team effectively.</td>
+</tr>
+
+<tr>
+<td>US75</td>
+<td>Archive Project</td>
+<td>Medium</td>
+<td>As a project coordinator, I want to be able to archive a project, so that I can keep track of completed projects and their details.</td>
+</tr>
+
+<tr>
+<td>US76</td>
+<td>Notification of Completed Task in Managed Project</td>
+<td>Medium</td>
+<td>As a project coordinator, I want to receive a notification when a task, belonging to a project I manage, gets completed, so that I can stay up-to-date with the progress of the project and take necessary actions if needed.</td>
+</tr>
+
+<tr>
+<td>US77</td>
+<td>Notification of Accepted Invitation to Project</td>
+<td>Medium</td>
+<td>As a project coordinator, I want to receive a notification when an invitation to the project has been accepted, so that I can keep track of new members joining the project and delegate work as needed.</td>
+</tr>
+
+<tr>
+<td>US78</td>
+<td>Manage Members Permissions</td>
+<td>Low</td>
+<td>As a project coordinator, I want to be able to manage members’ permissions, so that I can control who has access to the project and what they can do.</td>
+</tr>
+
+<tr>
+<td>US79</td>
+<td>Invite to Project by Email</td>
+<td>Low</td>
+<td>As a project coordinator, I want to be able to invite members to the project by email, so that I can easily add new members to the project and keep them informed about project updates.
+</td>
+</tr>
+
+<tr>
+<td>US80</td>
+<td>View Project Statistics</td>
+<td>Low</td>
+<td>As a project coordinator, I want to be able to look at the statistics of a project, so that I can keep track of its progress.</td>
+</tr>
+
+<tr>
+<td>US81</td>
+<td>Delete Domments</td>
+<td>Low</td>
+<td>As a project coordinator, I want to have the ability to delete others’ comments, so that I can maintain the quality and relevance of the project discussion.</td>
+</tr>
+
+<tr>
+<td>US82</td>
+<td>Remove Tasks</td>
+<td>Low</td>
+<td>As a project coordinator, I want to have the ability to remove any task on the project, so that I can ensure the project is up to date and aligned with the project goals and scope.</td>
+</tr>
+
+<tr>
+<td>US83</td>
+<td>Step Down</td>
+<td>Low</td>
+<td>As a project coordinator, I want to be able to step down as a coordinator, so that I can transfer the responsibility and authority of managing the project to another qualified member.</td>
+</tr>
+
+<tr>
+<td>US84</td>
+<td>Step Down</td>
+<td>Low</td>
+<td>As a project coordinator, I want to have access to a project blackboard, so that I can assign tasks and check the progess of the project more easily.</td>
+</tr>
+
+<tr>
+<td>US85</td>
+<td>Manage Invites</td>
+<td>Low</td>
+<td>As a project coordinator, I want to be able to manage the invitations I’ve sent, so that I can see who has accepted, declined, or ignored my invitations and take appropriate actions accordingly.</td>
+</tr>
+
+<tr>
+<td>US86</td>
+<td>Remove Invites</td>
+<td>Low</td>
+<td>As a project coordinator, I want to have the ability to remove invitations I’ve sent, so that I can cancel or modify the invitations if I made a mistake or changed my mind.</td>
+</tr>
+
+</table>
+
+<p style="text-align: center"> Table 5: Project Coordinator User Stories
 
 ### 3. Supplementary Requirements
 
