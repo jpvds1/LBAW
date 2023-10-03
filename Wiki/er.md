@@ -932,6 +932,12 @@ This section contains business rules, technical requirements and other non-funct
 <td>If there is a project with only one coordinator and he gets banned or deletes his account, there is a random member that will be promoted to coordinator.</td>
 </tr>
 
+<tr>
+<td>BR8</td>
+<td>Task Commenting Privileges</td>
+<td>Any project member, whether they have created a task or not, or have been assigned to it, is allowed to comment on that task.</td>
+</tr>
+
 
 
 </table>
