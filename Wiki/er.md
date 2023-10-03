@@ -8,11 +8,11 @@ The TeamUP is a project management website that is dedicated to simplify the way
 
 ### Goals, Business Context and Environment
 
-TeamUP is a web-based project manager tool that is designed to plan, execute and monitor projects efectively and with ease. Its primary goals are to enhance collaboration, streamline processes and facilitate a successful project completion, being suited for any project driven company.
+TeamUP is a web-based project management tool that is designed to plan, execute and monitor projects efectively and with ease. It's primary goals are to enhance collaboration, streamline processes and facilitate a successful project completion.
 
 A team of administrators is defined in order to manage the system and provide technical support to the different project teams using our platform.
 
-Users are separated into groups with different functions and permissions. These groups comprise the administrators mentioned earlier, the project manager and the team members.
+Users are separated into groups with different functions and permissions. These groups comprise the administrators mentioned earlier, the project coordinator and the project members.
 
 The website will have a simple, organized and intuitive design, regardless the device (pc, smartphone or tablet), that will provide a pleasent user experience and boost team productivity, allowing businesses to deliver projects efficiently and in time.
 
@@ -22,8 +22,11 @@ We are driven by the belief that effective project management is the cornerstone
 
 ### User Profiles
 
-- Project managers
-- Team members
+- User (visitor)
+- Authenticated user
+- Project coordinator
+- Project member
+- Administrator
 
 ### Main Features
 
@@ -39,15 +42,60 @@ We are driven by the belief that effective project management is the cornerstone
 - View profile
 - Edit profile
 - Support profile picture
+- Create project
+- Search project
+- Favorite project
+- Follow users
+- Unfollow users
+- Send private messages
+- View personal statistics
+- Set private profile
+- Set public profile
 
 **Project Member**
 
-- Post a comment
-- Create a thread
+- View the project backboard
+- Create tasks
+- Delete tasks
+- Manage tasks
+- Filter tasks
+- Search tasks
+- Assign tasks
+- View task details
+- Complete assign task
+- Post comment
+- Delete comment
+- Leave project
+- View project team
+- View project timeline
+- Browse the project chat
+- Make a post on the project chat
+- Edit post
+- Delete post
 
 **Project Coordinator**
 
-- Add / Delete project members
+- Manage project backboard
+- Add project member
+- Invite project member by email
+- Remove project member
+- Assign coordinator
+- Edit project details
+- Assign tasks
+- Archive project
+- Manage member permissions
+- View project statistics
+- Delete comment
+- Delete task
+- Manage invites
+
+**Admin**
+
+- Browse projects
+- View project details
+- Ban user
+- Delete user
+- Delete project
 
 
 
@@ -843,10 +891,48 @@ This section contains business rules, technical requirements and other non-funct
 </tr>
 
 <tr>
-<td>BR</td>
-<td>Nome</td>
-<td>Description cisasasdasmodna asdjinasd asdjn</td>
+<td>BR1</td>
+<td>Media Types</td>
+<td>The available media types are images in 'PNG', 'JPG' and 'JPEG', videos in 'MP4' and files  'TXT' and 'PDF'.</td>
 </tr>
+
+<tr>
+<td>BR2</td>
+<td>Dates</td>
+<td>The date of each post and comment must always be less or equal to the current date.</td>
+</tr>
+
+<tr>
+<td>BR3</td>
+<td>Profiles</td>
+<td>Profiles are public by default. Private profiles are only visible to administrators and followers.</td>
+</tr>
+
+<tr>
+<td>BR4</td>
+<td>Deleted User</td>
+<td>The history of the user(projects, tasks and others) must be maintained when the user is deleted to preserve information.</td>
+</tr>
+
+<tr>
+<td>BR5</td>
+<td>Coordinator</td>
+<td>If a user is a project coordinator, he can´t leave the project, he must first demote to project member.</td>
+</tr>
+
+<tr>
+<td>BR6</td>
+<td>Demote from Coordinator</td>
+<td>If a user is the only project coordinator, he can´t step down to project member without first promoting a member to coordinator.</td>
+</tr>
+
+<tr>
+<td>BR7</td>
+<td>Banned/Deleted Coordinator</td>
+<td>If there is a project with only one coordinator and he gets banned or deletes his account, there is a random member that will be promoted to coordinator.</td>
+</tr>
+
+
 
 </table>
 
