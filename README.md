@@ -8,11 +8,11 @@ The TeamUP is a project management website that is dedicated to simplify the way
 
 ### Goals, Business Context and Environment
 
-TeamUP is a web-based project manager tool that is designed to plan, execute and monitor projects efectively and with ease. Its primary goals are to enhance collaboration, streamline processes and facilitate a successful project completion, being suited for any project driven company.
+TeamUP is a web-based project management tool that is designed to plan, execute and monitor projects efectively and with ease. It's primary goals are to enhance collaboration, streamline processes and facilitate a successful project completion.
 
 A team of administrators is defined in order to manage the system and provide technical support to the different project teams using our platform.
 
-Users are separated into groups with different functions and permissions. These groups comprise the administrators mentioned earlier, the project manager and the team members.
+Users are separated into groups with different functions and permissions. These groups comprise the administrators mentioned earlier, the project coordinator and the project members.
 
 The website will have a simple, organized and intuitive design, regardless the device (pc, smartphone or tablet), that will provide a pleasent user experience and boost team productivity, allowing businesses to deliver projects efficiently and in time.
 
@@ -22,8 +22,11 @@ We are driven by the belief that effective project management is the cornerstone
 
 ### User Profiles
 
-- Project managers
-- Team members
+- User (visitor)
+- Authenticated user
+- Project coordinator
+- Project member
+- Administrator
 
 ### Main Features
 
@@ -39,15 +42,60 @@ We are driven by the belief that effective project management is the cornerstone
 - View profile
 - Edit profile
 - Support profile picture
+- Create project
+- Search project
+- Favorite project
+- Follow users
+- Unfollow users
+- Send private messages
+- View personal statistics
+- Set private profile
+- Set public profile
 
 **Project Member**
 
-- Post a comment
-- Create a thread
+- View the project backboard
+- Create tasks
+- Delete tasks
+- Manage tasks
+- Filter tasks
+- Search tasks
+- Assign tasks
+- View task details
+- Complete assign task
+- Post comment
+- Delete comment
+- Leave project
+- View project team
+- View project timeline
+- Browse the project chat
+- Make a post on the project chat
+- Edit post
+- Delete post
 
 **Project Coordinator**
 
-- Add / Delete project members
+- Manage project backboard
+- Add project member
+- Invite project member by email
+- Remove project member
+- Assign coordinator
+- Edit project details
+- Assign tasks
+- Archive project
+- Manage member permissions
+- View project statistics
+- Delete comment
+- Delete task
+- Manage invites
+
+**Admin**
+
+- Browse projects
+- View project details
+- Ban user
+- Delete user
+- Delete project
 
 ***
 GROUP23145, 22/09/2023
