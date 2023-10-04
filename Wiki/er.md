@@ -32,6 +32,7 @@ We are driven by the belief that effective project management is the cornerstone
 
 **User**
 
+- A user is the generic guest role, that only has access to features such as the following:
 - Registration
 - Login / Logout
 - Recover password
@@ -39,6 +40,7 @@ We are driven by the belief that effective project management is the cornerstone
 
 **Authenticated User**
 
+- The authenticated user is the generic recurrent role, having access to both the user featueres and to the following ones:
 - View profile
 - Edit profile
 - Support profile picture
@@ -54,6 +56,7 @@ We are driven by the belief that effective project management is the cornerstone
 
 **Project Member**
 
+- The project member is the generic role of an authenticated user belonging to any project. While enjoying the same privileges as an authenticated user, they additionally acquire access to the following features:
 - View the project backboard
 - Create tasks
 - Delete tasks
@@ -75,6 +78,7 @@ We are driven by the belief that effective project management is the cornerstone
 
 **Project Coordinator**
 
+- The project coordinator is an elevated project member, granting them access to the same privileges as regular project members, as well as the following additional privileges:
 - Manage project backboard
 - Add project member
 - Invite project member by email
@@ -91,7 +95,7 @@ We are driven by the belief that effective project management is the cornerstone
 
 **Admin**
 
-- Browse projects
+- The admin isnt considered a generic authenticated user, thus, their access is limited to the privileges associated with the user role, along with their unique privileges:
 - View project details
 - Ban user
 - Delete user
@@ -919,7 +923,7 @@ This section contains business rules, technical requirements and other non-funct
 <tr>
 <td>BR3</td>
 <td>Profiles</td>
-<td>Private profiles are only visible to administrators and followers.</td>
+<td>Profiles are public by default. Private profiles are only visible to administrators and followers.</td>
 </tr>
 
 <tr>
@@ -950,6 +954,12 @@ This section contains business rules, technical requirements and other non-funct
 <td>BR8</td>
 <td>Task Commenting Privileges</td>
 <td>Any project member, whether they have created a task or not, or have been assigned to it, is allowed to comment on that task.</td>
+</tr>
+
+<tr>
+<td>BR9</td>
+<td>Administrator Account</td>
+<td>Administrator accounts are independent of the user accounts, i.e. they cannot create or participate in projects.</td>
 </tr>
 
 
