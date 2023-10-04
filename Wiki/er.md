@@ -734,7 +734,7 @@ For The TeamUp system, consider the user stories presented in the following sect
 
 <tr>
 <td>US71</td>
-<td>Task Assignement Notification</td>
+<td>Task Assignment Notification</td>
 <td>Low</td>
 <td>As a project member, I want to receive a notification whenever I get assigned a task, so that I can stay informed about my responsibilities and adjust my plans acordingly.</td>
 </tr>
