@@ -919,7 +919,7 @@ This section contains business rules, technical requirements and other non-funct
 <tr>
 <td>BR3</td>
 <td>Profiles</td>
-<td>Profiles are public by default. Private profiles are only visible to administrators and followers.</td>
+<td>Private profiles are only visible to administrators and followers.</td>
 </tr>
 
 <tr>
