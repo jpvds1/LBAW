@@ -1163,7 +1163,7 @@ The most critical technical requirements chosen were:
 
 <p style="text-align: center"> Table 9: TeamUp Restrictions
 
----
+
 
 
 ## A3: Information Architecture
@@ -1196,6 +1196,9 @@ The wireframes below represent the TeamUp system's pages, with a simple design a
 
 </center>
 
+1. Login/Register options
+2. Buttons to redirect to helpful pages
+
 #### UI01: Home Page
 
 <center>
@@ -1204,6 +1207,14 @@ The wireframes below represent the TeamUp system's pages, with a simple design a
 #### Figure 4: Home Page Wireframe
 
 </center>
+
+3. Side bar menu with multiple options
+4. Dropdown notifications menu
+5. Filter menu for the project search bar
+6. Project search bar
+7. Button to create a new project
+8. Acess to each individual project
+9. Menu with each "area" of the project
 
 #### UI15: Project Page
 
@@ -1214,6 +1225,10 @@ The wireframes below represent the TeamUp system's pages, with a simple design a
 
 </center>
 
+10. Button to edit the project, only accessable to project coordinators
+11. Members List, redirects to the profile page of each member
+12. Task overview menu, redirects to Tasks page
+
 #### UI20: Tasks Page
 
 <center>
@@ -1223,3 +1238,9 @@ The wireframes below represent the TeamUp system's pages, with a simple design a
 
 </center>
 
+13. Acess to each individual task
+14. Task search bar
+15. Button to create a new task
+16. Filter options for the task search bar
+
+---
