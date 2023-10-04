@@ -1178,4 +1178,41 @@ The Image below represents the TeamUp system Sitemap of its pages. It represents
 
 ### 2. Wireframes
 
-> Brief presentation of the artifact goals.
+The wireframes below represent the TeamUp system's pages, with a simple design and the main functionalities of the main pages.
+
+#### UI03: Login Page
+
+<center>
+
+![Log_in_Page.png](../Images/Log_in_Page.png)
+#### Figure 3: Login Page Wireframe
+
+</center>
+
+#### UI01: Home Page
+
+<center>
+
+![Home_Page.png](../Images/Home_Page.png)
+#### Figure 4: Home Page Wireframe
+
+</center>
+
+#### UI15: Project Page
+
+<center>
+
+![Project_Page.png](../Images/Project_Page.png)
+#### Figure 5: Project Page Wireframe
+
+</center>
+
+#### UI20: Tasks Page
+
+<center>
+
+![Tasks_Page.png](../Images/Tasks_Page.png)
+#### Figure 6: Tasks Page Wireframe
+
+</center>
+
