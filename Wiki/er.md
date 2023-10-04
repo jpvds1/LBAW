@@ -1214,7 +1214,6 @@ The wireframes below represent the TeamUp system's pages, with a simple design a
 6. Project search bar
 7. Button to create a new project
 8. Acess to each individual project
-9. Menu with each "area" of the project
 
 #### UI15: Project Page
 
@@ -1225,6 +1224,7 @@ The wireframes below represent the TeamUp system's pages, with a simple design a
 
 </center>
 
+9. Menu with each "area" of the project
 10. Button to edit the project, only accessable to project coordinators
 11. Members List, redirects to the profile page of each member
 12. Task overview menu, redirects to Tasks page
