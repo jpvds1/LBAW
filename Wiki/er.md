@@ -126,6 +126,7 @@ For the TeamUp system, the actors are represented in Figure 1 and described in T
 | Authenticated | User that can participate in projects, becoming a project member, or create projects, becoming a project coordinator |
 | Project Coordinator | Authenticated user that can manage their projects members. (Promoting, depromoting or removing them from the project) |
 | Project Member | Authenticated user that participates in project development, therefore being able to view project information, check items on the to do list, etc... |
+| OAuth API | API that allows users to register and login with their Google account |
 
 #### Table 1: TeamUp actors description
 
