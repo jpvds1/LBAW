@@ -224,6 +224,20 @@ For The TeamUp system, consider the user stories presented in the following sect
 <td>As a user, I want to be able to recover my password, so that I can access my account in case I forget or lose my password.</td>
 </tr>
 
+<tr>
+<td>US6</td>
+<td>Register with Google Api</td>
+<td>Low</td>
+<td>As a user, I want to register a new account linked to my Google account, so that I can login with my Google account.</td>
+</tr>
+
+<tr>
+<td>US6</td>
+<td>Login with Google Api</td>
+<td>Low</td>
+<td>As a user, I want to login into the website with my Google account, so that I can browse the projects I am a part of.</td>
+</tr>
+
 </table>
 
 <p style="text-align: center"> Table 3: Visitor User Stories
@@ -575,16 +589,16 @@ For The TeamUp system, consider the user stories presented in the following sect
 
 <tr>
 <td>US49</td>
-<td>Browse the Project Message Forum</td>
+<td>Browse the Project Message Chat</td>
 <td>Low</td>
-<td>As a project member, I want to be able to browse the project message forum, so that I can view and participate in discussions related to the project.</td>
+<td>As a project member, I want to be able to browse the project message chat, so that I can view and participate in discussions related to the project.</td>
 </tr>
 
 <tr>
 <td>US50</td>
-<td>Post Message to Project Forum</td>
+<td>Post Message to Project Chat</td>
 <td>Low</td>
-<td>As a project member, I want to be able to post messages to the project forum, so that I can communicate with other team members and share information related to the project.</td>
+<td>As a project member, I want to be able to post messages to the project chat, so that I can communicate with other team members and share information related to the project.</td>
 </tr>
 
 <tr>
@@ -598,7 +612,7 @@ For The TeamUp system, consider the user stories presented in the following sect
 <td>US52</td>
 <td>Delete Post</td>
 <td>Low</td>
-<td>As a project member who has posted before, I want to be able to delete a post I’ve made, so that I can remove any outdated or incorrect information from the forum.</td>
+<td>As a project member who has posted before, I want to be able to delete a post I’ve made, so that I can remove any outdated or incorrect information from the chat.</td>
 </tr>
 
 <tr>
@@ -673,16 +687,16 @@ For The TeamUp system, consider the user stories presented in the following sect
 
 <tr>
 <td>US63</td>
-<td>Blackboard</td>
+<td>Backboard</td>
 <td>Low</td>
-<td>As a project member, I want to have access to a project blackboard, so that I can more easily see what tasks have been done and are yet to be done.</td>
+<td>As a project member, I want to have access to a project backboard, so that I can more easily see what tasks have been done and are yet to be done.</td>
 </tr>
 
 <tr>
 <td>US64</td>
-<td>Blackboard Timeline</td>
+<td>Backboard Timeline</td>
 <td>Low</td>
-<td>As a project member, I want to have a timeline in the project blackboard, so that I can visualize the milestones, deadlines, and dependencies of the project tasks in a more iteractive manner.</td>
+<td>As a project member, I want to have a timeline in the project backboard, so that I can visualize the milestones, deadlines, and dependencies of the project tasks in a more iteractive manner.</td>
 </tr>
 
 <tr>
@@ -823,7 +837,7 @@ For The TeamUp system, consider the user stories presented in the following sect
 
 <tr>
 <td>US80</td>
-<td>Delete Domments</td>
+<td>Delete Comments</td>
 <td>Low</td>
 <td>As a project coordinator, I want to have the ability to delete others’ comments, so that I can maintain the quality and relevance of the project discussion.</td>
 </tr>
@@ -844,9 +858,9 @@ For The TeamUp system, consider the user stories presented in the following sect
 
 <tr>
 <td>US83</td>
-<td>Coordinator Blackboard</td>
+<td>Coordinator Backboard</td>
 <td>Low</td>
-<td>As a project coordinator, I want to have access to a project blackboard, so that I can assign tasks and check the progess of the project more easily.</td>
+<td>As a project coordinator, I want to have access to a project backboard, so that I can assign tasks and check the progess of the project more easily.</td>
 </tr>
 
 <tr>
@@ -1128,5 +1142,22 @@ The most critical technical requirements chosen were:
 
 
 ## A3: Information Architecture
+
+
+This artifact provides a concise overview of the system's information architecture, aiming to identify, describe, and refine user requirements, test the user interface, and facilitate iterative design improvements for the upcoming product development.
+
+### 1. Sitemap
+
+The Image below represents the TeamUp system Sitemap of its pages. It represents how each page can be acceessed with a simple design.
+
+<center>
+
+![Sitemap.png](../Images/Sitemap.png)
+#### FIgure 2: TeamUp Sitemap
+
+
+</center>
+
+### 2. Wireframes
 
 > Brief presentation of the artifact goals.
