@@ -1,6 +1,5 @@
+GROUP23145
 ***
-GROUP23145, 22/09/2023
-
 * Bruno Pinto da Silva Drumond - up201202666@up.pt
 * Gonçalo Pedro Nadais de Pinho - up202108672@up.pt
 * João Pacheco Veiga Dias da Silva - up202108713@up.pt
