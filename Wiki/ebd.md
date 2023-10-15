@@ -4,30 +4,35 @@ The TeamUP is a project management website that is dedicated to simplify the way
 
 ## A4: Conceptual Data Model
 
-A conceptual data model is a 
+A conceptual data model is a high-level representation of an organization's data structure, designed to capture the essential relationships, entities, and attributes without delving into specific technical details or implementation considerations.
 
 ### 1. Class diagram
 
 The UML diagram represents all TeampUp classes, their attributes and domains, including the multiplicity of the relationship. 
 
+<center>
+
 ![uml.drawio.svg](../Images/uml.drawio.svg)
+#### Figure 7: TeamUp UML
+
+</center>
 
 ### 2. Additional Business Rules
  
 Restrictions and constraints:
 - **BR01**. Each project must have at least 1 coordinator
-- **BR01**. A user can only create tasks in a project if he is a member of that project
-- **BR01**. A user can only assign tasks to other users if he is the author of that task or a coordinator of that project
-- **BR01**. A user can only complete tasks if he is a member of that project
-- **BR01**. A user cannot follow themselves
-- **BR01**. A user cannot follow another user if he is already following that user
-- **BR01**. A project coordinator is also a project member 
-- **BR01**. A user can only promote another user to project coordinator if he is a project coordinator
-- **BR01**. Only a project coordinator can demote themselves
-- **BR01**. Only a project coordinator can remove a member from a project
-- **BR01**. Only a project coordinator can archive a project
-- **BR01**. Only a project coordinator can change the description of a project
-- **BR01**. Only a project coordinator can add a member to a project
+- **BR02**. A user can only create tasks in a project if he is a member of that project
+- **BR03**. A user can only assign tasks to other users if he is the author of that task or a coordinator of that project
+- **BR04**. A user can only complete tasks if he is a member of that project
+- **BR05**. A user cannot follow themselves
+- **BR06**. A user cannot follow another user if he is already following that user
+- **BR07**. A project coordinator is also a project member 
+- **BR08**. A user can only promote another user to project coordinator if he is a project coordinator
+- **BR09**. Only a project coordinator can demote themselves
+- **BR10**. Only a project coordinator can remove a member from a project
+- **BR11**. Only a project coordinator can archive a project
+- **BR12**. Only a project coordinator can change the description of a project
+- **BR13**. Only a project coordinator can add a member to a project
 
 ---
 
@@ -44,41 +49,151 @@ This part contains the relational Schema obtained from analyzing the UML, showin
 | R01                | User(idUser **PK**, username **NN UNIQUE**, email **NN UNIQUE**, password **NN**, description, date_of_entry **NN CK** date_of_entry <= today, date_of_birth **NN CK** date_of_birth <= today , image, gender , private **NN DF** false, perms **NN CK** perms IN user_perms)|
 | R02                | Table_Follows(idFollow -> User **NN**, idFollowed -> User **NN**)|
 | R03                | Project(idProject **PK**, name **NN**, archived **NN DF** false, category **CK** category IN list_category, description **NN** ,date_of_creation **NN CK** date_of_creation <= today)|
-| R04                | Table_Team(idProject -> Project **NN**, idMember -> Project_member**NN**)|
-| R04                | Logbook(idLogbook **PK**,date **NN CK** date <=today,  actions **NN CK** actions IN list_actions, idProject -> Project **NN**)|
-| R04                | Post(idPost **PK**, content **NN**, date **NN CK** date <= today, media, idUser -> User **NN**, idProject -> Project **NN**)|
-| R04                | Task(idTask **PK**, name **NN**, description **NN**,status **NN CK** status in list_status **DF** unfinished, date **NN CK** date <=today , priority **NN CK** priority IN list_priority, idProject -> Project , idAuthor -> User)|
-| R04                | Table_Assigned(idTask-> Task **NN**, idUser -> User **NN**)|
-| R04                | Comment(idComment **PK**, content **NN**, date **NN CK** date <= today , idUser -> User **NN**, idTask -> Task **NN**)|
-| R04                | Direct_Message(idDirect_Message **PK**, content **NN**, date **NN CK** date <= today, read **NN DF** false, sender -> User **NN** , receiver -> User **NN**)|
-| R04                | Notification(idNotification **PK**, date **NN CK** date <=today, idUser -> User **NN**, idProject -> Project **NN**, notification_type **NN CK** notification_type= 'follow request' AND idUser NOT NUll OR  notification_type= 'following' AND idUser NOT NUll OR notification_type= 'unfollow' AND idUser NOT NUll OR notification_type= 'ban' AND idProject NOT NUll OR notification_type= 'promoted' AND idProject NOT NUll OR notification_type= 'task assigned' AND idProject NOT NUll OR notification_type= 'coordinator change' AND idProject NOT NUll OR notification_type= 'completed task' AND idProject NOT NUll OR notification_type= 'accepted into project' AND idProject NOT NUll ) |
+| R04                | Table_Team(idProject -> Project **NN**, idMember -> Project_member**NN**)| ???? project member cm fazer check
+| R05                | Logbook(idLogbook **PK**,date **NN CK** date <=today,  actions **NN CK** actions IN list_actions, idProject -> Project **NN**)|
+| R06                | Post(idPost **PK**, content **NN**, date **NN CK** date <= today, media, idUser -> User **NN**, idProject -> Project **NN**)|
+| R07                | Task(idTask **PK**, name **NN**, description **NN**,status **NN CK** status in list_status **DF** unfinished, date **NN CK** date <=today , priority **NN CK** priority IN list_priority, idProject -> Project , idAuthor -> User)|
+| R08                | Table_Assigned(idTask-> Task **NN**, idUser -> User **NN**)|
+| R09                | Comment(idComment **PK**, content **NN**, date **NN CK** date <= today , idUser -> User **NN**, idTask -> Task **NN**)|
+| R10                | Direct_Message(idDirect_Message **PK**, content **NN**, date **NN CK** date <= today, read **NN DF** false, sender -> User **NN** , receiver -> User **NN**)|
+| R11                | Notification(idNotification **PK**, date **NN CK** date <=today, idUser -> User **NN**, idProject -> Project **NN**, notification_type **NN CK** notification_type= 'follow request' AND idUser NOT NUll OR  notification_type= 'following' AND idUser NOT NUll OR notification_type= 'unfollow' AND idUser NOT NUll OR notification_type= 'ban' AND idProject NOT NUll OR notification_type= 'promoted' AND idProject NOT NUll OR notification_type= 'task assigned' AND idProject NOT NUll OR notification_type= 'coordinator change' AND idProject NOT NUll OR notification_type= 'completed task' AND idProject NOT NUll OR notification_type= 'accepted into project' AND idProject NOT NUll ) |
 
+<p style="text-align: center"> Table 10: TeamUp Relational Schema
+
+where:
+- **NN** - NOT NULL
+- **CK** - CHECK
+- **DF** -  DEFAULT
+- **PK** - PRIMARY KEY
 
 
 ### 2. Domains
 
-> The specification of additional domains can also be made in a compact form, using the notation:  
+This part contains information about our domains.
 
-| Domain Name | Domain Specification           |
+| Domain Name | Domain Specification |
 | ----------- | ------------------------------ |
 | today	      | DATE DEFAULT CURRENT_DATE      |
-| Priority    | ENUM ('High', 'Medium', 'Low') |
+| perms    | ENUM ('High', 'Medium', 'Low') |
+|list_priority | ENUM('Authenticated', 'Project_member', 'Project_coordinator', 'Admin')|
+| list_category  | ENUM('business', 'product development', 'service development', 'research', 'management', NULL)|
+| list_actions  | ENUM('create task', 'assign task','complete task', 'delete task', 'add member', 'remove member', 'promote member', 'demote Project_coordinator', 'change description', 'archive') |
+| list_status  | ENUM('unfinished' , 'on progress' , 'on hold', 'finished')|
+
+<p style="text-align: center"> Table 11: TeamUp Domains
 
 ### 3. Schema validation
 
-> To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.  
+Here are all functional dependencies separated by each class, identified and normalized.  
 
 | **TABLE R01**   | User               |
 | --------------  | ---                |
-| **Keys**        | { id }, { email }  |
+| **Keys**        | { idUser }             |
 | **Functional Dependencies:** |       |
-| FD0101          | id → {email, name} |
-| FD0102          | email → {id, name} |
-| ...             | ...                |
+| FD0101          | idUser → {username, email, password, description, date_of_entry, date_of_birth, image, gender, private, perms}|
 | **NORMAL FORM** | BCNF               |
 
-> If necessary, description of the changes necessary to convert the schema to BCNF.  
-> Justification of the BCNF.  
+<p style="text-align: center"> Table 11: User Schema Validation
+
+| **TABLE R02**   | Table_Follows      |
+| --------------  | ---                |
+| **Keys**        | { idFollow }, { idFollowed }  |
+| **Functional Dependencies:** | none      |
+| **NORMAL FORM** | BCNF               |
+
+<p style="text-align: center"> Table 12: Table_Follows Schema Validation
+
+
+| **TABLE R03**   | Project            |
+| --------------  | ---                |
+| **Keys**        | { idProject }  |
+| **Functional Dependencies:** |       |
+| FD0301          | idProject → {name, archived, category, date_of_creation} |
+| **NORMAL FORM** | BCNF               |
+
+<p style="text-align: center"> Table 13: Project Schema Validation
+
+
+| **TABLE R04**   | Table_Team         |
+| --------------  | ---                |
+| **Keys**        | { idProject }, { idMember }  |
+| **Functional Dependencies:** | none |
+| **NORMAL FORM** | BCNF               |
+
+<p style="text-align: center"> Table 14: Table_Team Schema Validation
+
+
+| **TABLE R05**   | Logbook            |
+| --------------  | ---                |
+| **Keys**        | { idLogbook } |
+| **Functional Dependencies:** |       |
+| FD0501          | idLogbook → {date, actions, idProject} |
+| **NORMAL FORM** | BCNF               |
+
+<p style="text-align: center"> Table 15: Logbook Schema Validation
+
+
+| **TABLE R06**   | Post               |
+| --------------  | ---                |
+| **Keys**        | { idPost }  |
+| **Functional Dependencies:** |       |
+| FD0601          | idPost → {content, date, media, idUser, idProject} |
+| **NORMAL FORM** | BCNF               |
+
+<p style="text-align: center"> Table 16: Post Schema Validation
+
+
+| **TABLE R07**   | Task               |
+| --------------  | ---                |
+| **Keys**        | { idTask }  |
+| **Functional Dependencies:** |       |
+| FD0701          | idTask → {name, description, status, date, priority, idProject, idAuthor} |
+| **NORMAL FORM** | BCNF               |
+
+<p style="text-align: center"> Table 17: Task Schema Validation
+
+
+| **TABLE R08**   | Table_Assigned     |
+| --------------  | ---                |
+| **Keys**        | { idTask }, { idUser }  |
+| **Functional Dependencies:** | none      |
+| **NORMAL FORM** | BCNF               |
+
+<p style="text-align: center"> Table 18: Table_Assigned Schema Validation
+
+
+| **TABLE R09**   | Comment            |
+| --------------  | ---                |
+| **Keys**        | { idComment }  |
+| **Functional Dependencies:** |       |
+| FD0901          | idComment → {content, date, idUser, idTask} |
+| **NORMAL FORM** | BCNF               |
+
+<p style="text-align: center"> Table 19: Comment Schema Validation
+
+
+| **TABLE R10**   | Direct_Message     |
+| --------------  | ---                |
+| **Keys**        | { idDirect_Message }  |
+| **Functional Dependencies:** |       |
+| FD1001          | idDirect_Message → {content, date, read, sender, receiver} |
+| **NORMAL FORM** | BCNF               |
+
+<p style="text-align: center"> Table 20: Direct_Message Schema Validation
+
+
+| **TABLE R11**   | Notification               |
+| --------------  | ---                |
+| **Keys**        | { idNotification }  |
+| **Functional Dependencies:** |       |
+| FD1101          | idNotification → {date, idProject, notification_type} |
+| **NORMAL FORM** | BCNF               |
+
+<p style="text-align: center"> Table 21: Notification Schema Validation
+
+
+
+Because all relationships are in BCNF there is no need to normalize it further.
 
 
 ---
