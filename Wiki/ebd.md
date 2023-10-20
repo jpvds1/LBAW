@@ -20,7 +20,7 @@ The UML diagram represents all TeampUp classes, their attributes and domains, in
 ### 2. Additional Business Rules
  
 Restrictions and constraints:
-- **BR01**. Each project must have at least 1 coordinator
+- **BR01**. Each project must have at least one project coordinator
 - **BR02**. A user can only create tasks in a project if he is a member of that project
 - **BR03**. A user can only assign tasks to other users if he is the author of that task or a coordinator of that project
 - **BR04**. A user can only complete tasks if he is a member of that project
@@ -47,16 +47,16 @@ This part contains the relational Schema obtained from analyzing the UML, showin
 | Relation reference | Relation Compact Notation  |
 | ------------------ | ------------------------------------------------ |
 | R01                | User(idUser **PK**, username **NN UNIQUE**, email **NN UNIQUE**, password **NN**, description, date_of_entry **NN CK** date_of_entry <= today, date_of_birth **NN CK** date_of_birth <= today , image, gender , private **NN DF** false, perms **NN CK** perms IN user_perms)|
-| R02                | Table_Follows(idFollow -> User **NN**, idFollowed -> User **NN**)|
+| R02                | Table_Follows(idTable_Follows, idFollow -> User **NN**, idFollowed -> User **NN**)|
 | R03                | Project(idProject **PK**, name **NN**, archived **NN DF** false, category **CK** category IN list_category, description **NN** ,date_of_creation **NN CK** date_of_creation <= today)|
-| R04                | Table_Team(idProject -> Project **NN**, idMember -> Project_member**NN**)| ???? project member cm fazer check
+| R04                | Table_Team(idTable_Team, idProject -> Project **NN**, idMember -> User**NN**)|
 | R05                | Logbook(idLogbook **PK**,date **NN CK** date <=today,  actions **NN CK** actions IN list_actions, idProject -> Project **NN**)|
 | R06                | Post(idPost **PK**, content **NN**, date **NN CK** date <= today, media, idUser -> User **NN**, idProject -> Project **NN**)|
-| R07                | Task(idTask **PK**, name **NN**, description **NN**,status **NN CK** status in list_status **DF** unfinished, date **NN CK** date <=today , priority **NN CK** priority IN list_priority, idProject -> Project , idAuthor -> User)|
-| R08                | Table_Assigned(idTask-> Task **NN**, idUser -> User **NN**)|
+| R07                | Task(idTask **PK**, name **NN**, description **NN**,status **NN CK** status in list_status **DF** unfinished, date **NN CK** date <=today , priority **NN CK** priority IN list_priority, idProject -> Project , idAuthor -> User **NN**)|
+| R08                | Table_Assigned(idTable_Assigned, idTask-> Task **NN**, idUser -> User **NN**)|
 | R09                | Comment(idComment **PK**, content **NN**, date **NN CK** date <= today , idUser -> User **NN**, idTask -> Task **NN**)|
 | R10                | Direct_Message(idDirect_Message **PK**, content **NN**, date **NN CK** date <= today, read **NN DF** false, sender -> User **NN** , receiver -> User **NN**)|
-| R11                | Notification(idNotification **PK**, date **NN CK** date <=today, idUser -> User **NN**, idProject -> Project **NN**, notification_type **NN CK** notification_type= 'follow request' AND idUser NOT NUll OR  notification_type= 'following' AND idUser NOT NUll OR notification_type= 'unfollow' AND idUser NOT NUll OR notification_type= 'ban' AND idProject NOT NUll OR notification_type= 'promoted' AND idProject NOT NUll OR notification_type= 'task assigned' AND idProject NOT NUll OR notification_type= 'coordinator change' AND idProject NOT NUll OR notification_type= 'completed task' AND idProject NOT NUll OR notification_type= 'accepted into project' AND idProject NOT NUll ) |
+| R11                | Notification(idNotification **PK**, date **NN CK** date <=today, idUser -> User **NN**, idProject -> Project **NN**, notification_type **NN CK** ( notification_type= 'follow request' AND idUser NOT NUll) OR  (notification_type= 'following' AND idUser NOT NUll) OR (notification_type= 'unfollow' AND idUser NOT NUll) OR (notification_type= 'ban' AND idProject NOT NUll) OR (notification_type= 'promoted' AND idProject NOT NUll) OR (notification_type= 'task assigned' AND idProject NOT NUll) OR (notification_type= 'coordinator change' AND idProject NOT NUll) OR (notification_type= 'completed task' AND idProject NOT NUll) OR (notification_type= 'accepted into project' AND idProject NOT NUll) ) |
 
 <p style="text-align: center"> Table 10: TeamUp Relational Schema
 
@@ -97,8 +97,9 @@ Here are all functional dependencies separated by each class, identified and nor
 
 | **TABLE R02**   | Table_Follows      |
 | --------------  | ---                |
-| **Keys**        | { idFollow }, { idFollowed }  |
-| **Functional Dependencies:** | none      |
+| **Keys**        | {idTable_Follows}  |
+| **Functional Dependencies:** |       |
+| FD0201          | idTable_Follows → {idFollow , idFollowed}|
 | **NORMAL FORM** | BCNF               |
 
 <p style="text-align: center"> Table 12: Table_Follows Schema Validation
@@ -106,7 +107,7 @@ Here are all functional dependencies separated by each class, identified and nor
 
 | **TABLE R03**   | Project            |
 | --------------  | ---                |
-| **Keys**        | { idProject }  |
+| **Keys**        | { idProject }      |
 | **Functional Dependencies:** |       |
 | FD0301          | idProject → {name, archived, category, date_of_creation} |
 | **NORMAL FORM** | BCNF               |
@@ -116,8 +117,9 @@ Here are all functional dependencies separated by each class, identified and nor
 
 | **TABLE R04**   | Table_Team         |
 | --------------  | ---                |
-| **Keys**        | { idProject }, { idMember }  |
-| **Functional Dependencies:** | none |
+| **Keys**        | {idTable_Team }    |
+| **Functional Dependencies:** |       |
+| FD0401          | idTable_Team → { idProject ,  idMember }|
 | **NORMAL FORM** | BCNF               |
 
 <p style="text-align: center"> Table 14: Table_Team Schema Validation
@@ -155,8 +157,9 @@ Here are all functional dependencies separated by each class, identified and nor
 
 | **TABLE R08**   | Table_Assigned     |
 | --------------  | ---                |
-| **Keys**        | { idTask }, { idUser }  |
-| **Functional Dependencies:** | none      |
+| **Keys**        | {idTable_Assigned} |
+| **Functional Dependencies:** |       |
+| FD0801          | idTable_Assigned → { idTask ,  idUser } |
 | **NORMAL FORM** | BCNF               |
 
 <p style="text-align: center"> Table 18: Table_Assigned Schema Validation
