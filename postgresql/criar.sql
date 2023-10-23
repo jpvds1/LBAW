@@ -12,14 +12,16 @@ DROP TABLE IF EXISTS Assigned_Table;
 DROP TABLE IF EXISTS Comment_Table;
 DROP TABLE IF EXISTS DirectMessage_Table;
 DROP TABLE IF EXISTS Notification_Table;
+DROP TABLE IF EXISTS Report_Table;
 
 -- Create ENUMs
-CREATE TYPE perms AS ENUM('Authenticated', 'Project_member', 'Project_coordinator', 'Admin');
-CREATE TYPE ctg AS ENUM('business', 'product development', 'service development', 'research', 'management', 'not defined');
-CREATE TYPE act AS ENUM('create task', 'assign task', 'complete task', 'delete task', 'add member', 'remove member', 'promote member', 'demote Project_coordinator', 'change description', 'archive');
-CREATE TYPE stat AS ENUM('unfinished', 'finished', 'in progress', 'idle');
-CREATE TYPE prio AS ENUM('low', 'medium', 'high');
-CREATE TYPE notif_type AS ENUM('follow request', 'following', 'unfollow', 'ban', 'promoted', 'task assigned', 'coordinator change', 'completed task', 'accepted into project');
+CREATE TYPE permissions_types AS ENUM('Authenticated', 'Project_member', 'Project_coordinator', 'Admin');
+CREATE TYPE category_types AS ENUM('business', 'product development', 'service development', 'research', 'management', 'not defined');
+CREATE TYPE action_types AS ENUM('create task', 'assign task', 'complete task', 'delete task', 'add member', 'remove member', 'promote member', 'demote Project_coordinator', 'change description', 'archive');
+CREATE TYPE status_types AS ENUM('unfinished', 'finished', 'in progress', 'idle');
+CREATE TYPE priority_types AS ENUM('low', 'medium', 'high');
+CREATE TYPE notification_types AS ENUM('follow request', 'following', 'unfollow', 'ban', 'promoted', 'task assigned', 'coordinator change', 'completed task', 'accepted into project');
+CREATE TYPE reason_types AS ENUM('project', 'user');
 
 
 -- Create the User_Table table
@@ -35,14 +37,14 @@ CREATE TABLE User_Table (
     image TEXT,
     gender TEXT,
     private BOOLEAN DEFAULT false,
-    permissions perms CHECK ('perms' IN ('Authenticated', 'Project_member', 'Project_coordinator', 'Admin'))
+    permissions permissions_types NOT NULL
 );
 
 -- Create the Follows_Table table
 CREATE TABLE Follows_Table (
-    --idFollow serial PRIMARY KEY,
-    idFollowed INT REFERENCES User_Table(idUser),
-    idFollower INT REFERENCES User_Table(idUser)
+    idFollows serial PRIMARY KEY,
+    idFollowed INTEGER REFERENCES User_Table(idUser),
+    idFollower INTEGER REFERENCES User_Table(idUser)
 );
 
 -- Create the Project_Table table
@@ -50,7 +52,7 @@ CREATE TABLE Project_Table (
     idProject serial PRIMARY KEY,
     name TEXT NOT NULL,
     archived BOOLEAN DEFAULT false,
-    category ctg CHECK ('ctg' IN ('business', 'product development', 'service development', 'research', 'management', 'not defined')),
+    category category_types NOT NULL,
     description TEXT NOT NULL,
     date_of_creation DATE NOT NULL CHECK (date_of_creation <= CURRENT_DATE)
 );
@@ -58,16 +60,16 @@ CREATE TABLE Project_Table (
 -- Create the Team_Table table
 CREATE TABLE Team_Table (
     idTeam serial PRIMARY KEY,
-    idProject INT REFERENCES Project_Table(idProject),
-    idMember INT REFERENCES User_Table(idUser)
+    idProject INTEGER NOT NULL REFERENCES Project_Table(idProject) ON UPDATE CASCADE,
+    idMember INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE
 );
 
 -- Create the Logbook_Table table
 CREATE TABLE Logbook_Table (
     idLogbook serial PRIMARY KEY,
     date DATE NOT NULL CHECK (date <= CURRENT_DATE),
-    actions act CHECK ('act' IN ('create task', 'assign task', 'complete task', 'delete task', 'add member', 'remove member', 'promote member', 'demote Project_coordinator', 'change description', 'archive')),
-    idProject INT REFERENCES Project_Table(idProject)
+    actions action_types NOT NULL,
+    idProject INTEGER NOT NULL REFERENCES Project_Table(idProject) ON UPDATE CASCADE
 );
 
 -- Create the Post_Table table
@@ -76,8 +78,8 @@ CREATE TABLE Post_Table (
     content TEXT NOT NULL,
     date DATE NOT NULL CHECK (date <= CURRENT_DATE),
     media TEXT,
-    idUser INT REFERENCES User_Table(idUser),
-    idProject INT REFERENCES Project_Table(idProject)
+    idAuthor INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE,
+    idProject INTEGER NOT NULL REFERENCES Project_Table(idProject) ON UPDATE CASCADE
 );
 
 -- Create the Task_Table table
@@ -85,18 +87,18 @@ CREATE TABLE Task_Table (
     idTask serial PRIMARY KEY,
     name TEXT NOT NULL,
     description TEXT NOT NULL,
-    status stat DEFAULT 'unfinished',
+    status status_types NOT NULL
     date DATE NOT NULL CHECK (date <= CURRENT_DATE),
-    priority prio CHECK ('prio' IN ('low', 'medium', 'high')),
-    idProject INT REFERENCES Project_Table(idProject),
-    idCoordinator INT REFERENCES User_Table(idUser)
+    priority priority_types NOT NULL,
+    idProject INTEGER NOT NULL REFERENCES Project_Table(idProject) ON UPDATE CASCADE,
+    idAuthor INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE
 );
 
 -- Create the Assigned_Table table
 CREATE TABLE Assigned_Table (
     idAssignment serial PRIMARY KEY,
-    idTask INT REFERENCES Task_table(idTask),
-    idUser INT REFERENCES User_Table(idUser)
+    idTask INTEGER NOT NULL REFERENCES Task_table(idTask) ON UPDATE CASCADE,
+    idUser INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE
 );
 
 -- Create the Comment_Table table
@@ -104,8 +106,8 @@ CREATE TABLE Comment_Table (
     idComment serial PRIMARY KEY,
     content TEXT NOT NULL,
     date DATE NOT NULL CHECK (date <= CURRENT_DATE),
-    idUser INT REFERENCES User_Table(idUser),
-    idPost INT REFERENCES Post_Table(idPost)
+    idUser INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE,
+    idPost INTEGER NOT NULL REFERENCES Post_Table(idPost) ON UPDATE CASCADE
 );
 
 -- Create the DirectMessage_Table table
@@ -114,24 +116,36 @@ CREATE TABLE DirectMessage_Table (
     content TEXT NOT NULL,
     date DATE NOT NULL CHECK (date <= CURRENT_DATE),
     read BOOLEAN DEFAULT false,
-    sender INT REFERENCES User_Table(idUser),
-    receiver INT REFERENCES User_Table(idUser)
+    sender INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE,
+    receiver INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE
 );
 
 -- Create the Notification_Table table
 CREATE TABLE Notification_Table (
     idNotification serial PRIMARY KEY,
     date DATE NOT NULL CHECK (date <= CURRENT_DATE),
-    notification_type notif_type CHECK ('notif_type' IN ('follow request', 'following', 'unfollow', 'ban', 'promoted', 'task assigned', 'coordinator change', 'completed task', 'accepted into project')),
-    idUser INT REFERENCES User_Table(idUser),
-    idProject INT REFERENCES Project_Table(idProject)
+    notification_type notification_types NOT NULL,
+    idNotified INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE,
+    idProject INTEGER REFERENCES Project_Table(idProject) ON UPDATE CASCADE
 );
 
+CREATE TABLE Report_Table (
+    idReport serial PRIMARY KEY,
+    reason TEXT NOT NULL,
+    date DATE NOT NULL CHECK (date <= CURRENT_DATE),
+    reason reason_types NOT NULL,
+    idReporter INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE,
+    idAdmin INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE
+);
 
 -- INDEXES
 
-CREATE INDEX idx_user_id
-on User_Table(idUser);
+CREATE INDEX idx_user_notifications on User_Table USING btree(idNotified);
+CLUSTER Notification_Table USING idx_user_notifications;
+
+--task author hash table
+
+-- post author hash table
 
 
 -- USER DEFINED FUNCTIONS
@@ -156,14 +170,16 @@ BEGIN
    IF TG_OP = 'INSERT' THEN
        NEW.tsvectors = (
            setweight(to_tsvector('simple', NEW.username), 'A') ||
-           setweight(to_tsvector('simple', NEW.email), 'B')
+           setweight(to_tsvector('simple', NEW.name), 'B') ||
+           setweight(to_tsvector('simple', NEW.email), 'C')
        );
    END IF;
    IF TG_OP = 'UPDATE' THEN
-       IF (NEW.username <> OLD.username OR NEW.email <> OLD.email) THEN
+       IF (NEW.username <> OLD.username OR NEW.name <> OLD.name OR NEW.email <> OLD.email) THEN
            NEW.tsvectors = (
                setweight(to_tsvector('simple', NEW.username), 'A') ||
-               setweight(to_tsvector('simple', NEW.email), 'B')
+               setweight(to_tsvector('simple', NEW.name), 'B') || 
+               setweight(to_tsvector('simple', NEW.email), 'C')
            );
        END IF;
    END IF;
@@ -195,7 +211,69 @@ BEGIN
        );
    END IF;
    IF TG_OP = 'UPDATE' THEN
-       IF (NEW.username <> OLD.username OR NEW.email <> OLD.email) THEN
+       IF (NEW.name <> OLD.name OR NEW.description <> OLD.description) THEN
+           NEW.tsvectors = (
+               setweight(to_tsvector('simple', NEW.name), 'A') ||
+               setweight(to_tsvector('simple', NEW.description), 'B')
+           );
+       END IF;
+   END IF;
+   RETURN NEW;
+END $$
+LANGUAGE plpgsql;
+
+-- Create a trigger before insert or update on 'Project_Table'
+CREATE TRIGGER project_FTS
+BEFORE INSERT OR UPDATE ON Project_Table
+EXECUTE PROCEDURE project_FTS();
+
+-- Create a GIN index for ts_vectors
+CREATE INDEX project_FTS ON Project_Table USING GIN(tsvectors);
+
+
+-- FTS for Posts
+-- Create a function to automatically update tsvectors
+CREATE FUNCTION project_FTS() RETURNS TRIGGER AS $$
+BEGIN
+   IF TG_OP = 'INSERT' THEN
+       NEW.tsvectors = (
+           setweight(to_tsvector('simple', NEW.contect), 'A') ||
+           setweight(to_tsvector('simple', NEW.auth), 'B')
+       );
+   END IF;
+   IF TG_OP = 'UPDATE' THEN
+       IF (NEW.name <> OLD.name OR NEW.description <> OLD.description) THEN
+           NEW.tsvectors = (
+               setweight(to_tsvector('simple', NEW.name), 'A') ||
+               setweight(to_tsvector('simple', NEW.description), 'B')
+           );
+       END IF;
+   END IF;
+   RETURN NEW;
+END $$
+LANGUAGE plpgsql;
+
+-- Create a trigger before insert or update on 'Project_Table'
+CREATE TRIGGER project_FTS
+BEFORE INSERT OR UPDATE ON Project_Table
+EXECUTE PROCEDURE project_FTS();
+
+-- Create a GIN index for ts_vectors
+CREATE INDEX project_FTS ON Project_Table USING GIN(tsvectors);
+
+
+-- FTS for Tasks
+-- Create a function to automatically update tsvectors
+CREATE FUNCTION project_FTS() RETURNS TRIGGER AS $$
+BEGIN
+   IF TG_OP = 'INSERT' THEN
+       NEW.tsvectors = (
+           setweight(to_tsvector('simple', NEW.name), 'A') ||
+           setweight(to_tsvector('simple', NEW.description), 'B')
+       );
+   END IF;
+   IF TG_OP = 'UPDATE' THEN
+       IF (NEW.name <> OLD.name OR NEW.description <> OLD.description) THEN
            NEW.tsvectors = (
                setweight(to_tsvector('simple', NEW.name), 'A') ||
                setweight(to_tsvector('simple', NEW.description), 'B')
