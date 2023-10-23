@@ -56,8 +56,8 @@ This part contains the relational Schema obtained from analyzing the UML, showin
 | R08                | Assigned(idTable_Assigned, idTask-> Task **NN**, idUser -> User **NN**)|
 | R09                | Comment(idComment **PK**, content **NN**, date **NN CK** date <= today , idUser -> User **NN**, idTask -> Task **NN**)|
 | R10                | Direct_Message(idDirect_Message **PK**, content **NN**, date **NN CK** date <= today, read **NN DF** false, sender -> User **NN** , receiver -> User **NN**)|
-| R11                | Notification(idNotification **PK**, date **NN CK** date <=today, idUser -> User **NN**, idProject -> Project **NN**, notification_type **NN CK** ( notification_type= 'follow request' AND idUser NOT NUll) OR  (notification_type= 'following' AND idUser NOT NUll) OR (notification_type= 'unfollow' AND idUser NOT NUll) OR (notification_type= 'ban' AND idProject NOT NUll) OR (notification_type= 'promoted' AND idProject NOT NUll) OR (notification_type= 'task assigned' AND idProject NOT NUll) OR (notification_type= 'coordinator change' AND idProject NOT NUll) OR (notification_type= 'completed task' AND idProject NOT NUll) OR (notification_type= 'accepted into project' AND idProject NOT NUll) ) |
-| R12               | Report(idReport **PK**, reason **NN**, date **NN CK** date <= today, idUser->User **NN**, idAdmin-> User,  report_type **NN CK** (report_type = 'user' AND idReported->User NOT NULL ) OR (report_type = 'project' and idProject-> Project NOT NULL ))|
+| R11                | Notification(idNotification **PK**, date **NN CK** date <=today, idNotified -> User **NN**, idProject -> Project **NN**, notification_type **NN CK** ( notification_type= 'follow request' AND idUser NOT NUll) OR  (notification_type= 'following' AND idUser NOT NUll) OR (notification_type= 'unfollow' AND idUser NOT NUll) OR (notification_type= 'ban' AND idProject NOT NUll) OR (notification_type= 'promoted' AND idProject NOT NUll) OR (notification_type= 'task assigned' AND idProject NOT NUll) OR (notification_type= 'coordinator change' AND idProject NOT NUll) OR (notification_type= 'completed task' AND idProject NOT NUll) OR (notification_type= 'accepted into project' AND idProject NOT NUll) ) |
+| R12               | Report(idReport **PK**, reason **NN**, date **NN CK** date <= today, idReporter->User **NN**, idAdmin-> User,  report_type **NN CK** (report_type = 'user' AND idReported->User NOT NULL ) OR (report_type = 'project' and idProject-> Project NOT NULL ))|
 
 <p style="text-align: center"> Table 10: TeamUp Relational Schema
 
@@ -190,7 +190,7 @@ Here are all functional dependencies separated by each class, identified and nor
 | --------------  | ---                |
 | **Keys**        | { idNotification }  |
 | **Functional Dependencies:** |       |
-| FD1101          | idNotification → {date, idProject, notification_type} |
+| FD1101          | idNotification → {date, idNotified, idProject, notification_type} |
 | **NORMAL FORM** | BCNF               |
 
 <p style="text-align: center"> Table 21: Notification Schema Validation
@@ -199,7 +199,7 @@ Here are all functional dependencies separated by each class, identified and nor
 | --------------  | ---                |
 | **Keys**        | { idReport }  |
 | **Functional Dependencies:** |       |
-| FD1201          | idReport → {reason, date, idUser, idAdmin, report_type} |
+| FD1201          | idReport → {reason, date, idReporter, idAdmin, report_type} |
 | **NORMAL FORM** | BCNF               |
 
 <p style="text-align: center"> Table 22: Report Schema Validation
@@ -214,7 +214,7 @@ Because all relationships are in BCNF there is no need to normalize it further.
 
 ## A6: Indexes, triggers, transactions and database population
 
-This document encompasses the database's physical schema, indexes, triggers, and user-defined functions, along with data integrity rules. It also outlines transactions with specified isolation levels to ensure data integrity during concurrent access. Included are the complete database creation script, covering integrity constraints, indexes, and triggers, along with an INSERT script for database population.
+This artifact has the database's physical schema, indexes, triggers, and user-defined functions, along with data integrity rules. It also outlines transactions with specified isolation levels to ensure data integrity during concurrent access.
 
 
 ### 1. Database Workload
@@ -239,18 +239,53 @@ Understanding the application's workload and performance goals is essential for 
 
 ### 2. Proposed Indices
 
+Indexes are tools in a database that help retrieve information faster and improve the efficiency of join operations. However, while they make queries and joins faster, they also introduce additional work for the database when updating or deleting data, which is why it's essential to use them thoughtfully and sparingly.
+
+
 #### 2.1. Performance Indices
  
-> Indices proposed to improve performance of the identified queries.
+This artifact delves into the application of performance indexes, with a focus on optimizing select query speed by proposing up to three impactful indexes for frequently used, data-intensive queries and analyzing their effects on execution plans.
+
 
 | **Index**           | IDX01                                  |
 | ---                 | ---                                    |
-| **Relation**        | Relation where the index is applied    |
-| **Attribute**       | Attribute where the index is applied   |
-| **Type**            | B-tree, Hash, GiST or GIN              |
-| **Cardinality**     | Attribute cardinality: low/medium/high |
-| **Clustering**      | Clustering of the index                |
-| **Justification**   | Justification for the proposed index   |
+| **Relation**        | Notifications    |
+| **Attribute**       | idnotified   |
+| **Type**            | B-tree             |
+| **Cardinality**     | medium     |
+| **Clustering**      | yes               |
+| **Justification**   | The table 'notification' will be frequently utilized for notifications regarding other users and projects, and since it contains numerous pre-defined types that are unlikely to change, we have opted to apply clustering after ordering it with a B-tree.|
+| `SQL code`                                                  ||
+
+
+| **Index**           | IDX02                                  |
+| ---                 | ---                                    |
+| **Relation**        | Task        |
+| **Attribute**       | idAuthor    |
+| **Type**            | hash        |
+| **Cardinality**     | medium      |
+| **Clustering**      | no          |
+| **Justification**   |In all projects, there are numerous tasks, which will result in a sizable table. Each task is associated with an author, frequently a subject of search. Given the low to nonexistent update frequency and medium cardinality, a hash table is a suitable choice.|
+| `SQL code`                                                  ||
+
+| **Index**           | IDX02                                  |
+| ---                 | ---                                    |
+| **Relation**        | Task        |
+| **Attribute**       | idAuthor    |
+| **Type**            | hash        |
+| **Cardinality**     | medium      |
+| **Clustering**      | no          |
+| **Justification**   |In all projects, there are numerous tasks, which will result in a sizable table. Each task is associated with an author, frequently a subject of search. This search is done by matching ids. Given the low to nonexistent update frequency and medium cardinality, a hash table is a suitable choice.|
+| `SQL code`                                                  ||
+
+| **Index**           | IDX02                                  |
+| ---                 | ---                                    |
+| **Relation**        | Post        |
+| **Attribute**       | idUser    |
+| **Type**            | hash        |
+| **Cardinality**     | medium      |
+| **Clustering**      | no          |
+| **Justification**   | In each project, there exists a "Post" page where users submit their posts. It's common to search for the user responsible for each post by precisely matching user ids. Given the infrequent updates and medium cardinality of this scenario, a hash table is a suitable choice. |
 | `SQL code`                                                  ||
 
 
