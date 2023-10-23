@@ -13,9 +13,16 @@ DROP TABLE IF EXISTS Comment_Table;
 DROP TABLE IF EXISTS DirectMessage_Table;
 DROP TABLE IF EXISTS Notification_Table;
 
--- Create the User_Table table
+-- Create ENUMs
 CREATE TYPE perms AS ENUM('Authenticated', 'Project_member', 'Project_coordinator', 'Admin');
+CREATE TYPE ctg AS ENUM('business', 'product development', 'service development', 'research', 'management', 'not defined');
+CREATE TYPE act AS ENUM('create task', 'assign task', 'complete task', 'delete task', 'add member', 'remove member', 'promote member', 'demote Project_coordinator', 'change description', 'archive');
+CREATE TYPE stat AS ENUM('unfinished', 'finished', 'in progress', 'idle');
+CREATE TYPE prio AS ENUM('low', 'medium', 'high');
+CREATE TYPE notif_type AS ENUM('follow request', 'following', 'unfollow', 'ban', 'promoted', 'task assigned', 'coordinator change', 'completed task', 'accepted into project');
 
+
+-- Create the User_Table table
 CREATE TABLE User_Table (
     idUser serial PRIMARY KEY,
     username TEXT NOT NULL UNIQUE,
@@ -39,8 +46,6 @@ CREATE TABLE Follows_Table (
 );
 
 -- Create the Project_Table table
-CREATE TYPE ctg AS ENUM('business', 'product development', 'service development', 'research', 'management', 'not defined');
-
 CREATE TABLE Project_Table (
     idProject serial PRIMARY KEY,
     name TEXT NOT NULL,
@@ -58,8 +63,6 @@ CREATE TABLE Team_Table (
 );
 
 -- Create the Logbook_Table table
-CREATE TYPE act AS ENUM('create task', 'assign task', 'complete task', 'delete task', 'add member', 'remove member', 'promote member', 'demote Project_coordinator', 'change description', 'archive');
-
 CREATE TABLE Logbook_Table (
     idLogbook serial PRIMARY KEY,
     date DATE NOT NULL CHECK (date <= CURRENT_DATE),
@@ -78,9 +81,6 @@ CREATE TABLE Post_Table (
 );
 
 -- Create the Task_Table table
-CREATE TYPE stat AS ENUM('unfinished', 'finished', 'in progress', 'idle');
-CREATE TYPE prio AS ENUM('low', 'medium', 'high');
-
 CREATE TABLE Task_Table (
     idTask serial PRIMARY KEY,
     name TEXT NOT NULL,
@@ -119,8 +119,6 @@ CREATE TABLE DirectMessage_Table (
 );
 
 -- Create the Notification_Table table
-CREATE TYPE notif_type AS ENUM('follow request', 'following', 'unfollow', 'ban', 'promoted', 'task assigned', 'coordinator change', 'completed task', 'accepted into project');
-
 CREATE TABLE Notification_Table (
     idNotification serial PRIMARY KEY,
     date DATE NOT NULL CHECK (date <= CURRENT_DATE),
@@ -136,14 +134,21 @@ CREATE INDEX idx_user_id
 on User_Table(idUser);
 
 
+-- USER DEFINED FUNCTIONS
+
+CREATE OR REPLACE FUNCTION fnUserID(username TEXT) RETURNS INTEGER AS $$
+BEGIN 
+	RETURN (Select idUser FROM User_Table WHERE username = username);
+END $$
+LANGUAGE plpgsql;
 
 
 -- FULL TEXT SEARCH
 
+-- FTS for Users
 -- Add column 'tsvectors' to 'User_Table' to store computed tsvectors
 ALTER TABLE User_Table
 ADD COLUMN tsvectors TSVECTOR;
-
 
 -- Create a function to automatically update tsvectors
 CREATE FUNCTION user_FTS() RETURNS TRIGGER AS $$
@@ -166,22 +171,20 @@ BEGIN
 END $$
 LANGUAGE plpgsql;
 
-
 -- Create a trigger before insert or update on 'User_Table'
 CREATE TRIGGER user_FTS
 BEFORE INSERT OR UPDATE ON User_Table
 EXECUTE PROCEDURE user_FTS();
 
-
 -- Create a GIN index for ts_vectors
 CREATE INDEX user_FTS ON User_Table USING GIN(tsvectors);
-
 
 -- Add column 'tsvectors' to 'Project_Table' to store computed tsvectors
 ALTER TABLE Project_Table
 ADD COLUMN tsvectors TSVECTOR;
 
 
+-- FTS for Projects
 -- Create a function to automatically update tsvectors
 CREATE FUNCTION project_FTS() RETURNS TRIGGER AS $$
 BEGIN
@@ -203,12 +206,10 @@ BEGIN
 END $$
 LANGUAGE plpgsql;
 
-
 -- Create a trigger before insert or update on 'Project_Table'
 CREATE TRIGGER project_FTS
 BEFORE INSERT OR UPDATE ON Project_Table
 EXECUTE PROCEDURE project_FTS();
-
 
 -- Create a GIN index for ts_vectors
 CREATE INDEX project_FTS ON Project_Table USING GIN(tsvectors);
