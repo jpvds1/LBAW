@@ -20,19 +20,19 @@ The UML diagram represents all TeampUp classes, their attributes and domains, in
 ### 2. Additional Business Rules
  
 Restrictions and constraints:
-- **BR01**. Each project must have at least one project coordinator
-- **BR02**. A user can only create tasks in a project if he is a member of that project
-- **BR03**. A user can only assign tasks to other users if he is the author of that task or a coordinator of that project
-- **BR04**. A user can only complete tasks if he is a member of that project
-- **BR05**. A user cannot follow themselves
-- **BR06**. A user cannot follow another user if he is already following that user
-- **BR07**. A project coordinator is also a project member 
-- **BR08**. A user can only promote another user to project coordinator if he is a project coordinator
-- **BR09**. Only a project coordinator can demote themselves
-- **BR10**. Only a project coordinator can remove a member from a project
-- **BR11**. Only a project coordinator can archive a project
-- **BR12**. Only a project coordinator can change the description of a project
-- **BR13**. Only a project coordinator can add a member to a project
+- **BR10**. Each project must have at least one project coordinator
+- **BR11**. A user can only create tasks in a project if he is a member of that project
+- **BR12**. A user can only assign tasks to other users if he is the author of that task or a coordinator of that project
+- **BR13**. A user can only complete tasks if he is a member of that project
+- **BR14**. A user cannot follow themselves
+- **BR15**. A user cannot follow another user if he is already following that user
+- **BR16**. A project coordinator is also a project member 
+- **BR17**. A user can only promote another user to project coordinator if he is a project coordinator
+- **BR18**. Only a project coordinator can demote themselves
+- **BR19**. Only a project coordinator can remove a member from a project
+- **BR20**. Only a project coordinator can archive a project
+- **BR21**. Only a project coordinator can change the description of a project
+- **BR22**. Only a project coordinator can add a member to a project
 
 ---
 
