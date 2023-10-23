@@ -144,8 +144,10 @@ CREATE INDEX idx_user_notifications on User_Table USING btree(idNotified);
 CLUSTER Notification_Table USING idx_user_notifications;
 
 --task author hash table
+CREATE INDEX author_id_task ON Task_Table USING hash(idAuthor);
 
 -- post author hash table
+CREATE INDEX user_id_post ON Post_Table USING hash(idAuthor);                                                  ||
 
 
 -- USER DEFINED FUNCTIONS

@@ -51,7 +51,7 @@ This part contains the relational Schema obtained from analyzing the UML, showin
 | R03                | Project(idProject **PK**, name **NN**, archived **NN DF** false, category **CK** category IN list_category, description **NN** ,date_of_creation **NN CK** date_of_creation <= today)|
 | R04                | Team(idTable_Team, idProject -> Project **NN**, idMember -> User**NN**)|
 | R05                | Logbook(idLogbook **PK**,date **NN CK** date <=today,  actions **NN CK** actions IN list_actions, idProject -> Project **NN**)|
-| R06                | Post(idPost **PK**, content **NN**, date **NN CK** date <= today, media, idUser -> User **NN**, idProject -> Project **NN**)|
+| R06                | Post(idPost **PK**, content **NN**, date **NN CK** date <= today, media, idAuthor -> User **NN**, idProject -> Project **NN**)|
 | R07                | Task(idTask **PK**, name **NN**, description **NN**,status **NN CK** status in list_status **DF** unfinished, date **NN CK** date <=today , priority **NN CK** priority IN list_priority, idProject -> Project , idAuthor -> User **NN**)|
 | R08                | Assigned(idTable_Assigned, idTask-> Task **NN**, idUser -> User **NN**)|
 | R09                | Comment(idComment **PK**, content **NN**, date **NN CK** date <= today , idUser -> User **NN**, idTask -> Task **NN**)|
@@ -140,7 +140,7 @@ Here are all functional dependencies separated by each class, identified and nor
 | --------------  | ---                |
 | **Keys**        | { idPost }  |
 | **Functional Dependencies:** |       |
-| FD0601          | idPost → {content, date, media, idUser, idProject} |
+| FD0601          | idPost → {content, date, media, idAuthor, idProject} |
 | **NORMAL FORM** | BCNF               |
 
 <p style="text-align: center"> Table 16: Post Schema Validation
@@ -255,8 +255,10 @@ This artifact delves into the application of performance indexes, with a focus o
 | **Cardinality**     | medium     |
 | **Clustering**      | yes               |
 | **Justification**   | The table 'notification' will be frequently utilized for notifications regarding other users and projects, and since it contains numerous pre-defined types that are unlikely to change, we have opted to apply clustering after ordering it with a B-tree.|
-| `SQL code`                                                  ||
+| `CREATE INDEX idx_user_notifications on User_Table USING btree(idNotified); CLUSTER Notification_Table USING idx_user_notifications`||
 
+
+<!--REVER INDICE 2 E 3????-->
 
 | **Index**           | IDX02                                  |
 | ---                 | ---                                    |
@@ -266,34 +268,44 @@ This artifact delves into the application of performance indexes, with a focus o
 | **Cardinality**     | medium      |
 | **Clustering**      | no          |
 | **Justification**   |In all projects, there are numerous tasks, which will result in a sizable table. Each task is associated with an author, frequently a subject of search. Given the low to nonexistent update frequency and medium cardinality, a hash table is a suitable choice.|
-| `SQL code`                                                  ||
+| `CREATE INDEX author_id_task ON Task_Table USING hash(idAuthor);`                                                  ||
 
-| **Index**           | IDX02                                  |
+| **Index**           | IDX03                                  |
 | ---                 | ---                                    |
-| **Relation**        | Task        |
+| **Relation**        | Post        |
 | **Attribute**       | idAuthor    |
 | **Type**            | hash        |
 | **Cardinality**     | medium      |
 | **Clustering**      | no          |
-| **Justification**   |In all projects, there are numerous tasks, which will result in a sizable table. Each task is associated with an author, frequently a subject of search. This search is done by matching ids. Given the low to nonexistent update frequency and medium cardinality, a hash table is a suitable choice.|
-| `SQL code`                                                  ||
-
-| **Index**           | IDX02                                  |
-| ---                 | ---                                    |
-| **Relation**        | Post        |
-| **Attribute**       | idUser    |
-| **Type**            | hash        |
-| **Cardinality**     | medium      |
-| **Clustering**      | no          |
 | **Justification**   | In each project, there exists a "Post" page where users submit their posts. It's common to search for the user responsible for each post by precisely matching user ids. Given the infrequent updates and medium cardinality of this scenario, a hash table is a suitable choice. |
-| `SQL code`                                                  ||
+| `CREATE INDEX user_id_post ON Post_Table USING hash(idAuthor);`                                                  ||
 
 
 #### 2.2. Full-text Search Indices 
 
-> The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.  
+As per the project specifications, we have developed Full-Text Search (FTS) indexes to enhance text search performance. These indexes have been created on tables and attributes that are expected to be frequently queried and can be located in the following tables: 
 
-| **Index**           | IDX01                                  |
+| **Index**           | IDX04                                  |
+| ---                 | ---                                    |
+| **Relation**        | User    |
+| **Attribute**       | username, name, email   |
+| **Type**            | GIN              |
+| **Clustering**      | no               |
+| **Justification**   | To provide full-text search feautures for locating users based on matching their name, username or email. We utilize a GIN index type, as the indexed fields are not expected to change frequently. |
+| `SQL code`                                                  ||
+
+
+| **Index**           | IDX05                                  |
+| ---                 | ---                                    |
+| **Relation**        | Project    |
+| **Attribute**       | name, description   |
+| **Type**            | GIN              |
+| **Clustering**      | no    |
+| **Justification**   | To provide full-text search feautures for locating projects based on matching their name or description.We utilize a GIN index type, as the indexed fields are not expected to change frequently.   |
+| `SQL code`                                                  ||
+
+<!--FTS for tasks ad posts? -->
+| **Index**           | IDX06                                  |
 | ---                 | ---                                    |
 | **Relation**        | Relation where the index is applied    |
 | **Attribute**       | Attribute where the index is applied   |
@@ -304,8 +316,8 @@ This artifact delves into the application of performance indexes, with a focus o
 
 
 ### 3. Triggers
- 
-> User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.  
+
+This part outlines the essential role of triggers and user-defined functions in enforcing integrity rules and automating tasks based on database changes, emphasizing their significance in maintaining data integrity and up-to-date full-text indexes. 
 
 | **Trigger**      | TRIGGER01                              |
 | ---              | ---                                    |
@@ -314,7 +326,7 @@ This artifact delves into the application of performance indexes, with a focus o
 
 ### 4. Transactions
  
-> Transactions needed to assure the integrity of the data.  
+The provided statements all describe the role of transactions in maintaining data integrity when multiple operations are involved.
 
 | SQL Reference   | Transaction Name                    |
 | --------------- | ----------------------------------- |
