@@ -47,17 +47,17 @@ This part contains the relational Schema obtained from analyzing the UML, showin
 | Relation reference | Relation Compact Notation  |
 | ------------------ | ------------------------------------------------ |
 | R01                | User(idUser **PK**, username **NN UNIQUE**, name, email **NN UNIQUE**, password **NN**, description, date_of_entry **NN CK** date_of_entry <= today, date_of_birth **NN CK** date_of_birth <= today , image, gender , private **NN DF** false, perms **NN CK** perms IN user_perms)|
-| R02                | Table_Follows(idTable_Follows, idFollow -> User **NN**, idFollowed -> User **NN**)|
+| R02                | Follows(idTable_Follows, idFollow -> User **NN**, idFollowed -> User **NN**)|
 | R03                | Project(idProject **PK**, name **NN**, archived **NN DF** false, category **CK** category IN list_category, description **NN** ,date_of_creation **NN CK** date_of_creation <= today)|
-| R04                | Table_Team(idTable_Team, idProject -> Project **NN**, idMember -> User**NN**)|
+| R04                | Team(idTable_Team, idProject -> Project **NN**, idMember -> User**NN**)|
 | R05                | Logbook(idLogbook **PK**,date **NN CK** date <=today,  actions **NN CK** actions IN list_actions, idProject -> Project **NN**)|
 | R06                | Post(idPost **PK**, content **NN**, date **NN CK** date <= today, media, idUser -> User **NN**, idProject -> Project **NN**)|
 | R07                | Task(idTask **PK**, name **NN**, description **NN**,status **NN CK** status in list_status **DF** unfinished, date **NN CK** date <=today , priority **NN CK** priority IN list_priority, idProject -> Project , idAuthor -> User **NN**)|
-| R08                | Table_Assigned(idTable_Assigned, idTask-> Task **NN**, idUser -> User **NN**)|
+| R08                | Assigned(idTable_Assigned, idTask-> Task **NN**, idUser -> User **NN**)|
 | R09                | Comment(idComment **PK**, content **NN**, date **NN CK** date <= today , idUser -> User **NN**, idTask -> Task **NN**)|
 | R10                | Direct_Message(idDirect_Message **PK**, content **NN**, date **NN CK** date <= today, read **NN DF** false, sender -> User **NN** , receiver -> User **NN**)|
 | R11                | Notification(idNotification **PK**, date **NN CK** date <=today, idUser -> User **NN**, idProject -> Project **NN**, notification_type **NN CK** ( notification_type= 'follow request' AND idUser NOT NUll) OR  (notification_type= 'following' AND idUser NOT NUll) OR (notification_type= 'unfollow' AND idUser NOT NUll) OR (notification_type= 'ban' AND idProject NOT NUll) OR (notification_type= 'promoted' AND idProject NOT NUll) OR (notification_type= 'task assigned' AND idProject NOT NUll) OR (notification_type= 'coordinator change' AND idProject NOT NUll) OR (notification_type= 'completed task' AND idProject NOT NUll) OR (notification_type= 'accepted into project' AND idProject NOT NUll) ) |
-| R112               | Report(idReport **PK**, reason **NN**, date **NN CK** date <= today, idUser->User **NN**, idAdmin-> User,  report_type **NN CK** (report_type = 'user' AND idReported->User NOT NULL ) OR (report_type = 'project' and idProject-> Project NOT NULL ))|
+| R12               | Report(idReport **PK**, reason **NN**, date **NN CK** date <= today, idUser->User **NN**, idAdmin-> User,  report_type **NN CK** (report_type = 'user' AND idReported->User NOT NULL ) OR (report_type = 'project' and idProject-> Project NOT NULL ))|
 
 <p style="text-align: center"> Table 10: TeamUp Relational Schema
 
@@ -96,7 +96,7 @@ Here are all functional dependencies separated by each class, identified and nor
 
 <p style="text-align: center"> Table 11: User Schema Validation
 
-| **TABLE R02**   | Table_Follows      |
+| **TABLE R02**   | Follows      |
 | --------------  | ---                |
 | **Keys**        | {idTable_Follows}  |
 | **Functional Dependencies:** |       |
@@ -116,7 +116,7 @@ Here are all functional dependencies separated by each class, identified and nor
 <p style="text-align: center"> Table 13: Project Schema Validation
 
 
-| **TABLE R04**   | Table_Team         |
+| **TABLE R04**   | Team         |
 | --------------  | ---                |
 | **Keys**        | {idTable_Team }    |
 | **Functional Dependencies:** |       |
@@ -156,7 +156,7 @@ Here are all functional dependencies separated by each class, identified and nor
 <p style="text-align: center"> Table 17: Task Schema Validation
 
 
-| **TABLE R08**   | Table_Assigned     |
+| **TABLE R08**   | Assigned     |
 | --------------  | ---                |
 | **Keys**        | {idTable_Assigned} |
 | **Functional Dependencies:** |       |
@@ -186,7 +186,7 @@ Here are all functional dependencies separated by each class, identified and nor
 <p style="text-align: center"> Table 20: Direct_Message Schema Validation
 
 
-| **TABLE R11**   | Notification               |
+| **TABLE R11**   | Notification       |
 | --------------  | ---                |
 | **Keys**        | { idNotification }  |
 | **Functional Dependencies:** |       |
@@ -214,19 +214,27 @@ Because all relationships are in BCNF there is no need to normalize it further.
 
 ## A6: Indexes, triggers, transactions and database population
 
-> Brief presentation of the artifact goals.
+This document encompasses the database's physical schema, indexes, triggers, and user-defined functions, along with data integrity rules. It also outlines transactions with specified isolation levels to ensure data integrity during concurrent access. Included are the complete database creation script, covering integrity constraints, indexes, and triggers, along with an INSERT script for database population.
+
 
 ### 1. Database Workload
- 
-> A study of the predicted system load (database load).
-> Estimate of tuples at each relation.
 
-| **Relation reference** | **Relation Name** | **Order of magnitude**        | **Estimated growth** |
+Understanding the application's workload and performance goals is essential for effective database design, including estimating tuple counts and growth for each relation.
+
+| **Relation reference** | **Relation Name** | **Order of magnitude** | **Estimated growth** |
 | ------------------ | ------------- | ------------------------- | -------- |
-| R01                | Table1        | units|dozens|hundreds|etc | order per time |
-| R02                | Table2        | units|dozens|hundreds|etc | dozens per month |
-| R03                | Table3        | units|dozens|hundreds|etc | hundreds per day |
-| R04                | Table4        | units|dozens|hundreds|etc | no growth |
+| R01                | User          | 10k | 100 per day |
+| R02                | Follows       | 10k | 100 per day |
+| R03                | Project       | 5k | 5 per day |
+| R04                | Team          | 5k | 5 per day |
+| R05                | Logbook       | 1k | 1k per day |
+| R06                | Post          | 20k | 20 per day|
+| R07                | Task          | 5k | 10 per day |
+| R08                | Assigned      | 5k | 5 per day |
+| R09                | Comment       | 1k | 5 per day |
+| R10                | Direct_Message| 20k |20 per day |
+| R11                | Notification  | 1k | 1k per day |
+| R12                | Report        | 500 | 1 per day |
 
 
 ### 2. Proposed Indices
