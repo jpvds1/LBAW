@@ -46,7 +46,7 @@ This part contains the relational Schema obtained from analyzing the UML, showin
 
 | Relation reference | Relation Compact Notation  |
 | ------------------ | ------------------------------------------------ |
-| R01                | User(idUser **PK**, username **NN UNIQUE**, email **NN UNIQUE**, password **NN**, description, date_of_entry **NN CK** date_of_entry <= today, date_of_birth **NN CK** date_of_birth <= today , image, gender , private **NN DF** false, perms **NN CK** perms IN user_perms)|
+| R01                | User(idUser **PK**, username **NN UNIQUE**, name, email **NN UNIQUE**, password **NN**, description, date_of_entry **NN CK** date_of_entry <= today, date_of_birth **NN CK** date_of_birth <= today , image, gender , private **NN DF** false, perms **NN CK** perms IN user_perms)|
 | R02                | Table_Follows(idTable_Follows, idFollow -> User **NN**, idFollowed -> User **NN**)|
 | R03                | Project(idProject **PK**, name **NN**, archived **NN DF** false, category **CK** category IN list_category, description **NN** ,date_of_creation **NN CK** date_of_creation <= today)|
 | R04                | Table_Team(idTable_Team, idProject -> Project **NN**, idMember -> User**NN**)|
@@ -57,6 +57,7 @@ This part contains the relational Schema obtained from analyzing the UML, showin
 | R09                | Comment(idComment **PK**, content **NN**, date **NN CK** date <= today , idUser -> User **NN**, idTask -> Task **NN**)|
 | R10                | Direct_Message(idDirect_Message **PK**, content **NN**, date **NN CK** date <= today, read **NN DF** false, sender -> User **NN** , receiver -> User **NN**)|
 | R11                | Notification(idNotification **PK**, date **NN CK** date <=today, idUser -> User **NN**, idProject -> Project **NN**, notification_type **NN CK** ( notification_type= 'follow request' AND idUser NOT NUll) OR  (notification_type= 'following' AND idUser NOT NUll) OR (notification_type= 'unfollow' AND idUser NOT NUll) OR (notification_type= 'ban' AND idProject NOT NUll) OR (notification_type= 'promoted' AND idProject NOT NUll) OR (notification_type= 'task assigned' AND idProject NOT NUll) OR (notification_type= 'coordinator change' AND idProject NOT NUll) OR (notification_type= 'completed task' AND idProject NOT NUll) OR (notification_type= 'accepted into project' AND idProject NOT NUll) ) |
+| R112               | Report(idReport **PK**, reason **NN**, date **NN CK** date <= today, idUser->User **NN**, idAdmin-> User,  report_type **NN CK** (report_type = 'user' AND idReported->User NOT NULL ) OR (report_type = 'project' and idProject-> Project NOT NULL ))|
 
 <p style="text-align: center"> Table 10: TeamUp Relational Schema
 
@@ -74,11 +75,11 @@ This part contains information about our domains.
 | Domain Name | Domain Specification |
 | ----------- | ------------------------------ |
 | today	      | DATE DEFAULT CURRENT_DATE      |
-| perms    | ENUM ('High', 'Medium', 'Low') |
-|list_priority | ENUM('Authenticated', 'Project_member', 'Project_coordinator', 'Admin')|
-| list_category  | ENUM('business', 'product development', 'service development', 'research', 'management', NULL)|
-| list_actions  | ENUM('create task', 'assign task','complete task', 'delete task', 'add member', 'remove member', 'promote member', 'demote Project_coordinator', 'change description', 'archive') |
-| list_status  | ENUM('unfinished' , 'on progress' , 'on hold', 'finished')|
+| perms       |ENUM('Authenticated', 'Project_member', 'Project_coordinator', 'Admin') |
+|list_priority| ENUM ('High', 'Medium', 'Low')|
+|list_category| ENUM('business', 'product development', 'service development', 'research', 'management', 'not defined')|
+| list_actions| ENUM('create task', 'assign task','complete task', 'delete task', 'add member', 'remove member', 'promote member', 'demote Project_coordinator', 'change description', 'archive') |
+| list_status | ENUM('unfinished' , 'on progress' , 'idle', 'finished')|
 
 <p style="text-align: center"> Table 11: TeamUp Domains
 
@@ -90,7 +91,7 @@ Here are all functional dependencies separated by each class, identified and nor
 | --------------  | ---                |
 | **Keys**        | { idUser }             |
 | **Functional Dependencies:** |       |
-| FD0101          | idUser → {username, email, password, description, date_of_entry, date_of_birth, image, gender, private, perms}|
+| FD0101          | idUser → {username, name, email, password, description, date_of_entry, date_of_birth, image, gender, private, perms}|
 | **NORMAL FORM** | BCNF               |
 
 <p style="text-align: center"> Table 11: User Schema Validation
@@ -193,6 +194,15 @@ Here are all functional dependencies separated by each class, identified and nor
 | **NORMAL FORM** | BCNF               |
 
 <p style="text-align: center"> Table 21: Notification Schema Validation
+
+| **TABLE R12**   | Report               |
+| --------------  | ---                |
+| **Keys**        | { idReport }  |
+| **Functional Dependencies:** |       |
+| FD1201          | idReport → {reason, date, idUser, idAdmin, report_type} |
+| **NORMAL FORM** | BCNF               |
+
+<p style="text-align: center"> Table 22: Report Schema Validation
 
 
 
