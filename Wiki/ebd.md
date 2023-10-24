@@ -23,7 +23,7 @@ Restrictions and constraints:
 - **BR10**. Each project must have at least one project coordinator
 - **BR11**. A user can only create tasks in a project if he is a member of that project
 - **BR12**. A user can only assign tasks to other users if he is the author of that task or a coordinator of that project
-- **BR13**. A user can only complete tasks if he is a member of that project
+- **BR13**. A user can only complete tasks if he is a member of that project assigned to it
 - **BR14**. A user cannot follow themselves
 - **BR15**. A user cannot follow another user if he is already following that user
 - **BR16**. A project coordinator is also a project member 

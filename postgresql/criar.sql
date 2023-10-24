@@ -15,7 +15,6 @@ DROP TABLE IF EXISTS Notification_Table;
 DROP TABLE IF EXISTS Report_Table;
 
 -- Create ENUMs
-CREATE TYPE permissions_types AS ENUM('Authenticated', 'Project_member', 'Project_coordinator', 'Admin');
 CREATE TYPE category_types AS ENUM('business', 'product development', 'service development', 'research', 'management', 'not defined');
 CREATE TYPE action_types AS ENUM('create task', 'assign task', 'complete task', 'delete task', 'add member', 'remove member', 'promote member', 'demote Project_coordinator', 'change description', 'archive');
 CREATE TYPE status_types AS ENUM('unfinished', 'finished', 'in progress', 'idle');
@@ -37,8 +36,15 @@ CREATE TABLE User_Table (
     image TEXT,
     gender TEXT,
     private BOOLEAN DEFAULT false,
-    permissions permissions_types NOT NULL
+    admin BOOLEAN NOT NULL DEFAULT false,
 );
+
+-- Create the blocked table
+CREATE TABLE Blocked_Table (
+   idBlocked INTEGER REFERENCES users (id) ON UPDATE CASCADE,
+   PRIMARY KEY (idBlocked)
+);
+
 
 -- Create the Follows_Table table
 CREATE TABLE Follows_Table (
@@ -54,14 +60,17 @@ CREATE TABLE Project_Table (
     archived BOOLEAN DEFAULT false,
     category category_types NOT NULL,
     description TEXT NOT NULL,
-    date_of_creation DATE NOT NULL CHECK (date_of_creation <= CURRENT_DATE)
+    date_of_creation DATE NOT NULL CHECK (date_of_creation <= CURRENT_DATE),
+    idAuthor INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE
 );
 
--- Create the Team_Table table
-CREATE TABLE Team_Table (
-    idTeam serial PRIMARY KEY,
+--Creates the Projecect_Membership_Table table
+CREATE TABLE Project_Membership_Table (
+    idMembership serial PRIMARY KEY,
+    idUser INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE,
     idProject INTEGER NOT NULL REFERENCES Project_Table(idProject) ON UPDATE CASCADE,
-    idMember INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE
+    is_coordinator BOOLEAN NOT NULL,
+    UNIQUE (idUser, idProject)
 );
 
 -- Create the Logbook_Table table
