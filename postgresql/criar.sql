@@ -133,7 +133,9 @@ CREATE TABLE DirectMessage_Table (
 CREATE TABLE Notification_Table (
     idNotification serial PRIMARY KEY,
     date DATE NOT NULL CHECK (date <= CURRENT_DATE),
-    notification_type notification_types NOT NULL,
+    notification_type VARCHAR(256) NOT NULL CHECK (notification_type = '' AND idUser NOT NULL )
+    OR ,
+    idUser INTEGER REFERENCES User_Table(idUser) ON UPDATE CASCADE,
     idNotified INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE,
     idProject INTEGER REFERENCES Project_Table(idProject) ON UPDATE CASCADE
 );
@@ -142,7 +144,9 @@ CREATE TABLE Report_Table (
     idReport serial PRIMARY KEY,
     reason TEXT NOT NULL,
     date DATE NOT NULL CHECK (date <= CURRENT_DATE),
-    reason reason_types NOT NULL,
+    reason reason_types NOT NULL CHECK (reason = 'project' AND idProject NOT NULL) OR (reason = 'user' AND idUser NOT NULL),
+    idProject INTEGER REFERENCES Project_Table(idProject) ON UPDATE CASCADE,
+    idUser INTEGER REFERENCES User_Table(idUser) ON UPDATE CASCADE,
     idReporter INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE,
     idAdmin INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE
 );

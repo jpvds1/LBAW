@@ -28,10 +28,7 @@ Restrictions and constraints:
 - **BR15**. A user cannot follow another user if he is already following that user
 - **BR16**. A project coordinator is also a project member 
 - **BR17**. A user can only promote another user to project coordinator if he is a project coordinator
-- **BR18**. Only a project coordinator can demote themselves
-- **BR19**. Only a project coordinator can remove a member from a project
-- **BR20**. Only a project coordinator can archive a project
-- **BR21**. Only a project coordinator can change the description of a project
+- **BR18**. Only a project coordinator can change the project description
 - **BR22**. Only a project coordinator can add a member to a project
 
 ---
@@ -232,7 +229,7 @@ Understanding the application's workload and performance goals is essential for 
 | R07                | Task          | 5k | 10 per day |
 | R08                | Assigned      | 5k | 5 per day |
 | R09                | Comment       | 1k | 5 per day |
-| R10                | Direct_Message| 20k |20 per day |
+| R10                | Direct_Message| 20k |10 per day |
 | R11                | Notification  | 1k | 1k per day |
 | R12                | Report        | 500 | 1 per day |
 
