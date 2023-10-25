@@ -1,5 +1,5 @@
-CREATE SCHEMA lbaw23145
-SET search_path to lbaw23145
+CREATE SCHEMA lbaw23145;
+SET search_path to lbaw23145;
 
 DROP TABLE IF EXISTS User_Table;
 DROP TABLE IF EXISTS Blocked_Table;
@@ -20,8 +20,6 @@ CREATE TYPE category_types AS ENUM('business', 'product development', 'service d
 CREATE TYPE action_types AS ENUM('create task', 'assign task', 'complete task', 'delete task', 'add member', 'remove member', 'promote member', 'demote Project_coordinator', 'change description', 'archive');
 CREATE TYPE status_types AS ENUM('unfinished', 'finished', 'in progress', 'idle');
 CREATE TYPE priority_types AS ENUM('low', 'medium', 'high');
-CREATE TYPE notification_user_types AS ENUM('follow request', 'following', 'unfollow', 'ban', 'promoted');
-CREATE TYPE notification_project_types AS ENUM('task assigned', 'coordinator change', 'task completed', 'accepted into project');
 
 
 -- Create the User_Table table
@@ -37,12 +35,12 @@ CREATE TABLE User_Table (
     image VARCHAR(100),
     sex CHAR(1),
     private BOOLEAN NOT NULL DEFAULT false,
-    admin BOOLEAN NOT NULL DEFAULT false,
+    admin BOOLEAN NOT NULL DEFAULT false
 );
 
 -- Create the blocked table
 CREATE TABLE Blocked_Table (
-   idBlocked INTEGER REFERENCES users (userID) ON UPDATE CASCADE,
+   idBlocked INTEGER REFERENCES User_Table(idUser) ON UPDATE CASCADE,
    PRIMARY KEY (idBlocked)
 );
 
@@ -70,7 +68,7 @@ CREATE TABLE Project_Membership_Table (
     idMembership serial PRIMARY KEY,
     idUser INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE,
     idProject INTEGER NOT NULL REFERENCES Project_Table(idProject) ON UPDATE CASCADE,
-    is_coordinator BOOLEAN NOT NULL DEFAULT false,
+    is_coordinator BOOLEAN NOT NULL DEFAULT false
 );
 
 -- Create the Logbook_Table table
@@ -96,7 +94,7 @@ CREATE TABLE Task_Table (
     idTask serial PRIMARY KEY,
     name VARCHAR(30) NOT NULL,
     description VARCHAR(400) NOT NULL,
-    status status_types NOT NULL
+    status status_types NOT NULL,
     date DATE NOT NULL CHECK (date <= CURRENT_DATE),
     priority priority_types NOT NULL,
     idProject INTEGER NOT NULL REFERENCES Project_Table(idProject) ON UPDATE CASCADE,
@@ -133,9 +131,9 @@ CREATE TABLE DirectMessage_Table (
 CREATE TABLE Notification_Table (
     idNotification serial PRIMARY KEY,
     date DATE NOT NULL CHECK (date <= CURRENT_DATE),
-    notification_type VARCHAR(256) NOT NULL CHECK (
-        (notification_type in notification_user_types AND idUser IS NOT NULL) OR
-        (notification_type in notification_project_types AND idProject IS NOT NULL)
+    notification_type VARCHAR(100) NOT NULL CHECK (
+        (notification_type IN ('follow request', 'following', 'unfollow', 'ban', 'promoted') AND idUser IS NOT NULL) OR
+        (notification_type IN ('task assigned', 'coordinator change', 'task completed', 'accepted into project') AND idProject IS NOT NULL)
     ),
     idUser INTEGER REFERENCES User_Table(idUser) ON UPDATE CASCADE,
     idNotified INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE,
@@ -158,13 +156,14 @@ CREATE TABLE Report_Table (
 
 -- INDEXES
 
-CREATE INDEX idx_user_notifications on User_Table USING hash(idNotified);
+--notification user hash table
+CREATE INDEX idx_user_notifications on Notification_Table USING hash(idNotified);
 
 --task author hash table
 CREATE INDEX idx_authorID_task ON Task_Table USING hash(idAuthor);
 
 -- post author hash table
-CREATE INDEX idx_userID_post ON Post_Table USING hash(idAuthor);                                                  ||
+CREATE INDEX idx_userID_post ON Post_Table USING hash(idAuthor);
 
 
 -- USER DEFINED FUNCTIONS
