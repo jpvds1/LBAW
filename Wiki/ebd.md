@@ -264,7 +264,7 @@ This artifact delves into the application of performance indexes, with a focus o
 | **Cardinality**     | medium     |
 | **Clustering**      | no               |
 | **Justification**   | The table 'notification' will be frequently utilized for notifications regarding other users and projects. Because of this it will be updated frquently so we decided not to use a B-tree |
-| `SQL code` |`CREATE INDEX idx_user_notifications on User_Table USING hash(idNotified)`|
+| `SQL code` |`CREATE INDEX idx_user_notifications ON User_Table USING hash(idNotified);`|
 
 
 <!--REVER INDICE 2 E 3????-->
