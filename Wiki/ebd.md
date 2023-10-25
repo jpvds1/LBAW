@@ -105,7 +105,7 @@ Here are all functional dependencies separated by each class, identified and nor
 | FD0201          | idTable_Follows → {idFollow , idFollowed}|
 | **NORMAL FORM** | BCNF               |
 
-<p style="text-align: center"> Table 12: Table_Follows Schema Validation
+<p style="text-align: center"> Table 12: Follows Schema Validation
 
 
 | **TABLE R03**   | Project            |
@@ -165,7 +165,7 @@ Here are all functional dependencies separated by each class, identified and nor
 | FD0801          | idTable_Assigned → { idTask ,  idUser } |
 | **NORMAL FORM** | BCNF               |
 
-<p style="text-align: center"> Table 18: Table_Assigned Schema Validation
+<p style="text-align: center"> Table 18: Assigned Schema Validation
 
 
 | **TABLE R09**   | Comment            |
@@ -243,8 +243,8 @@ Understanding the application's workload and performance goals is essential for 
 | R10                | Direct_Message| 20k |10 per day |
 | R11                | Notification  | 1k | 1k per day |
 | R12                | Report        | 500 | 1 per day |
-| 
-
+ 
+<p style="text-align: center"> Table 24: TeamUp Database Workload
 
 ### 2. Proposed Indices
 
@@ -266,8 +266,7 @@ This artifact delves into the application of performance indexes, with a focus o
 | **Justification**   | The table 'notification' will be frequently utilized for notifications regarding other users and projects. Because of this it will be updated frquently so we decided not to use a B-tree |
 | `SQL code` |`CREATE INDEX idx_user_notifications ON User_Table USING hash(idNotified);`|
 
-
-<!--REVER INDICE 2 E 3????-->
+<p style="text-allign: center"> Table 25: Notified User Index
 
 | **Index**           | IDX02                                  |
 | ---                 | ---                                    |
@@ -279,6 +278,8 @@ This artifact delves into the application of performance indexes, with a focus o
 | **Justification**   |In all projects, there are numerous tasks, which will result in a sizable table. Each task is associated with an author, frequently a subject of search. Given the low to nonexistent update frequency and medium cardinality, a hash table is a suitable choice.|
 |    `SQL code`                                  |`CREATE INDEX idx_authorID_task ON Task_Table USING hash(idAuthor);` |
 
+<p style="text-allign: center"> Table 26: Task Author Index
+
 | **Index**           | IDX03                                  |
 | ---                 | ---                                    |
 | **Relation**        | Post        |
@@ -288,6 +289,8 @@ This artifact delves into the application of performance indexes, with a focus o
 | **Clustering**      | no          |
 | **Justification**   | In each project, there exists a "Post" page where users submit their posts. It's common to search for the user responsible for each post by precisely matching user ids. Given the infrequent updates and medium cardinality of this scenario, a hash table is a suitable choice. |
 | `SQL code`                                                  |`CREATE INDEX idx_userID_post ON Post_Table USING hash(idAuthor);` |
+
+<p style="text-allign: center"> Table 27: Post Author Index
 
 
 #### 2.2. Full-text Search Indices 
@@ -335,6 +338,8 @@ EXECUTE PROCEDURE user_FTS();
 CREATE INDEX user_FTS ON User_Table USING GIN(tsvectors);
 ```
 
+<p style="text-align: center"> Table 28: User FTS Index with code
+
 | **Index**           | IDX05                                  |
 | ---                 | ---                                    |
 | **Relation**        | Project    |
@@ -373,6 +378,8 @@ EXECUTE PROCEDURE project_FTS();
 
 CREATE INDEX project_FTS ON Project_Table USING GIN(tsvectors);
 ```
+
+<p style="text-align: center"> Table 29: Project FTS Index with code
 
 | **Index**           | IDX06                                  |
 | ---                 | ---                                    |
@@ -413,6 +420,9 @@ EXECUTE PROCEDURE post_FTS();
 
 CREATE INDEX post_FTS ON Post_Table USING GIN(tsvectors);
 ```
+
+<p style="text-align: center"> Table 30: Post FTS Index with code
+
 
 | **Index**           | IDX06                                  |
 | ---                 | ---                                    |
@@ -456,6 +466,7 @@ CREATE INDEX task_FTS ON Task_Table USING GIN(tsvectors);
 
 ```
 
+<p style="text-align: center"> Table 31: Task FTS Index with code
 
 ### 3. Triggers
 
@@ -480,7 +491,11 @@ $$ LANGUAGE plpgsql;
 CREATE TRIGGER project_coordinator_trigger
 AFTER INSERT ON Project_Table
 FOR EACH ROW
-EXECUTE FUNCTION set_project_coordinator() ```
+EXECUTE FUNCTION set_project_coordinator() 
+```
+
+<p style="text-align: center"> Table 32: Set Project Coordinator Trigger
+
 
 | **Trigger**      | TRIGGER02                              |
 | ---              | ---                                    |
@@ -506,6 +521,8 @@ FOR EACH ROW
 WHEN (NEW.is_coordinator = FALSE AND OLD.is_coordinator = TRUE)
 EXECUTE FUNCTION check_coordinator();
 ```
+
+<p style="text-align: center"> Table 33: Coordinator Demotion and Leave Check Trigger
 
 | **Trigger**      | TRIGGER03                              |
 | ---              | ---                                    |
@@ -555,6 +572,8 @@ FOR EACH ROW
 EXECUTE FUNCTION banned_coordinator();
 ```
 
+<p style="text-align: center"> Table 34: Banned Coordinator Trigger
+
 | **Trigger**      | TRIGGER04                              |
 | ---              | ---                                    |
 | **Description**  | A user can only create tasks in a project if he is a member of that project (**BR11**) |
@@ -582,6 +601,7 @@ FOR EACH ROW
 EXECUTE FUNCTION can_create_tasks();
 ```
 
+<p style="text-align: center"> Table 35: Can Create Tasks Trigger
 
 | **Trigger**      | TRIGGER05                              |
 | ---              | ---                                    |
@@ -607,6 +627,8 @@ BEFORE INSERT ON Assigned_Table
 FOR EACH ROW
 EXECUTE FUNCTION task_assignment_authorization();
 ```
+
+<p style="text-align: center"> Table 36: Task Assignment Authorization Trigger
 
 | **Trigger**      | TRIGGER06                              |
 | ---              | ---                                    |
@@ -634,6 +656,8 @@ WHEN (NEW.status <> OLD.status) -- so ativa o trigger se o status mudar
 EXECUTE FUNCTION task_status_change_authorization();
 ```
 
+<p style="text-align: center"> Table 37: Task Status Change Authorization Trigger
+
 | **Trigger**      | TRIGGER07                              |
 | ---              | ---                                    |
 | **Description**  | A user cannot follow themselves (**BR14**) |
@@ -654,6 +678,8 @@ BEFORE INSERT ON Follows_Table
 FOR EACH ROW
 EXECUTE FUNCTION prevent_self_follow();
 ```
+
+<p style="text-align: center"> Table 38: Prevent Self Follow Trigger
 
 | **Trigger**      | TRIGGER08                              |
 | ---              | ---                                    |
@@ -687,6 +713,8 @@ FOR EACH ROW
 EXECUTE FUNCTION prevent_self_follow();
 ```
 
+<p style="text-align: center"> Table 39: Prevent Duplicate Follow Trigger
+
 | **Trigger**      | TRIGGER09                              |
 | ---              | ---                                    |
 | **Description**  | A user can only promote another user to project coordinator if he is a project coordinator (**BR17**) |
@@ -714,6 +742,8 @@ WHEN (NEW.is_coordinator = TRUE) -- so ativa o trigger se o user for promovido a
 EXECUTE FUNCTION promote_to_coordinator_authorization();
 ```
 
+<p style="text-align: center"> Table 40: Promote to Coordinator Authorization Trigger
+
 | **Trigger**      | TRIGGER10                              |
 | ---              | ---                                    |
 | **Description**  | Only a coordinator of a project can change the project details (**BR18**) |
@@ -740,6 +770,8 @@ BEFORE INSERT OR UPDATE ON Project_Table
 FOR EACH ROW
 EXECUTE FUNCTION project_coordinator_only();
 ```
+
+<p style="text-align: center"> Table 41: Project Change by Coordinator Trigger
 
 | **Trigger**      | TRIGGER11                              |
 | ---              | ---                                    |
@@ -770,6 +802,9 @@ FOR EACH ROW
 EXECUTE FUNCTION task_comment_authorization();
 ```
 
+<p style="text-align: center"> Table 42: Task Comment Authorization Trigger
+
+
 | **Trigger**      | TRIGGER12                              |
 | ---              | ---                                    |
 | **Description**  | A user cannot post in a project if he is not a member of that project (**BR20**) |
@@ -797,6 +832,8 @@ FOR EACH ROW
 EXECUTE FUNCTION post_in_own_projects();
 ```
 
+<p style="text-align: center"> Table 43: Post in Own Projects Trigger
+
 | **Trigger**      | TRIGGER13                              |
 | ---              | ---                                    |
 | **Description**  | A user cannot create a task in a project if he is not a member of that project (**BR21**) |
@@ -823,6 +860,8 @@ BEFORE INSERT ON Task_Table
 FOR EACH ROW
 EXECUTE FUNCTION create_tasks_in_own_projects();
 ```
+
+<p style="text-align: center"> Table 44: Create Tasks in Own Projects Trigger
 
 For the business rule **BR22**() we decided to divide in two triggers:
 
@@ -855,6 +894,8 @@ FOR EACH ROW
 EXECUTE FUNCTION coordinator_can_delete_project();
 ```
 
+<p style="text-align: center"> Table 45: Coordinator Delete Project Trigger
+
 | **Trigger**      | TRIGGER15                              |
 | ---              | ---                                    |
 | **Description**  | If a project is deleted, all details associated are deleted (**BR22**) |
@@ -882,6 +923,8 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 ```
+
+<p style="text-align: center"> Table 46: Delete Project Details Trigger
 
 For the business rule **BR23**(A user can only delete a task if he is the author of that task or a coordinator of that project) we decided to divide in two triggers:
 
@@ -920,6 +963,8 @@ FOR EACH ROW
 EXECUTE FUNCTION author_or_coordinator_can_delete_task();
 ```
 
+<p style="text-align: center"> Table 47: Author or Coordinator Delete Task Trigger
+
 | **Trigger**      | TRIGGER17                              |
 | ---              | ---                                    |
 | **Description**  | If a task is deleted, all comments are deleted (**BR23**) |
@@ -941,13 +986,16 @@ FOR EACH ROW
 EXECUTE FUNCTION delete_comments_on_task_delete();
 ```
 
+<p style="text-align: center"> Table 48: Delete Comments on Task Delete Trigger
+
 ### 4. Transactions
  
 The provided statements all describe the role of transactions in maintaining data integrity when multiple operations are involved.
 
-| SQL Reference   | Delete User                   |
+|Transaction|TR01|
 | --------------- | ----------------------------------- |
-| Justification   | the "REPEATABLE READ" isolation level ensures that the data read within the transaction remains consistent and unchanged, preventing other transactions from inserting or modifying data that could affect the current transaction's results. This level of isolation is appropriate for maintaining data integrity during the transaction to ensure that the information of the deleted stays the same (such as comments, projets, tasks and others) . |
+| Name   | Delete User                   |
+| Justification   | The "repeatable read" isolation level ensures that the data read within the transaction remains consistent and unchanged, preventing other transactions from inserting or modifying data that could affect the current transaction's results. This level of isolation is appropriate for maintaining data integrity during the transaction to ensure that the information of the deleted user stays the same (such as comments, projets, tasks and others) . |
 | Isolation level | Repeatable Read |
 | `SQL Code`                                   ||
 ```sql
@@ -988,18 +1036,90 @@ END;
 $$ LANGUAGE plpgsql;
 ```
 
-| SQL Reference   | Update Member to Coordinator        |
-| --------------- | ----------------------------------- |
-| Justification   | Justification for the transaction.  |
-| Isolation level | Isolation level of the transaction. |
-| `Complete SQL Code`                                   ||
+<p style="text-align: center"> Table 49: Delete User Transaction
 
-| SQL Reference   | Transaction Name                    |
+|Transaction|TR02|
 | --------------- | ----------------------------------- |
-| Justification   | Justification for the transaction.  |
-| Isolation level | Isolation level of the transaction. |
+| Name  | Update Member to Coordinator        |
+| Justification   | The "read committed" isolation level is justified as it ensures that transactions interacting with User_Table, Project_Table, and other tables see only committed data. This helps maintain the integrity of user information, project details. |
+| Isolation level | Read Commmitted. |
 | `Complete SQL Code`                                   ||
+```sql
+CREATE OR REPLACE FUNCTION promote_member_to_coordinator(
+    id_member INTEGER,
+    id_project INTEGER
+)
+RETURNS VOID AS $$
+DECLARE
+    project_id INTEGER;
+BEGIN
+    BEGIN;
+    
+    -- update da table para promover o membro
+    UPDATE Project_Membership_Table
+    SET is_coordinator = TRUE
+    WHERE idUser = id_member AND idProject = id_project;
+    
+    -- ir buscar id do projecto de onde o membro foi promovido
+    SELECT idProject INTO project_id
+    FROM Project_Membership_Table
+    WHERE idUser = id_member AND idProject = id_project;
+    
+    -- mandar notificaçao
+    INSERT INTO Notification_Table (date, notification_type, idNotified, idProject)
+    VALUES (CURRENT_DATE, 'promoted', id_member, project_id);
+    
+    -- mandar para o logbook
+    INSERT INTO Logbook_Table (date, actions, idProject)
+    VALUES (CURRENT_DATE, 'promoted', project_id);
+    
+    COMMIT;
+END;
+$$ LANGUAGE plpgsql;
+```
 
+<p style="text-align: center"> Table 50: Promote Member to Coordinator Transaction
+
+|Transaction|TR03|
+| --------------- | ----------------------------------- |
+| SQL Reference   | Demote Coordinator                 |
+| Justification   | The "read committed" isolation level is justified as it ensures that transactions interacting with User_Table, Project_Table, and other tables see only committed data. This helps maintain the integrity of user information, project details.  |
+| Isolation level | Read Committed. |
+| `Complete SQL Code`                                   ||
+```sql
+CREATE OR REPLACE FUNCTION demote_coordinator_to_member(
+    id_coordinator INTEGER,
+    id_project INTEGER
+)
+RETURNS VOID AS $$
+DECLARE
+    project_id INTEGER;
+BEGIN
+    BEGIN;
+    
+    -- update da table para dar demote ao membro
+    UPDATE Project_Membership_Table
+    SET is_coordinator = FALSE
+    WHERE idUser = id_coordinator AND idProject = id_project;
+    
+    -- ir buscar id do projecto de onde o membro foi demoted
+    SELECT idProject INTO project_id
+    FROM Project_Membership_Table
+    WHERE idUser = id_coordinator AND idProject = id_project;
+    
+    -- mandar notificaçao
+    INSERT INTO Notification_Table (date, notification_type, idNotified, idProject)
+    VALUES (CURRENT_DATE, 'demoted', id_coordinator, project_id);
+    
+    -- mandar para o logbook
+    INSERT INTO Logbook_Table (date, actions, idProject)
+    VALUES (CURRENT_DATE, 'demoted', project_id);
+    
+    COMMIT;
+END;
+```
+
+<p style="text-align: center"> Table 51: Demote Coordinator to Member Transaction
 
 ## Annex A. SQL Code
 
@@ -1024,13 +1144,9 @@ $$ LANGUAGE plpgsql;
 
 ## Revision history
 
-Changes made to the first submission:
-1. Item 1
-1. ..
-
+GROUP23145
 ***
-GROUPYYgg, DD/MM/20YY
- 
-* Group member 1 name, email (Editor)
-* Group member 2 name, email
-* ...
+* Bruno Pinto da Silva Drumond - up201202666@up.pt
+* Gonçalo Pedro Nadais de Pinho - up202108672@up.pt
+* João Pacheco Veiga Dias da Silva - up202108713@up.pt
+* Maria Sofia Vasconcelos e Sousa Minnemann - up202007342@up.pt
