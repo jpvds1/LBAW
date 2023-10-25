@@ -146,7 +146,10 @@ CREATE TABLE Report_Table (
     idReport serial PRIMARY KEY,
     reason VARCHAR(400) NOT NULL,
     date DATE NOT NULL CHECK (date <= CURRENT_DATE),
-    target NOT NULL CHECK (target = 'project' AND idProject NOT NULL) OR (target = 'user' AND idUser NOT NULL),
+    target VARCHAR(20) NOT NULL CHECK (
+        (target = 'project' AND idProject IS NOT NULL) OR
+        (target = 'user' AND idUser IS NOT NULL)
+    ),
     idProject INTEGER REFERENCES Project_Table(idProject) ON UPDATE CASCADE,
     idUser INTEGER REFERENCES User_Table(idUser) ON UPDATE CASCADE,
     idReporter INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE,
