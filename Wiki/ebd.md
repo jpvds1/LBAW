@@ -277,7 +277,7 @@ This artifact delves into the application of performance indexes, with a focus o
 | **Cardinality**     | medium      |
 | **Clustering**      | no          |
 | **Justification**   |In all projects, there are numerous tasks, which will result in a sizable table. Each task is associated with an author, frequently a subject of search. Given the low to nonexistent update frequency and medium cardinality, a hash table is a suitable choice.|
-|    `SQL code`                                  |`CREATE INDEX author_id_task ON Task_Table USING hash(idAuthor);` |
+|    `SQL code`                                  |`CREATE INDEX idx_authorID_task ON Task_Table USING hash(idAuthor);` |
 
 | **Index**           | IDX03                                  |
 | ---                 | ---                                    |
@@ -287,7 +287,7 @@ This artifact delves into the application of performance indexes, with a focus o
 | **Cardinality**     | medium      |
 | **Clustering**      | no          |
 | **Justification**   | In each project, there exists a "Post" page where users submit their posts. It's common to search for the user responsible for each post by precisely matching user ids. Given the infrequent updates and medium cardinality of this scenario, a hash table is a suitable choice. |
-| `SQL code`                                                  |`CREATE INDEX user_id_post ON Post_Table USING hash(idAuthor);` |
+| `SQL code`                                                  |`CREATE INDEX idx_userID_post ON Post_Table USING hash(idAuthor);` |
 
 
 #### 2.2. Full-text Search Indices 
