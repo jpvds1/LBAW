@@ -2,9 +2,10 @@ CREATE SCHEMA lbaw23145
 SET search_path to lbaw23145
 
 DROP TABLE IF EXISTS User_Table;
+DROP TABLE IF EXISTS Blocked_Table;
 DROP TABLE IF EXISTS Follows_Table;
 DROP TABLE IF EXISTS Project_Table;
-DROP TABLE IF EXISTS Team_Table;
+DROP TABLE IF EXISTS Project_Membership_Table;
 DROP TABLE IF EXISTS Logbook_Table;
 DROP TABLE IF EXISTS Post_Table;
 DROP TABLE IF EXISTS Task_Table;
