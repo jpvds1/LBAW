@@ -23,13 +23,17 @@ Restrictions and constraints:
 - **BR10**. Each project must have at least one project coordinator
 - **BR11**. A user can only create tasks in a project if he is a member of that project
 - **BR12**. A user can only assign tasks to other users if he is the author of that task or a coordinator of that project
-- **BR13**. A user can only complete tasks if he is a member of that project assigned to it
+- **BR13**. A user can only change the status of a task if he is assigned to it
 - **BR14**. A user cannot follow themselves
 - **BR15**. A user cannot follow another user if he is already following that user
 - **BR16**. A project coordinator is also a project member 
 - **BR17**. A user can only promote another user to project coordinator if he is a project coordinator
-- **BR18**. Only a project coordinator can change the project description
-- **BR22**. Only a project coordinator can add a member to a project
+- **BR18**. Only a project coordinator can change the project details
+- **BR19**. A member of a project can only comment on a task if he is assigned to it
+- **BR20**. A user cannot post in a project if he is not a member of that project
+- **BR21**. A user cannot create a task in a project if he is not a member of that project
+- **BR22**. Only a coordinator of a project can delete the project
+- **BR23**. A user can only delete a task if he is the author of that task or a coordinator of that project
 
 ---
 
@@ -43,18 +47,20 @@ This part contains the relational Schema obtained from analyzing the UML, showin
 
 | Relation reference | Relation Compact Notation  |
 | ------------------ | ------------------------------------------------ |
-| R01                | User(idUser **PK**, username **NN UNIQUE**, name, email **NN UNIQUE**, password **NN**, description, date_of_entry **NN CK** date_of_entry <= today, date_of_birth **NN CK** date_of_birth <= today , image, gender , private **NN DF** false, perms **NN CK** perms IN user_perms)|
+| R01                | User(idUser **PK**, username **NN UNIQUE**, name, email **NN UNIQUE**, password **NN**, description, date_of_entry **NN CK** date_of_entry <= today, date_of_birth **NN CK** date_of_birth <= today , image, gender , private **NN DF** false, admin **NN DF**  false)|
 | R02                | Follows(idTable_Follows, idFollow -> User **NN**, idFollowed -> User **NN**)|
-| R03                | Project(idProject **PK**, name **NN**, archived **NN DF** false, category **CK** category IN list_category, description **NN** ,date_of_creation **NN CK** date_of_creation <= today)|
-| R04                | Team(idTable_Team, idProject -> Project **NN**, idMember -> User**NN**)|
+| R03                | Project(idProject **PK**, name **NN**, archived **NN DF** false, category **CK** category IN list_category, description **NN** ,date_of_creation **NN CK** date_of_creation <= today, idAuthor -> User **NN**)|
+| R04                | Membership(idMembership **PK**, idProject -> Project **NN**, idMember -> User **NN**, is_coordinator **NN DF** false)|
 | R05                | Logbook(idLogbook **PK**,date **NN CK** date <=today,  actions **NN CK** actions IN list_actions, idProject -> Project **NN**)|
 | R06                | Post(idPost **PK**, content **NN**, date **NN CK** date <= today, media, idAuthor -> User **NN**, idProject -> Project **NN**)|
-| R07                | Task(idTask **PK**, name **NN**, description **NN**,status **NN CK** status in list_status **DF** unfinished, date **NN CK** date <=today , priority **NN CK** priority IN list_priority, idProject -> Project , idAuthor -> User **NN**)|
-| R08                | Assigned(idTable_Assigned, idTask-> Task **NN**, idUser -> User **NN**)|
+| R07                | Task(idTask **PK**, name **NN**, description **NN**,status **NN CK** status in list_status **DF** unfinished, date **NN CK** date <=today , priority **NN CK** priority IN list_priority, idProject -> Project **NN** , idAuthor -> User **NN**)|
+| R08                | Assigned(idTable_Assigned **PK**, idTask-> Task **NN**, idUser -> User **NN**)|
 | R09                | Comment(idComment **PK**, content **NN**, date **NN CK** date <= today , idUser -> User **NN**, idTask -> Task **NN**)|
 | R10                | Direct_Message(idDirect_Message **PK**, content **NN**, date **NN CK** date <= today, read **NN DF** false, sender -> User **NN** , receiver -> User **NN**)|
-| R11                | Notification(idNotification **PK**, date **NN CK** date <=today, idNotified -> User **NN**, idProject -> Project **NN**, notification_type **NN CK** ( notification_type= 'follow request' AND idUser NOT NUll) OR  (notification_type= 'following' AND idUser NOT NUll) OR (notification_type= 'unfollow' AND idUser NOT NUll) OR (notification_type= 'ban' AND idProject NOT NUll) OR (notification_type= 'promoted' AND idProject NOT NUll) OR (notification_type= 'task assigned' AND idProject NOT NUll) OR (notification_type= 'coordinator change' AND idProject NOT NUll) OR (notification_type= 'completed task' AND idProject NOT NUll) OR (notification_type= 'accepted into project' AND idProject NOT NUll) ) |
-| R12               | Report(idReport **PK**, reason **NN**, date **NN CK** date <= today, idReporter->User **NN**, idAdmin-> User,  report_type **NN CK** (report_type = 'user' AND idReported->User NOT NULL ) OR (report_type = 'project' and idProject-> Project NOT NULL ))|
+| R11                | Notification(idNotification **PK**, date **NN CK** date <=today, idNotified -> User **NN**, idProject -> Project, idUser -> User, notification_type **NN CK** ( notification_type= 'follow request' AND idUser NOT NUll) OR  (notification_type= 'following' AND idUser NOT NUll) OR (notification_type= 'unfollow' AND idUser NOT NUll) OR (notification_type= 'ban' AND idProject NOT NUll) OR (notification_type= 'promoted' AND idProject NOT NUll) OR (notification_type= 'task assigned' AND idProject NOT NUll) OR (notification_type= 'coordinator change' AND idProject NOT NUll) OR (notification_type= 'completed task' AND idProject NOT NUll) OR (notification_type= 'accepted into project' AND idProject NOT NUll) ) |
+| R12               | Report(idReport **PK**, reason **NN**, date **NN CK** date <= today, idReporter->User **NN**, idAdmin-> User **NN**,  report_type **NN CK** (report_type = 'user' AND idReported->User NOT NULL ) OR (report_type = 'project' and idProject-> Project NOT NULL ))|
+| R13                | Blocked(idBlocked -> User **PK**)|
+
 
 <p style="text-align: center"> Table 10: TeamUp Relational Schema
 
@@ -72,7 +78,6 @@ This part contains information about our domains.
 | Domain Name | Domain Specification |
 | ----------- | ------------------------------ |
 | today	      | DATE DEFAULT CURRENT_DATE      |
-| perms       |ENUM('Authenticated', 'Project_member', 'Project_coordinator', 'Admin') |
 |list_priority| ENUM ('High', 'Medium', 'Low')|
 |list_category| ENUM('business', 'product development', 'service development', 'research', 'management', 'not defined')|
 | list_actions| ENUM('create task', 'assign task','complete task', 'delete task', 'add member', 'remove member', 'promote member', 'demote Project_coordinator', 'change description', 'archive') |
@@ -88,7 +93,7 @@ Here are all functional dependencies separated by each class, identified and nor
 | --------------  | ---                |
 | **Keys**        | { idUser }             |
 | **Functional Dependencies:** |       |
-| FD0101          | idUser → {username, name, email, password, description, date_of_entry, date_of_birth, image, gender, private, perms}|
+| FD0101          | idUser → {username, name, email, password, description, date_of_entry, date_of_birth, image, gender, private, admin}|
 | **NORMAL FORM** | BCNF               |
 
 <p style="text-align: center"> Table 11: User Schema Validation
@@ -107,20 +112,20 @@ Here are all functional dependencies separated by each class, identified and nor
 | --------------  | ---                |
 | **Keys**        | { idProject }      |
 | **Functional Dependencies:** |       |
-| FD0301          | idProject → {name, archived, category, date_of_creation} |
+| FD0301          | idProject → {name, archived, category, description, date_of_creation, idAuthor} |
 | **NORMAL FORM** | BCNF               |
 
 <p style="text-align: center"> Table 13: Project Schema Validation
 
 
-| **TABLE R04**   | Team         |
+| **TABLE R04**   | Membership         |
 | --------------  | ---                |
-| **Keys**        | {idTable_Team }    |
+| **Keys**        | {idMembership }    |
 | **Functional Dependencies:** |       |
-| FD0401          | idTable_Team → { idProject ,  idMember }|
+| FD0401          | idMembership → { idProject ,  idMember, is_coordinator }|
 | **NORMAL FORM** | BCNF               |
 
-<p style="text-align: center"> Table 14: Table_Team Schema Validation
+<p style="text-align: center"> Table 14: Membership Schema Validation
 
 
 | **TABLE R05**   | Logbook            |
@@ -187,7 +192,7 @@ Here are all functional dependencies separated by each class, identified and nor
 | --------------  | ---                |
 | **Keys**        | { idNotification }  |
 | **Functional Dependencies:** |       |
-| FD1101          | idNotification → {date, idNotified, idProject, notification_type} |
+| FD1101          | idNotification → {date, idNotified, idProject, idUser notification_type} |
 | **NORMAL FORM** | BCNF               |
 
 <p style="text-align: center"> Table 21: Notification Schema Validation
@@ -196,12 +201,18 @@ Here are all functional dependencies separated by each class, identified and nor
 | --------------  | ---                |
 | **Keys**        | { idReport }  |
 | **Functional Dependencies:** |       |
-| FD1201          | idReport → {reason, date, idReporter, idAdmin, report_type} |
+| FD1201          | idReport → {reason, date, report_type, idReporter, idAdmin, idProject, idUser} |
 | **NORMAL FORM** | BCNF               |
 
 <p style="text-align: center"> Table 22: Report Schema Validation
 
+| **TABLE R13**   | Blocked               |
+| --------------  | ---                |
+| **Keys**        | { idBlocked }  |
+| **Functional Dependencies:** |    none|
+| **NORMAL FORM** | BCNF               |
 
+<p style="text-align: center"> Table 23: Blocked Schema Validation
 
 Because all relationships are in BCNF there is no need to normalize it further.
 
@@ -232,6 +243,7 @@ Understanding the application's workload and performance goals is essential for 
 | R10                | Direct_Message| 20k |10 per day |
 | R11                | Notification  | 1k | 1k per day |
 | R12                | Report        | 500 | 1 per day |
+| 
 
 
 ### 2. Proposed Indices
@@ -248,11 +260,11 @@ This artifact delves into the application of performance indexes, with a focus o
 | ---                 | ---                                    |
 | **Relation**        | Notifications    |
 | **Attribute**       | idnotified   |
-| **Type**            | B-tree             |
+| **Type**            | Hash            |
 | **Cardinality**     | medium     |
-| **Clustering**      | yes               |
-| **Justification**   | The table 'notification' will be frequently utilized for notifications regarding other users and projects, and since it contains numerous pre-defined types that are unlikely to change, we have opted to apply clustering after ordering it with a B-tree.|
-| `CREATE INDEX idx_user_notifications on User_Table USING btree(idNotified); CLUSTER Notification_Table USING idx_user_notifications`||
+| **Clustering**      | no               |
+| **Justification**   | The table 'notification' will be frequently utilized for notifications regarding other users and projects. Because of this it will be updated frquently so we decided not to use a B-tree |
+| `SQL code` |`CREATE INDEX idx_user_notifications on User_Table USING hash(idNotified)`|
 
 
 <!--REVER INDICE 2 E 3????-->
@@ -265,7 +277,7 @@ This artifact delves into the application of performance indexes, with a focus o
 | **Cardinality**     | medium      |
 | **Clustering**      | no          |
 | **Justification**   |In all projects, there are numerous tasks, which will result in a sizable table. Each task is associated with an author, frequently a subject of search. Given the low to nonexistent update frequency and medium cardinality, a hash table is a suitable choice.|
-| `CREATE INDEX author_id_task ON Task_Table USING hash(idAuthor);`                                                  ||
+|    `SQL code`                                  |`CREATE INDEX author_id_task ON Task_Table USING hash(idAuthor);` |
 
 | **Index**           | IDX03                                  |
 | ---                 | ---                                    |
@@ -275,7 +287,7 @@ This artifact delves into the application of performance indexes, with a focus o
 | **Cardinality**     | medium      |
 | **Clustering**      | no          |
 | **Justification**   | In each project, there exists a "Post" page where users submit their posts. It's common to search for the user responsible for each post by precisely matching user ids. Given the infrequent updates and medium cardinality of this scenario, a hash table is a suitable choice. |
-| `CREATE INDEX user_id_post ON Post_Table USING hash(idAuthor);`                                                  ||
+| `SQL code`                                                  |`CREATE INDEX user_id_post ON Post_Table USING hash(idAuthor);` |
 
 
 #### 2.2. Full-text Search Indices 
@@ -316,14 +328,501 @@ As per the project specifications, we have developed Full-Text Search (FTS) inde
 
 This part outlines the essential role of triggers and user-defined functions in enforcing integrity rules and automating tasks based on database changes, emphasizing their significance in maintaining data integrity and up-to-date full-text indexes. 
 
+For the business rule **BR10**(Each project must have at least one project coordinator) we decided to divide in three triggers:
+
 | **Trigger**      | TRIGGER01                              |
 | ---              | ---                                    |
-| **Description**  | Trigger description, including reference to the business rules involved |
-| `SQL code`                                             ||
+| **Description**  | When a  user creates a project,  he automatically becomes a coordinator of the project (**BR10**) |
+| `SQL code`:    ||
+```sql
+CREATE OR REPLACE FUNCTION set_project_coordinator()
+RETURNS TRIGGER AS $$
+BEGIN
+  INSERT INTO Project_Membership_Table (idUser, idProject, is_coordinator)
+  VALUES (NEW.idAuthor, NEW.idProject, TRUE);
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER project_coordinator_trigger
+AFTER INSERT ON Project_Table
+FOR EACH ROW
+EXECUTE FUNCTION set_project_coordinator() ```
+
+| **Trigger**      | TRIGGER02                              |
+| ---              | ---                                    |
+| **Description**  | A coordinator cant leave a project or demote to project member if he is the only coordinator (**BR10**) |
+| `SQL code`;                                             | |
+```sql
+CREATE OR REPLACE FUNCTION check_coordinator()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF OLD.is_coordinator AND (
+        (SELECT COUNT(*) FROM Project_Membership_Table WHERE idProject = OLD.idProject AND is_coordinator = TRUE) <= 1
+    ) THEN
+        RAISE EXCEPTION 'A coordinator can only be demoted or leave if there are other coordinators in the project.';
+    END IF;
+
+    RETURN OLD;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER coordinator_demotion_leave_check
+BEFORE UPDATE ON Project_Membership_Table
+FOR EACH ROW
+WHEN (NEW.is_coordinator = FALSE AND OLD.is_coordinator = TRUE)
+EXECUTE FUNCTION check_coordinator();
+```
+
+| **Trigger**      | TRIGGER03                              |
+| ---              | ---                                    |
+| **Description**  | If a banned user was the only coordinator, another member is promoted to coordinator (**BR10**) |
+| `SQL code`;                                             | |
+```sql
+CREATE OR REPLACE FUNCTION banned_coordinator()
+RETURNS TRIGGER AS $$
+DECLARE
+    project_id INTEGER;
+    coordinator_count INTEGER;
+    new_coordinator_id INTEGER;
+BEGIN
+    SELECT idProject INTO project_id
+    FROM Project_Membership_Table
+    WHERE idUser = OLD.idUser AND is_coordinator = TRUE;
+
+    -- ver se o user banido era o unico coordenador
+    IF project_id IS NOT NULL THEN
+        SELECT COUNT(*) INTO coordinator_count
+        FROM Project_Membership_Table
+        WHERE idProject = project_id AND is_coordinator = TRUE;
+
+        -- se sim dar promote a outro membro
+        IF coordinator_count = 1 THEN
+            SELECT idUser INTO new_coordinator_id
+            FROM Project_Membership_Table
+            WHERE idProject = project_id AND is_coordinator = FALSE
+            ORDER BY random()
+            LIMIT 1;
+
+            IF new_coordinator_id IS NOT NULL THEN
+                UPDATE Project_Membership_Table
+                SET is_coordinator = TRUE
+                WHERE idUser = new_coordinator_id AND idProject = project_id;
+            END IF;
+        END IF;
+    END IF;
+
+    RETURN OLD;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER banned_coordinator_trigger
+AFTER DELETE ON User_Table
+FOR EACH ROW
+EXECUTE FUNCTION banned_coordinator();
+```
+
+| **Trigger**      | TRIGGER04                              |
+| ---              | ---                                    |
+| **Description**  | A user can only create tasks in a project if he is a member of that project (**BR11**) |
+| `SQL code`;                                             | |
+```sql
+CREATE OR REPLACE FUNCTION can_create_tasks()
+RETURNS TRIGGER AS $$
+BEGIN
+  IF NEW.idAuthor IS NOT NULL AND NEW.idProject IS NOT NULL THEN
+    IF NOT NEW.idAuthor IN (
+      SELECT idUser
+      FROM Project_Membership_Table
+      WHERE idProject = NEW.idProject
+    ) THEN
+      RAISE EXCEPTION 'You can only create tasks in projects you belong to.';
+    END IF;
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER can_create_tasks_trigger
+BEFORE INSERT ON Task_Table
+FOR EACH ROW
+EXECUTE FUNCTION can_create_tasks();
+```
+
+
+| **Trigger**      | TRIGGER05                              |
+| ---              | ---                                    |
+| **Description**  | A user can only assign tasks to other users if he is the author of that task or a coordinator of that project (**BR12**) |
+| `SQL code`;                                             | |
+```sql
+CREATE OR REPLACE FUNCTION task_assignment_authorization()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NEW.idAuthor <> NEW.idUser AND NOT (NEW.idAuthor = NEW.idUser AND NOT EXISTS (
+        SELECT 1
+        FROM Project_Membership_Table
+        WHERE idProject = NEW.idProject AND idUser = NEW.idUser AND is_coordinator = TRUE
+    )) THEN
+        RAISE EXCEPTION 'Only the author of the task or a project coordinator can assign a member to a task.';
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER task_assignment_authorization_trigger
+BEFORE INSERT ON Assigned_Table
+FOR EACH ROW
+EXECUTE FUNCTION task_assignment_authorization();
+```
+
+| **Trigger**      | TRIGGER06                              |
+| ---              | ---                                    |
+| **Description**  | A user can only change the status of a task if he is assigned to it (**BR13**) |
+| `SQL code`;                                             | |
+```sql
+CREATE OR REPLACE FUNCTION task_status_change_authorization()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1
+        FROM Assigned_Table
+        WHERE idTask = NEW.idTask AND idUser = NEW.idUser
+    ) THEN
+        RAISE EXCEPTION 'A member can only change the status of a task if they are assigned to it.';
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER task_status_change_authorization_trigger
+BEFORE UPDATE ON Task_Table
+FOR EACH ROW
+WHEN (NEW.status <> OLD.status) -- so ativa o trigger se o status mudar
+EXECUTE FUNCTION task_status_change_authorization();
+```
+
+| **Trigger**      | TRIGGER07                              |
+| ---              | ---                                    |
+| **Description**  | A user cannot follow themselves (**BR14**) |
+| `SQL code`;                                             | |
+```sql
+CREATE OR REPLACE FUNCTION prevent_self_follow()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF NEW.idFollower = NEW.idFollowed THEN
+        RAISE EXCEPTION 'A user cannot follow themselves.';
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER prevent_self_follow_trigger
+BEFORE INSERT ON Follows_Table
+FOR EACH ROW
+EXECUTE FUNCTION prevent_self_follow();
+```
+
+| **Trigger**      | TRIGGER08                              |
+| ---              | ---                                    |
+| **Description**  | A user cannot follow another user if he is already following that user (**BR15**) |
+| `SQL code`;                                             | |
+```sql
+CREATE OR REPLACE FUNCTION prevent_duplicate_follow()
+RETURNS TRIGGER AS $$
+DECLARE
+    follow_count INTEGER;
+BEGIN
+    SELECT COUNT(*) INTO follow_count
+    FROM Follows_Table
+    WHERE (
+        (idFollower = NEW.idFollower AND idFollowed = NEW.idFollowed)
+        OR
+        (idFollower = NEW.idFollowed AND idFollowed = NEW.idFollower)
+    );
+
+    IF follow_count > 0 THEN
+        RAISE EXCEPTION 'A user can only follow another user once.';
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER prevent_self_follow_trigger
+BEFORE INSERT ON Follows_Table
+FOR EACH ROW
+EXECUTE FUNCTION prevent_self_follow();
+```
+
+| **Trigger**      | TRIGGER09                              |
+| ---              | ---                                    |
+| **Description**  | A user can only promote another user to project coordinator if he is a project coordinator (**BR17**) |
+| `SQL code`;                                             | |
+```sql
+CREATE OR REPLACE FUNCTION promote_to_coordinator_authorization()
+RETURNS TRIGGER AS $$
+BEGIN
+    SELECT is_coordinator INTO NEW.is_coordinator
+    FROM Project_Membership_Table
+    WHERE idProject = NEW.idProject AND idUser = NEW.idUser;
+
+    IF NEW.is_coordinator <> TRUE THEN
+        RAISE EXCEPTION 'A user can only promote another user to coordinator if they are a coordinator.';
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER promote_to_coordinator_authorization_trigger
+BEFORE INSERT ON Project_Membership_Table
+FOR EACH ROW
+WHEN (NEW.is_coordinator = TRUE) -- so ativa o trigger se o user for promovido a coordinator
+EXECUTE FUNCTION promote_to_coordinator_authorization();
+```
+
+| **Trigger**      | TRIGGER10                              |
+| ---              | ---                                    |
+| **Description**  | Only a coordinator of a project can change the project details (**BR18**) |
+| `SQL code`;                                             | |
+```sql
+CREATE OR REPLACE FUNCTION project_coordinator_only()
+RETURNS TRIGGER AS $$
+BEGIN
+  IF NEW.idAuthor <> OLD.idAuthor AND NEW.idAuthor IS NOT NULL AND NOT EXISTS (
+    SELECT 1
+    FROM Project_Membership_Table
+    WHERE idUser = NEW.idAuthor
+      AND idProject = NEW.idProject
+      AND is_coordinator = TRUE
+  ) THEN
+    RAISE EXCEPTION 'Only project coordinators can make changes to the project.';
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER project_coordinator_trigger
+BEFORE INSERT OR UPDATE ON Project_Table
+FOR EACH ROW
+EXECUTE FUNCTION project_coordinator_only();
+```
+
+| **Trigger**      | TRIGGER11                              |
+| ---              | ---                                    |
+| **Description**  | A member of a project can only comment on a task if he is assigned to it (**BR19**) |
+| `SQL code`;                                             | |
+```sql
+CREATE OR REPLACE FUNCTION task_comment_authorization()
+RETURNS TRIGGER AS $$
+DECLARE
+    is_member BOOLEAN;
+BEGIN
+    SELECT TRUE INTO is_member
+    FROM Assigned_Table
+    WHERE idTask = NEW.idTask AND idUser = NEW.idUser
+    LIMIT 1;
+
+    IF NOT is_member THEN
+        RAISE EXCEPTION 'Only assigned members can comment on the task.';
+    END IF;
+
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER task_comment_authorization_trigger
+BEFORE INSERT ON Comment_Table
+FOR EACH ROW
+EXECUTE FUNCTION task_comment_authorization();
+```
+
+| **Trigger**      | TRIGGER12                              |
+| ---              | ---                                    |
+| **Description**  | A user cannot post in a project if he is not a member of that project (**BR20**) |
+| `SQL code`;                                             | |
+```sql
+CREATE OR REPLACE FUNCTION post_in_own_projects()
+RETURNS TRIGGER AS $$
+BEGIN
+  IF NEW.idAuthor IS NOT NULL AND NEW.idProject IS NOT NULL THEN
+    IF NOT NEW.idAuthor IN (
+      SELECT idUser
+      FROM Project_Membership_Table
+      WHERE idProject = NEW.idProject
+    ) THEN
+      RAISE EXCEPTION 'You can only post in projects you belong to.';
+    END IF;
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER post_in_own_projects_trigger
+BEFORE INSERT ON Post_Table
+FOR EACH ROW
+EXECUTE FUNCTION post_in_own_projects();
+```
+
+| **Trigger**      | TRIGGER13                              |
+| ---              | ---                                    |
+| **Description**  | A user cannot create a task in a project if he is not a member of that project (**BR21**) |
+| `SQL code`;                                             | |
+```sql
+CREATE OR REPLACE FUNCTION create_tasks_in_own_projects()
+RETURNS TRIGGER AS $$
+BEGIN
+  IF NEW.idAuthor IS NOT NULL AND NEW.idProject IS NOT NULL THEN
+    IF NOT NEW.idAuthor IN (
+      SELECT idUser
+      FROM Project_Membership_Table
+      WHERE idProject = NEW.idProject
+    ) THEN
+      RAISE EXCEPTION 'You can only create tasks in projects you belong to.';
+    END IF;
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER create_tasks_in_own_projects_trigger
+BEFORE INSERT ON Task_Table
+FOR EACH ROW
+EXECUTE FUNCTION create_tasks_in_own_projects();
+```
+
+For the business rule **BR22**() we decided to divide in two triggers:
+
+| **Trigger**      | TRIGGER14                              |
+| ---              | ---                                    |
+| **Description**  | Only a coordinator delete the project (**BR22**) |
+| `SQL code`;                                             | |
+```sql
+CREATE OR REPLACE FUNCTION coordinator_can_delete_project()
+RETURNS TRIGGER AS $$
+BEGIN
+  IF OLD.idProject IS NOT NULL AND OLD.idAuthor IS NOT NULL THEN
+    IF NOT EXISTS (
+      SELECT 1
+      FROM Project_Membership_Table
+      WHERE idUser = OLD.idAuthor
+      AND idProject = OLD.idProject
+      AND is_coordinator = TRUE
+    ) THEN
+      RAISE EXCEPTION 'Only project coordinators can delete a project.';
+    END IF;
+  END IF;
+  RETURN OLD;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER coordinator_delete_project_trigger
+BEFORE DELETE ON Project_Table
+FOR EACH ROW
+EXECUTE FUNCTION coordinator_can_delete_project();
+```
+
+| **Trigger**      | TRIGGER15                              |
+| ---              | ---                                    |
+| **Description**  | If a project is deleted, all details associated are deleted (**BR22**) |
+| `SQL code`;                                             | |
+```sql
+CREATE OR REPLACE FUNCTION delete_project_details()
+RETURNS TRIGGER AS $$
+BEGIN
+    -- apagar equipa
+    DELETE FROM Project_Membership_Table WHERE idProject = OLD.idProject;
+    
+    -- apagar logbook
+    DELETE FROM Logbook_Table WHERE idProject = OLD.idProject;
+    
+    -- apagas posts
+    DELETE FROM Post_Table WHERE idProject = OLD.idProject;
+    
+    -- apagar tasks
+    DELETE FROM Task_Table WHERE idProject = OLD.idProject;
+    
+    -- apagar notificaçoes
+    DELETE FROM Notification_Table WHERE idProject = OLD.idProject;
+
+    RETURN OLD;
+END;
+$$ LANGUAGE plpgsql;
+```
+
+For the business rule **BR23**(A user can only delete a task if he is the author of that task or a coordinator of that project) we decided to divide in two triggers:
+
+| **Trigger**      | TRIGGER16                              |
+| ---              | ---                                    |
+| **Description**  | Only a coordinator or author can delete the task (**BR23**) |
+| `SQL code`;                                             | |
+```sql
+CREATE OR REPLACE FUNCTION author_or_coordinator_can_delete_task()
+RETURNS TRIGGER AS $$
+BEGIN
+  IF OLD.idAuthor IS NOT NULL AND OLD.idAuthor = current_setting('jwt.claims.user_id')::INTEGER THEN
+    RETURN OLD;  -- deixa o author apagar a task
+  END IF;
+
+  IF OLD.idProject IS NOT NULL THEN
+    IF current_setting('jwt.claims.user_id')::INTEGER IN (
+      SELECT idUser
+      FROM Project_Membership_Table
+      WHERE idProject = OLD.idProject
+      AND is_coordinator = TRUE
+    ) THEN
+      RETURN OLD;  -- deixa o coordinator apagar a task
+    ELSE
+      RAISE EXCEPTION 'Only the task author or a project coordinator can delete the task.';
+    END IF;
+  END IF;
+
+  RETURN NULL;  -- de resto nao deixa apagar
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER author_or_coordinator_delete_task_trigger
+BEFORE DELETE ON Task_Table
+FOR EACH ROW
+EXECUTE FUNCTION author_or_coordinator_can_delete_task();
+```
+
+| **Trigger**      | TRIGGER17                              |
+| ---              | ---                                    |
+| **Description**  | If a task is deleted, all comments are deleted (**BR23**) |
+| `SQL code`;                                             | |
+```sql
+CREATE OR REPLACE FUNCTION delete_comments_on_task_delete()
+RETURNS TRIGGER AS $$
+BEGIN
+    DELETE FROM Comment_Table
+    WHERE idPost IN (SELECT idPost FROM Post_Table WHERE idTask = OLD.idTask);
+
+    RETURN OLD;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER delete_task_comments
+BEFORE DELETE ON Task_Table
+FOR EACH ROW
+EXECUTE FUNCTION delete_comments_on_task_delete();
+```
 
 ### 4. Transactions
  
 The provided statements all describe the role of transactions in maintaining data integrity when multiple operations are involved.
+
+| SQL Reference   | Transaction Name                    |
+| --------------- | ----------------------------------- |
+| Justification   | Justification for the transaction.  |
+| Isolation level | Isolation level of the transaction. |
+| `Complete SQL Code`                                   ||
+
+| SQL Reference   | Transaction Name                    |
+| --------------- | ----------------------------------- |
+| Justification   | Justification for the transaction.  |
+| Isolation level | Isolation level of the transaction. |
+| `Complete SQL Code`                                   ||
 
 | SQL Reference   | Transaction Name                    |
 | --------------- | ----------------------------------- |
