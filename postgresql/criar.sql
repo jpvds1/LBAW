@@ -133,8 +133,10 @@ CREATE TABLE DirectMessage_Table (
 CREATE TABLE Notification_Table (
     idNotification serial PRIMARY KEY,
     date DATE NOT NULL CHECK (date <= CURRENT_DATE),
-    notification_type VARCHAR(256) NOT NULL CHECK (notification_type = '' AND idUser NOT NULL )
-    OR ,
+    notification_type VARCHAR(256) NOT NULL CHECK (
+        (notification_type in notification_user_types AND idUser IS NOT NULL) OR
+        (notification_type in notification_project_types AND idProject IS NOT NULL)
+    ),
     idUser INTEGER REFERENCES User_Table(idUser) ON UPDATE CASCADE,
     idNotified INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE,
     idProject INTEGER REFERENCES Project_Table(idProject) ON UPDATE CASCADE
