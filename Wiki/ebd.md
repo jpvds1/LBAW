@@ -302,7 +302,38 @@ As per the project specifications, we have developed Full-Text Search (FTS) inde
 | **Clustering**      | no               |
 | **Justification**   | To provide full-text search feautures for locating users based on matching their name, username or email. We utilize a GIN index type, as the indexed fields are not expected to change frequently. |
 | `SQL code`                                                  ||
+```sql
+ALTER TABLE User_Table
+ADD COLUMN tsvectors TSVECTOR;
 
+CREATE FUNCTION user_FTS() RETURNS TRIGGER AS $$
+BEGIN
+   IF TG_OP = 'INSERT' THEN
+       NEW.tsvectors = (
+           setweight(to_tsvector('simple', NEW.username), 'A') ||
+           setweight(to_tsvector('simple', NEW.name), 'B') ||
+           setweight(to_tsvector('simple', NEW.email), 'C')
+       );
+   END IF;
+   IF TG_OP = 'UPDATE' THEN
+       IF (NEW.username <> OLD.username OR NEW.name <> OLD.name OR NEW.email <> OLD.email) THEN
+           NEW.tsvectors = (
+               setweight(to_tsvector('simple', NEW.username), 'A') ||
+               setweight(to_tsvector('simple', NEW.name), 'B') || 
+               setweight(to_tsvector('simple', NEW.email), 'C')
+           );
+       END IF;
+   END IF;
+   RETURN NEW;
+END $$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER user_FTS
+BEFORE INSERT OR UPDATE ON User_Table
+EXECUTE PROCEDURE user_FTS();
+
+CREATE INDEX user_FTS ON User_Table USING GIN(tsvectors);
+```
 
 | **Index**           | IDX05                                  |
 | ---                 | ---                                    |
@@ -312,16 +343,118 @@ As per the project specifications, we have developed Full-Text Search (FTS) inde
 | **Clustering**      | no    |
 | **Justification**   | To provide full-text search feautures for locating projects based on matching their name or description.We utilize a GIN index type, as the indexed fields are not expected to change frequently.   |
 | `SQL code`                                                  ||
+```sql
+ALTER TABLE Project_Table
+ADD COLUMN tsvectors TSVECTOR;
 
-<!--FTS for tasks ad posts? -->
+CREATE FUNCTION project_FTS() RETURNS TRIGGER AS $$
+BEGIN
+   IF TG_OP = 'INSERT' THEN
+       NEW.tsvectors = (
+           setweight(to_tsvector('simple', NEW.name), 'A') ||
+           setweight(to_tsvector('simple', NEW.description), 'B')
+       );
+   END IF;
+   IF TG_OP = 'UPDATE' THEN
+       IF (NEW.name <> OLD.name OR NEW.description <> OLD.description) THEN
+           NEW.tsvectors = (
+               setweight(to_tsvector('simple', NEW.name), 'A') ||
+               setweight(to_tsvector('simple', NEW.description), 'B')
+           );
+       END IF;
+   END IF;
+   RETURN NEW;
+END $$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER project_FTS
+BEFORE INSERT OR UPDATE ON Project_Table
+EXECUTE PROCEDURE project_FTS();
+
+CREATE INDEX project_FTS ON Project_Table USING GIN(tsvectors);
+```
+
 | **Index**           | IDX06                                  |
 | ---                 | ---                                    |
-| **Relation**        | Relation where the index is applied    |
-| **Attribute**       | Attribute where the index is applied   |
-| **Type**            | B-tree, Hash, GiST or GIN              |
-| **Clustering**      | Clustering of the index                |
-| **Justification**   | Justification for the proposed index   |
+| **Relation**        | Post    |
+| **Attribute**       | content, date   |
+| **Type**            | GIN              |
+| **Clustering**      | no                |
+| **Justification**   | To provide full-text search feautures for locating posts in a project based on matching their content or date.We utilize a GIN index type, as the indexed fields are not expected to change frequently.  |
 | `SQL code`                                                  ||
+```sql
+ALTER TABLE Post_Table
+ADD COLUMN tsvectors TSVECTOR;
+
+
+CREATE FUNCTION post_FTS() RETURNS TRIGGER AS $$
+BEGIN
+   IF TG_OP = 'INSERT' THEN
+       NEW.tsvectors = (
+           setweight(to_tsvector('simple', NEW.content), 'A') ||
+           setweight(to_tsvector('simple', NEW.date), 'B')
+       );
+   END IF;
+   IF TG_OP = 'UPDATE' THEN
+       IF (NEW.content <> OLD.content OR NEW.date <> OLD.date) THEN
+           NEW.tsvectors = (
+               setweight(to_tsvector('simple', NEW.content), 'A') ||
+               setweight(to_tsvector('simple', NEW.date), 'B')
+           );
+       END IF;
+   END IF;
+   RETURN NEW;
+END $$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER post_FTS
+BEFORE INSERT OR UPDATE ON Post_Table
+EXECUTE PROCEDURE post_FTS();
+
+CREATE INDEX post_FTS ON Post_Table USING GIN(tsvectors);
+```
+
+| **Index**           | IDX06                                  |
+| ---                 | ---                                    |
+| **Relation**        | Task    |
+| **Attribute**       | name, description, date   |
+| **Type**            | GIN              |
+| **Clustering**      | no                |
+| **Justification**   | To provide full-text search feautures for locating tasks in a project based on matching their name, description or date.We utilize a GIN index type, as the indexed fields are not expected to change frequently.  |
+| `SQL code`                                                  ||
+```sql
+ALTER TABLE Task_Table
+ADD COLUMN tsvectors TSVECTOR;
+
+CREATE FUNCTION task_FTS() RETURNS TRIGGER AS $$
+BEGIN
+   IF TG_OP = 'INSERT' THEN
+       NEW.tsvectors = (
+           setweight(to_tsvector('simple', NEW.name), 'A') ||
+           setweight(to_tsvector('simple', NEW.description), 'B') ||
+           setweight(to_tsvector('simple', NEW.date), 'C')
+       );
+   END IF;
+   IF TG_OP = 'UPDATE' THEN
+       IF (NEW.name <> OLD.name OR NEW.description <> OLD.description OR NEW.date <> OLD.date) THEN
+           NEW.tsvectors = (
+               setweight(to_tsvector('simple', NEW.name), 'A') ||
+               setweight(to_tsvector('simple', NEW.description), 'B') || 
+               setweight(to_tsvector('simple', NEW.date), 'C')
+           );
+       END IF;
+   END IF;
+   RETURN NEW;
+END $$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER task_FTS
+BEFORE INSERT OR UPDATE ON Task_Table
+EXECUTE PROCEDURE task_FTS();
+
+CREATE INDEX task_FTS ON Task_Table USING GIN(tsvectors);
+
+```
 
 
 ### 3. Triggers
@@ -812,13 +945,50 @@ EXECUTE FUNCTION delete_comments_on_task_delete();
  
 The provided statements all describe the role of transactions in maintaining data integrity when multiple operations are involved.
 
-| SQL Reference   | Transaction Name                    |
+| SQL Reference   | Delete User                   |
 | --------------- | ----------------------------------- |
-| Justification   | Justification for the transaction.  |
-| Isolation level | Isolation level of the transaction. |
-| `Complete SQL Code`                                   ||
+| Justification   | the "REPEATABLE READ" isolation level ensures that the data read within the transaction remains consistent and unchanged, preventing other transactions from inserting or modifying data that could affect the current transaction's results. This level of isolation is appropriate for maintaining data integrity during the transaction to ensure that the information of the deleted stays the same (such as comments, projets, tasks and others) . |
+| Isolation level | Repeatable Read |
+| `SQL Code`                                   ||
+```sql
+CREATE OR REPLACE FUNCTION delete_user(user_id INT)
+RETURNS VOID AS $$
+BEGIN
+    BEGIN;
 
-| SQL Reference   | Transaction Name                    |
+    -- Update da info do user
+    UPDATE User_Table
+    SET name = 'deleted',
+        username = 'deleted' || user_id,
+        password = 'deleted' || user_id,
+        email = 'deleted' || user_id,
+        description = '',
+        private = false
+    WHERE idUser = user_id;
+
+    -- mover o  user para os banned
+    INSERT INTO Blocked_Table(idBlocked) VALUES (user_id);
+
+    -- apagar followers e following
+    DELETE FROM Follows_Table
+    WHERE idFollowed = user_id OR idFollower = user_id;
+
+    -- apagar notificaçoes
+    DELETE FROM Notification_Table
+    WHERE idNotified = user_id;
+
+    COMMIT;
+
+EXCEPTION
+    -- tratar erros
+    WHEN OTHERS THEN
+        ROLLBACK;
+        RAISE EXCEPTION 'Error: %', SQLERRM;
+END;
+$$ LANGUAGE plpgsql;
+```
+
+| SQL Reference   | Update Member to Coordinator        |
 | --------------- | ----------------------------------- |
 | Justification   | Justification for the transaction.  |
 | Isolation level | Isolation level of the transaction. |
