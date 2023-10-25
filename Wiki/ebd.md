@@ -945,9 +945,10 @@ EXECUTE FUNCTION delete_comments_on_task_delete();
  
 The provided statements all describe the role of transactions in maintaining data integrity when multiple operations are involved.
 
-| SQL Reference   | Delete User                   |
+|Transaction|TR01|
 | --------------- | ----------------------------------- |
-| Justification   | the "REPEATABLE READ" isolation level ensures that the data read within the transaction remains consistent and unchanged, preventing other transactions from inserting or modifying data that could affect the current transaction's results. This level of isolation is appropriate for maintaining data integrity during the transaction to ensure that the information of the deleted stays the same (such as comments, projets, tasks and others) . |
+| Name   | Delete User                   |
+| Justification   | The "repeatable read" isolation level ensures that the data read within the transaction remains consistent and unchanged, preventing other transactions from inserting or modifying data that could affect the current transaction's results. This level of isolation is appropriate for maintaining data integrity during the transaction to ensure that the information of the deleted user stays the same (such as comments, projets, tasks and others) . |
 | Isolation level | Repeatable Read |
 | `SQL Code`                                   ||
 ```sql
@@ -988,17 +989,84 @@ END;
 $$ LANGUAGE plpgsql;
 ```
 
-| SQL Reference   | Update Member to Coordinator        |
+|Transaction|TR02|
 | --------------- | ----------------------------------- |
-| Justification   | Justification for the transaction.  |
-| Isolation level | Isolation level of the transaction. |
+| Name  | Update Member to Coordinator        |
+| Justification   | The "read committed" isolation level is justified as it ensures that transactions interacting with User_Table, Project_Table, and other tables see only committed data. This helps maintain the integrity of user information, project details. |
+| Isolation level | Read Commmitted. |
 | `Complete SQL Code`                                   ||
+```sql
+CREATE OR REPLACE FUNCTION promote_member_to_coordinator(
+    id_member INTEGER,
+    id_project INTEGER
+)
+RETURNS VOID AS $$
+DECLARE
+    project_id INTEGER;
+BEGIN
+    BEGIN;
+    
+    -- update da table para promover o membro
+    UPDATE Project_Membership_Table
+    SET is_coordinator = TRUE
+    WHERE idUser = id_member AND idProject = id_project;
+    
+    -- ir buscar id do projecto de onde o membro foi promovido
+    SELECT idProject INTO project_id
+    FROM Project_Membership_Table
+    WHERE idUser = id_member AND idProject = id_project;
+    
+    -- mandar notificaçao
+    INSERT INTO Notification_Table (date, notification_type, idNotified, idProject)
+    VALUES (CURRENT_DATE, 'promoted', id_member, project_id);
+    
+    -- mandar para o logbook
+    INSERT INTO Logbook_Table (date, actions, idProject)
+    VALUES (CURRENT_DATE, 'promoted', project_id);
+    
+    COMMIT;
+END;
+$$ LANGUAGE plpgsql;
+```
 
-| SQL Reference   | Transaction Name                    |
+|Transaction|TR03|
 | --------------- | ----------------------------------- |
-| Justification   | Justification for the transaction.  |
-| Isolation level | Isolation level of the transaction. |
+| SQL Reference   | Demote Coordinator                 |
+| Justification   | The "read committed" isolation level is justified as it ensures that transactions interacting with User_Table, Project_Table, and other tables see only committed data. This helps maintain the integrity of user information, project details.  |
+| Isolation level | Read Committed. |
 | `Complete SQL Code`                                   ||
+```sql
+CREATE OR REPLACE FUNCTION demote_coordinator_to_member(
+    id_coordinator INTEGER,
+    id_project INTEGER
+)
+RETURNS VOID AS $$
+DECLARE
+    project_id INTEGER;
+BEGIN
+    BEGIN;
+    
+    -- update da table para dar demote ao membro
+    UPDATE Project_Membership_Table
+    SET is_coordinator = FALSE
+    WHERE idUser = id_coordinator AND idProject = id_project;
+    
+    -- ir buscar id do projecto de onde o membro foi demoted
+    SELECT idProject INTO project_id
+    FROM Project_Membership_Table
+    WHERE idUser = id_coordinator AND idProject = id_project;
+    
+    -- mandar notificaçao
+    INSERT INTO Notification_Table (date, notification_type, idNotified, idProject)
+    VALUES (CURRENT_DATE, 'demoted', id_coordinator, project_id);
+    
+    -- mandar para o logbook
+    INSERT INTO Logbook_Table (date, actions, idProject)
+    VALUES (CURRENT_DATE, 'demoted', project_id);
+    
+    COMMIT;
+END;
+```
 
 
 ## Annex A. SQL Code

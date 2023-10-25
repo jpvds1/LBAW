@@ -1,6 +1,6 @@
 --UPGRADE MEMBER TO COORDINATOR
 
-CREATE OR REPLACE FUNCTION promote_member_to_coordinator_with_transaction(
+CREATE OR REPLACE FUNCTION promote_member_to_coordinator(
     id_member INTEGER,
     id_project INTEGER
 )
@@ -67,7 +67,7 @@ END;
 
 
 --deleted/blocked user
-CREATE OR REPLACE FUNCTION delete_user_with_transaction(user_id INT)
+CREATE OR REPLACE FUNCTION delete_user(user_id INT)
 RETURNS VOID AS $$
 BEGIN
     BEGIN;
