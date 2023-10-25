@@ -10,7 +10,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
-CREATE TRIGGER project_coordinator_trigger
+CREATE TRIGGER set_project_coordinator_trigger
 AFTER INSERT ON Project_Table
 FOR EACH ROW
 EXECUTE FUNCTION set_project_coordinator()
@@ -78,6 +78,8 @@ AFTER DELETE ON User_Table
 FOR EACH ROW
 EXECUTE FUNCTION banned_coordinator();
 
+
+
 -- **BR11** A user can only create tasks in a project if he is a member of that project
 CREATE OR REPLACE FUNCTION can_create_tasks()
 RETURNS TRIGGER AS $$
@@ -100,6 +102,8 @@ BEFORE INSERT ON Task_Table
 FOR EACH ROW
 EXECUTE FUNCTION can_create_tasks();
 
+
+
 -- **BR12**. A user can only assign tasks to other users if he is the author of that task or a coordinator of that project
 CREATE OR REPLACE FUNCTION task_assignment_authorization()
 RETURNS TRIGGER AS $$
@@ -119,6 +123,8 @@ CREATE TRIGGER task_assignment_authorization_trigger
 BEFORE INSERT ON Assigned_Table
 FOR EACH ROW
 EXECUTE FUNCTION task_assignment_authorization();
+
+
 
 -- **BR13**. A user can change the status of a task if he is a assigned to it
 CREATE OR REPLACE FUNCTION task_status_change_authorization()
@@ -141,6 +147,8 @@ FOR EACH ROW
 WHEN (NEW.status <> OLD.status) -- so ativa o trigger se o status mudar
 EXECUTE FUNCTION task_status_change_authorization();
 
+
+
 -- **BR14**. A user cannot follow themselves
 CREATE OR REPLACE FUNCTION prevent_self_follow()
 RETURNS TRIGGER AS $$
@@ -156,6 +164,8 @@ CREATE TRIGGER prevent_self_follow_trigger
 BEFORE INSERT ON Follows_Table
 FOR EACH ROW
 EXECUTE FUNCTION prevent_self_follow();
+
+
 
 -- **BR15**. A user cannot follow another user if he is already following that user
 CREATE OR REPLACE FUNCTION prevent_duplicate_follow()
@@ -179,10 +189,12 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
-CREATE TRIGGER prevent_self_follow_trigger
+CREATE TRIGGER prevent_duplicate_follow_trigger
 BEFORE INSERT ON Follows_Table
 FOR EACH ROW
-EXECUTE FUNCTION prevent_self_follow();
+EXECUTE FUNCTION prevent_duplicate_follow();
+
+
 
 -- **BR17**. A user can only promote another user to project coordinator if he is a project coordinator
 CREATE OR REPLACE FUNCTION promote_to_coordinator_authorization()
@@ -206,6 +218,8 @@ FOR EACH ROW
 WHEN (NEW.is_coordinator = TRUE) -- so ativa o trigger se o user for promovido a coordinator
 EXECUTE FUNCTION promote_to_coordinator_authorization();
 
+
+
 -- **BR18**. Only a project coordinator can change the project details
 CREATE OR REPLACE FUNCTION project_coordinator_only()
 RETURNS TRIGGER AS $$
@@ -227,6 +241,8 @@ CREATE TRIGGER project_coordinator_trigger
 BEFORE INSERT OR UPDATE ON Project_Table
 FOR EACH ROW
 EXECUTE FUNCTION project_coordinator_only();
+
+
 
 -- **BR19**. A member of a project can only comment on a task if he is assigned to it
 CREATE OR REPLACE FUNCTION task_comment_authorization()
@@ -253,6 +269,7 @@ FOR EACH ROW
 EXECUTE FUNCTION task_comment_authorization();
 
 
+
 -- **BR20**. A user cannot post in a project if he is not a member of that project
 CREATE OR REPLACE FUNCTION post_in_own_projects()
 RETURNS TRIGGER AS $$
@@ -275,6 +292,8 @@ BEFORE INSERT ON Post_Table
 FOR EACH ROW
 EXECUTE FUNCTION post_in_own_projects();
 
+
+
 -- **BR21**. A user cannot create a task in a project if he is not a member of that project
 CREATE OR REPLACE FUNCTION create_tasks_in_own_projects()
 RETURNS TRIGGER AS $$
@@ -296,6 +315,8 @@ CREATE TRIGGER create_tasks_in_own_projects_trigger
 BEFORE INSERT ON Task_Table
 FOR EACH ROW
 EXECUTE FUNCTION create_tasks_in_own_projects();
+
+
 
 -- **BR22**. Only a coordinator of a project can delete the project
 -- in 2 parts
@@ -351,10 +372,11 @@ BEFORE DELETE ON Project_Table
 FOR EACH ROW
 EXECUTE FUNCTION delete_project_details();
 
+
+
 --**BR23**. A user can only delete a task if he is the author of that task or a coordinator of that project
 -- in 2 parts
 -- only a coordinator or author can delete the task
-
 CREATE OR REPLACE FUNCTION author_or_coordinator_can_delete_task()
 RETURNS TRIGGER AS $$
 BEGIN
