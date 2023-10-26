@@ -25,3 +25,43 @@ VALUES
     ('user23', 'Jackson Moore', 'user23@example.com', 'password23', 'Description for user23', '2023-10-25', '1981-07-26', 'image23.jpg', 'M', true, false),
     ('user24', 'Mia Davis', 'user24@example.com', 'password24', 'Description for user24', '2023-10-25', '1980-11-09', 'image24.jpg', 'F', true, false),
     ('user25', 'Aiden Wilson', 'user25@example.com', 'password25', 'Description for user25', '2023-10-25', '1998-09-03', 'image25.jpg', 'M', false, false);
+
+
+
+INSERT INTO Blocked_Table (idBlocked)
+VALUES 
+    (1),
+    (3),
+    (5);
+
+
+
+INSERT INTO Follows_Table (idFollowed, idFollower)
+VALUES 
+    (2, 1),
+    (3, 2),
+    (4, 3),
+    (5, 4),
+    (6, 5),
+    (7, 6),
+    (8, 7),
+    (9, 8),
+    (10, 9),
+    (11, 10),
+    (12, 11),
+    (13, 12),
+    (14, 13),
+    (15, 14),
+    (16, 15),
+    (17, 16),
+    (18, 17),
+    (19, 18),
+    (20, 19),
+    (21, 20),
+    (22, 21),
+    (23, 22),
+    (24, 23),
+    (25, 24),
+    (26, 25);
+
+
