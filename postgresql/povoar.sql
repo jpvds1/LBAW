@@ -31,7 +31,6 @@ VALUES
 INSERT INTO Blocked_Table (idBlocked)
 VALUES 
     (1),
-    (3),
     (5);
 
 
@@ -111,3 +110,86 @@ VALUES
 	('2023-10-26', 'create task', 20),
 	('2023-10-26', 'add member', 21),
 	('2023-10-26', 'add member', 21);
+
+
+
+INSERT INTO Post_Table (content, date, media, idAuthor, idProject)
+VALUES 
+    ('Content for post 1', '2023-10-25', 'media1.jpg', 10, 21),
+    ('Content for post 2', '2023-10-26', 'media2.jpg', 12, 20),
+    ('Content for post 3', '2023-10-27', 'media3.jpg', 13, 20),
+
+
+
+INSERT INTO Task_Table (name, description, status, date, priority, idProject, idAuthor)
+VALUES 
+    ('Task 1', 'Description for Task 1', 'unfinished', '2023-10-25', 'high', 19, 22),
+    ('Task 2', 'Description for Task 2', 'unfinished', '2023-10-26', 'medium', 20, 15);
+
+
+
+INSERT INTO Assigned_Table (idTask, idUser)
+VALUES 
+    (1, 8),
+    (1, 9),
+    (1, 21),
+    (2, 14),
+    (2, 15);
+
+
+
+INSERT INTO Comment_Table (content, date, idUser, idPost)
+VALUES 
+    ('Comment 1', '2023-10-25', 1, 1),
+    ('Comment 2', '2023-10-26', 2, 2),
+    ('Comment 3', '2023-10-27', 3, 3),
+    ('Comment 4', '2023-10-28', 4, 4),
+    ('Comment 5', '2023-10-29', 5, 5);
+
+
+
+INSERT INTO DirectMessage_Table (content, date, read, sender, receiver)
+VALUES 
+    ('Message 1', '2023-10-25', false, 1, 2),
+    ('Message 2', '2023-10-26', false, 2, 1),
+    ('Message 3', '2023-10-27', false, 3, 4),
+    ('Message 4', '2023-10-28', false, 4, 3),
+    ('Message 5', '2023-10-29', false, 5, 6),
+    ('Message 6', '2023-10-30', false, 6, 5),
+    ('Message 7', '2023-10-31', false, 7, 8),
+    ('Message 8', '2023-11-01', false, 8, 7),
+    ('Message 9', '2023-11-02', false, 9, 10),
+    ('Message 10', '2023-11-03', false, 10, 9);
+
+
+
+INSERT INTO Notification_Table (date, notification_type, idUser, idNotified, idProject)
+VALUES 
+    ('2023-10-25', 'follow request', 2, 1, null),
+    ('2023-10-26', 'following', 3, 2, null),
+    ('2023-10-27', 'unfollow', 4, 3, null),
+    ('2023-10-28', 'ban', 5, 4, null),
+    ('2023-10-29', 'promoted', 6, 5, null),
+    ('2023-10-30', 'task assigned', null, 6, 1),
+    ('2023-10-31', 'coordinator change', null, 7, 2),
+    ('2023-11-01', 'task completed', null, 8, 3),
+    ('2023-11-02', 'accepted into project', null, 9, 4),
+    ('2023-11-03', 'follow request', 10, 7, null),
+    ('2023-11-04', 'following', 11, 8, null),
+    ('2023-11-05', 'unfollow', 12, 9, null),
+    ('2023-11-06', 'ban', 13, 10, null),
+    ('2023-11-07', 'promoted', 14, 11, null),
+    ('2023-11-08', 'task assigned', null, 12, 5),
+    ('2023-11-09', 'coordinator change', null, 13, 6),
+    ('2023-11-10', 'task completed', null, 14, 7),
+    ('2023-11-11', 'accepted into project', null, 15, 8),
+    ('2023-11-12', 'follow request', 16, 17, null),
+    ('2023-11-13', 'following', 17, 16, null),
+    ('2023-11-14', 'unfollow', 18, 19, null);
+
+
+
+INSERT INTO Report_Table (reason, date, target, idProject, idUser, idReporter, idAdmin)
+VALUES 
+    ('Harassment', '2023-10-25', 'user', null, 1, 9, 3),
+    ('Spam', '2023-10-27', 'user', null, 5, 14, 3);

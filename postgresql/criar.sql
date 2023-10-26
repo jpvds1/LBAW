@@ -267,7 +267,7 @@ CREATE INDEX project_FTS ON Project_Table USING GIN(tsvectors);
 
 
 -- FTS for Posts
--- Add column 'tsvectors' to 'Project_Table' to store computed tsvectors
+-- Add column 'tsvectors' to 'Post_Table' to store computed tsvectors
 ALTER TABLE Post_Table
 ADD COLUMN tsvectors TSVECTOR;
 
@@ -303,7 +303,7 @@ CREATE INDEX post_FTS ON Post_Table USING GIN(tsvectors);
 
 
 -- FTS for Tasks
--- Add column 'tsvectors' to 'User_Table' to store computed tsvectors
+-- Add column 'tsvectors' to 'Task_Table' to store computed tsvectors
 ALTER TABLE Task_Table
 ADD COLUMN tsvectors TSVECTOR;
 
