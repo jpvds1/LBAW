@@ -65,3 +65,49 @@ VALUES
     (26, 25);
 
 
+
+INSERT INTO Project_Table (name, archived, category, description, date_of_creation, idAuthor)
+VALUES 
+    ('Project 1', false, 'business', 'Description for Project 1', '2023-10-25', 2),
+    ('Project 2', false, 'research', 'Description for Project 2', '2023-10-25', 7),
+    ('Project 3', false, 'management', 'Description for Project 3', '2023-10-25', 9);
+
+
+
+INSERT INTO Project_Membership_Table (idUser, idProject, is_coordinator)
+VALUES 
+    (1, 19, true),
+    (2, 19, false),
+    (3, 20, false),
+    (4, 20, true),
+    (5, 21, false),
+    (6, 21, false),
+    (7, 19, false),
+    (8, 19, true),
+    (9, 19, true),
+    (10, 21, false),
+    (11, 20, false),
+    (12, 20, true),
+    (13, 20, false),
+    (14, 20, false),
+    (15, 20, true),
+    (16, 21, false),
+    (17, 21, true),
+    (18, 20, false),
+    (19, 20, false),
+    (20, 20, true),
+    (21, 19, false),
+    (22, 19, true),
+    (23, 20, true),
+    (24, 21, false),
+    (25, 20, false);
+
+
+
+INSERT INTO Logbook_Table (date, actions, idProject)
+VALUES 
+    ('2023-10-25', 'create task', 19),
+    ('2023-10-26', 'assign task', 20),
+	('2023-10-26', 'create task', 20),
+	('2023-10-26', 'add member', 21),
+	('2023-10-26', 'add member', 21);

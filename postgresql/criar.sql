@@ -68,7 +68,7 @@ CREATE TABLE Project_Membership_Table (
     idMembership serial PRIMARY KEY,
     idUser INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE,
     idProject INTEGER NOT NULL REFERENCES Project_Table(idProject) ON UPDATE CASCADE,
-    is_coordinator BOOLEAN NOT NULL DEFAULT false
+    is_coordinator BOOLEAN DEFAULT false
 );
 
 -- Create the Logbook_Table table
