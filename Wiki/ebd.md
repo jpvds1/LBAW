@@ -381,93 +381,6 @@ CREATE INDEX project_FTS ON Project_Table USING GIN(tsvectors);
 
 <p style="text-align: center"> Table 29: Project FTS Index with code
 
-| **Index**           | IDX06                                  |
-| ---                 | ---                                    |
-| **Relation**        | Post    |
-| **Attribute**       | content, date   |
-| **Type**            | GIN              |
-| **Clustering**      | no                |
-| **Justification**   | To provide full-text search feautures for locating posts in a project based on matching their content or date.We utilize a GIN index type, as the indexed fields are not expected to change frequently.  |
-| `SQL code`                                                  ||
-```sql
-ALTER TABLE Post_Table
-ADD COLUMN tsvectors TSVECTOR;
-
-
-CREATE FUNCTION post_FTS() RETURNS TRIGGER AS $$
-BEGIN
-   IF TG_OP = 'INSERT' THEN
-       NEW.tsvectors = (
-           setweight(to_tsvector('simple', NEW.content), 'A') ||
-           setweight(to_tsvector('simple', NEW.date), 'B')
-       );
-   END IF;
-   IF TG_OP = 'UPDATE' THEN
-       IF (NEW.content <> OLD.content OR NEW.date <> OLD.date) THEN
-           NEW.tsvectors = (
-               setweight(to_tsvector('simple', NEW.content), 'A') ||
-               setweight(to_tsvector('simple', NEW.date), 'B')
-           );
-       END IF;
-   END IF;
-   RETURN NEW;
-END $$
-LANGUAGE plpgsql;
-
-CREATE TRIGGER post_FTS
-BEFORE INSERT OR UPDATE ON Post_Table
-EXECUTE PROCEDURE post_FTS();
-
-CREATE INDEX post_FTS ON Post_Table USING GIN(tsvectors);
-```
-
-<p style="text-align: center"> Table 30: Post FTS Index with code
-
-
-| **Index**           | IDX06                                  |
-| ---                 | ---                                    |
-| **Relation**        | Task    |
-| **Attribute**       | name, description, date   |
-| **Type**            | GIN              |
-| **Clustering**      | no                |
-| **Justification**   | To provide full-text search feautures for locating tasks in a project based on matching their name, description or date.We utilize a GIN index type, as the indexed fields are not expected to change frequently.  |
-| `SQL code`                                                  ||
-```sql
-ALTER TABLE Task_Table
-ADD COLUMN tsvectors TSVECTOR;
-
-CREATE FUNCTION task_FTS() RETURNS TRIGGER AS $$
-BEGIN
-   IF TG_OP = 'INSERT' THEN
-       NEW.tsvectors = (
-           setweight(to_tsvector('simple', NEW.name), 'A') ||
-           setweight(to_tsvector('simple', NEW.description), 'B') ||
-           setweight(to_tsvector('simple', NEW.date), 'C')
-       );
-   END IF;
-   IF TG_OP = 'UPDATE' THEN
-       IF (NEW.name <> OLD.name OR NEW.description <> OLD.description OR NEW.date <> OLD.date) THEN
-           NEW.tsvectors = (
-               setweight(to_tsvector('simple', NEW.name), 'A') ||
-               setweight(to_tsvector('simple', NEW.description), 'B') || 
-               setweight(to_tsvector('simple', NEW.date), 'C')
-           );
-       END IF;
-   END IF;
-   RETURN NEW;
-END $$
-LANGUAGE plpgsql;
-
-CREATE TRIGGER task_FTS
-BEFORE INSERT OR UPDATE ON Task_Table
-EXECUTE PROCEDURE task_FTS();
-
-CREATE INDEX task_FTS ON Task_Table USING GIN(tsvectors);
-
-```
-
-<p style="text-align: center"> Table 31: Task FTS Index with code
-
 ### 3. Triggers
 
 This part outlines the essential role of triggers and user-defined functions in enforcing integrity rules and automating tasks based on database changes, emphasizing their significance in maintaining data integrity and up-to-date full-text indexes. 
@@ -494,7 +407,7 @@ FOR EACH ROW
 EXECUTE FUNCTION set_project_coordinator() 
 ```
 
-<p style="text-align: center"> Table 32: Set Project Coordinator Trigger
+<p style="text-align: center"> Table 30: Set Project Coordinator Trigger
 
 
 | **Trigger**      | TRIGGER02                              |
@@ -522,7 +435,7 @@ WHEN (NEW.is_coordinator = FALSE AND OLD.is_coordinator = TRUE)
 EXECUTE FUNCTION check_coordinator();
 ```
 
-<p style="text-align: center"> Table 33: Coordinator Demotion and Leave Check Trigger
+<p style="text-align: center"> Table 31: Coordinator Demotion and Leave Check Trigger
 
 | **Trigger**      | TRIGGER03                              |
 | ---              | ---                                    |
@@ -572,7 +485,7 @@ FOR EACH ROW
 EXECUTE FUNCTION banned_coordinator();
 ```
 
-<p style="text-align: center"> Table 34: Banned Coordinator Trigger
+<p style="text-align: center"> Table 32: Banned Coordinator Trigger
 
 | **Trigger**      | TRIGGER04                              |
 | ---              | ---                                    |
@@ -601,7 +514,7 @@ FOR EACH ROW
 EXECUTE FUNCTION can_create_tasks();
 ```
 
-<p style="text-align: center"> Table 35: Can Create Tasks Trigger
+<p style="text-align: center"> Table 33: Can Create Tasks Trigger
 
 | **Trigger**      | TRIGGER05                              |
 | ---              | ---                                    |
@@ -628,7 +541,7 @@ FOR EACH ROW
 EXECUTE FUNCTION task_assignment_authorization();
 ```
 
-<p style="text-align: center"> Table 36: Task Assignment Authorization Trigger
+<p style="text-align: center"> Table 34: Task Assignment Authorization Trigger
 
 | **Trigger**      | TRIGGER06                              |
 | ---              | ---                                    |
@@ -656,7 +569,7 @@ WHEN (NEW.status <> OLD.status) -- so ativa o trigger se o status mudar
 EXECUTE FUNCTION task_status_change_authorization();
 ```
 
-<p style="text-align: center"> Table 37: Task Status Change Authorization Trigger
+<p style="text-align: center"> Table 35: Task Status Change Authorization Trigger
 
 | **Trigger**      | TRIGGER07                              |
 | ---              | ---                                    |
@@ -679,7 +592,7 @@ FOR EACH ROW
 EXECUTE FUNCTION prevent_self_follow();
 ```
 
-<p style="text-align: center"> Table 38: Prevent Self Follow Trigger
+<p style="text-align: center"> Table 36: Prevent Self Follow Trigger
 
 | **Trigger**      | TRIGGER08                              |
 | ---              | ---                                    |
@@ -713,7 +626,7 @@ FOR EACH ROW
 EXECUTE FUNCTION prevent_self_follow();
 ```
 
-<p style="text-align: center"> Table 39: Prevent Duplicate Follow Trigger
+<p style="text-align: center"> Table 37: Prevent Duplicate Follow Trigger
 
 | **Trigger**      | TRIGGER09                              |
 | ---              | ---                                    |
@@ -742,7 +655,7 @@ WHEN (NEW.is_coordinator = TRUE) -- so ativa o trigger se o user for promovido a
 EXECUTE FUNCTION promote_to_coordinator_authorization();
 ```
 
-<p style="text-align: center"> Table 40: Promote to Coordinator Authorization Trigger
+<p style="text-align: center"> Table 38: Promote to Coordinator Authorization Trigger
 
 | **Trigger**      | TRIGGER10                              |
 | ---              | ---                                    |
@@ -771,7 +684,7 @@ FOR EACH ROW
 EXECUTE FUNCTION project_coordinator_only();
 ```
 
-<p style="text-align: center"> Table 41: Project Change by Coordinator Trigger
+<p style="text-align: center"> Table 39: Project Change by Coordinator Trigger
 
 | **Trigger**      | TRIGGER11                              |
 | ---              | ---                                    |
@@ -802,7 +715,7 @@ FOR EACH ROW
 EXECUTE FUNCTION task_comment_authorization();
 ```
 
-<p style="text-align: center"> Table 42: Task Comment Authorization Trigger
+<p style="text-align: center"> Table 40: Task Comment Authorization Trigger
 
 
 | **Trigger**      | TRIGGER12                              |
@@ -832,7 +745,7 @@ FOR EACH ROW
 EXECUTE FUNCTION post_in_own_projects();
 ```
 
-<p style="text-align: center"> Table 43: Post in Own Projects Trigger
+<p style="text-align: center"> Table 41: Post in Own Projects Trigger
 
 | **Trigger**      | TRIGGER13                              |
 | ---              | ---                                    |
@@ -861,7 +774,7 @@ FOR EACH ROW
 EXECUTE FUNCTION create_tasks_in_own_projects();
 ```
 
-<p style="text-align: center"> Table 44: Create Tasks in Own Projects Trigger
+<p style="text-align: center"> Table 42: Create Tasks in Own Projects Trigger
 
 For the business rule **BR22**() we decided to divide in two triggers:
 
@@ -894,7 +807,7 @@ FOR EACH ROW
 EXECUTE FUNCTION coordinator_can_delete_project();
 ```
 
-<p style="text-align: center"> Table 45: Coordinator Delete Project Trigger
+<p style="text-align: center"> Table 43: Coordinator Delete Project Trigger
 
 | **Trigger**      | TRIGGER15                              |
 | ---              | ---                                    |
@@ -924,7 +837,7 @@ END;
 $$ LANGUAGE plpgsql;
 ```
 
-<p style="text-align: center"> Table 46: Delete Project Details Trigger
+<p style="text-align: center"> Table 44: Delete Project Details Trigger
 
 For the business rule **BR23**(A user can only delete a task if he is the author of that task or a coordinator of that project) we decided to divide in two triggers:
 
@@ -963,7 +876,7 @@ FOR EACH ROW
 EXECUTE FUNCTION author_or_coordinator_can_delete_task();
 ```
 
-<p style="text-align: center"> Table 47: Author or Coordinator Delete Task Trigger
+<p style="text-align: center"> Table 45: Author or Coordinator Delete Task Trigger
 
 | **Trigger**      | TRIGGER17                              |
 | ---              | ---                                    |
@@ -986,7 +899,7 @@ FOR EACH ROW
 EXECUTE FUNCTION delete_comments_on_task_delete();
 ```
 
-<p style="text-align: center"> Table 48: Delete Comments on Task Delete Trigger
+<p style="text-align: center"> Table 46: Delete Comments on Task Delete Trigger
 
 ### 4. Transactions
  
@@ -1036,7 +949,7 @@ END;
 $$ LANGUAGE plpgsql;
 ```
 
-<p style="text-align: center"> Table 49: Delete User Transaction
+<p style="text-align: center"> Table 47: Delete User Transaction
 
 |Transaction|TR02|
 | --------------- | ----------------------------------- |
@@ -1078,7 +991,7 @@ END;
 $$ LANGUAGE plpgsql;
 ```
 
-<p style="text-align: center"> Table 50: Promote Member to Coordinator Transaction
+<p style="text-align: center"> Table 48: Promote Member to Coordinator Transaction
 
 |Transaction|TR03|
 | --------------- | ----------------------------------- |
@@ -1119,7 +1032,7 @@ BEGIN
 END;
 ```
 
-<p style="text-align: center"> Table 51: Demote Coordinator to Member Transaction
+<p style="text-align: center"> Table 49: Demote Coordinator to Member Transaction
 
 ## Annex A. SQL Code
 
@@ -1394,81 +1307,6 @@ EXECUTE PROCEDURE project_FTS();
 
 -- Create a GIN index for ts_vectors
 CREATE INDEX project_FTS ON Project_Table USING GIN(tsvectors);
-
-
-
--- FTS for Posts
--- Add column 'tsvectors' to 'Post_Table' to store computed tsvectors
-ALTER TABLE Post_Table
-ADD COLUMN tsvectors TSVECTOR;
-
-
--- Create a function to automatically update tsvectors
-CREATE FUNCTION post_FTS() RETURNS TRIGGER AS $$
-BEGIN
-   IF TG_OP = 'INSERT' THEN
-       NEW.tsvectors = (
-           setweight(to_tsvector('simple', NEW.content), 'A') ||
-           setweight(to_tsvector('simple', NEW.date), 'B')
-       );
-   END IF;
-   IF TG_OP = 'UPDATE' THEN
-       IF (NEW.content <> OLD.content OR NEW.date <> OLD.date) THEN
-           NEW.tsvectors = (
-               setweight(to_tsvector('simple', NEW.content), 'A') ||
-               setweight(to_tsvector('simple', NEW.date), 'B')
-           );
-       END IF;
-   END IF;
-   RETURN NEW;
-END $$
-LANGUAGE plpgsql;
-
--- Create a trigger before insert or update on 'Post_Table'
-CREATE TRIGGER post_FTS
-BEFORE INSERT OR UPDATE ON Post_Table
-EXECUTE PROCEDURE post_FTS();
-
--- Create a GIN index for ts_vectors
-CREATE INDEX post_FTS ON Post_Table USING GIN(tsvectors);
-
-
--- FTS for Tasks
--- Add column 'tsvectors' to 'Task_Table' to store computed tsvectors
-ALTER TABLE Task_Table
-ADD COLUMN tsvectors TSVECTOR;
-
--- Create a function to automatically update tsvectors
-CREATE FUNCTION task_FTS() RETURNS TRIGGER AS $$
-BEGIN
-   IF TG_OP = 'INSERT' THEN
-       NEW.tsvectors = (
-           setweight(to_tsvector('simple', NEW.name), 'A') ||
-           setweight(to_tsvector('simple', NEW.description), 'B') ||
-           setweight(to_tsvector('simple', NEW.date), 'C')
-       );
-   END IF;
-   IF TG_OP = 'UPDATE' THEN
-       IF (NEW.name <> OLD.name OR NEW.description <> OLD.description OR NEW.date <> OLD.date) THEN
-           NEW.tsvectors = (
-               setweight(to_tsvector('simple', NEW.name), 'A') ||
-               setweight(to_tsvector('simple', NEW.description), 'B') || 
-               setweight(to_tsvector('simple', NEW.date), 'C')
-           );
-       END IF;
-   END IF;
-   RETURN NEW;
-END $$
-LANGUAGE plpgsql;
-
--- Create a trigger before insert or update on 'Task_Table'
-CREATE TRIGGER task_FTS
-BEFORE INSERT OR UPDATE ON Task_Table
-EXECUTE PROCEDURE task_FTS();
-
--- Create a GIN index for ts_vectors
-CREATE INDEX task_FTS ON Task_Table USING GIN(tsvectors);
-
 
 
 -- TRIGGERS
@@ -1910,8 +1748,8 @@ INSERT INTO User_Table (username, name, email, password, description, date_of_en
 VALUES 
     ('user1', 'John Doe', 'user1@example.com', 'password1', 'Description for user1', '2023-10-25', '1990-01-01', 'image1.jpg', 'M', false, false),
     ('user2', 'Jane Doe', 'user2@example.com', 'password2', 'Description for user2', '2023-10-25', '1985-02-15', 'image2.jpg', 'F', true, false),
-    ('user3', 'Bob Smith', 'user3@example.com', 'password3', 'Description for user3', '2023-10-25', '1998-07-30', 'image3.jpg', 'M', false, true);
-
+    ('user3', 'Bob Smith', 'user3@example.com', 'password3', 'Description for user3', '2023-10-25', '1998-07-30', 'image3.jpg', 'M', false, true),
+    
 
 INSERT INTO Blocked_Table (idBlocked)
 VALUES 
@@ -1933,57 +1771,54 @@ VALUES
     ('Project 3', false, 'management', 'Description for Project 3', '2023-10-25', 9);
 
 
+
+
 INSERT INTO Project_Membership_Table (idUser, idProject, is_coordinator)
 VALUES 
-    (1, 19, true),
-    (2, 19, false),
-    (3, 20, false);
+    (1, 1, true),
+    (2, 1, false),
+    (3, 1, false),
 
 
 
 INSERT INTO Logbook_Table (date, actions, idProject)
 VALUES 
-    ('2023-10-25', 'create task', 19),
-    ('2023-10-26', 'assign task', 20),
-	('2023-10-26', 'create task', 20);
+    ('2023-10-25', 'create task', 1),
+    ('2023-10-26', 'assign task', 2),
 
 INSERT INTO Post_Table (content, date, media, idAuthor, idProject)
 VALUES 
-    ('Content for post 1', '2023-10-25', 'media1.jpg', 10, 21),
-    ('Content for post 2', '2023-10-26', 'media2.jpg', 12, 20),
-    ('Content for post 3', '2023-10-27', 'media3.jpg', 13, 20);
-
+    ('Content for post 1', '2023-10-25', 'media1.jpg', 10, 2),
+    ('Content for post 2', '2023-10-26', 'media2.jpg', 12, 2),
 
 INSERT INTO Task_Table (name, description, status, date, priority, idProject, idAuthor)
 VALUES 
-    ('Task 1', 'Description for Task 1', 'unfinished', '2023-10-25', 'high', 19, 22),
-    ('Task 2', 'Description for Task 2', 'unfinished', '2023-10-26', 'medium', 20, 15);
+    ('Task 1', 'Description for Task 1', 'unfinished', '2023-10-25', 'high', 1, 8),
+    ('Task 2', 'Description for Task 2', 'unfinished', '2023-10-26', 'medium', 2, 15);
+
 
 INSERT INTO Assigned_Table (idTask, idUser)
 VALUES 
+    (1, 7),
     (1, 8),
-    (1, 9),
-    (1, 21),
-    (2, 14),
-    (2, 15);
 
 
 INSERT INTO Comment_Table (content, date, idUser, idPost)
 VALUES 
     ('Comment 1', '2023-10-25', 1, 1),
-    ('Comment 2', '2023-10-26', 2, 2);
+    ('Comment 2', '2023-10-25', 2, 2),
 
 INSERT INTO DirectMessage_Table (content, date, read, sender, receiver)
 VALUES 
     ('Message 1', '2023-10-25', false, 1, 2),
-    ('Message 2', '2023-10-26', false, 2, 1),
-    ('Message 3', '2023-10-27', false, 3, 4);
+    ('Message 2', '2023-10-25', false, 2, 1),
+    ('Message 3', '2023-10-25', false, 3, 4),
 
 INSERT INTO Notification_Table (date, notification_type, idUser, idNotified, idProject)
 VALUES 
     ('2023-10-25', 'follow request', 2, 1, null),
-    ('2023-10-26', 'following', 3, 2, null),
-    ('2023-10-27', 'unfollow', 4, 3, null);
+    ('2023-10-25', 'following', 3, 2, null),
+    ('2023-10-25', 'unfollow', 4, 3, null),
 
 INSERT INTO Report_Table (reason, date, target, idProject, idUser, idReporter, idAdmin)
 VALUES 
