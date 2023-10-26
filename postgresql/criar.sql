@@ -114,7 +114,7 @@ CREATE TABLE Comment_Table (
     content VARCHAR(400) NOT NULL,
     date DATE NOT NULL CHECK (date <= CURRENT_DATE),
     idUser INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE,
-    idPost INTEGER NOT NULL REFERENCES Task_Table(idTask) ON UPDATE CASCADE
+    idTask INTEGER NOT NULL REFERENCES Task_Table(idTask) ON UPDATE CASCADE
 );
 
 -- Create the DirectMessage_Table table
@@ -372,28 +372,6 @@ CREATE TRIGGER can_create_tasks_trigger
 BEFORE INSERT ON Task_Table
 FOR EACH ROW
 EXECUTE FUNCTION can_create_tasks();
-
-
-
--- **BR12**. A user can only assign tasks to other users if he is the author of that task or a coordinator of that project
-CREATE OR REPLACE FUNCTION task_assignment_authorization()
-RETURNS TRIGGER AS $$
-BEGIN
-    IF NEW.idAuthor <> NEW.idUser AND NOT (NEW.idAuthor = NEW.idUser AND NOT EXISTS (
-        SELECT 1
-        FROM Project_Membership_Table
-        WHERE idProject = NEW.idProject AND idUser = NEW.idUser AND is_coordinator = TRUE
-    )) THEN
-        RAISE EXCEPTION 'Only the author of the task or a project coordinator can assign a member to a task.';
-    END IF;
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER task_assignment_authorization_trigger
-BEFORE INSERT ON Assigned_Table
-FOR EACH ROW
-EXECUTE FUNCTION task_assignment_authorization();
 
 
 

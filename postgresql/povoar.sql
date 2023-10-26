@@ -137,13 +137,15 @@ VALUES
 
 
 
-INSERT INTO Comment_Table (content, date, idUser, idPost)
+INSERT INTO Comment_Table (content, date, idUser, idTask)
 VALUES 
-    ('Comment 1', '2023-10-25', 1, 1),
-    ('Comment 2', '2023-10-25', 2, 2),
-    ('Comment 3', '2023-10-25', 3, 3),
-    ('Comment 4', '2023-10-26', 4, 4),
-    ('Comment 5', '2023-10-26', 5, 5);
+    ('Comment 1', '2023-10-25', 7, 1),
+    ('Comment 2', '2023-10-25', 8, 1),
+    ('Comment 3', '2023-10-25', 9, 1),
+    ('Comment 3', '2023-10-25', 9, 1),
+    ('Comment 3', '2023-10-25', 9, 1),
+    ('Comment 4', '2023-10-26', 14, 2),
+    ('Comment 5', '2023-10-26', 15, 2);
 
 
 
@@ -167,28 +169,13 @@ VALUES
     ('2023-10-25', 'follow request', 2, 1, null),
     ('2023-10-25', 'following', 3, 2, null),
     ('2023-10-25', 'unfollow', 4, 3, null),
-    ('2023-10-25', 'ban', 5, 4, null),
-    ('2023-10-25', 'promoted', 6, 5, null),
-    ('2023-10-25', 'task assigned', null, 6, 1),
-    ('2023-10-25', 'coordinator change', null, 7, 2),
-    ('2023-10-25', 'task completed', null, 8, 3),
-    ('2023-10-25', 'accepted into project', null, 9, 4),
-    ('2023-10-25', 'follow request', 10, 7, null),
-    ('2023-10-26', 'following', 11, 8, null),
-    ('2023-10-26', 'unfollow', 12, 9, null),
-    ('2023-10-26', 'ban', 13, 10, null),
-    ('2023-10-26', 'promoted', 14, 11, null),
-    ('2023-10-26', 'task assigned', null, 12, 5),
-    ('2023-10-26', 'coordinator change', null, 13, 6),
-    ('2023-10-26', 'task completed', null, 14, 7),
-    ('2023-10-26', 'accepted into project', null, 15, 8),
-    ('2023-10-26', 'follow request', 16, 17, null),
-    ('2023-10-26', 'following', 17, 16, null),
-    ('2023-10-26', 'unfollow', 18, 19, null);
+    ('2023-10-25', 'ban', 14, 1, null),
+    ('2023-10-25', 'promoted', 17, 15, null),
+    ('2023-10-25', 'task assigned', null, 6, 1);
 
 
 
 INSERT INTO Report_Table (reason, date, target, idProject, idUser, idReporter, idAdmin)
 VALUES 
     ('Harassment', '2023-10-25', 'user', null, 1, 9, 3),
-    ('Spam', '2023-10-27', 'user', null, 5, 14, 3);
+    ('Spam', '2023-10-25', 'user', null, 5, 14, 3);
