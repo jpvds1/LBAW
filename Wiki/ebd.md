@@ -518,33 +518,6 @@ EXECUTE FUNCTION can_create_tasks();
 
 | **Trigger**      | TRIGGER05                              |
 | ---              | ---                                    |
-| **Description**  | A user can only assign tasks to other users if he is the author of that task or a coordinator of that project (**BR12**) |
-| `SQL code`;                                             | |
-```sql
-CREATE OR REPLACE FUNCTION task_assignment_authorization()
-RETURNS TRIGGER AS $$
-BEGIN
-    IF NEW.idAuthor <> NEW.idUser AND NOT (NEW.idAuthor = NEW.idUser AND NOT EXISTS (
-        SELECT 1
-        FROM Project_Membership_Table
-        WHERE idProject = NEW.idProject AND idUser = NEW.idUser AND is_coordinator = TRUE
-    )) THEN
-        RAISE EXCEPTION 'Only the author of the task or a project coordinator can assign a member to a task.';
-    END IF;
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER task_assignment_authorization_trigger
-BEFORE INSERT ON Assigned_Table
-FOR EACH ROW
-EXECUTE FUNCTION task_assignment_authorization();
-```
-
-<p style="text-align: center"> Table 34: Task Assignment Authorization Trigger
-
-| **Trigger**      | TRIGGER06                              |
-| ---              | ---                                    |
 | **Description**  | A user can only change the status of a task if he is assigned to it (**BR13**) |
 | `SQL code`;                                             | |
 ```sql
@@ -569,9 +542,9 @@ WHEN (NEW.status <> OLD.status) -- so ativa o trigger se o status mudar
 EXECUTE FUNCTION task_status_change_authorization();
 ```
 
-<p style="text-align: center"> Table 35: Task Status Change Authorization Trigger
+<p style="text-align: center"> Table 34: Task Status Change Authorization Trigger
 
-| **Trigger**      | TRIGGER07                              |
+| **Trigger**      | TRIGGER06                              |
 | ---              | ---                                    |
 | **Description**  | A user cannot follow themselves (**BR14**) |
 | `SQL code`;                                             | |
@@ -592,9 +565,9 @@ FOR EACH ROW
 EXECUTE FUNCTION prevent_self_follow();
 ```
 
-<p style="text-align: center"> Table 36: Prevent Self Follow Trigger
+<p style="text-align: center"> Table 35: Prevent Self Follow Trigger
 
-| **Trigger**      | TRIGGER08                              |
+| **Trigger**      | TRIGGER07                              |
 | ---              | ---                                    |
 | **Description**  | A user cannot follow another user if he is already following that user (**BR15**) |
 | `SQL code`;                                             | |
@@ -626,9 +599,9 @@ FOR EACH ROW
 EXECUTE FUNCTION prevent_self_follow();
 ```
 
-<p style="text-align: center"> Table 37: Prevent Duplicate Follow Trigger
+<p style="text-align: center"> Table 36: Prevent Duplicate Follow Trigger
 
-| **Trigger**      | TRIGGER09                              |
+| **Trigger**      | TRIGGER08                              |
 | ---              | ---                                    |
 | **Description**  | A user can only promote another user to project coordinator if he is a project coordinator (**BR17**) |
 | `SQL code`;                                             | |
@@ -655,9 +628,9 @@ WHEN (NEW.is_coordinator = TRUE) -- so ativa o trigger se o user for promovido a
 EXECUTE FUNCTION promote_to_coordinator_authorization();
 ```
 
-<p style="text-align: center"> Table 38: Promote to Coordinator Authorization Trigger
+<p style="text-align: center"> Table 37: Promote to Coordinator Authorization Trigger
 
-| **Trigger**      | TRIGGER10                              |
+| **Trigger**      | TRIGGER9                              |
 | ---              | ---                                    |
 | **Description**  | Only a coordinator of a project can change the project details (**BR18**) |
 | `SQL code`;                                             | |
@@ -684,9 +657,9 @@ FOR EACH ROW
 EXECUTE FUNCTION project_coordinator_only();
 ```
 
-<p style="text-align: center"> Table 39: Project Change by Coordinator Trigger
+<p style="text-align: center"> Table 38: Project Change by Coordinator Trigger
 
-| **Trigger**      | TRIGGER11                              |
+| **Trigger**      | TRIGGER10                              |
 | ---              | ---                                    |
 | **Description**  | A member of a project can only comment on a task if he is assigned to it (**BR19**) |
 | `SQL code`;                                             | |
@@ -715,10 +688,10 @@ FOR EACH ROW
 EXECUTE FUNCTION task_comment_authorization();
 ```
 
-<p style="text-align: center"> Table 40: Task Comment Authorization Trigger
+<p style="text-align: center"> Table 39: Task Comment Authorization Trigger
 
 
-| **Trigger**      | TRIGGER12                              |
+| **Trigger**      | TRIGGER11                              |
 | ---              | ---                                    |
 | **Description**  | A user cannot post in a project if he is not a member of that project (**BR20**) |
 | `SQL code`;                                             | |
@@ -745,9 +718,9 @@ FOR EACH ROW
 EXECUTE FUNCTION post_in_own_projects();
 ```
 
-<p style="text-align: center"> Table 41: Post in Own Projects Trigger
+<p style="text-align: center"> Table 40: Post in Own Projects Trigger
 
-| **Trigger**      | TRIGGER13                              |
+| **Trigger**      | TRIGGER12                              |
 | ---              | ---                                    |
 | **Description**  | A user cannot create a task in a project if he is not a member of that project (**BR21**) |
 | `SQL code`;                                             | |
@@ -774,11 +747,11 @@ FOR EACH ROW
 EXECUTE FUNCTION create_tasks_in_own_projects();
 ```
 
-<p style="text-align: center"> Table 42: Create Tasks in Own Projects Trigger
+<p style="text-align: center"> Table 41: Create Tasks in Own Projects Trigger
 
 For the business rule **BR22**() we decided to divide in two triggers:
 
-| **Trigger**      | TRIGGER14                              |
+| **Trigger**      | TRIGGER13                              |
 | ---              | ---                                    |
 | **Description**  | Only a coordinator delete the project (**BR22**) |
 | `SQL code`;                                             | |
@@ -807,9 +780,9 @@ FOR EACH ROW
 EXECUTE FUNCTION coordinator_can_delete_project();
 ```
 
-<p style="text-align: center"> Table 43: Coordinator Delete Project Trigger
+<p style="text-align: center"> Table 42: Coordinator Delete Project Trigger
 
-| **Trigger**      | TRIGGER15                              |
+| **Trigger**      | TRIGGER14                              |
 | ---              | ---                                    |
 | **Description**  | If a project is deleted, all details associated are deleted (**BR22**) |
 | `SQL code`;                                             | |
@@ -837,11 +810,11 @@ END;
 $$ LANGUAGE plpgsql;
 ```
 
-<p style="text-align: center"> Table 44: Delete Project Details Trigger
+<p style="text-align: center"> Table 43: Delete Project Details Trigger
 
 For the business rule **BR23**(A user can only delete a task if he is the author of that task or a coordinator of that project) we decided to divide in two triggers:
 
-| **Trigger**      | TRIGGER16                              |
+| **Trigger**      | TRIGGER15                              |
 | ---              | ---                                    |
 | **Description**  | Only a coordinator or author can delete the task (**BR23**) |
 | `SQL code`;                                             | |
@@ -876,9 +849,9 @@ FOR EACH ROW
 EXECUTE FUNCTION author_or_coordinator_can_delete_task();
 ```
 
-<p style="text-align: center"> Table 45: Author or Coordinator Delete Task Trigger
+<p style="text-align: center"> Table 44: Author or Coordinator Delete Task Trigger
 
-| **Trigger**      | TRIGGER17                              |
+| **Trigger**      | TRIGGER16                              |
 | ---              | ---                                    |
 | **Description**  | If a task is deleted, all comments are deleted (**BR23**) |
 | `SQL code`;                                             | |
@@ -899,7 +872,7 @@ FOR EACH ROW
 EXECUTE FUNCTION delete_comments_on_task_delete();
 ```
 
-<p style="text-align: center"> Table 46: Delete Comments on Task Delete Trigger
+<p style="text-align: center"> Table 45: Delete Comments on Task Delete Trigger
 
 ### 4. Transactions
  
@@ -949,7 +922,7 @@ END;
 $$ LANGUAGE plpgsql;
 ```
 
-<p style="text-align: center"> Table 47: Delete User Transaction
+<p style="text-align: center"> Table 46: Delete User Transaction
 
 |Transaction|TR02|
 | --------------- | ----------------------------------- |
@@ -991,7 +964,7 @@ END;
 $$ LANGUAGE plpgsql;
 ```
 
-<p style="text-align: center"> Table 48: Promote Member to Coordinator Transaction
+<p style="text-align: center"> Table 47: Promote Member to Coordinator Transaction
 
 |Transaction|TR03|
 | --------------- | ----------------------------------- |
@@ -1032,7 +1005,7 @@ BEGIN
 END;
 ```
 
-<p style="text-align: center"> Table 49: Demote Coordinator to Member Transaction
+<p style="text-align: center"> Table 48: Demote Coordinator to Member Transaction
 
 ## Annex A. SQL Code
 
