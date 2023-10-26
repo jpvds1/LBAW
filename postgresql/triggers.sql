@@ -13,7 +13,7 @@ $$ LANGUAGE plpgsql;
 CREATE TRIGGER set_project_coordinator_trigger
 AFTER INSERT ON Project_Table
 FOR EACH ROW
-EXECUTE FUNCTION set_project_coordinator()
+EXECUTE FUNCTION set_project_coordinator();
 
 -- A coordinator cant leave a project or demote to project member if he is the only coordinator
 CREATE OR REPLACE FUNCTION check_coordinator()
