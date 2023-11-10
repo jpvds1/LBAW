@@ -22,7 +22,8 @@ We are driven by the belief that effective project management is the cornerstone
 
 ### User Profiles
 
-- User (visitor)
+- User
+- Unauthenticated user
 - Authenticated user
 - Project coordinator
 - Project member
@@ -36,7 +37,15 @@ We are driven by the belief that effective project management is the cornerstone
 - Registration
 - Login / Logout
 - Recover password
-- Delete account
+- Delete 
+
+**Unauthenticated User**
+
+- A user is the generic guest role that can do the same that the generic user can, with the addition of the following features:
+- View about page
+- View services page
+- View FAQ page
+- View contacts page
 
 **Authenticated User**
 
@@ -53,6 +62,9 @@ We are driven by the belief that effective project management is the cornerstone
 - View personal statistics
 - Set private profile
 - Set public profile
+- View notifications
+- Report user
+- Report project
 
 **Project Member**
 
@@ -75,6 +87,7 @@ We are driven by the belief that effective project management is the cornerstone
 - Make a post on the project chat
 - Edit post
 - Delete post
+
 
 **Project Coordinator**
 
@@ -121,9 +134,10 @@ For the TeamUp system, the actors are represented in Figure 1 and described in T
 
 | Identifier | Description |
 |------------|-------------|
-| Administrator | Authenticated user that is responsible for the supervision and moderation of projects |
-| Visitor | Generic user that can register itself or log in to the system | 
+| User | Generic user that can register itself or log in to the system can access login/register pages |
+| Unauthenticated user | User that is not logged in can do the same that the generic user can and access the home page, about page, services page, FAQ page and contacts page |
 | Authenticated | User that can participate in projects, becoming a project member, or create projects, becoming a project coordinator |
+| Administrator | Authenticated user that is responsible for the supervision and moderation of projects |
 | Project Coordinator | Authenticated user that can manage their projects members. (Promoting, depromoting or removing them from the project) |
 | Project Member | Authenticated user that participates in project development, therefore being able to view project information, check items on the to do list, etc... |
 | OAuth API | API that allows users to register and login with their Google account |
@@ -137,44 +151,48 @@ For the TeamUp system, the actors are represented in Figure 1 and described in T
 
 For The TeamUp system, consider the user stories presented in the following sections.
 
-#### 2.1. Administrator
 
-| Identifier | Name | Priority | Description |
-|------------|------|----------|-------------|
-| US1        | Browse Projects | Medium   | As an administrator, I want to browse projects, so that I can view all the projects in the system, in order to manage them effectively. |
-| US2        | View Project Details  | Medium   | As an administrator, I want to view the details of a project, so that I can access all the information related to said project and manage it more effectively. |
-| US3        | Ban Users | Low      | As an administrator, I want to be able to ban a user, so that I can keep the behavior on the website appropriate. |
-
-
-<p style="text-align: center"> Table 2: Administrator User Stories
-
-#### 2.2. Visitor
+#### 2.2. User
 
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
 | US4        | Authentication | High     | As a user, I want to be able to authenticate into the website, so that I can browse the projects I am a part of. |
 | US5        | Registration | High     | As a user, I want to be able to register an account into the system, so that I can authenticate myself and access the features of the system. |
-| US6        | Recover Password | Low      | As a user, I want to be able to recover my password, so that I can access my account in case I forget or lose my password. |
+|US          | Delete Account | Medium     | As a user, I want to be able to delete my account, so that I can permanently remove my personal data and information from the website. |
+| US6        | Recover Password | Medium      | As a user, I want to be able to recover my password, so that I can access my account in case I forget or lose my password. |
 | US7        | Register with Google API   | Low      | As a user, I want to register a new account linked to my Google account, so that I can login with my Google account. |
 | US8        | Login with Google API      | Low      | As a user, I want to log in to the website with my Google account, so that I can browse the projects I am a part of. |
 
 
-<p style="text-align: center"> Table 3: Visitor User Stories
+<p style="text-align: center"> Table 3: User User Stories
 
-#### 2.3. Authenticated
+#### 2.2. Unauthenticated User
+
+| Identifier | Name | Priority | Description |
+|------------|------|----------|-------------|
+| US15       | About Page | Medium      | As an unauthenticated user, I want to be able to see the about page, so that I can read up on the description of the website.              |
+| US16       | Services Page | Mediu      | As an unauthenticated user, I want to be able to consult the services information, so that I can see what services the website provides and main feautures.    |
+| US17       | FAQ Page | Low      | As an unauthenticated user, I want to be able to access a FAQ page, so that I can get answers to commonly asked questions. |
+| US18       | Contacts Page  | Low      | As an unauthenticated user, I want to be able to access a list of contacts, so that I can get in contact with the creators of the website. |
+
+
+<p style="text-align: center"> Table 3: Unauthenticated User User Stories
+
+#### 2.3. Authenticated User
 
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
 | US9        | Create Project | High     | As an authenticated user, I want to be able to create a new project, so that I can organize my work and collaborate with my team. |
 | US10       | View Project  | High     | As an authenticated user, I want to view my projects, so that I can keep track of their progress and stay up-to-date with their status.    |
 | US11       | Mark Project As Favorite | Medium   | As an authenticated user, I want to mark projects as favorites, so that I can easily access them later. |
+| US11       | Report User | Medium   | As an authenticated user, I want to be able to report a user, so that I can alert the administrators about inappropriate behavior. |
+| US12       | Report Project | Medium   | As an authenticated user, I want to be able to report a project, so that I can alert the administrators about inappropriate content. |
 | US12       | Logout | Medium   | As an authenticated user, I want to log out of my account, so that I can protect my privacy and security. |
 | US13       | Manage Project Invitation | Low      | As an authenticated user, I want to manage project invitations, so that I can accept or deny invitations from other users.                |
+| US        | Profile Picure | Medium | As an authenticated user, I want to have a profile picture so that I can personalize my online presence and make it easier for others to identify me. |
 | US14       | Home Page | Low      | As an authenticated user, I want to be able to go to a home page, so that I can access different parts of the system more easily.          |
-| US15       | About Page | Low      | As an authenticated user, I want to be able to see the about page, so that I can read up on the description of the website.              |
-| US16       | Services Page | Low      | As an authenticated user, I want to be able to consult the services information, so that I can see what services the website provides.    |
-| US17       | FAQ Page | Low      | As an authenticated user, I want to be able to access a FAQ page, so that I can get answers to commonly asked questions. |
-| US18       | Contacts Page  | Low      | As an authenticated user, I want to be able to access a list of contacts, so that I can get in contact with the creators of the website. |
+| US        | Personal Notifications | Medium      | As an authenticated user, I want to receive notifications about my account, so that I can stay up-to-date with any changes or updates. |
+| US       | Appeal Unblock | Medium      | As an authenticated user, I want to be able to appeal my unblock, so that I can get my account back if I feel the ban was unjustified. |
 | US19       | Edit Profile Page | Low      | As an authenticated user, I want to be able to change the details of my profile, so that I can keep it up-to-date with relevant information. |
 | US20       | Statistics Page | Low      | As an authenticated user, I want to be able to look at my statistics, so that I can keep track of my progress.                            |
 | US21       | View Profile Page | Low      | As an authenticated user, I want to have access to a profile page, so that I can view my personal information, preferences, and settings.|
@@ -199,8 +217,24 @@ For The TeamUp system, consider the user stories presented in the following sect
 | US40       | Profile Picture                 | Low      | As an authenticated user, I want to have a profile picture so that I can personalize my online presence and make it easier for others to identify me. |
 | US41       | Project Categories | Low      | As an authenticated user, I want to view the category of each project I belong to, so that I can easily recognize the projects I intend to work on. |
 
-
 <p style="text-align: center"> Table 4: Authenticated User Stories
+
+#### 2.1. Administrator
+
+| Identifier | Name | Priority | Description |
+|------------|------|----------|-------------|
+| US1        | Browse Projects | High   | As an administrator, I want to browse projects, so that I can view all the projects in the system, in order to manage them effectively. |
+| US2        | View Project Details  | High   | As an administrator, I want to view the details of a project, so that I can access all the information related to said project and manage it more effectively. |
+| US3        | View all users | High      | As an administrator, I want to view all the users in the system, so that I can manage them effectively. |
+| US3        | Ban Users | Medium      | As an administrator, I want to be able to ban a user, so that I can keep the behavior on the website appropriate. |
+| US3        | Unban Users | Medium      | As an administrator, I want to be able to unban a user, so that I can give them a second chance if they have improved their behavior. |
+| US3        | Delete Users | Medium      | As an administrator, I want to be able to delete a user, so that I can remove any unnecessary or inappropriate accounts from the system. |
+| US3        | Delete Projects | Medium      | As an administrator, I want to be able to delete a project, so that I can remove any unnecessary or inappropriate projects from the system. |
+| US3       | View Reports | Medium      | As an administrator, I want to be able to view reports, so that I can keep track of inappropriate behavior and take appropriate actions. |
+
+
+<p style="text-align: center"> Table 2: Administrator User Stories
+
 
 #### 2.4. Project Member
 
@@ -262,6 +296,7 @@ For The TeamUp system, consider the user stories presented in the following sect
 | US85       | Remove Tasks  | Low      | As a project coordinator, I want to have the ability to remove any task on the project, so that I can ensure the project is up to date and aligned with the project goals and scope. |
 | US86       | Step Down | Low      | As a project coordinator, I want to be able to step down as a coordinator, so that I can transfer the responsibility and authority of managing the project to another qualified member. |
 | US87       | Coordinator Backboard | Low      | As a project coordinator, I want to have access to a project backboard, so that I can assign tasks and check the progress of the project more easily. |
+| US87       | Logbook | Low | As a project coordinator, I want to have access to a logbook, so that I can keep track of the project's progress and updates. |
 | US88       | Manage Invites | Low      | As a project coordinator, I want to be able to manage the invitations I’ve sent, so that I can see who has accepted, declined, or ignored my invitations and take appropriate actions accordingly. |
 | US89       | Remove Invites  | Low      | As a project coordinator, I want to have the ability to remove invitations I’ve sent, so that I can cancel or modify the invitations if I made a mistake or changed my mind. |
 
