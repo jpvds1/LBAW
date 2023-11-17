@@ -47,20 +47,18 @@ This part contains the relational Schema obtained from analyzing the UML, showin
 
 | Relation reference | Relation Compact Notation  |
 | ------------------ | ------------------------------------------------ |
-| R01                | User(idUser **PK**, username **NN UNIQUE**, name, email **NN UNIQUE**, password **NN**, description, date_of_entry **NN CK** date_of_entry <= today, date_of_birth **NN CK** date_of_birth <= today , image, gender , private **NN DF** false, admin **NN DF**  false)|
-| R02                | Follows(idTable_Follows, idFollow -> User **NN**, idFollowed -> User **NN**)|
+| R01                | User(idUser **PK**, username **NN UNIQUE**, name, email **NN UNIQUE**, password **NN**, description, date_of_entry **NN CK** date_of_entry <= today, date_of_birth **NN CK** date_of_birth <= today , image, private **NN DF** false,blocked **NN DF** false, admin **NN DF**  false)|
+| R02                | Follows(idFollowed -> User **NN**, idFollowee -> User **NN**, (idFollowed, idFollower) **PK UNIQUE**)|
 | R03                | Project(idProject **PK**, name **NN**, archived **NN DF** false, category **CK** category IN list_category, description **NN** ,date_of_creation **NN CK** date_of_creation <= today, idAuthor -> User **NN**)|
 | R04                | Membership(idMembership **PK**, idProject -> Project **NN**, idMember -> User **NN**, is_coordinator **DF** false)|
 | R05                | Logbook(idLogbook **PK**,date **NN CK** date <=today,  actions **NN CK** actions IN list_actions, idProject -> Project **NN**)|
 | R06                | Post(idPost **PK**, content **NN**, date **NN CK** date <= today, media, idAuthor -> User **NN**, idProject -> Project **NN**)|
 | R07                | Task(idTask **PK**, name **NN**, description **NN**,status **NN CK** status in list_status **DF** unfinished, date **NN CK** date <=today , priority **NN CK** priority IN list_priority, idProject -> Project **NN** , idAuthor -> User **NN**)|
-| R08                | Assigned(idTable_Assigned **PK**, idTask-> Task **NN**, idUser -> User **NN**)|
+| R08                | Assigned(idTask-> Task **NN**, idUser -> User **NN**, (idTask, idUser)**PK UNIQUE**)|
 | R09                | Comment(idComment **PK**, content **NN**, date **NN CK** date <= today , idUser -> User **NN**, idTask -> Task **NN**)|
 | R10                | Direct_Message(idDirect_Message **PK**, content **NN**, date **NN CK** date <= today, read **NN DF** false, sender -> User **NN** , receiver -> User **NN**)|
 | R11                | Notification(idNotification **PK**, date **NN CK** date <=today, idNotified -> User **NN**, idProject -> Project, idUser -> User, notification_type **NN CK** ( notification_type= 'follow request' AND idUser NOT NUll) OR  (notification_type= 'following' AND idUser NOT NUll) OR (notification_type= 'unfollow' AND idUser NOT NUll) OR (notification_type= 'ban' AND idProject NOT NUll) OR (notification_type= 'promoted' AND idProject NOT NUll) OR (notification_type= 'task assigned' AND idProject NOT NUll) OR (notification_type= 'coordinator change' AND idProject NOT NUll) OR (notification_type= 'completed task' AND idProject NOT NUll) OR (notification_type= 'accepted into project' AND idProject NOT NUll) ) |
-| R12               | Report(idReport **PK**, reason **NN**, date **NN CK** date <= today, idReporter->User **NN**, idAdmin-> User **NN**,  report_type **NN CK** (report_type = 'user' AND idReported->User NOT NULL ) OR (report_type = 'project' and idProject-> Project NOT NULL ))|
-| R13                | Blocked(idBlocked -> User **PK**)|
-
+| R12               | Report(idReport **PK**, reason **NN**, date **NN CK** date <= today, idReporter->User **NN**, idAdmin-> User **NN**,  report_type **NN CK** (report_type = 'user' AND idReported->User NOT NULL ) OR (report_type = 'project' and idProject-> Project NOT NULL ), notification_type **NN CK** notification_type in list_notification)|
 
 <p style="text-align: center"> Table 10: TeamUp Relational Schema
 
@@ -82,6 +80,7 @@ This part contains information about our domains.
 |list_category| ENUM('business', 'product development', 'service development', 'research', 'management', 'not defined')|
 | list_actions| ENUM('create task', 'assign task','complete task', 'delete task', 'add member', 'remove member', 'promote member', 'demote Project_coordinator', 'change description', 'archive') |
 | list_status | ENUM('unfinished' , 'on progress' , 'idle', 'finished')|
+| list_notification | ENUM( 'follow request', 'following', 'unfollow', 'ban', 'promoted', 'task assigned', 'coordinator change', 'completed task', 'accepted into project')|
 
 <p style="text-align: center"> Table 11: TeamUp Domains
 
@@ -93,19 +92,19 @@ Here are all functional dependencies separated by each class, identified and nor
 | --------------  | ---                |
 | **Keys**        | { idUser }             |
 | **Functional Dependencies:** |       |
-| FD0101          | idUser → {username, name, email, password, description, date_of_entry, date_of_birth, image, gender, private, admin}|
+| FD0101          | idUser → {username, name, email, password, description, date_of_entry, date_of_birth, image, private, blocked, admin}|
 | **NORMAL FORM** | BCNF               |
 
-<p style="text-align: center"> Table 11: User Schema Validation
+<p style="text-align: center"> Table 12: User Schema Validation
 
 | **TABLE R02**   | Follows      |
 | --------------  | ---                |
-| **Keys**        | {idTable_Follows}  |
-| **Functional Dependencies:** |       |
-| FD0201          | idTable_Follows → {idFollow , idFollowed}|
+| **Keys**        | {idFollow , idFollowed}  |
+| **Functional Dependencies:** |  None  |
+| FD0201          |  |
 | **NORMAL FORM** | BCNF               |
 
-<p style="text-align: center"> Table 12: Follows Schema Validation
+<p style="text-align: center"> Table 13: Follows Schema Validation
 
 
 | **TABLE R03**   | Project            |
@@ -115,7 +114,7 @@ Here are all functional dependencies separated by each class, identified and nor
 | FD0301          | idProject → {name, archived, category, description, date_of_creation, idAuthor} |
 | **NORMAL FORM** | BCNF               |
 
-<p style="text-align: center"> Table 13: Project Schema Validation
+<p style="text-align: center"> Table 14: Project Schema Validation
 
 
 | **TABLE R04**   | Membership         |
@@ -125,7 +124,7 @@ Here are all functional dependencies separated by each class, identified and nor
 | FD0401          | idMembership → { idProject ,  idMember, is_coordinator }|
 | **NORMAL FORM** | BCNF               |
 
-<p style="text-align: center"> Table 14: Membership Schema Validation
+<p style="text-align: center"> Table 15: Membership Schema Validation
 
 
 | **TABLE R05**   | Logbook            |
@@ -135,7 +134,7 @@ Here are all functional dependencies separated by each class, identified and nor
 | FD0501          | idLogbook → {date, actions, idProject} |
 | **NORMAL FORM** | BCNF               |
 
-<p style="text-align: center"> Table 15: Logbook Schema Validation
+<p style="text-align: center"> Table 16: Logbook Schema Validation
 
 
 | **TABLE R06**   | Post               |
@@ -145,7 +144,7 @@ Here are all functional dependencies separated by each class, identified and nor
 | FD0601          | idPost → {content, date, media, idAuthor, idProject} |
 | **NORMAL FORM** | BCNF               |
 
-<p style="text-align: center"> Table 16: Post Schema Validation
+<p style="text-align: center"> Table 17: Post Schema Validation
 
 
 | **TABLE R07**   | Task               |
@@ -155,17 +154,17 @@ Here are all functional dependencies separated by each class, identified and nor
 | FD0701          | idTask → {name, description, status, date, priority, idProject, idAuthor} |
 | **NORMAL FORM** | BCNF               |
 
-<p style="text-align: center"> Table 17: Task Schema Validation
+<p style="text-align: center"> Table 18: Task Schema Validation
 
 
 | **TABLE R08**   | Assigned     |
 | --------------  | ---                |
-| **Keys**        | {idTable_Assigned} |
-| **Functional Dependencies:** |       |
-| FD0801          | idTable_Assigned → { idTask ,  idUser } |
+| **Keys**        | { idTask ,  idUser } |
+| **Functional Dependencies:** |  None     |
+| FD0801          |                    |
 | **NORMAL FORM** | BCNF               |
 
-<p style="text-align: center"> Table 18: Assigned Schema Validation
+<p style="text-align: center"> Table 19: Assigned Schema Validation
 
 
 | **TABLE R09**   | Comment            |
@@ -175,7 +174,7 @@ Here are all functional dependencies separated by each class, identified and nor
 | FD0901          | idComment → {content, date, idUser, idTask} |
 | **NORMAL FORM** | BCNF               |
 
-<p style="text-align: center"> Table 19: Comment Schema Validation
+<p style="text-align: center"> Table 20: Comment Schema Validation
 
 
 | **TABLE R10**   | Direct_Message     |
@@ -185,7 +184,7 @@ Here are all functional dependencies separated by each class, identified and nor
 | FD1001          | idDirect_Message → {content, date, read, sender, receiver} |
 | **NORMAL FORM** | BCNF               |
 
-<p style="text-align: center"> Table 20: Direct_Message Schema Validation
+<p style="text-align: center"> Table 21: Direct_Message Schema Validation
 
 
 | **TABLE R11**   | Notification       |
@@ -195,7 +194,7 @@ Here are all functional dependencies separated by each class, identified and nor
 | FD1101          | idNotification → {date, idNotified, idProject, idUser notification_type} |
 | **NORMAL FORM** | BCNF               |
 
-<p style="text-align: center"> Table 21: Notification Schema Validation
+<p style="text-align: center"> Table 22: Notification Schema Validation
 
 | **TABLE R12**   | Report               |
 | --------------  | ---                |
@@ -204,15 +203,7 @@ Here are all functional dependencies separated by each class, identified and nor
 | FD1201          | idReport → {reason, date, report_type, idReporter, idAdmin, idProject, idUser} |
 | **NORMAL FORM** | BCNF               |
 
-<p style="text-align: center"> Table 22: Report Schema Validation
-
-| **TABLE R13**   | Blocked               |
-| --------------  | ---                |
-| **Keys**        | { idBlocked }  |
-| **Functional Dependencies:** |    none|
-| **NORMAL FORM** | BCNF               |
-
-<p style="text-align: center"> Table 23: Blocked Schema Validation
+<p style="text-align: center"> Table 23: Report Schema Validation
 
 Because all relationships are in BCNF there is no need to normalize it further.
 

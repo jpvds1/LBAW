@@ -20,6 +20,7 @@ CREATE TYPE category_types AS ENUM('business', 'product development', 'service d
 CREATE TYPE action_types AS ENUM('create task', 'assign task', 'complete task', 'delete task', 'add member', 'remove member', 'promote member', 'demote Project_coordinator', 'change description', 'archive');
 CREATE TYPE status_types AS ENUM('unfinished', 'finished', 'in progress', 'idle');
 CREATE TYPE priority_types AS ENUM('low', 'medium', 'high');
+CREATE TYPE notifications_t AS ENUM('follow request', 'following', 'unfollow', 'ban', 'promoted', 'task assigned', 'coordinator change', 'task completed', 'accepted into project');
 
 
 -- Create the User_Table table
@@ -33,23 +34,26 @@ CREATE TABLE User_Table (
     date_of_entry DATE NOT NULL CHECK (date_of_entry <= CURRENT_DATE),
     date_of_birth DATE NOT NULL CHECK (date_of_birth <= CURRENT_DATE),
     image VARCHAR(100),
-    sex CHAR(1),
+    blocked BOOLEAN NOT NULL DEFAULT false,
     private BOOLEAN NOT NULL DEFAULT false,
     admin BOOLEAN NOT NULL DEFAULT false
 );
 
+/*
 -- Create the blocked table
 CREATE TABLE Blocked_Table (
    idBlocked INTEGER REFERENCES User_Table(idUser) ON UPDATE CASCADE,
    PRIMARY KEY (idBlocked)
-);
+);*/
 
 
 -- Create the Follows_Table table
 CREATE TABLE Follows_Table (
-    idFollows serial PRIMARY KEY,
     idFollowed INTEGER NOT NULL REFERENCES User_Table(idUser),
-    idFollower INTEGER NOT NULL REFERENCES User_Table(idUser)
+    idFollower INTEGER NOT NULL REFERENCES User_Table(idUser),
+    PRIMARY KEY (idFollowed, idFollower),
+    UNIQUE (idFollowed, idFollower)
+
 );
 
 -- Create the Project_Table table
@@ -103,9 +107,10 @@ CREATE TABLE Task_Table (
 
 -- Create the Assigned_Table table
 CREATE TABLE Assigned_Table (
-    idAssignment serial PRIMARY KEY,
     idTask INTEGER NOT NULL REFERENCES Task_table(idTask) ON UPDATE CASCADE,
-    idUser INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE
+    idUser INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE,
+    PRIMARY KEY (idTask, idUser),
+    UNIQUE (idTask, idUser)
 );
 
 -- Create the Comment_Table table
@@ -135,6 +140,7 @@ CREATE TABLE Notification_Table (
         (notification_type IN ('follow request', 'following', 'unfollow', 'ban', 'promoted') AND idUser IS NOT NULL) OR
         (notification_type IN ('task assigned', 'coordinator change', 'task completed', 'accepted into project') AND idProject IS NOT NULL)
     ),
+    notification_type notifications_t NOT NULL,
     idUser INTEGER REFERENCES User_Table(idUser) ON UPDATE CASCADE,
     idNotified INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE,
     idProject INTEGER REFERENCES Project_Table(idProject) ON UPDATE CASCADE
