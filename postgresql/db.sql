@@ -679,7 +679,7 @@ EXECUTE FUNCTION delete_comments_on_task_delete();
 
 INSERT INTO Users (username, name, email, password, description, date_of_entry, date_of_birth, image, sex, private, admin)
 VALUES 
-    ('user1', 'John Doe', 'user1@example.com', 'nG9YMvaqEv8lb1kjio3o0ecZRUKtGc31BRVI52N3IGiJxBrWP40ca', 'Description for user1', '2023-10-25', '1990-01-01', 'image1.jpg', 'M', false, false),
+    ('user1', 'John Doe', 'user1@example.com', '$2y$10$OQxUmxZ0y8EJEpAi8Btgo.VGTDxL51wYSA35hRK01584eY2Rsxf/K', 'Description for user1', '2023-10-25', '1990-01-01', 'image1.jpg', 'M', false, false),
     ('user2', 'Jane Doe', 'user2@example.com', 'password2', 'Description for user2', '2023-10-25', '1985-02-15', 'image2.jpg', 'F', true, false),
     ('user3', 'Bob Smith', 'user3@example.com', 'password3', 'Description for user3', '2023-10-25', '1998-07-30', 'image3.jpg', 'M', false, true),
     ('user4', 'Samantha Johnson', 'user4@example.com', 'password4', 'Description for user4', '2023-10-25', '1982-11-10', 'image4.jpg', 'F', true, false),
@@ -754,6 +754,8 @@ VALUES
 INSERT INTO ProjectMemberships (idUser, idProject, is_coordinator)
 VALUES 
     (1, 1, true),
+    (1, 2, true),
+    (1, 3, true),
     (2, 1, false),
     (3, 1, false),
     (4, 1, true),

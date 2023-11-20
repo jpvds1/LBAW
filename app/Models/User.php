@@ -65,6 +65,6 @@ class User extends Authenticatable
     
     public function projects()
     {
-        return $this->belongsToMany(Project::class, 'projectmembership', 'iduser', 'idproject');
+        return $this->belongsToMany(Project::class, 'projectmemberships', 'iduser', 'idproject');
     }
 }

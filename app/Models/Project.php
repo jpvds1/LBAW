@@ -40,6 +40,6 @@ class Project extends Model
 
     public function users()
     {
-        return $this->belongsToMany(User::class, 'projectmembership', 'idproject', 'iduser');
+        return $this->belongsToMany(User::class, 'projectmemberships', 'idproject', 'iduser');
     }
 }
