@@ -37,4 +37,9 @@ class Project extends Model
         'date_of_creation',
         'idAuthor',
     ];
+
+    public function users()
+    {
+        return $this->belongsToMany(User::class);
+    }
 }
