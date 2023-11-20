@@ -26,7 +26,7 @@ class Follows extends Model
     /**
      * The attributes that are mass assignable.
      *
-     * @var array<int, int>
+     * @var array
      */
     protected $fillable = [
         'idFollowed',

@@ -17,6 +17,7 @@ class User extends Authenticatable
 
     // Don't add create and update timestamps in database.
     public $timestamps  = false;
+    protected $primaryKey = 'idUser';
 
     /**
      * The attributes that are mass assignable.
@@ -24,9 +25,16 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
+        'username',
         'name',
         'email',
         'password',
+        'description',
+        'date_of_entry',
+        'date_of_birth',
+        'sex',
+        'private',
+        'admin',
     ];
 
     /**
