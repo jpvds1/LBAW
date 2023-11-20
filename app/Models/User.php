@@ -16,10 +16,10 @@ class User extends Authenticatable
     use HasApiTokens, HasFactory, Notifiable;
 
     // Needed so that Laravel can use the User_Table;
-    protected $table = "User_Table";
+    protected $table = 'user_table';
 
     // Needed so that Laravel can recognize the id;
-    protected $primaryKey = "idUser";
+    protected $primaryKey = 'iduser';
 
     // Don't add create and update timestamps in database.
     public $timestamps  = false;
@@ -27,7 +27,7 @@ class User extends Authenticatable
     /**
      * The attributes that are mass assignable.
      *
-     * @var array<int, string>
+     * @var array
      */
     protected $fillable = [
         'username',

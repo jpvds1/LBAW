@@ -36,11 +36,13 @@ class RegisterController extends Controller
 
         User::create([
             'username' => $request->username,
+            'name' => '',
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'name' => '',
             'description' => '',
             'date_of_entry' => date('Y-m-d'),
+            'date_of_birth' => $request->date_of_birth,
+            'image' => '',
             'sex' => 'N',
             'private' => FALSE,
             'admin' => FALSE

@@ -14,8 +14,8 @@ class Task extends Model
      *
      * @var string
      */
-    protected $table = 'Task_Table';
-    protected $primaryKey = 'idTask';
+    protected $table = 'task_table';
+    protected $primaryKey = 'idtask';
 
     /**
      * Indicates if the model should be timestamped.
