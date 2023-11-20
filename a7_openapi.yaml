@@ -725,7 +725,7 @@ paths:
       '200':
         description: 'Ok. Deleted complete.'
       '401':
-        description: 'Unauthorized. You cannot delete this group.'
+        description: 'Unauthorized. You cannot delete this project.'
 
 ######## PROJECT GIVE COORDINATOR ROLE ########
     
