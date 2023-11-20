@@ -1,4 +1,5 @@
-CREATE SCHEMA lbaw23145;
+DROP SCHEMA IF EXISTS lbaw23145 CASCADE;
+CREATE SCHEMA IF NOT EXISTS lbaw23145;
 SET search_path to lbaw23145;
 
 DROP TABLE IF EXISTS User_Table;
@@ -28,7 +29,7 @@ CREATE TABLE User_Table (
     username VARCHAR(30) NOT NULL UNIQUE,
 	name VARCHAR(30),
     email VARCHAR(50) NOT NULL UNIQUE,
-    password VARCHAR(20) NOT NULL,
+    password VARCHAR(100) NOT NULL,
     description VARCHAR(400),
     date_of_entry DATE NOT NULL CHECK (date_of_entry <= CURRENT_DATE),
     date_of_birth DATE NOT NULL CHECK (date_of_birth <= CURRENT_DATE),
@@ -675,7 +676,7 @@ EXECUTE FUNCTION delete_comments_on_task_delete();
 
 INSERT INTO User_Table (username, name, email, password, description, date_of_entry, date_of_birth, image, sex, private, admin)
 VALUES 
-    ('user1', 'John Doe', 'user1@example.com', 'password1', 'Description for user1', '2023-10-25', '1990-01-01', 'image1.jpg', 'M', false, false),
+    ('user1', 'John Doe', 'user1@example.com', '$2y$10$HfzIhGCCaxqyaIdGgjARSuOKAcm1Uy82YfLuNaajn6JrjLWy9Sj/W', 'Description for user1', '2023-10-25', '1990-01-01', 'image1.jpg', 'M', false, false),
     ('user2', 'Jane Doe', 'user2@example.com', 'password2', 'Description for user2', '2023-10-25', '1985-02-15', 'image2.jpg', 'F', true, false),
     ('user3', 'Bob Smith', 'user3@example.com', 'password3', 'Description for user3', '2023-10-25', '1998-07-30', 'image3.jpg', 'M', false, true),
     ('user4', 'Samantha Johnson', 'user4@example.com', 'password4', 'Description for user4', '2023-10-25', '1982-11-10', 'image4.jpg', 'F', true, false),
