@@ -14,8 +14,8 @@ class Project extends Model
      *
      * @var string
      */
-    protected $table = 'Project_Table';
-    protected $primaryKey = 'idProject';
+    protected $table = 'project_table';
+    protected $primaryKey = 'idproject';
 
     /**
      * Indicates if the model should be timestamped.
@@ -40,6 +40,6 @@ class Project extends Model
 
     public function users()
     {
-        return $this->belongsToMany(User::class);
+        return $this->belongsToMany(User::class, 'project_membership_table', 'idproject', 'iduser');
     }
 }
