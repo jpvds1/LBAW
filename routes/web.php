@@ -59,4 +59,6 @@ Route::controller(RegisterController::class)->group(function () {
 
 
 // Users
-Route::get('/home/{userId}', [UserController::class, 'showUserProjects']);
+Route::controller(UserController::class)->group(function () {
+    Route::get('/home', [UserController::class, 'showUserProjects']);
+});

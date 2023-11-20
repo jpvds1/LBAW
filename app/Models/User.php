@@ -17,10 +17,10 @@ class User extends Authenticatable
     use HasApiTokens, HasFactory, Notifiable;
 
     // Needed so that Laravel can use the User_Table;
-    protected $table = "user_table";
+    protected $table = 'user_table';
 
     // Needed so that Laravel can recognize the id;
-    protected $primaryKey = "iduser";
+    protected $primaryKey = 'iduser';
 
     // Don't add create and update timestamps in database.
     public $timestamps  = false;
@@ -62,7 +62,7 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
-
+    
     public function projects()
     {
         return $this->belongsToMany(Project::class, 'project_membership_table', 'iduser', 'idproject');

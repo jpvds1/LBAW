@@ -29,7 +29,7 @@ class RegisterController extends Controller
     {
         $request->validate([
             'username' => 'required|string|max:250',
-            'email' => 'required|email|max:250|unique:users',
+            'email' => 'required|email|max:250|unique:user_table'   ,
             'password' => 'required|min:8|confirmed',
             'date_of_birth' => 'required|date'
         ]);
@@ -51,7 +51,7 @@ class RegisterController extends Controller
         $credentials = $request->only('email', 'password');
         Auth::attempt($credentials);
         $request->session()->regenerate();
-        return redirect()->route('cards')
+        return redirect()->route('home')
             ->withSuccess('You have successfully registered & logged in!');
     }
 }
