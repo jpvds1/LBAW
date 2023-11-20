@@ -19,7 +19,7 @@ This OpenAPI (YAML) document outlines the architecture of the TeamUp web applica
 |M05: Comment| Web resources related to creating a comment, viewing the comment information and deleting the comment.|
 |M06: Post| Web resources related to creating a post, viewing the post information and deleting the post.|
 |M07: Search| Web resources related to searching for a project, task and user.|
-|M08: Adminnistration| Web resources related to the administration of the website, including the user management, project management and report management.|
+|M08: Administration| Web resources related to the administration of the website, including the user management, project management and report management.|
 
 <p style="text-align: center"> Table X: TeamUp Overview </p>
 
