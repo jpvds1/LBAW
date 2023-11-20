@@ -28,15 +28,24 @@ class RegisterController extends Controller
     public function register(Request $request)
     {
         $request->validate([
-            'name' => 'required|string|max:250',
+            'username' => 'required|string|max:250',
             'email' => 'required|email|max:250|unique:users',
-            'password' => 'required|min:8|confirmed'
+            'password' => 'required|min:8|confirmed',
+            'date_of_birth' => 'required|date'
         ]);
 
         User::create([
-            'name' => $request->name,
+            'username' => $request->username,
+            'name' => '',
             'email' => $request->email,
-            'password' => Hash::make($request->password)
+            'password' => Hash::make($request->password),
+            'description' => '',
+            'date_of_entry' => date('Y-m-d'),
+            'date_of_birth' => $request->date_of_birth,
+            'image' => '',
+            'sex' => 'N',
+            'private' => FALSE,
+            'admin' => FALSE
         ]);
 
         $credentials = $request->only('email', 'password');

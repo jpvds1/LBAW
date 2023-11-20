@@ -14,7 +14,7 @@ class Follows extends Model
      *
      * @var string
      */
-    protected $table = 'Follows_Table';
+    protected $table = 'follows_table';
 
     /**
      * Indicates if the model should be timestamped.
