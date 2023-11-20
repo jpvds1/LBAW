@@ -1,20 +1,22 @@
+-- criar
+
 DROP SCHEMA IF EXISTS lbaw23145 CASCADE;
 CREATE SCHEMA IF NOT EXISTS lbaw23145;
 SET search_path to lbaw23145;
 
-DROP TABLE IF EXISTS User_Table;
-DROP TABLE IF EXISTS Blocked_Table;
-DROP TABLE IF EXISTS Follows_Table;
-DROP TABLE IF EXISTS Project_Table;
-DROP TABLE IF EXISTS Project_Membership_Table;
-DROP TABLE IF EXISTS Logbook_Table;
-DROP TABLE IF EXISTS Post_Table;
-DROP TABLE IF EXISTS Task_Table;
-DROP TABLE IF EXISTS Assigned_Table;
-DROP TABLE IF EXISTS Comment_Table;
-DROP TABLE IF EXISTS DirectMessage_Table;
-DROP TABLE IF EXISTS Notification_Table;
-DROP TABLE IF EXISTS Report_Table;
+DROP TABLE IF EXISTS Users;
+DROP TABLE IF EXISTS Blocked;
+DROP TABLE IF EXISTS Follows;
+DROP TABLE IF EXISTS Projects;
+DROP TABLE IF EXISTS ProjectMemberships;
+DROP TABLE IF EXISTS Logbooks;
+DROP TABLE IF EXISTS Posts;
+DROP TABLE IF EXISTS Tasks;
+DROP TABLE IF EXISTS Assigned;
+DROP TABLE IF EXISTS Comments;
+DROP TABLE IF EXISTS DirectMessages;
+DROP TABLE IF EXISTS Notifications;
+DROP TABLE IF EXISTS Reports;
 
 -- Create ENUMs
 CREATE TYPE category_types AS ENUM('business', 'product development', 'service development', 'research', 'management', 'not defined');
@@ -23,13 +25,13 @@ CREATE TYPE status_types AS ENUM('unfinished', 'finished', 'in progress', 'idle'
 CREATE TYPE priority_types AS ENUM('low', 'medium', 'high');
 
 
--- Create the User_Table table
-CREATE TABLE User_Table (
+-- Create the Users table
+CREATE TABLE Users (
     idUser serial PRIMARY KEY,
     username VARCHAR(30) NOT NULL UNIQUE,
 	name VARCHAR(30),
     email VARCHAR(50) NOT NULL UNIQUE,
-    password VARCHAR(100) NOT NULL,
+    password VARCHAR(200) NOT NULL,
     description VARCHAR(400),
     date_of_entry DATE NOT NULL CHECK (date_of_entry <= CURRENT_DATE),
     date_of_birth DATE NOT NULL CHECK (date_of_birth <= CURRENT_DATE),
@@ -40,108 +42,108 @@ CREATE TABLE User_Table (
 );
 
 -- Create the blocked table
-CREATE TABLE Blocked_Table (
-   idBlocked INTEGER REFERENCES User_Table(idUser) ON UPDATE CASCADE,
+CREATE TABLE Blocked (
+   idBlocked INTEGER REFERENCES Users(idUser) ON UPDATE CASCADE,
    PRIMARY KEY (idBlocked)
 );
 
 
--- Create the Follows_Table table
-CREATE TABLE Follows_Table (
+-- Create the Follows table
+CREATE TABLE Follows (
     idFollows serial PRIMARY KEY,
-    idFollowed INTEGER NOT NULL REFERENCES User_Table(idUser),
-    idFollower INTEGER NOT NULL REFERENCES User_Table(idUser)
+    idFollowed INTEGER NOT NULL REFERENCES Users(idUser),
+    idFollower INTEGER NOT NULL REFERENCES Users(idUser)
 );
 
--- Create the Project_Table table
-CREATE TABLE Project_Table (
+-- Create the Projects table
+CREATE TABLE Projects (
     idProject serial PRIMARY KEY,
     name VARCHAR(30) NOT NULL,
     archived BOOLEAN NOT NULL DEFAULT false,
     category category_types NOT NULL,
     description VARCHAR(400) NOT NULL,
     date_of_creation DATE NOT NULL CHECK (date_of_creation <= CURRENT_DATE),
-    idAuthor INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE
+    idAuthor INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE
 );
 
---Creates the Project_Membership_Table table
-CREATE TABLE Project_Membership_Table (
+--Creates the ProjectMemberships table
+CREATE TABLE ProjectMemberships (
     idMembership serial PRIMARY KEY,
-    idUser INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE,
-    idProject INTEGER NOT NULL REFERENCES Project_Table(idProject) ON UPDATE CASCADE,
+    idUser INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE,
+    idProject INTEGER NOT NULL REFERENCES Projects(idProject) ON UPDATE CASCADE,
     is_coordinator BOOLEAN DEFAULT false
 );
 
--- Create the Logbook_Table table
-CREATE TABLE Logbook_Table (
+-- Create the Logbooks table
+CREATE TABLE Logbooks (
     idLogbook serial PRIMARY KEY,
     date DATE NOT NULL CHECK (date <= CURRENT_DATE),
     actions action_types NOT NULL,
-    idProject INTEGER NOT NULL REFERENCES Project_Table(idProject) ON UPDATE CASCADE
+    idProject INTEGER NOT NULL REFERENCES Projects(idProject) ON UPDATE CASCADE
 );
 
--- Create the Post_Table table
-CREATE TABLE Post_Table (
+-- Create the Posts table
+CREATE TABLE Posts (
     idPost serial PRIMARY KEY,
     content VARCHAR(400) NOT NULL,
     date DATE NOT NULL CHECK (date <= CURRENT_DATE),
     media VARCHAR(100),
-    idAuthor INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE,
-    idProject INTEGER NOT NULL REFERENCES Project_Table(idProject) ON UPDATE CASCADE
+    idAuthor INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE,
+    idProject INTEGER NOT NULL REFERENCES Projects(idProject) ON UPDATE CASCADE
 );
 
--- Create the Task_Table table
-CREATE TABLE Task_Table (
+-- Create the Tasks table
+CREATE TABLE Tasks (
     idTask serial PRIMARY KEY,
     name VARCHAR(30) NOT NULL,
     description VARCHAR(400) NOT NULL,
     status status_types NOT NULL,
     date DATE NOT NULL CHECK (date <= CURRENT_DATE),
     priority priority_types NOT NULL,
-    idProject INTEGER NOT NULL REFERENCES Project_Table(idProject) ON UPDATE CASCADE,
-    idAuthor INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE
+    idProject INTEGER NOT NULL REFERENCES Projects(idProject) ON UPDATE CASCADE,
+    idAuthor INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE
 );
 
--- Create the Assigned_Table table
-CREATE TABLE Assigned_Table (
+-- Create the Assigned table
+CREATE TABLE Assigned (
     idAssignment serial PRIMARY KEY,
-    idTask INTEGER NOT NULL REFERENCES Task_table(idTask) ON UPDATE CASCADE,
-    idUser INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE
+    idTask INTEGER NOT NULL REFERENCES Tasks(idTask) ON UPDATE CASCADE,
+    idUser INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE
 );
 
--- Create the Comment_Table table
-CREATE TABLE Comment_Table (
+-- Create the Comments table
+CREATE TABLE Comments (
     idComment serial PRIMARY KEY,
     content VARCHAR(400) NOT NULL,
     date DATE NOT NULL CHECK (date <= CURRENT_DATE),
-    idUser INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE,
-    idTask INTEGER NOT NULL REFERENCES Task_Table(idTask) ON UPDATE CASCADE
+    idUser INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE,
+    idTask INTEGER NOT NULL REFERENCES Tasks(idTask) ON UPDATE CASCADE
 );
 
--- Create the DirectMessage_Table table
-CREATE TABLE DirectMessage_Table (
+-- Create the DirectMessages table
+CREATE TABLE DirectMessages (
     idDirect_Message serial PRIMARY KEY,
     content VARCHAR(400) NOT NULL,
     date DATE NOT NULL CHECK (date <= CURRENT_DATE),
     read BOOLEAN NOT NULL DEFAULT false,
-    sender INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE,
-    receiver INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE
+    sender INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE,
+    receiver INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE
 );
 
--- Create the Notification_Table table
-CREATE TABLE Notification_Table (
+-- Create the Notifications table
+CREATE TABLE Notifications (
     idNotification serial PRIMARY KEY,
     date DATE NOT NULL CHECK (date <= CURRENT_DATE),
     notification_type VARCHAR(100) NOT NULL CHECK (
         (notification_type IN ('follow request', 'following', 'unfollow', 'ban', 'promoted') AND idUser IS NOT NULL) OR
         (notification_type IN ('task assigned', 'coordinator change', 'task completed', 'accepted into project') AND idProject IS NOT NULL)
     ),
-    idUser INTEGER REFERENCES User_Table(idUser) ON UPDATE CASCADE,
-    idNotified INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE,
-    idProject INTEGER REFERENCES Project_Table(idProject) ON UPDATE CASCADE
+    idUser INTEGER REFERENCES Users(idUser) ON UPDATE CASCADE,
+    idNotified INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE,
+    idProject INTEGER REFERENCES Projects(idProject) ON UPDATE CASCADE
 );
 
-CREATE TABLE Report_Table (
+CREATE TABLE Reports (
     idReport serial PRIMARY KEY,
     reason VARCHAR(400) NOT NULL,
     date DATE NOT NULL CHECK (date <= CURRENT_DATE),
@@ -149,43 +151,43 @@ CREATE TABLE Report_Table (
         (target = 'project' AND idProject IS NOT NULL) OR
         (target = 'user' AND idUser IS NOT NULL)
     ),
-    idProject INTEGER REFERENCES Project_Table(idProject) ON UPDATE CASCADE,
-    idUser INTEGER REFERENCES User_Table(idUser) ON UPDATE CASCADE,
-    idReporter INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE,
-    idAdmin INTEGER NOT NULL REFERENCES User_Table(idUser) ON UPDATE CASCADE
+    idProject INTEGER REFERENCES Projects(idProject) ON UPDATE CASCADE,
+    idUser INTEGER REFERENCES Users(idUser) ON UPDATE CASCADE,
+    idReporter INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE,
+    idAdmin INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE
 );
 
 -- INDEXES
 
 --notification user hash table
-CREATE INDEX idx_user_notifications on Notification_Table USING hash(idNotified);
+CREATE INDEX idx_user_notifications on Notifications USING hash(idNotified);
 
 --task author hash table
-CREATE INDEX idx_authorID_task ON Task_Table USING hash(idAuthor);
+CREATE INDEX idx_authorID_task ON Tasks USING hash(idAuthor);
 
 -- post author hash table
-CREATE INDEX idx_userID_post ON Post_Table USING hash(idAuthor);
+CREATE INDEX idx_userID_post ON Posts USING hash(idAuthor);
 
 
 -- USER DEFINED FUNCTIONS
 
 CREATE OR REPLACE FUNCTION fnUserID(username TEXT) RETURNS INTEGER AS $$
 BEGIN 
-	RETURN (Select idUser FROM User_Table WHERE username = username);
+	RETURN (Select idUser FROM Users WHERE username = username);
 END $$
 LANGUAGE plpgsql;
 
 
 CREATE OR REPLACE FUNCTION fnProjectID(projectName TEXT) RETURNS INTEGER AS $$
 BEGIN 
-	RETURN (Select idProject FROM Project_Table WHERE name = projectName);
+	RETURN (Select idProject FROM Projects WHERE name = projectName);
 END $$
 LANGUAGE plpgsql;
 
 
 CREATE OR REPLACE FUNCTION fnTaskID(taskName TEXT, projectName Text) RETURNS INTEGER AS $$
 BEGIN 
-	RETURN (Select idTask FROM Task_Table WHERE name = taskName AND idProject = fnProjectID(projectName));
+	RETURN (Select idTask FROM Tasks WHERE name = taskName AND idProject = fnProjectID(projectName));
 END $$
 LANGUAGE plpgsql;
 
@@ -193,8 +195,8 @@ LANGUAGE plpgsql;
 -- FULL TEXT SEARCH
 
 -- FTS for Users
--- Add column 'tsvectors' to 'User_Table' to store computed tsvectors
-ALTER TABLE User_Table
+-- Add column 'tsvectors' to 'Users' to store computed tsvectors
+ALTER TABLE Users
 ADD COLUMN tsvectors TSVECTOR;
 
 -- Create a function to automatically update tsvectors
@@ -220,19 +222,19 @@ BEGIN
 END $$
 LANGUAGE plpgsql;
 
--- Create a trigger before insert or update on 'User_Table'
+-- Create a trigger before insert or update on 'Users'
 CREATE TRIGGER user_FTS
-BEFORE INSERT OR UPDATE ON User_Table
+BEFORE INSERT OR UPDATE ON Users
 EXECUTE PROCEDURE user_FTS();
 
 -- Create a GIN index for ts_vectors
-CREATE INDEX user_FTS ON User_Table USING GIN(tsvectors);
+CREATE INDEX user_FTS ON Users USING GIN(tsvectors);
 
 
 
 -- FTS for Projects
--- Add column 'tsvectors' to 'Project_Table' to store computed tsvectors
-ALTER TABLE Project_Table
+-- Add column 'tsvectors' to 'Projects' to store computed tsvectors
+ALTER TABLE Projects
 ADD COLUMN tsvectors TSVECTOR;
 
 
@@ -257,13 +259,13 @@ BEGIN
 END $$
 LANGUAGE plpgsql;
 
--- Create a trigger before insert or update on 'Project_Table'
+-- Create a trigger before insert or update on 'Projects'
 CREATE TRIGGER project_FTS
-BEFORE INSERT OR UPDATE ON Project_Table
+BEFORE INSERT OR UPDATE ON Projects
 EXECUTE PROCEDURE project_FTS();
 
 -- Create a GIN index for ts_vectors
-CREATE INDEX project_FTS ON Project_Table USING GIN(tsvectors);
+CREATE INDEX project_FTS ON Projects USING GIN(tsvectors);
 
 
 
@@ -276,14 +278,14 @@ CREATE INDEX project_FTS ON Project_Table USING GIN(tsvectors);
 CREATE OR REPLACE FUNCTION set_project_coordinator()
 RETURNS TRIGGER AS $$
 BEGIN
-  INSERT INTO Project_Membership_Table (idUser, idProject, is_coordinator)
+  INSERT INTO ProjectMemberships (idUser, idProject, is_coordinator)
   VALUES (NEW.idAuthor, NEW.idProject, TRUE);
   RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER set_project_coordinator_trigger
-AFTER INSERT ON Project_Table
+AFTER INSERT ON Projects
 FOR EACH ROW
 EXECUTE FUNCTION set_project_coordinator();
 
@@ -292,7 +294,7 @@ CREATE OR REPLACE FUNCTION check_coordinator()
 RETURNS TRIGGER AS $$
 BEGIN
     IF OLD.is_coordinator AND (
-        (SELECT COUNT(*) FROM Project_Membership_Table WHERE idProject = OLD.idProject AND is_coordinator = TRUE) <= 1
+        (SELECT COUNT(*) FROM ProjectMemberships WHERE idProject = OLD.idProject AND is_coordinator = TRUE) <= 1
     ) THEN
         RAISE EXCEPTION 'A coordinator can only be demoted or leave if there are other coordinators in the project.';
     END IF;
@@ -302,7 +304,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER coordinator_demotion_leave_check
-BEFORE UPDATE ON Project_Membership_Table
+BEFORE UPDATE ON ProjectMemberships
 FOR EACH ROW
 WHEN (NEW.is_coordinator = FALSE AND OLD.is_coordinator = TRUE)
 EXECUTE FUNCTION check_coordinator();
@@ -316,25 +318,25 @@ DECLARE
     new_coordinator_id INTEGER;
 BEGIN
     SELECT idProject INTO project_id
-    FROM Project_Membership_Table
+    FROM ProjectMemberships
     WHERE idUser = OLD.idUser AND is_coordinator = TRUE;
 
     -- ver se o user banido era o unico coordenador
     IF project_id IS NOT NULL THEN
         SELECT COUNT(*) INTO coordinator_count
-        FROM Project_Membership_Table
+        FROM ProjectMemberships
         WHERE idProject = project_id AND is_coordinator = TRUE;
 
         -- se sim dar promote a outro membro
         IF coordinator_count = 1 THEN
             SELECT idUser INTO new_coordinator_id
-            FROM Project_Membership_Table
+            FROM ProjectMemberships
             WHERE idProject = project_id AND is_coordinator = FALSE
             ORDER BY random()
             LIMIT 1;
 
             IF new_coordinator_id IS NOT NULL THEN
-                UPDATE Project_Membership_Table
+                UPDATE ProjectMemberships
                 SET is_coordinator = TRUE
                 WHERE idUser = new_coordinator_id AND idProject = project_id;
             END IF;
@@ -346,7 +348,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER banned_coordinator_trigger
-AFTER DELETE ON User_Table
+AFTER DELETE ON Users
 FOR EACH ROW
 EXECUTE FUNCTION banned_coordinator();
 
@@ -359,7 +361,7 @@ BEGIN
   IF NEW.idAuthor IS NOT NULL AND NEW.idProject IS NOT NULL THEN
     IF NOT NEW.idAuthor IN (
       SELECT idUser
-      FROM Project_Membership_Table
+      FROM ProjectMemberships
       WHERE idProject = NEW.idProject
     ) THEN
       RAISE EXCEPTION 'You can only create tasks in projects you belong to.';
@@ -370,7 +372,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER can_create_tasks_trigger
-BEFORE INSERT ON Task_Table
+BEFORE INSERT ON Tasks
 FOR EACH ROW
 EXECUTE FUNCTION can_create_tasks();
 
@@ -382,7 +384,7 @@ RETURNS TRIGGER AS $$
 BEGIN
     IF NOT EXISTS (
         SELECT 1
-        FROM Assigned_Table
+        FROM Assigned
         WHERE idTask = NEW.idTask AND idUser = NEW.idUser
     ) THEN
         RAISE EXCEPTION 'A member can only change the status of a task if they are assigned to it.';
@@ -392,7 +394,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER task_status_change_authorization_trigger
-BEFORE UPDATE ON Task_Table
+BEFORE UPDATE ON Tasks
 FOR EACH ROW
 WHEN (NEW.status <> OLD.status) -- so ativa o trigger se o status mudar
 EXECUTE FUNCTION task_status_change_authorization();
@@ -411,7 +413,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER prevent_self_follow_trigger
-BEFORE INSERT ON Follows_Table
+BEFORE INSERT ON Follows
 FOR EACH ROW
 EXECUTE FUNCTION prevent_self_follow();
 
@@ -424,7 +426,7 @@ DECLARE
     follow_count INTEGER;
 BEGIN
     SELECT COUNT(*) INTO follow_count
-    FROM Follows_Table
+    FROM Follows
     WHERE (
         (idFollower = NEW.idFollower AND idFollowed = NEW.idFollowed)
         OR
@@ -440,7 +442,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER prevent_duplicate_follow_trigger
-BEFORE INSERT ON Follows_Table
+BEFORE INSERT ON Follows
 FOR EACH ROW
 EXECUTE FUNCTION prevent_duplicate_follow();
 
@@ -451,7 +453,7 @@ CREATE OR REPLACE FUNCTION promote_to_coordinator_authorization()
 RETURNS TRIGGER AS $$
 BEGIN
     SELECT is_coordinator INTO NEW.is_coordinator
-    FROM Project_Membership_Table
+    FROM ProjectMemberships
     WHERE idProject = NEW.idProject AND idUser = NEW.idUser;
 
     IF NEW.is_coordinator <> TRUE THEN
@@ -463,7 +465,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER promote_to_coordinator_authorization_trigger
-BEFORE INSERT ON Project_Membership_Table
+BEFORE INSERT ON ProjectMemberships
 FOR EACH ROW
 WHEN (NEW.is_coordinator = TRUE) -- so ativa o trigger se o user for promovido a coordinator
 EXECUTE FUNCTION promote_to_coordinator_authorization();
@@ -476,7 +478,7 @@ RETURNS TRIGGER AS $$
 BEGIN
   IF NEW.idAuthor <> OLD.idAuthor AND NEW.idAuthor IS NOT NULL AND NOT EXISTS (
     SELECT 1
-    FROM Project_Membership_Table
+    FROM ProjectMemberships
     WHERE idUser = NEW.idAuthor
       AND idProject = NEW.idProject
       AND is_coordinator = TRUE
@@ -488,7 +490,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER project_coordinator_trigger
-BEFORE INSERT OR UPDATE ON Project_Table
+BEFORE INSERT OR UPDATE ON Projects
 FOR EACH ROW
 EXECUTE FUNCTION project_coordinator_only();
 
@@ -501,7 +503,7 @@ DECLARE
     is_member BOOLEAN;
 BEGIN
     SELECT TRUE INTO is_member
-    FROM Assigned_Table
+    FROM Assigned
     WHERE idTask = NEW.idTask AND idUser = NEW.idUser
     LIMIT 1;
 
@@ -514,7 +516,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER task_comment_authorization_trigger
-BEFORE INSERT ON Comment_Table
+BEFORE INSERT ON Comments
 FOR EACH ROW
 EXECUTE FUNCTION task_comment_authorization();
 
@@ -527,7 +529,7 @@ BEGIN
   IF NEW.idAuthor IS NOT NULL AND NEW.idProject IS NOT NULL THEN
     IF NOT NEW.idAuthor IN (
       SELECT idUser
-      FROM Project_Membership_Table
+      FROM ProjectMemberships
       WHERE idProject = NEW.idProject
     ) THEN
       RAISE EXCEPTION 'You can only post in projects you belong to.';
@@ -538,7 +540,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER post_in_own_projects_trigger
-BEFORE INSERT ON Post_Table
+BEFORE INSERT ON Posts
 FOR EACH ROW
 EXECUTE FUNCTION post_in_own_projects();
 
@@ -551,7 +553,7 @@ BEGIN
   IF NEW.idAuthor IS NOT NULL AND NEW.idProject IS NOT NULL THEN
     IF NOT NEW.idAuthor IN (
       SELECT idUser
-      FROM Project_Membership_Table
+      FROM ProjectMemberships
       WHERE idProject = NEW.idProject
     ) THEN
       RAISE EXCEPTION 'You can only create tasks in projects you belong to.';
@@ -562,7 +564,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER create_tasks_in_own_projects_trigger
-BEFORE INSERT ON Task_Table
+BEFORE INSERT ON Tasks
 FOR EACH ROW
 EXECUTE FUNCTION create_tasks_in_own_projects();
 
@@ -577,7 +579,7 @@ BEGIN
   IF OLD.idProject IS NOT NULL AND OLD.idAuthor IS NOT NULL THEN
     IF NOT EXISTS (
       SELECT 1
-      FROM Project_Membership_Table
+      FROM ProjectMemberships
       WHERE idUser = OLD.idAuthor
       AND idProject = OLD.idProject
       AND is_coordinator = TRUE
@@ -590,7 +592,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER coordinator_delete_project_trigger
-BEFORE DELETE ON Project_Table
+BEFORE DELETE ON Projects
 FOR EACH ROW
 EXECUTE FUNCTION coordinator_can_delete_project();
 
@@ -599,26 +601,26 @@ CREATE OR REPLACE FUNCTION delete_project_details()
 RETURNS TRIGGER AS $$
 BEGIN
     -- apagar equipa
-    DELETE FROM Project_Membership_Table WHERE idProject = OLD.idProject;
+    DELETE FROM ProjectMemberships WHERE idProject = OLD.idProject;
     
     -- apagar logbook
-    DELETE FROM Logbook_Table WHERE idProject = OLD.idProject;
+    DELETE FROM Logbooks WHERE idProject = OLD.idProject;
     
     -- apagas posts
-    DELETE FROM Post_Table WHERE idProject = OLD.idProject;
+    DELETE FROM Posts WHERE idProject = OLD.idProject;
     
     -- apagar tasks
-    DELETE FROM Task_Table WHERE idProject = OLD.idProject;
+    DELETE FROM Tasks WHERE idProject = OLD.idProject;
     
     -- apagar notificaçoes
-    DELETE FROM Notification_Table WHERE idProject = OLD.idProject;
+    DELETE FROM Notifications WHERE idProject = OLD.idProject;
 
     RETURN OLD;
 END;
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER delete_project_details_trigger
-BEFORE DELETE ON Project_Table
+BEFORE DELETE ON Projects
 FOR EACH ROW
 EXECUTE FUNCTION delete_project_details();
 
@@ -637,7 +639,7 @@ BEGIN
   IF OLD.idProject IS NOT NULL THEN
     IF current_setting('jwt.claims.user_id')::INTEGER IN (
       SELECT idUser
-      FROM Project_Membership_Table
+      FROM ProjectMemberships
       WHERE idProject = OLD.idProject
       AND is_coordinator = TRUE
     ) THEN
@@ -652,7 +654,7 @@ END;
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER author_or_coordinator_delete_task_trigger
-BEFORE DELETE ON Task_Table
+BEFORE DELETE ON Tasks
 FOR EACH ROW
 EXECUTE FUNCTION author_or_coordinator_can_delete_task();
 
@@ -661,22 +663,23 @@ EXECUTE FUNCTION author_or_coordinator_can_delete_task();
 CREATE OR REPLACE FUNCTION delete_comments_on_task_delete()
 RETURNS TRIGGER AS $$
 BEGIN
-    DELETE FROM Comment_Table
-    WHERE idPost IN (SELECT idPost FROM Post_Table WHERE idTask = OLD.idTask);
+    DELETE FROM Comments
+    WHERE idPost IN (SELECT idPost FROM Posts WHERE idTask = OLD.idTask);
 
     RETURN OLD;
 END;
 $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER delete_task_comments
-BEFORE DELETE ON Task_Table
+BEFORE DELETE ON Tasks
 FOR EACH ROW
 EXECUTE FUNCTION delete_comments_on_task_delete();
 
+-- povoar
 
-INSERT INTO User_Table (username, name, email, password, description, date_of_entry, date_of_birth, image, sex, private, admin)
+INSERT INTO Users (username, name, email, password, description, date_of_entry, date_of_birth, image, sex, private, admin)
 VALUES 
-    ('user1', 'John Doe', 'user1@example.com', '$2y$10$HfzIhGCCaxqyaIdGgjARSuOKAcm1Uy82YfLuNaajn6JrjLWy9Sj/W', 'Description for user1', '2023-10-25', '1990-01-01', 'image1.jpg', 'M', false, false),
+    ('user1', 'John Doe', 'user1@example.com', 'nG9YMvaqEv8lb1kjio3o0ecZRUKtGc31BRVI52N3IGiJxBrWP40ca', 'Description for user1', '2023-10-25', '1990-01-01', 'image1.jpg', 'M', false, false),
     ('user2', 'Jane Doe', 'user2@example.com', 'password2', 'Description for user2', '2023-10-25', '1985-02-15', 'image2.jpg', 'F', true, false),
     ('user3', 'Bob Smith', 'user3@example.com', 'password3', 'Description for user3', '2023-10-25', '1998-07-30', 'image3.jpg', 'M', false, true),
     ('user4', 'Samantha Johnson', 'user4@example.com', 'password4', 'Description for user4', '2023-10-25', '1982-11-10', 'image4.jpg', 'F', true, false),
@@ -704,14 +707,14 @@ VALUES
 
 
 
-INSERT INTO Blocked_Table (idBlocked)
+INSERT INTO Blocked (idBlocked)
 VALUES 
     (1),
     (5);
 
 
 
-INSERT INTO Follows_Table (idFollowed, idFollower)
+INSERT INTO Follows (idFollowed, idFollower)
 VALUES 
     (2, 1),
     (3, 2),
@@ -740,7 +743,7 @@ VALUES
 
 
 
-INSERT INTO Project_Table (name, archived, category, description, date_of_creation, idAuthor)
+INSERT INTO Projects (name, archived, category, description, date_of_creation, idAuthor)
 VALUES 
     ('Project 1', false, 'business', 'Description for Project 1', '2023-10-25', 2),
     ('Project 2', false, 'research', 'Description for Project 2', '2023-10-25', 7),
@@ -748,7 +751,7 @@ VALUES
 
 
 
-INSERT INTO Project_Membership_Table (idUser, idProject, is_coordinator)
+INSERT INTO ProjectMemberships (idUser, idProject, is_coordinator)
 VALUES 
     (1, 1, true),
     (2, 1, false),
@@ -778,7 +781,7 @@ VALUES
 
 
 
-INSERT INTO Logbook_Table (date, actions, idProject)
+INSERT INTO Logbooks (date, actions, idProject)
 VALUES 
     ('2023-10-25', 'create task', 1),
     ('2023-10-26', 'assign task', 2),
@@ -788,7 +791,7 @@ VALUES
 
 
 
-INSERT INTO Post_Table (content, date, media, idAuthor, idProject)
+INSERT INTO Posts (content, date, media, idAuthor, idProject)
 VALUES 
     ('Content for post 1', '2023-10-25', 'media1.jpg', 10, 2),
     ('Content for post 2', '2023-10-26', 'media2.jpg', 12, 2),
@@ -796,14 +799,14 @@ VALUES
 
 
 
-INSERT INTO Task_Table (name, description, status, date, priority, idProject, idAuthor)
+INSERT INTO Tasks (name, description, status, date, priority, idProject, idAuthor)
 VALUES 
     ('Task 1', 'Description for Task 1', 'unfinished', '2023-10-25', 'high', 1, 8),
     ('Task 2', 'Description for Task 2', 'unfinished', '2023-10-26', 'medium', 2, 15);
 
 
 
-INSERT INTO Assigned_Table (idTask, idUser)
+INSERT INTO Assigned (idTask, idUser)
 VALUES 
     (1, 7),
     (1, 8),
@@ -813,7 +816,7 @@ VALUES
 
 
 
-INSERT INTO Comment_Table (content, date, idUser, idTask)
+INSERT INTO Comments (content, date, idUser, idTask)
 VALUES 
     ('Comment 1', '2023-10-25', 7, 1),
     ('Comment 2', '2023-10-25', 8, 1),
@@ -825,7 +828,7 @@ VALUES
 
 
 
-INSERT INTO DirectMessage_Table (content, date, read, sender, receiver)
+INSERT INTO DirectMessages (content, date, read, sender, receiver)
 VALUES 
     ('Message 1', '2023-10-25', false, 1, 2),
     ('Message 2', '2023-10-25', false, 2, 1),
@@ -840,7 +843,7 @@ VALUES
 
 
 
-INSERT INTO Notification_Table (date, notification_type, idUser, idNotified, idProject)
+INSERT INTO Notifications (date, notification_type, idUser, idNotified, idProject)
 VALUES 
     ('2023-10-25', 'follow request', 2, 1, null),
     ('2023-10-25', 'following', 3, 2, null),
@@ -851,7 +854,7 @@ VALUES
 
 
 
-INSERT INTO Report_Table (reason, date, target, idProject, idUser, idReporter, idAdmin)
+INSERT INTO Reports (reason, date, target, idProject, idUser, idReporter, idAdmin)
 VALUES 
     ('Harassment', '2023-10-25', 'user', null, 1, 9, 3),
     ('Spam', '2023-10-25', 'user', null, 5, 14, 3);

@@ -11,7 +11,7 @@ class Membership extends Model
 {
     use HasFactory;
     public $timestamps  = false;
-    protected $table = 'project_membership_table';
+    protected $table = 'projectmembership';
     protected $fillable = [
         'iduser', 'idproject', 'is_coordinator'
     ];

@@ -29,7 +29,7 @@ class RegisterController extends Controller
     {
         $request->validate([
             'username' => 'required|string|max:250',
-            'email' => 'required|email|max:250|unique:user_table'   ,
+            'email' => 'required|email|max:250|unique:users'   ,
             'password' => 'required|min:8|confirmed',
             'date_of_birth' => 'required|date'
         ]);

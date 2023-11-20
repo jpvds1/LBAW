@@ -14,7 +14,7 @@ class Project extends Model
      *
      * @var string
      */
-    protected $table = 'project_table';
+    protected $table = 'projects';
     protected $primaryKey = 'idproject';
 
     /**
@@ -40,6 +40,6 @@ class Project extends Model
 
     public function users()
     {
-        return $this->belongsToMany(User::class, 'project_membership_table', 'idproject', 'iduser');
+        return $this->belongsToMany(User::class, 'projectmembership', 'idproject', 'iduser');
     }
 }

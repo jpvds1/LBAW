@@ -14,7 +14,7 @@ class Task extends Model
      *
      * @var string
      */
-    protected $table = 'task_table';
+    protected $table = 'tasks';
     protected $primaryKey = 'idtask';
 
     /**
