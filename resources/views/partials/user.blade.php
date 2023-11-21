@@ -1,3 +1,7 @@
 <div class="user">
-    <h3><a href = "/user/{{ $user->iduser }}">{{ $user->username }}</a></h3>
+<a href = "/user/{{ $user->iduser }}">
+    <h3>{{ $user->username }}</h3>
+    <p>{{$user->name}}</p>
+    <p>{{ $user->email }}</p>
+</a>
 </div>
