@@ -13,7 +13,7 @@
     @endif
 
     <label for="category">Project Category</label>
-    <select name="category" size="4">
+    <select name="category">
         <option value ="not defined" default>Not defined</option>
         <option value ="business">Business</option>
         <option value ="product development">Product Development</option>

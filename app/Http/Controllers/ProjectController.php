@@ -14,7 +14,7 @@ class ProjectController extends Controller
 
     public function showProjectForm(): View
     {
-        return view(pages.createproject);
+        return view('pages.createproject');
     }
     
     public function createProject(Request $request)
