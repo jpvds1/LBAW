@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use Illuminate\View\View;
+use App\Models\Project;
 
 class UserController extends Controller
 {
@@ -16,6 +17,15 @@ class UserController extends Controller
         }
         
         $user = Auth::user();
+        
+        if($user->admin == TRUE){
+
+            $allUsers = User::all();
+            $allProjects = Project::all();
+
+            return view('pages.admin', ['users' => $allUsers, 'projects' => $allProjects]);
+        }
+
         $projects = $user->projects;
 
         return view('pages.projects', compact('projects'));
@@ -30,11 +40,12 @@ class UserController extends Controller
         $user = User::findOrFail($id);
         $authuserid = Auth::user()->getId();
         $edit = $user->getId() == $authuserid;
+        $admin = Auth::user()->admin; 
 
         if(Auth::user()->admin or $edit == TRUE){
-            return view('pages.userdetails', ['user', $user]);
+            return view('pages.userdetails', ['user' => $user, 'admin' => $admin, 'edit' => $edit]);
         } else {
-            return view('pages.userprofile', ['user' => $user, 'edit' => $edit]);
+            return view('pages.userprofile', ['user' => $user]);
         }
     }
 

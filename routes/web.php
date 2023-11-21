@@ -10,6 +10,7 @@ use App\Http\Controllers\Auth\RegisterController;
 
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\AdminController;
 
 /*
 |--------------------------------------------------------------------------
@@ -59,7 +60,7 @@ Route::controller(RegisterController::class)->group(function () {
 });
 
 
-// ProjectCreation
+// Project Creation
 Route::controller(ProjectController::class)->group(function(){
     Route::get('/createproject', 'showProjectForm')->name('createproject');
     Route::post('/createproject', 'createProject');
