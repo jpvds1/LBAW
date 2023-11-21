@@ -4,6 +4,7 @@
 
 @section('content')
     <h2>{{$project->name}}</h2>
+    <a href="/project/{{$project->idproject}}/createtask">Create Task</a>
     <h2>All Tasks</h2>
 
     @if ($project->tasks->count() > 0)

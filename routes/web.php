@@ -88,4 +88,11 @@ Route::controller(ProjectController::class)->group(function () {
 // Project Task
 Route::controller(TaskController::class)->group(function () {
     Route::get('/project/{idproject}/task/{idtask}','showTask');
+    ROute::post('/project/{idproject}/task/{idtask}','createComment')->name('createcomment');
+});
+
+// Task Creation
+Route::controller(TaskController::class)->group(function(){
+    Route::get('/project/{id}/createtask', 'showTaskForm')->name('createtask');
+    Route::post('/project/{id}/createtask', 'createTask');
 });

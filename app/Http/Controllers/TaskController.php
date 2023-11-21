@@ -6,7 +6,9 @@ use Illuminate\Http\Request;
 use App\Models\Task;
 use App\Models\User;
 use App\Models\Project;
+use App\Models\Comment;
 use Illuminate\View\View;
+use Illuminate\Support\Facades\Auth;
 
 class TaskController extends Controller
 {
@@ -24,12 +26,24 @@ class TaskController extends Controller
     }
     
 
-    /*
-    public function showProjectForm(): View
+    
+    public function showTaskForm(): View
     {
-        return view('pages.createproject');
+        return view('pages.createtask');
     }
-    */
+
+    public function createComment(Request $request)
+    {
+        $userid = Auth::user()->getId();
+        Comment::create([
+            'iduser' => $userid,
+            'idtask' => $request->idtask,
+            'content' => $request->comment,
+            'date' => date('Y-m-d')
+        ]);
+        return redirect('project/'.strval($request->idproject).'/task/'.strval($request->idtask))->withSuccess('You have successfully created a comment!');
+    }
+    
     
     /*
     public function createProject(Request $request)

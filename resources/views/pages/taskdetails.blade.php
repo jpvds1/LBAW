@@ -3,7 +3,7 @@
 @section('title', $project->name)
 
 @section('content')
-    <section id="project">
+    <section id="task">
         @include('partials.taskdetails', ['task' => $task])
         @if ($task->comments->count() > 0)
             @foreach ($task->comments as $comment)
@@ -12,5 +12,6 @@
         @else
             <p>No comments found for this task.</p>
         @endif
+        @include('partials.commentform', ['task' => $task, 'project' => $project])
     </section>
 @endsection
