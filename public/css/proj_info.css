@@ -37,19 +37,11 @@
     margin-left: 200px; /* Adjust the margin to match the width of the sidebar */
     padding: 1em;
 }
-
-#project h2 {
-    color: #6699CC; /* Set your desired heading color */
+#project p {
+    font-size: 1.2em;
 }
 
-#project button {
-    background-color: #4d66ca; /* Set your desired button color */
-    border-color: #4d62ca;
-    color: #fff; /* Set your desired button text color */
-    padding: 0.5em 1em;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 1rem;
-    margin-top: 1em;
-    cursor: pointer;
+
+#project h2 {
+    color: #6699CC;
 }

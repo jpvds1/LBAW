@@ -16,7 +16,8 @@
         </aside>
         <section id="project">
             <h2>{{$project->name}}</h2>
-            <p>{{$project->category}}
+            <p>Category: {{$project->category}}</p>
+            <line></line>
             <p>{{$project->description}}</p>
         </section>
     </div>
