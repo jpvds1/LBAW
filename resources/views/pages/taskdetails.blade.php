@@ -4,8 +4,13 @@
 
 @section('content')
     <section id="project">
-        <a href = "/project/{{$project->idproject}}"><h2>{{$project->name}}</h2></a>
-        <h3>{{$task->name}}</h3>
-        <p>{{$task->description}}</p>
+        @include('partials.taskdetails', ['task' => $task])
+        @if ($task->comments->count() > 0)
+            @foreach ($task->comments as $comment)
+                @include('partials.comment', ['comment' => $comment])
+            @endforeach
+        @else
+            <p>No comments found for this task.</p>
+        @endif
     </section>
 @endsection
