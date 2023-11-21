@@ -15,6 +15,11 @@ class UserController extends Controller
         }
         
         $user = Auth::user();
+        
+        if($user->admin == TRUE){
+            return view('pages.admin');
+        }
+
         $projects = $user->projects;
 
         return view('pages.projects', compact('projects'));
