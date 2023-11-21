@@ -40,11 +40,12 @@ class UserController extends Controller
         $user = User::findOrFail($id);
         $authuserid = Auth::user()->getId();
         $edit = $user->getId() == $authuserid;
+        $admin = Auth::user()->admin; 
 
         if(Auth::user()->admin or $edit == TRUE){
-            return view('pages.userdetails', ['user', $user]);
+            return view('pages.userdetails', ['user' => $user, 'admin' => $admin, 'edit' => $edit]);
         } else {
-            return view('pages.userprofile', ['user' => $user, 'edit' => $edit]);
+            return view('pages.userprofile', ['user' => $user]);
         }
     }
 

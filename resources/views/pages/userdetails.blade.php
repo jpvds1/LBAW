@@ -13,6 +13,10 @@
         <p>{{$user->date_of_birth}}</p>
         <p>{{$user->image}}</p>
         <p>{{$user->sex}}</p>
+        @if($admin == TRUE and $edit == FALSE)
         <button type="submit">Ban</button>
+        @elseif($edit == TRUE)
+        <a href="/editprofile"><button type="submit">Edit Profile</button></a>
+    @endif
     </section>
 @endsection

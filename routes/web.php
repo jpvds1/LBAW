@@ -80,8 +80,3 @@ Route::controller(UserController::class)->group(function () {
     Route::get('/editprofile', 'showUserForm')->name('editprofile');
     Route::post('/editprofile', 'update');
 });
-
-// Admin
-Route::controller(AdminController::class)->group(function(){
-    Route::get('/admin/{id}', [AdminController::class, 'showUserDetails']);
-});
