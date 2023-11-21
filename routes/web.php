@@ -76,6 +76,9 @@ Route::controller(ProjectController::class)->group(function(){
 // Users
 Route::controller(UserController::class)->group(function () {
     Route::get('/home', [UserController::class, 'showUserProjects']);
+    Route::get('/user/{id}', 'showUserProfile');
+    Route::get('/editprofile', 'showUserForm')->name('editprofile');
+    Route::post('/editprofile', 'update');
 });
 
 // Admin
