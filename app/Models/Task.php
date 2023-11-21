@@ -37,9 +37,9 @@ class Task extends Model
         'description',
         'status',
         'date',
-        'priotity',
+        'priority',
         'idproject',
-        'Idauthor',
+        'idauthor',
     ];
 
     public function get_id() : int 

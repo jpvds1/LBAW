@@ -45,22 +45,22 @@ class TaskController extends Controller
     }
     
     
-    /*
-    public function createProject(Request $request)
+    
+    public function createTask(Request $request)
     {
         $userid = Auth::user()->getId();
 
-
-        $project = Project::create([
+        Task::create([
+            'idproject' => $request->id,
+            'idauthor' => $userid,
             'name' => $request->name,
-            'archived' => FALSE,
-            'category' => $request->category,
             'description' => $request->description,
-            'date_of_creation' => date('Y-m-d'),
-            'idauthor' => $userid
+            'date' => date('Y-m-d'),
+            'priority' => $request->priority,
+            'status' => $request->status
         ]);
-            
-        return redirect('project/'.strval($project->getId()))->withSuccess('You have successfully created a project!');
+        
+        return redirect('project/'.strval($request->id).'/tasks')->withSuccess('You have successfully created a task!');   
     }
-    */
+    
 }
