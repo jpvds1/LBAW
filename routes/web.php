@@ -83,3 +83,9 @@ Route::controller(UserController::class)->group(function () {
 Route::controller(ProjectController::class)->group(function () {
     Route::get('/project/{id}/tasks','showProjectTasks');
 });
+
+
+// Project Task
+Route::controller(TaskController::class)->group(function () {
+    Route::get('/project/{idproject}/task/{idtask}','showTask');
+});

@@ -3,25 +3,31 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Task;
+use App\Models\Project;
+use Illuminate\View\View;
 
 class TaskController extends Controller
 {
-    /*
-    public function show(string $id) : View
+    
+    public function showTask(string $idproject, string $idtask) : View
     {
-        $project = Project::findOrFail($id);
+        $project = Project::findOrFail($idproject);
+        $task = Task::findOrFail($idtask);
 
         //$this->authorize('show', $project);
 
-        return view('pages.projectdetails', ['project' => $project]);
+        return view('pages.taskdetails', ['task' => $task, 'project' => $project]);
 
     }
-    */
+    
 
+    /*
     public function showProjectForm(): View
     {
         return view('pages.createproject');
     }
+    */
     
     /*
     public function createProject(Request $request)
