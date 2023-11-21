@@ -34,16 +34,26 @@ class UserController extends Controller
         return view('pages.userprofile', ['user' => $user, 'edit' => $edit]);
     }
 
-    public function showUserForm(string $id)
+    public function showUserForm()
     {
         if(!Auth::check()) {
             return redirect('/login');
         }
 
-        $user = User::findOrFail($id);
-        $authuserid = Auth::user()->getId();
-        if($user->getId() == $authuserid) {
-            return view('pages.editprofile', ['user' => $user]);
-        }
+        $user = Auth::user();
+        
+        return view('pages.editprofile', ['user' => $user]);
+    }
+
+
+    public function update(Request $request){
+        $user = Auth::user()->getId();
+        User::where("iduser", $user)->update([
+            "username" => $request->username,
+            "name" => $request->name,
+            "description" => $request->description
+        ]);
+
+        return redirect('user/'.strval($user))->withSuccess('You have successfully registered & logged in!');
     }
 }

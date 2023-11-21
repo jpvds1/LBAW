@@ -3,7 +3,7 @@
 @section('title', $user->username)
 
 @section('content')
-<form method="POST" action="{{ route('editprofile/{{$user->getId()}}')}}">
+<form method="POST" action="{{ route('editprofile')}}">
     {{ csrf_field() }}
 
     <label for="username">Username</label>
@@ -15,7 +15,7 @@
     @endif
 
     <label for="name">Name</label>
-    <input id="name" type="text" name="email" value="{{ $user->name }}" required>
+    <input id="name" type="text" name="name" value="{{ $user->name }}" required>
     @if ($errors->has('email'))
       <span class="error">
           {{ $errors->first('email') }}

@@ -12,6 +12,6 @@
     <h3>Entry Date:</h3>
     <h4>{{$user->date_of_entry}}</h4>
     @if($edit == TRUE)
-        <a href="/editprofile/{{$user->getId()}}"><button type="submit">Edit Profile</button></a>
+        <a href="/editprofile"><button type="submit">Edit Profile</button></a>
     @endif
 @endsection
