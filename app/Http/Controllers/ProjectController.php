@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
@@ -40,6 +42,6 @@ class ProjectController extends Controller
             'idauthor' => $userid
         ]);
             
-        return redirect()->route('project/'.strval($project->getId()))->withSuccess('You have successfully created a project!');
+        return redirect('project/'.strval($project->getId()))->withSuccess('You have successfully created a project!');
     }
 }
