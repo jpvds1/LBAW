@@ -11,6 +11,15 @@ use App\Models\Project;
 
 class ProjectController extends Controller
 {
+    public function show(string $id) : View
+    {
+        $project = Project::findOrFail($id);
+
+        //$this->authorize('show', $project);
+
+        return view('pages.projectdetails', ['project' => $project]);
+
+    }
 
     public function showProjectForm(): View
     {
