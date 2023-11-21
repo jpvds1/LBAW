@@ -65,6 +65,11 @@ class User extends Authenticatable
         'password' => 'hashed',
     ];
     
+    public function getId()
+    {
+        return $this->iduser;
+    }
+
     public function projects()
     {
         return $this->belongsToMany(Project::class, 'projectmemberships', 'iduser', 'idproject');

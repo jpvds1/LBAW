@@ -19,10 +19,10 @@ class ProjectController extends Controller
     
     public function createProject(Request $request)
     {
-        $userid = Auth::user()->iduser;
+        $userid = Auth::user()->getId();
 
 
-        $idproject = Project::create([
+        $project = Project::create([
             'name' => $request->name,
             'archived' => FALSE,
             'category' => $request->category,
@@ -31,6 +31,6 @@ class ProjectController extends Controller
             'idauthor' => $userid
         ]);
             
-        return redirect()->route('project/{{$idproject}}')->withSuccess('You have successfully created a project!');
+        return redirect()->route('project/'.strval($project->getId()))->withSuccess('You have successfully created a project!');
     }
 }

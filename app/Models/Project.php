@@ -35,8 +35,13 @@ class Project extends Model
         'category',
         'description',
         'date_of_creation',
-        'idAuthor',
+        'idauthor',
     ];
+
+    public function getId()
+    {
+        return $this->idproject;
+    }
 
     public function users()
     {
