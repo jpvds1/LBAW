@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
+use App\Models\Project;
 
 class UserController extends Controller
 {
@@ -17,7 +18,11 @@ class UserController extends Controller
         $user = Auth::user();
         
         if($user->admin == TRUE){
-            return view('pages.admin');
+
+            $allUsers = User::all();
+            $allProjects = Project::all();
+
+            return view('pages.admin', ['users' => $allUsers, 'projects' => $allProjects]);
         }
 
         $projects = $user->projects;
