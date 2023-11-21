@@ -1,7 +1,9 @@
 body
 {
   background-color: #ffffff;
+  margin: 0;
   color: black;
+  padding-top: 5em;
 }
 
 main > header 
@@ -12,6 +14,14 @@ main > header
   background-color: #6699CC;
   padding: 1em;
   margin: 0%;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1;
+}
+
+#content {
+  padding: 1em; /* Add padding to the content section to create space below the fixed header */
 }
 
 main > header h1 
@@ -32,7 +42,7 @@ main > header span
   justify-self: center;
 }
 
-
+/*all projects*/
 
 #projects {
   display: grid;
@@ -68,10 +78,11 @@ main > header span
 #projects .project {
   display: flex;
   flex-direction: column;
-  background-color: #d3edc3;
   margin: 1%;
   margin-top: 0;
 }
+
+
 #content label {
   font-weight: normal;
 }
@@ -158,3 +169,37 @@ input[type=password]:focus {
   border-color: #9b4dca;
 }
   
+
+/*each project*/
+.project_info
+{
+  padding: 1%; 
+  border-style: solid;
+  border-width: 0.1em;
+  border-color: rgb(131, 175, 236);
+}
+
+.project_info .top_proj
+{
+  display: flex;
+  flex-direction: row;
+}
+
+.project_info h3 a
+{
+  color: #6699CC !important;
+  font-size: 3rem;
+  font-weight: 500;
+  margin-right: auto;
+  margin-top: 0.5%;
+}
+
+.project_info .top_proj p
+{
+  font-size: 1.8rem;
+  margin-left: auto;
+  margin-top: 1%;
+  margin-right: 2em;
+}
+
+
