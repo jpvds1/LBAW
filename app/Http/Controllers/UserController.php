@@ -31,7 +31,11 @@ class UserController extends Controller
         $authuserid = Auth::user()->getId();
         $edit = $user->getId() == $authuserid;
 
-        return view('pages.userprofile', ['user' => $user, 'edit' => $edit]);
+        if(Auth::user()->admin or $edit == TRUE){
+            return view('pages.userdetails', ['user', $user]);
+        } else {
+            return view('pages.userprofile', ['user' => $user, 'edit' => $edit]);
+        }
     }
 
     public function showUserForm()
