@@ -1,9 +1,12 @@
 @extends('layouts.app')
 
 @section('content')
+<section id="login">
+<h2> Login</h2>
+
 <form method="POST" action="{{ route('login') }}">
     {{ csrf_field() }}
-
+    <article class="email">
     <label for="email">E-mail</label>
     <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus>
     @if ($errors->has('email'))
@@ -11,7 +14,8 @@
           {{ $errors->first('email') }}
         </span>
     @endif
-
+    </article>
+    <article class="password">
     <label for="password" >Password</label>
     <input id="password" type="password" name="password" required>
     @if ($errors->has('password'))
@@ -19,19 +23,21 @@
             {{ $errors->first('password') }}
         </span>
     @endif
-
-    <label>
+    </article>
+    <label class="remember">
         <input type="checkbox" name="remember" {{ old('remember') ? 'checked' : '' }}> Remember Me
     </label>
-
-    <button type="submit">
+    <article class="buttons">
+    <button class= "button" type="submit">
         Login
     </button>
-    <a class="button button-outline" href="{{ route('register') }}">Register</a>
+    <a href="{{ route('register') }}"><button class="button" type="submit">Register</button></a>
     @if (session('success'))
         <p class="success">
             {{ session('success') }}
         </p>
     @endif
+    </article>
 </form>
+</section>
 @endsection
