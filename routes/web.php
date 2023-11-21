@@ -10,7 +10,7 @@ use App\Http\Controllers\Auth\RegisterController;
 
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\UserController;
-use App\Http\Controllers\AdminController;
+use App\Http\Controllers\TaskController;
 
 /*
 |--------------------------------------------------------------------------
@@ -79,4 +79,23 @@ Route::controller(UserController::class)->group(function () {
     Route::get('/user/{id}', 'showUserProfile');
     Route::get('/editprofile', 'showUserForm')->name('editprofile');
     Route::post('/editprofile', 'update');
+});
+
+
+// Project Tasks
+Route::controller(ProjectController::class)->group(function () {
+    Route::get('/project/{id}/tasks','showProjectTasks');
+});
+
+
+// Project Task
+Route::controller(TaskController::class)->group(function () {
+    Route::get('/project/{idproject}/task/{idtask}','showTask');
+    ROute::post('/project/{idproject}/task/{idtask}','createComment')->name('createcomment');
+});
+
+// Task Creation
+Route::controller(TaskController::class)->group(function(){
+    Route::get('/project/{id}/createtask', 'showTaskForm')->name('createtask');
+    Route::post('/project/{id}/createtask', 'createTask');
 });
