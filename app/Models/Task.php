@@ -35,7 +35,12 @@ class Task extends Model
         'status',
         'date',
         'priotity',
-        'idProject',
-        'IdAuthor',
+        'idproject',
+        'Idauthor',
     ];
+
+    public function get_id() : int 
+    {
+        return $this->idtask;   
+    }
 }

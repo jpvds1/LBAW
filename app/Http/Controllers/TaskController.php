@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+
+class TaskController extends Controller
+{
+    /*
+    public function show(string $id) : View
+    {
+        $project = Project::findOrFail($id);
+
+        //$this->authorize('show', $project);
+
+        return view('pages.projectdetails', ['project' => $project]);
+
+    }
+    */
+
+    public function showProjectForm(): View
+    {
+        return view('pages.createproject');
+    }
+    
+    /*
+    public function createProject(Request $request)
+    {
+        $userid = Auth::user()->getId();
+
+
+        $project = Project::create([
+            'name' => $request->name,
+            'archived' => FALSE,
+            'category' => $request->category,
+            'description' => $request->description,
+            'date_of_creation' => date('Y-m-d'),
+            'idauthor' => $userid
+        ]);
+            
+        return redirect('project/'.strval($project->getId()))->withSuccess('You have successfully created a project!');
+    }
+    */
+}

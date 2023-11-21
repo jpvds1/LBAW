@@ -10,6 +10,7 @@ use App\Http\Controllers\Auth\RegisterController;
 
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\TaskController;
 
 /*
 |--------------------------------------------------------------------------
@@ -75,4 +76,10 @@ Route::controller(ProjectController::class)->group(function(){
 // Users
 Route::controller(UserController::class)->group(function () {
     Route::get('/home', [UserController::class, 'showUserProjects']);
+});
+
+
+// Project Tasks
+Route::controller(ProjectController::class)->group(function () {
+    Route::get('/project/{id}/tasks','showProjectTasks');
 });
