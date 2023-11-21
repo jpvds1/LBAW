@@ -3,9 +3,21 @@
 @section('title', $project->name)
 
 @section('content')
-    <section id="project">
-        <h2>{{$project->name}}</h2>
-        <p>{{$project->description}}</p>
-        <a href = "/tasks/{{$project->idproject}}"><button type="submit">Tasks</button></a>
-    </section>
+    <div class="project-container">
+        <aside class="sidebar">
+            <nav>
+                <ul>
+                    <li><a href="/team">Team</a></li>
+                    <li><a href="/tasks/{{$project->idproject}}">Tasks</a></li>
+                    <li><a href="/logbook">Logbook</a></li>
+                    <li><a href="/forum">Forum</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <section id="project">
+            <h2>{{$project->name}}</h2>
+            <p>{{$project->category}}
+            <p>{{$project->description}}</p>
+        </section>
+    </div>
 @endsection
