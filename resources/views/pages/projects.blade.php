@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
+    <a href="/createproject">Create Project</a>
     <h2>All Projects</h2>
 
     @if ($projects->count() > 0)
