@@ -1,0 +1,104 @@
+
+#create
+{
+    margin: 15%;
+    margin-top: 1%;
+    font-family: Arial, Helvetica, sans-serif;
+    border-style:solid;
+    border-color: rgb(155, 189, 236);
+    border-width: 0.2em;
+    
+    text-align: left; /* Add text-align property */
+}
+
+/* Add this style to move the button to the right */
+#create form {
+    text-align: right;
+}
+
+#create h2
+{
+    margin-top: 1%;
+    text-align: center;
+    margin-bottom: 0;
+}
+
+#create label
+{
+    font-size: 2.5rem;
+}
+
+#create .proj_name
+{
+    text-align: left;
+    padding: 2%;
+}
+
+#create .proj_cat
+{
+    text-align: left;
+    padding: 2%;
+    padding-top: 0;
+}
+
+#create .proj_desc
+{
+    text-align: left;
+    padding: 2%;
+    padding-top: 0;
+}
+
+#create select
+{
+    
+    font-size: 2rem;
+    height: auto;
+    border-color: rgb(130, 128, 128);
+}
+
+#create select:focus
+{    
+    border-width: 0.1em;
+}
+
+#create input
+{
+    font-size: 2rem;
+    height: auto;
+    border-color: rgb(130, 128, 128);
+}
+
+#create .proj_desc textarea
+{   
+    font-family: Arial, Helvetica, sans-serif;
+    height: 10em;
+    resize: vertical;
+    overflow-y: auto;
+    font-size: 2rem;
+    height: auto;
+    border-color: rgb(130, 128, 128);
+}
+
+#create .proj_desc textarea:focus
+{
+    border-width: 0.1em;
+    border-color:#6699CC;
+}
+
+#create input:focus
+{
+    border-width: 0.1em;
+    border-color:#6699CC;
+}
+
+#create .sub_create
+{
+    font-size: 1.2rem;
+    width: 150px;
+    height: auto;
+    border-radius: .4em;
+    text-align: center;
+    margin-right: 2%;
+    background-color: #6699CC;
+    border-color:  rgb(131, 175, 236);
+}
