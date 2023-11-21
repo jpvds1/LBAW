@@ -11,7 +11,7 @@ use App\Models\Project;
 class ProjectController extends Controller
 {
     
-    public function create(Request $request)
+    public function createProject(Request $request)
     {
         $userid = Auth::user()->iduser;
 
@@ -25,6 +25,6 @@ class ProjectController extends Controller
             'idauthor' => $userid
         ]);
             
-        return redirect()->route('project/{idproject}')->withSuccess('You have successfully created a project!');
+        return redirect()->route('project/{{$idproject}}')->withSuccess('You have successfully created a project!');
     }
 }
