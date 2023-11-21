@@ -2,7 +2,7 @@
 
 @section('content')
 <section id="login">
-<h2> Login</h2>
+<h2>Login</h2>
 
 <form method="POST" action="{{ route('login') }}">
     {{ csrf_field() }}
@@ -31,8 +31,7 @@
     <button class= "button" type="submit">
         Login
     </button>
-    <a href="{{ route('register') }}"><button class="button" type="submit">Register</button></a>
-    @if (session('success'))
+    <a class="button" href="{{ route('register') }}">Register</a>    @if (session('success'))
         <p class="success">
             {{ session('success') }}
         </p>

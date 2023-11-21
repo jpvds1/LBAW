@@ -1,5 +1,5 @@
 
-#login
+#login, #register
 {
     margin: 30%;
     margin-top: 1%;
@@ -9,30 +9,30 @@
     border-width: 0.2em;
     text-align: left; /* Add text-align property */
 }
-#login h2
+#login h2, #register h2
 {
     margin-top: 1%;
     text-align: center;
     margin-bottom: 0;
 }
 
-#login .email,.password
+#login .email, #login .password, #register .email, #register .password, #register .u_name, #register .birth
 {
     text-align: left;
     padding: 2%;
     padding-bottom: 0;
 }
-#login .email label, .password label
+#login label, #register label
 {
     font-size: 2rem;
 }
-#login input
+#login input, #register input
 {
     font-size: 1.8rem;
     height: auto;
     border-color: rgb(130, 128, 128);
 }
-#login input:focus
+#login input:focus, #register input:focus
 {
     border-width: 0.1em;
     border-color:#6699CC;
@@ -43,11 +43,12 @@
     text-align: center;
 }
 
-#login .buttons
+#login .buttons, #register .buttons
 {
     text-align: center;
 }
-#login button {
+#login .button, #register .button
+{
     text-align: center;
     width: 20%;
     height: auto;
