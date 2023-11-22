@@ -3,20 +3,54 @@
 @section('title', $user->name)
 
 @section('content')
-    <section id="user">
-        <h2>{{$user->name}}</h2>
-        <p>{{$user->iduser}}</p>
-        <p>{{$user->username}}</p>
-        <p>{{$user->name}}</p>
-        <p>{{$user->email}}</p>
-        <p>{{$user->date_of_entry}}</p>
-        <p>{{$user->date_of_birth}}</p>
+    <section id="userprofile">
+        
+        <article class="image">  
         <p>{{$user->image}}</p>
-        <p>{{$user->sex}}</p>
+        </article>
+
+        <section id="userinfo">
+            
+        <article class="top">
+        <article class="username">
+        <p>{{$user->username}}</p>
+        </article>
+
         @if($admin == TRUE and $edit == FALSE)
         <button type="submit">Ban</button>
         @elseif($edit == TRUE)
         <a href="/editprofile"><button type="submit">Edit Profile</button></a>
+        </article>
+
+        <article class="name">
+        <p>{{$user->name}}</p>
+        </article>
+
+        <article class="email">
+        <p>{{$user->email}}</p>
+        </article>
+        
+        <article class="id_user">
+        <p>ID User:</p>
+        <p>{{$user->iduser}}</p>
+        </article>
+
+        <article class="date_of_entry">
+        <p>Entry Date:</p>
+        <p>{{$user->date_of_entry}}</p>
+        </article>
+
+        <article class="date_of_birth">
+        <p>Date of Birth:</p>
+        <p>{{$user->date_of_birth}}</p>
+        </article>
+
+        <article class="description">
+        <p>Description:</p>
+        <p>{{$user->description}}</p>
+        </article>
+    
+        </section>
     @endif
     </section>
 @endsection

@@ -2,10 +2,13 @@
     display: grid;
     grid-template-columns:2fr 3fr;
     gap: 2%;
-    margin-top: 1%;
+    margin-top: 2%;
     align-items: start;
 }
-
+#admin h2
+{
+    margin-bottom: 1%;
+}
 #user-search,
 #project-search {
     width: 100%; /* Make each container take full width of its column */
@@ -19,10 +22,10 @@
 
 #user-search form,
 #project-search form {
-    margin-top: 10px; /* Add some spacing between the h2 and the search form */
+    width: 100%;
 }
 #user-search form{
-    margin-top: 1.6%;
+    width: 100%;
 }
 #projects {
     display: grid;
@@ -34,6 +37,10 @@
     margin-top: 0;
     padding: 1%;
     height: auto;
+}
+#user-search .top
+{
+    margin-bottom: -1%;
 }
 .user
 {

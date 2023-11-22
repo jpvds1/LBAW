@@ -44,10 +44,11 @@ main > header span
 
 /*all projects*/
 
-#projects {
+#projects
+{
+  padding-top: 1%;
   display: grid;
   grid-template-columns: repeat(1, 5fr);
-  margin-top: 1%;
 }
 .top
 {
