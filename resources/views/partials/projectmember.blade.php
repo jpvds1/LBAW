@@ -1,7 +1,7 @@
 <div class="projectmember">
-    @if ($project->isCoordinator($member->iduser))
-        <p>{{$member->name}} (Coordinator)</p>
+    @if ($project->isCoordinator($member->getId()))
+        <p>{{$member->getName()}} (Coordinator)</p>
     @else
-        <p>{{$member->name}}</p>
+        <p>{{$member->getName()}}</p>
     @endif
 </div>

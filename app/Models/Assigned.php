@@ -42,6 +42,6 @@ class Assigned extends Model
     public function get_user() : string
     {
         $user = User::findOrFail($this->iduser);
-        return $user->name;
+        return $user->getName();
     }
 }

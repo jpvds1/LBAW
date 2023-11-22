@@ -62,4 +62,10 @@ class Task extends Model
     {
         return $this->assignments()->where('iduser', $userId)->exists();
     }
+
+    public function getAuthorName() : string
+    {
+        $user = User::findOrFail($this->idauthor);
+        return $user->getName();
+    }
 }

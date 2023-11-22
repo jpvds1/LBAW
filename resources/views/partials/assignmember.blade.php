@@ -5,8 +5,8 @@
     <select class="select_user" name="iduser">
         
         @foreach($project->users as $user)
-            @if(!$task->isUserAssigned($user->iduser))
-                <option value="{{ $user->iduser }}">{{ $user->username }}</option>
+            @if(!$task->isUserAssigned($user->getId()))
+                <option value="{{ $user->getId() }}">{{ $user->getUsername() }}</option>
             @endif
         @endforeach
     </select>
