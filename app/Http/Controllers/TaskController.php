@@ -7,6 +7,7 @@ use App\Models\Task;
 use App\Models\User;
 use App\Models\Project;
 use App\Models\Comment;
+use App\Models\Assigned;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Auth;
 
@@ -98,5 +99,23 @@ class TaskController extends Controller
         ]);
 
         return redirect('project/'.strval($request->idproject).'/task/'.strval($request->idtask))->withSuccess('Member assigned successfully!');
+    }
+
+    public function unassignMember(string $idproject, string $idtask, string $iduser)
+    {
+        $task = Task::findOrFail($idtask);
+        $assignment = Assigned::where('iduser', $iduser)
+                                ->where('idtask', $idtask)
+                                ->first();
+
+        if ($assignment) 
+        {
+            $assignment->delete();
+            return redirect('project/'.strval($idproject).'/task/'.strval($idtask))->withSuccess('Member unassigned successfully!');
+        } 
+        else 
+        {
+            return redirect('project/'.strval($idproject).'/task/'.strval($idtask))->withErrors('Member assignment not found!');
+        }
     }
 }

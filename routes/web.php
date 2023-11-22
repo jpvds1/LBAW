@@ -100,7 +100,8 @@ Route::controller(TaskController::class)->group(function(){
     Route::post('/project/{id}/createtask', 'createTask');
     Route::get('/project/{idproject}/task/{idtask}/edit', 'showTaskEditForm')->name('edittask');
     Route::post('/project/{idproject}/task/{idtask}/edit', 'editTask');
-    Route::post('/project/{idproject}/task/{idtask}/assign', 'assignmember')->name('assignmember');
+    Route::post('/project/{idproject}/task/{idtask}/assign', 'assignMember')->name('assignmember');
+    Route::delete('/project/{idproject}/task/{idtask}/unassign/{iduser}', 'unassignMember')->name('unassignmember');
 });
 
 // Project Members
