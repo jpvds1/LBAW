@@ -769,6 +769,8 @@ VALUES
     (1, 2, true),
     (1, 3, true),
     (2, 1, false),
+    (2, 2, false),
+    (2, 3, false),
     (3, 1, false),
     (4, 1, true),
     (5, 1, false),

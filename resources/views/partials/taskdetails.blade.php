@@ -9,5 +9,5 @@
     <p>Author: {{$author->name}}</p>
     <p>Priority: {{$task->priority}}</p>
     <p>Status: {{$task->status}} </p>
-    <h4>Comments:</h4>
+    <h4>Assigned to:</h4>
 </div>
