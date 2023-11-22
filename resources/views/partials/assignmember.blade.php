@@ -2,7 +2,7 @@
     {{ csrf_field() }}
 
     <label for="assignedmember">Assign Member</label>
-    <select name="iduser">
+    <select class="select_user" name="iduser">
         
         @foreach($project->users as $user)
             @if(!$task->isUserAssigned($user->iduser))

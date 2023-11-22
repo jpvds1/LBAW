@@ -1,0 +1,47 @@
+.project-container {
+    display: flex;
+}
+
+.sidebar {
+    background-color: #f0f0f0; /* Set your desired background color */
+    padding: 1em;
+    padding-top: 4em;
+    margin-top:4%;
+    width: 200px; /* Set the width of the sidebar */
+    position: fixed;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar nav li {
+    margin-bottom: 0.5em;
+    font-size: 2rem;
+}
+
+
+.sidebar nav a {
+    text-decoration: none;
+    color: #333;
+}
+.sidebar nav a:hover {
+    color:#6699CC;
+}
+
+#project {
+    margin-left: 200px;
+    padding: 1em;
+}
+#project p {
+    font-size: 1.2em;
+}
+
+
+#project h2 {
+    color: #6699CC;
+}

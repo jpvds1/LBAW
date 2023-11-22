@@ -3,9 +3,12 @@
 @section('title', $user->username)
 
 @section('content')
+<section id="editprofile">
+<h2>Edit Profile</h2>
 <form method="POST" action="{{ route('editprofile')}}">
     {{ csrf_field() }}
 
+    <article class="editinput">
     <label for="username">Username</label>
     <input id="username" type="text" name="username" value="{{ $user->username }}" required autofocus>
     @if ($errors->has('username'))
@@ -13,7 +16,9 @@
           {{ $errors->first('username') }}
       </span>
     @endif
+    </article>
 
+    <article class="editinput">
     <label for="name">Name</label>
     <input id="name" type="text" name="name" value="{{ $user->name }}" required>
     @if ($errors->has('email'))
@@ -21,19 +26,25 @@
           {{ $errors->first('email') }}
       </span>
     @endif
+    </article>
 
+    <article class="editinput">
     <label for="description">Description</label>
-    <input id="description" type="text" name="description" value="{{ $user->description }}" required>
+    <textarea id="description" type="text" name="description" required>{{ $user->description }}</textarea>
     @if ($errors->has('email'))
       <span class="error">
           {{ $errors->first('email') }}
       </span>
     @endif
-
-    <button type="submit">
+    </article>
+    
+    <article class="editbuttons">
+    <button class="editprofilebutton" type="submit">
       Edit
     </button>
+    </article>
 </form>
+</section>
 @endsection
 
 
