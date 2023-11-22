@@ -378,14 +378,26 @@ EXECUTE FUNCTION can_create_tasks();
 
 
 
--- **BR13**. A user can change the status of a task if he is a assigned to it
+-- **BR13**. A user can change the status of a task if he is a assigned to it or is the author of the task
 CREATE OR REPLACE FUNCTION task_status_change_authorization()
 RETURNS TRIGGER AS $$
 BEGIN
     IF NOT EXISTS (
         SELECT 1
         FROM Assigned
-        WHERE idTask = NEW.idTask AND idUser = NEW.idUser
+        WHERE idTask = NEW.idTask AND idUser = NEW.idAuthor
+        OR
+        EXISTS (
+            SELECT 1
+            FROM Tasks
+            WHERE idTask = NEW.idTask AND idAuthor = NEW.idAuthor
+        )
+        OR
+        EXISTS (
+            SELECT 1
+            FROM ProjectMemberships
+            WHERE idProject = NEW.idProject AND idUser = NEW.idAuthor AND is_coordinator = TRUE
+        )
     ) THEN
         RAISE EXCEPTION 'A member can only change the status of a task if they are assigned to it.';
     END IF;
@@ -685,7 +697,7 @@ VALUES
     ('user4', 'Samantha Johnson', 'user4@example.com', 'password4', 'Description for user4', '2023-10-25', '1982-11-10', 'image4.jpg', 'F', true, false),
     ('user5', 'Michael Brown', 'user5@example.com', 'password5', 'Description for user5', '2023-10-25', '1995-04-20', 'image5.jpg', 'M', false, false),
     ('user6', 'Emily Davis', 'user6@example.com', 'password6', 'Description for user6', '2023-10-25', '2000-09-05', 'image6.jpg', 'F', false, false),
-    ('user7', 'David Wilson', 'user7@example.com', 'password7', 'Description for user7', '2023-10-25', '1993-03-25', 'image7.jpg', 'M', true, false),
+    ('user7', 'David Wilson', 'user7@example.com', '$2y$10$OQxUmxZ0y8EJEpAi8Btgo.VGTDxL51wYSA35hRK01584eY2Rsxf/K', 'Description for user7', '2023-10-25', '1993-03-25', 'image7.jpg', 'M', true, false),
     ('user8', 'Olivia Taylor', 'user8@example.com', 'password8', 'Description for user8', '2023-10-25', '1989-06-15', 'image8.jpg', 'F', true, true),
     ('user9', 'Ethan Anderson', 'user9@example.com', 'password9', 'Description for user9', '2023-10-25', '1996-08-08', 'image9.jpg', 'M', false, false),
     ('user10', 'Ava Martinez', 'user10@example.com', 'password10', 'Description for user10', '2023-10-25', '1987-12-05', 'image10.jpg', 'F', false, false),
@@ -753,10 +765,9 @@ VALUES
 
 INSERT INTO ProjectMemberships (idUser, idProject, is_coordinator)
 VALUES 
-    (1, 1, true),
-    (1, 2, true),
-    (1, 3, true),
     (2, 1, false),
+    (2, 2, false),
+    (2, 3, false),
     (3, 1, false),
     (4, 1, true),
     (5, 1, false),
@@ -804,7 +815,8 @@ VALUES
 INSERT INTO Tasks (name, description, status, date, priority, idProject, idAuthor)
 VALUES 
     ('Task 1', 'Description for Task 1', 'unfinished', '2023-10-25', 'high', 1, 8),
-    ('Task 2', 'Description for Task 2', 'unfinished', '2023-10-26', 'medium', 2, 15);
+    ('Task 2', 'Description for Task 2', 'unfinished', '2023-10-26', 'medium', 2, 15),
+    ('Implementar Tasks', 'A implementacao das tasks vai ser um processo arduo e doloroso, but we keep movin and shmoovin', 'unfinished', '2023-11-21', 'high', 1, 2);
 
 
 

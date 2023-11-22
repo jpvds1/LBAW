@@ -7,8 +7,8 @@
         <aside class="sidebar">
             <nav>
                 <ul>
-                    <li><a href="/team">Team</a></li>
-                    <li><a href="/tasks/{{$project->idproject}}">Tasks</a></li>
+                    <li><a href = "/project/{{$project->idproject}}/members">Team</a></li>
+                    <li><a href = "/project/{{$project->idproject}}/tasks">Tasks</a></li>
                     <li><a href="/logbook">Logbook</a></li>
                     <li><a href="/forum">Forum</a></li>
                 </ul>

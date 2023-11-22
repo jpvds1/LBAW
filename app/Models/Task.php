@@ -4,6 +4,10 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+use App\Models\Comment;
+use App\Models\Assigned;
 
 class Task extends Model
 {
@@ -34,8 +38,28 @@ class Task extends Model
         'description',
         'status',
         'date',
-        'priotity',
-        'idProject',
-        'IdAuthor',
+        'priority',
+        'idproject',
+        'idauthor',
     ];
+
+    public function get_id() : int 
+    {
+        return $this->idtask;   
+    }
+
+    public function comments(): HasMany
+    {
+        return $this->hasMany(Comment::class, 'idtask', 'idtask');
+    }
+
+    public function assignments(): HasMany
+    {
+        return $this->hasMany(Assigned::class, 'idtask', 'idtask');
+    }
+
+    public function isUserAssigned($userId): bool
+    {
+        return $this->assignments()->where('iduser', $userId)->exists();
+    }
 }

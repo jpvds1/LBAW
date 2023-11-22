@@ -44,4 +44,26 @@ class ProjectController extends Controller
             
         return redirect('project/'.strval($project->getId()))->withSuccess('You have successfully created a project!');
     }
+
+    public function showProjectTasks(string $id)
+    {
+        if(!Auth::check()) {
+            return redirect('/project');
+        }
+        
+        $project = Project::findOrFail($id);
+
+        return view('pages.tasks', ['project' => $project]);
+    }
+
+    public function showProjectMembers(string $id)
+    {
+        if(!Auth::check()) {
+            return redirect('/project');
+        }
+        
+        $project = Project::findOrFail($id);
+
+        return view('pages.projectmembers', ['project' => $project]);
+    }
 }
