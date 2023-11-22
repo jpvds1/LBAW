@@ -57,4 +57,9 @@ class Task extends Model
     {
         return $this->hasMany(Assigned::class, 'idtask', 'idtask');
     }
+
+    public function isUserAssigned($userId): bool
+    {
+        return $this->assignments()->where('iduser', $userId)->exists();
+    }
 }
