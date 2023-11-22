@@ -107,4 +107,7 @@ Route::controller(TaskController::class)->group(function(){
 // Project Members
 Route::controller(ProjectController::class)->group(function () {
     Route::get('/project/{id}/members','showProjectMembers');
+    Route::post('/project/{idproject}/members/{iduser}/promote','promoteMember')->name('promotemember');
+    Route::post('/project/{idproject}/members/{iduser}/demote','demoteMember')->name('demotemember');
+    Route::delete('/project/{idproject}/members/{iduser}/remove','removeMember')->name('removemember');
 });

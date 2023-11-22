@@ -53,4 +53,9 @@ class Project extends Model
     {
         return $this->hasMany(Task::class, 'idproject', 'idproject');
     }
+
+    public function isCoordinator(string $iduser)
+    {
+        return !$this->users()->where('users.iduser', $iduser)->where('projectmemberships.is_coordinator', false)->exists();
+    }
 }

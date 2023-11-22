@@ -765,7 +765,6 @@ VALUES
 
 INSERT INTO ProjectMemberships (idUser, idProject, is_coordinator)
 VALUES 
-    (2, 1, false),
     (2, 2, false),
     (2, 3, false),
     (3, 1, false),
