@@ -27,14 +27,14 @@
 
 .sidebar nav a {
     text-decoration: none;
-    color: #333; /* Set your desired text color */
+    color: #333;
 }
 .sidebar nav a:hover {
     color:#6699CC;
 }
 
 #project {
-    margin-left: 200px; /* Adjust the margin to match the width of the sidebar */
+    margin-left: 200px;
     padding: 1em;
 }
 #project p {
