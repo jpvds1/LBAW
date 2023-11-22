@@ -1,4 +1,6 @@
-<div class="task">
-    <h3><a href = "/project/{{ $project->idproject }}/task/{{$task->idtask}}">{{$task->name}}</a></h3>
+<div class="task"><a href = "/project/{{ $project->idproject }}/task/{{$task->idtask}}">
+    <h3>{{$task->name}}</h3>
+    <p>{{$task->status}}</p>
     <p>{{$task->description}}</p>
+    </a>
 </div>
