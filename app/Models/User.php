@@ -72,6 +72,54 @@ class User extends Authenticatable
         return $this->iduser;
     }
 
+    public function getName()
+    {
+        if($this->blocked == 1)
+            return "Blocked User";
+        else
+            return $this->name;
+    }
+
+    public function getUsername()
+    {
+        if($this->blocked == 1)
+            return "Blocked User";
+        else
+            return $this->username;
+    }
+
+    public function getEmail()
+    {
+        if($this->blocked == 1)
+            return "Blocked User";
+        else
+            return $this->email;
+    }
+
+    public function getDescription()
+    {
+        if($this->blocked == 1)
+            return "Blocked User";
+        else
+            return $this->description;
+    }
+
+    public function getDateOfEntry()
+    {
+        if($this->blocked == 1)
+            return "Blocked User";
+        else
+            return $this->date_of_entry;
+    }
+
+    public function getDateOfBirth()
+    {
+        if($this->blocked == 1)
+            return "Blocked User";
+        else
+            return $this->date_of_birth;
+    }
+
     public function projects()
     {
         return $this->belongsToMany(Project::class, 'projectmemberships', 'iduser', 'idproject');
