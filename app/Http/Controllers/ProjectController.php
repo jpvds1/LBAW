@@ -10,6 +10,7 @@ use Illuminate\View\View;
 
 use App\Models\User;
 use App\Models\Project;
+use App\Models\Membership;
 
 class ProjectController extends Controller
 {
@@ -65,5 +66,31 @@ class ProjectController extends Controller
         $project = Project::findOrFail($id);
 
         return view('pages.projectmembers', ['project' => $project]);
+    }
+
+    public function demoteMember(Request $request)
+    {
+        $membership = Membership::where('iduser', $request->iduser)->where('idproject', $request->idproject)->firstOrFail();
+        $membership->is_coordinator = false;
+        $membership->save();
+
+        return redirect('project/'.strval($request->idproject).'/members')->withSuccess('You have successfully demoted a member!');
+    }
+
+    public function promoteMember(Request $request)
+    {
+        $membership = Membership::where('iduser', $request->iduser)->where('idproject', $request->idproject)->firstOrFail();
+        $membership->is_coordinator = true;
+        $membership->save();
+
+        return redirect('project/'.strval($request->idproject).'/members')->withSuccess('You have successfully promoted a member!');
+    }
+
+    public function removeMember(Request $request)
+    {
+        $membership = Membership::where('iduser', $request->iduser)->where('idproject', $request->idproject)->firstOrFail();
+        $membership->delete();
+
+        return redirect('project/'.strval($request->idproject).'/members')->withSuccess('You have successfully removed a member!');
     }
 }
