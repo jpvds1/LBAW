@@ -73,19 +73,19 @@ class UserController extends Controller
 
     public function blockUser(string $id){
         $user = User::findOrFail($id);
-        User::where("iduser", $user)->update([
+        $user->update([
             "blocked" => TRUE
         ]);
 
-        return redirect('user/'.$id)->withSuccess('You have successfully blocked the user!');
+        return redirect('user/'.strval($id))->withSuccess('You have successfully blocked the user!');
     }
 
     public function unblockUser(string $id){
         $user = User::findOrFail($id);
-        User::where("iduser", $user)->update([
+        $user->update([
             "blocked" => FALSE
         ]);
 
-        return redirect('user/'.$id)->withSuccess('You have successfully unblocked the user!');
+        return redirect('user/'.strval($id))->withSuccess('You have successfully unblocked the user!');
     }
 }

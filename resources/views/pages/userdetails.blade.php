@@ -15,11 +15,15 @@
         <p>{{$user->sex}}</p>
         @if(Auth::user()->admin and $edit == FALSE)
             @if($user->blocked == TRUE)
-            <form method="POST" action="{{route('unblockuser',['id'=>request('id')])}}">
+            <form method="POST" action="/user/{{request('id')}}/unblock">
+                @method('POST')
+                {{ csrf_field() }}
                 <button type="submit">Unblock</button>
             </form>
             @else
-            <form method="POST" action="{{route('blockuser',['id'=>request('id')])}}">
+            <form method="POST" action="/user/{{request('id')}}/block">
+                @method('POST')
+                {{ csrf_field() }}
                 <button type="submit">Block</button>
             </form>
             @endif
