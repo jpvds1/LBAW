@@ -63,4 +63,28 @@ class TaskController extends Controller
         return redirect('project/'.strval($request->id).'/tasks')->withSuccess('You have successfully created a task!');   
     }
     
+    public function showTaskEditForm(string $idproject, string $idtask) : View
+    {
+        $project = Project::findOrFail($idproject);
+        $task = Task::findOrFail($idtask);
+        $author = User::findOrFail($task->idauthor);
+
+        //$this->authorize('show', $project);
+
+        return view('pages.edittask', ['task' => $task, 'project' => $project, 'author' => $author]);
+    }
+
+    public function editTask(Request $request)
+    {
+        $task = Task::findOrFail($request->idtask);
+        $task->update([
+            'idauthor' => $task->idauthor,
+            'name' => $request->name,
+            'description' => $request->description,
+            'priority' => $request->priority,
+            'status' => $request->status
+        ]);
+        
+        return redirect('project/'.strval($request->idproject).'/task/'.strval($request->idtask))->withSuccess('You have successfully edited a task!');   
+    }
 }

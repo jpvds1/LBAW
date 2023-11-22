@@ -4,7 +4,7 @@
 
 @section('content')
     <section id="task">
-        @include('partials.taskdetails', ['task' => $task])
+        @include('partials.taskdetails', ['task' => $task, 'project' => $project])
         @if ($task->comments->count() > 0)
             @foreach ($task->comments as $comment)
                 @include('partials.comment', ['comment' => $comment])

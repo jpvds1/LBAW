@@ -378,14 +378,26 @@ EXECUTE FUNCTION can_create_tasks();
 
 
 
--- **BR13**. A user can change the status of a task if he is a assigned to it
+-- **BR13**. A user can change the status of a task if he is a assigned to it or is the author of the task
 CREATE OR REPLACE FUNCTION task_status_change_authorization()
 RETURNS TRIGGER AS $$
 BEGIN
     IF NOT EXISTS (
         SELECT 1
         FROM Assigned
-        WHERE idTask = NEW.idTask AND idUser = NEW.idUser
+        WHERE idTask = NEW.idTask AND idUser = NEW.idAuthor
+        OR
+        EXISTS (
+            SELECT 1
+            FROM Tasks
+            WHERE idTask = NEW.idTask AND idAuthor = NEW.idAuthor
+        )
+        OR
+        EXISTS (
+            SELECT 1
+            FROM ProjectMemberships
+            WHERE idProject = NEW.idProject AND idUser = NEW.idAuthor AND is_coordinator = TRUE
+        )
     ) THEN
         RAISE EXCEPTION 'A member can only change the status of a task if they are assigned to it.';
     END IF;
