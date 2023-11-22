@@ -13,11 +13,15 @@
         <p>{{$user->date_of_birth}}</p>
         <p>{{$user->image}}</p>
         <p>{{$user->sex}}</p>
-        @if($user->admin == TRUE and $edit == FALSE)
+        @if(Auth::user()->admin and $edit == FALSE)
             @if($user->blocked == TRUE)
-            <p> unblock</p>
-            @elseif($user->blocked == FALSE)
-            <p> block</p>
+            <form method="POST" action="{{route('unblockuser',['id'=>request('id')])}}">
+                <button type="submit">Unblock</button>
+            </form>
+            @else
+            <form method="POST" action="{{route('blockuser',['id'=>request('id')])}}">
+                <button type="submit">Block</button>
+            </form>
             @endif
         @elseif($edit == TRUE)
         <a href="/editprofile"><button type="submit">Edit Profile</button></a>

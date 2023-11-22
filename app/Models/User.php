@@ -41,10 +41,10 @@ class User extends Authenticatable
         'description',
         'date_of_entry',
         'date_of_birth',
+        'blocked',
         'sex',
         'private',
         'admin',
-        'blocked',
     ];
 
     /**
