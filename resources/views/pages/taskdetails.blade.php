@@ -16,10 +16,13 @@
             <p class="not_found">No one is assigned to this task.</p>
         @endif
         </article>
+        <article class="assign_member">
         @if ($task->idauthor == Auth::user()->iduser || $task->isUserAssigned(Auth::user()->iduser))
             @include('partials.assignmember', ['task' => $task])
         @endif
+        </article>
         
+        <article class="t_comment">
         <h4>Comments:</h4>
         @if ($task->comments->count() > 0)
             @foreach ($task->comments as $comment)
@@ -28,7 +31,10 @@
         @else
             <p class="not_found">No comments found for this task.</p>
         @endif
+        <article class="comment_form">
         @include('partials.commentform', ['task' => $task, 'project' => $project])
+        </article>
+        </article>
     </section>
 </div>
 @endsection

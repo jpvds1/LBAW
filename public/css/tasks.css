@@ -45,7 +45,7 @@
 {
     margin-left: 2%;
 }
-.task_inf p, #task_details.not_found{
+.task_inf p, .not_found{
     margin-left: 1%;
     font-size: 2rem;
 }
@@ -233,4 +233,121 @@
 {
     display: flex;
     flex-direction: row;
+    margin-top: 0%;
+
+}
+.m_assigned p
+{
+    margin-bottom: 0%;
+
+}
+.unassign button
+{
+    margin-left: 10%;
+    text-align: center;
+    background-color: rgb(191, 212, 240);
+    height: auto;
+    width: auto;
+}
+.assign_member
+{
+    margin-left: 3%;
+    font-size: 2rem;
+    border-left: 0.2em solid #6699CC;
+    padding-left: 1%;
+}
+
+.assign_member label
+{
+    font-size: 2.5rem;
+}
+
+.assign_member select
+{
+    width: 30%;
+}
+
+.assign_member button
+{
+    text-align: center;
+    width: auto;
+    line-height: 2;
+}
+
+.t_comment h4
+{
+    margin-left: 2%;
+    font-size: 2.4rem;
+    margin-top: 1%;
+}
+
+.t_comment .comment
+{
+    margin-left: 3%;
+    font-size: 2rem;
+    border-left: 0.2em solid #6699CC;
+    padding-left: 1%;
+}
+.t_comment .not_found
+{
+    margin-left: 3%;
+    font-size: 2rem;
+    border-left: 0.2em solid #6699CC;
+    padding-left: 1%;
+}
+.comment p:first-child
+{
+    margin-bottom: 0.5%;
+}
+.comment p:last-child
+{
+    margin-left: 1%;
+    font-style: italic;
+    font-size: 1.7rem;
+}
+.comment_form label{
+    
+    margin-left: 2%;
+    font-size: 2.4rem;
+    margin-top: 1%;
+
+}
+
+.comment_form textarea
+{
+    margin-left: 5%;
+    font-family: Arial, Helvetica, sans-serif;
+    width:50%;
+    resize: vertical;
+    overflow-y: auto;
+    font-size: 2rem;
+    height: auto;
+    border-color: rgb(130, 128, 128);
+    height: 4em;
+}
+.comment_form
+{
+    display: flex;
+    flex-direction: column;
+}
+.comment_form textarea:focus
+{
+    border-width: 0.1em;
+    border-color:#6699CC;
+}
+
+.sub_b
+{
+
+    margin-left: 46%;
+}
+
+.comment_form button
+{
+    text-align: center;
+    background-color: rgb(191, 212, 240);
+    padding: 1%;
+    height: auto;
+    width: 150px;
+    line-height: 2;
 }
