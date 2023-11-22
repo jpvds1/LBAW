@@ -5,7 +5,7 @@
 @section('content')
     <section id="userprofile">
         
-        <article class="image">  
+        <article class="image">
         <p>{{$user->image}}</p>
         </article>
 
@@ -20,6 +20,7 @@
         <button type="submit">Ban</button>
         @elseif($edit == TRUE)
         <a href="/editprofile"><button type="submit">Edit Profile</button></a>
+        @endif
         </article>
 
         <article class="name">
@@ -51,6 +52,5 @@
         </article>
     
         </section>
-    @endif
     </section>
 @endsection
