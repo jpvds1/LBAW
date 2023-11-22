@@ -87,4 +87,16 @@ class TaskController extends Controller
         
         return redirect('project/'.strval($request->idproject).'/task/'.strval($request->idtask))->withSuccess('You have successfully edited a task!');   
     }
+
+    public function assignMember(Request $request)
+    {
+        $task = Task::findOrFail($request->idtask);
+
+        $task->assignments()->create([
+            'iduser' => $request->iduser,
+            'idtask' => $request->idtask
+        ]);
+
+        return redirect('project/'.strval($request->idproject).'/task/'.strval($request->idtask))->withSuccess('Member assigned successfully!');
+    }
 }

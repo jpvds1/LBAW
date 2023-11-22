@@ -12,6 +12,9 @@
         @else
             <p>No one is assigned to this task.</p>
         @endif
+        @if ($task->idauthor == Auth::user()->iduser || $task->isUserAssigned(Auth::user()->iduser))
+            @include('partials.assignmember', ['task' => $task])
+        @endif
         <h4>Comments:</h4>
         @if ($task->comments->count() > 0)
             @foreach ($task->comments as $comment)

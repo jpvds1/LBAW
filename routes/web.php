@@ -91,7 +91,7 @@ Route::controller(ProjectController::class)->group(function () {
 // Project Task
 Route::controller(TaskController::class)->group(function () {
     Route::get('/project/{idproject}/task/{idtask}','showTask');
-    ROute::post('/project/{idproject}/task/{idtask}','createComment')->name('createcomment');
+    ROute::post('/project/{idproject}/task/{idtask}/comment','createComment')->name('createcomment');
 });
 
 // Task Management
@@ -100,6 +100,7 @@ Route::controller(TaskController::class)->group(function(){
     Route::post('/project/{id}/createtask', 'createTask');
     Route::get('/project/{idproject}/task/{idtask}/edit', 'showTaskEditForm')->name('edittask');
     Route::post('/project/{idproject}/task/{idtask}/edit', 'editTask');
+    Route::post('/project/{idproject}/task/{idtask}/assign', 'assignmember')->name('assignmember');
 });
 
 // Project Members

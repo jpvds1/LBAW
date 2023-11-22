@@ -765,9 +765,6 @@ VALUES
 
 INSERT INTO ProjectMemberships (idUser, idProject, is_coordinator)
 VALUES 
-    (1, 1, true),
-    (1, 2, true),
-    (1, 3, true),
     (2, 1, false),
     (2, 2, false),
     (2, 3, false),
@@ -819,7 +816,7 @@ INSERT INTO Tasks (name, description, status, date, priority, idProject, idAutho
 VALUES 
     ('Task 1', 'Description for Task 1', 'unfinished', '2023-10-25', 'high', 1, 8),
     ('Task 2', 'Description for Task 2', 'unfinished', '2023-10-26', 'medium', 2, 15),
-    ('Implementar Tasks', 'A implementacao das tasks vai ser um processo arduo e doloroso, but we keep movin and shmoovin', 'unfinished', '2023-11-21', 'high', 1, 1);
+    ('Implementar Tasks', 'A implementacao das tasks vai ser um processo arduo e doloroso, but we keep movin and shmoovin', 'unfinished', '2023-11-21', 'high', 1, 2);
 
 
 

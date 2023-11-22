@@ -15,7 +15,7 @@ class Assigned extends Model
      * @var string
      */
     protected $table = 'assigned';
-    protected $primaryKey = 'idassignement';
+    protected $primaryKey = 'idassignment';
 
     /**
      * Indicates if the model should be timestamped.
@@ -36,7 +36,7 @@ class Assigned extends Model
 
     public function get_id() : int 
     {
-        return $this->idassignement;;   
+        return $this->idassignment;;   
     }
 
     public function get_user() : string
