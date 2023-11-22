@@ -26,6 +26,10 @@ class UserController extends Controller
             return view('pages.admin', ['users' => $allUsers, 'projects' => $allProjects]);
         }
 
+        if($user->blocked == TRUE){
+            return view('pages.blocked');
+        }
+
         $projects = $user->projects;
 
         return view('pages.projects', compact('projects'));
