@@ -79,6 +79,8 @@ Route::controller(UserController::class)->group(function () {
     Route::get('/user/{id}', 'showUserProfile');
     Route::get('/editprofile', 'showUserForm')->name('editprofile');
     Route::post('/editprofile', 'update');
+    Route::post('/user/{id}/block', 'blockUser');
+    Route::post('/user/{id}/unblock', 'unblockUser');
 });
 
 
