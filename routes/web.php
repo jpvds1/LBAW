@@ -101,3 +101,8 @@ Route::controller(TaskController::class)->group(function(){
     Route::get('/project/{idproject}/task/{idtask}/edit', 'showTaskEditForm')->name('edittask');
     Route::post('/project/{idproject}/task/{idtask}/edit', 'editTask');
 });
+
+// Project Members
+Route::controller(ProjectController::class)->group(function () {
+    Route::get('/project/{id}/members','showProjectMembers');
+});

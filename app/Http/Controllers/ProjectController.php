@@ -55,4 +55,15 @@ class ProjectController extends Controller
 
         return view('pages.tasks', ['project' => $project]);
     }
+
+    public function showProjectMembers(string $id)
+    {
+        if(!Auth::check()) {
+            return redirect('/project');
+        }
+        
+        $project = Project::findOrFail($id);
+
+        return view('pages.projectmembers', ['project' => $project]);
+    }
 }
