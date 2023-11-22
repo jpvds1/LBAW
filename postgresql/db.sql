@@ -36,16 +36,19 @@ CREATE TABLE Users (
     date_of_entry DATE NOT NULL CHECK (date_of_entry <= CURRENT_DATE),
     date_of_birth DATE NOT NULL CHECK (date_of_birth <= CURRENT_DATE),
     image VARCHAR(100),
+    blocked BOOLEAN NOT NULL DEFAULT false,
     sex CHAR(1),
     private BOOLEAN NOT NULL DEFAULT false,
     admin BOOLEAN NOT NULL DEFAULT false
 );
 
+/*
 -- Create the blocked table
 CREATE TABLE Blocked (
    idBlocked INTEGER REFERENCES Users(idUser) ON UPDATE CASCADE,
    PRIMARY KEY (idBlocked)
 );
+*/
 
 
 -- Create the Follows table
@@ -716,14 +719,6 @@ VALUES
     ('user23', 'Jackson Moore', 'user23@example.com', 'password23', 'Description for user23', '2023-10-25', '1981-07-26', 'image23.jpg', 'M', true, false),
     ('user24', 'Mia Davis', 'user24@example.com', 'password24', 'Description for user24', '2023-10-25', '1980-11-09', 'image24.jpg', 'F', true, false),
     ('user25', 'Aiden Wilson', 'user25@example.com', 'password25', 'Description for user25', '2023-10-25', '1998-09-03', 'image25.jpg', 'M', false, false);
-
-
-
-INSERT INTO Blocked (idBlocked)
-VALUES 
-    (1),
-    (5);
-
 
 
 INSERT INTO Follows (idFollowed, idFollower)

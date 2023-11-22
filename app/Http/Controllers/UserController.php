@@ -40,10 +40,9 @@ class UserController extends Controller
         $user = User::findOrFail($id);
         $authuserid = Auth::user()->getId();
         $edit = $user->getId() == $authuserid;
-        $admin = Auth::user()->admin; 
 
-        if(Auth::user()->admin or $edit == TRUE){
-            return view('pages.userdetails', ['user' => $user, 'admin' => $admin, 'edit' => $edit]);
+        if(Auth::user()->admin == TRUE or $edit == TRUE){
+            return view('pages.userdetails', ['user' => $user, 'edit' => $edit]);
         } else {
             return view('pages.userprofile', ['user' => $user]);
         }
@@ -70,5 +69,23 @@ class UserController extends Controller
         ]);
 
         return redirect('user/'.strval($user))->withSuccess('You have successfully registered & logged in!');
+    }
+
+    public function blockUser(string $id){
+        $user = User::findOrFail($id);
+        User::where("iduser", $user)->update([
+            "blocked" => TRUE
+        ]);
+
+        return redirect('user/'.$id)->withSuccess('You have successfully blocked the user!');
+    }
+
+    public function unblockUser(string $id){
+        $user = User::findOrFail($id);
+        User::where("iduser", $user)->update([
+            "blocked" => FALSE
+        ]);
+
+        return redirect('user/'.$id)->withSuccess('You have successfully unblocked the user!');
     }
 }
