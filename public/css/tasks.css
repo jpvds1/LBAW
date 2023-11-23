@@ -43,8 +43,51 @@
 
 .task_inf
 {
+    margin-top: 2%;
     margin-left: 2%;
 }
+.task_inf .task_search label
+{
+    font-size: 2.2rem;
+}
+.task_inf .task_search input
+{
+    font-size: 2rem;
+    width: 85%;
+    height: auto;
+    border-color: rgb(130, 128, 128);
+}
+.task_inf .task_search .search_button
+{
+    width: 150px;
+    height: auto;
+    border: none;
+    text-align: center;
+    margin-left: auto;
+    margin-bottom: auto;
+    border: 0.1em solid  rgb(130, 128, 128);
+    margin-right: 2%;
+    background-color: rgb(131, 175, 236);
+}
+.task_inf .task_search .search_button:hover
+{
+    color: #606c76;
+}
+.s_t_button
+{
+    display: flex;
+    flex-direction: row;
+    margin-right: ;
+}
+
+
+
+.task_inf .task_search input:focus
+{
+    border-width: 0.1em;
+    border-color:#6699CC;
+}
+
 .task_inf p, .not_found{
     margin-left: 1%;
     font-size: 2rem;
@@ -52,6 +95,7 @@
 
 .task_inf h2{
     font-size: 3rem;
+    margin-left: 0;
 }
 .task
 {
@@ -175,6 +219,8 @@
     text-align: left;
     margin-left: 2%;
 }
+
+
 
 .top_task a button
 {
