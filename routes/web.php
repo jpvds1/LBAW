@@ -78,7 +78,8 @@ Route::controller(UserController::class)->group(function () {
     Route::get('/home', [UserController::class, 'showUserProjects']);
     // Route::get('api/user', [UserController::class, 'search']);
     Route::get('/user/{id}', 'showUserProfile');
-    Route::get('/search', 'searchUser')->name('search');
+    Route::get('/searchUser', 'searchUser')->name('searchUser');
+    Route::get('/searchProject', 'searchProject')->name('searchProject');
     Route::get('/editprofile', 'showUserForm')->name('editprofile');
     Route::post('/editprofile', 'update');
     Route::post('/user/{id}/block', 'blockUser');
