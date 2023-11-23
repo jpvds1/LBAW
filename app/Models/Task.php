@@ -43,7 +43,7 @@ class Task extends Model
         'idauthor',
     ];
 
-    public function get_id() : int 
+    public function getId() : int 
     {
         return $this->idtask;   
     }

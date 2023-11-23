@@ -11,11 +11,9 @@ use Illuminate\Support\Facades\Log;
 
 class UserController extends Controller
 {
-    public function showUserProjects(): View
+    public function showUserProjects()
     {
-        if(!Auth::check()) {
-            return redirect('/login');
-        }
+        $this->authorize('showUserProjects', User::class);
         
         $user = Auth::user();
         
@@ -34,9 +32,7 @@ class UserController extends Controller
 
     public function showUserProfile(string $id): View
     {
-        if(!Auth::check()) {
-            return redirect('/login');
-        }
+        $this->authorize('showUserProfile', User::class);
 
         $user = User::findOrFail($id);
         $authuserid = Auth::user()->getId();
@@ -51,9 +47,7 @@ class UserController extends Controller
 
     public function showUserForm()
     {
-        if(!Auth::check()) {
-            return redirect('/login');
-        }
+        $this->authorize('showUserForm', User::class);
 
         $user = Auth::user();
         
@@ -62,6 +56,11 @@ class UserController extends Controller
 
 
     public function update(Request $request){
+        $request->validate([
+            'username' => 'required|string|max:30',
+            'name' => 'string|max:30',
+            'description' => 'string|max:400'
+        ]);
         $user = Auth::user()->getId();
         User::where("iduser", $user)->update([
             "username" => $request->username,
@@ -74,6 +73,7 @@ class UserController extends Controller
 
     public function blockUser(string $id){
         $user = User::findOrFail($id);
+        $this->authorize('blockUser', User::class);
         $user->update([
             "blocked" => TRUE
         ]);
@@ -83,6 +83,7 @@ class UserController extends Controller
 
     public function unblockUser(string $id){
         $user = User::findOrFail($id);
+        $this->authorize('unblockUser', User::class);
         $user->update([
             "blocked" => FALSE
         ]);
