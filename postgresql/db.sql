@@ -273,6 +273,41 @@ EXECUTE PROCEDURE project_FTS();
 CREATE INDEX project_FTS ON Projects USING GIN(tsvectors);
 
 
+ALTER TABLE Tasks
+ADD COLUMN tsvectors TSVECTOR;
+
+
+-- Create a function to automatically update tsvectors
+CREATE FUNCTION task_FTS() RETURNS TRIGGER AS $$
+BEGIN
+   IF TG_OP = 'INSERT' THEN
+       NEW.tsvectors = (
+           setweight(to_tsvector('simple', NEW.name), 'A') ||
+           setweight(to_tsvector('simple', NEW.description), 'B')
+       );
+   END IF;
+   IF TG_OP = 'UPDATE' THEN
+       IF (NEW.name <> OLD.name OR NEW.description <> OLD.description) THEN
+           NEW.tsvectors = (
+               setweight(to_tsvector('simple', NEW.name), 'A') ||
+               setweight(to_tsvector('simple', NEW.description), 'B')
+           );
+       END IF;
+   END IF;
+   RETURN NEW;
+END $$
+LANGUAGE plpgsql;
+
+-- Create a trigger before insert or update on 'Tasks'
+CREATE TRIGGER task_FTS
+BEFORE INSERT OR UPDATE ON Tasks
+FOR EACH ROW
+EXECUTE PROCEDURE task_FTS();
+
+-- Create a GIN index for ts_vectors
+CREATE INDEX task_FTS ON Tasks USING GIN(tsvectors);
+
+
 
 -- TRIGGERS
 
