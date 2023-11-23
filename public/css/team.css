@@ -23,6 +23,16 @@
 .team_members p, .not_found{
     font-size: 2rem;
 }
+.team_members a
+{
+    text-decoration: none;
+    color: black;
+    font-size: 2rem;
+}
+.team_members a:hover
+{
+    color: #6699CC;
+}
 
 .projectmember
 {
