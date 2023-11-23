@@ -117,4 +117,5 @@ Route::controller(ProjectController::class)->group(function () {
     Route::post('/project/{idproject}/members/{iduser}/promote','promoteMember')->name('promotemember');
     Route::post('/project/{idproject}/members/{iduser}/demote','demoteMember')->name('demotemember');
     Route::delete('/project/{idproject}/members/{iduser}/remove','removeMember')->name('removemember');
+    Route::post('/project/{idproject}/members/{iduser}/add','addMember')->name('addmember');
 });

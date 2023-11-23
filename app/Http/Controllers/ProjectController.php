@@ -91,7 +91,6 @@ class ProjectController extends Controller
     {
         $membership = Membership::where('iduser', $request->iduser)->where('idproject', $request->idproject)->firstOrFail();
         $membership->delete();
-
         return redirect('project/'.strval($request->idproject).'/members')->withSuccess('You have successfully removed a member!');
     }
 
@@ -111,5 +110,19 @@ class ProjectController extends Controller
 
 
         return view('pages.projectmembers', ['project' => $project, 'membersToBeAdded' => $membersToBeAdded]);
+    }
+
+    public function addMember(Request $request)
+    {
+        $project = Project::findOrFail($request->idproject);
+        $user = User::findOrFail($request->iduser);
+
+        Membership::create([
+            'iduser' => $user->iduser,
+            'idproject' => $project->idproject,
+            'is_coordinator' => false
+        ]);
+
+        return redirect('project/'.strval($request->idproject).'/members')->withSuccess('You have successfully added a member!');
     }
 }

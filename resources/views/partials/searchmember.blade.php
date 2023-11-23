@@ -2,7 +2,7 @@
         @foreach ($users as $user)
             @if (!$user->belongsToProject($project))
                 <article class="user_display">
-                    @include('partials.memberToBeAdded', ['user' => $user])
+                    @include('partials.memberToBeAdded', ['user' => $user, 'project' => $project])
                 </article>
             @endif
         @endforeach
