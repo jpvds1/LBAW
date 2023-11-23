@@ -89,7 +89,7 @@ class UserController extends Controller
         return redirect('user/'.strval($id))->withSuccess('You have successfully unblocked the user!');
     }
 
-    private function searchFTS(String $input) {
+    private function searchFtsUser(String $input) {
         $input = empty($input) ? "*" : $input.':*';
         $users = User::select('users.iduser', 'users.name', 'users.username', 'users.email')
                     ->whereRaw("users.tsvectors @@ to_tsquery(?)", [$input])
@@ -100,7 +100,7 @@ class UserController extends Controller
         return view('pages.admin', ['users' => $users, 'projects' => Project::all()]);
     }
 
-    private function searchExact(String $input) {
+    private function searchExactUser(String $input) {
         
         $users = User::select('users.iduser', 'users.name', 'users.username', 'users.email')
                     ->where('users.username', $input)
@@ -110,13 +110,12 @@ class UserController extends Controller
         return view('pages.admin', ['users' => $users, 'projects' => Project::all()]);
     }
 
-    public function search(Request $request){
+    public function searchUser(Request $request){
         if (!Auth::check()) return null;
-        $input = $request->get('search');
+        $input = $request->get('searchUser');
         if((strlen($input) > 2) and ($input[0] == '"') and ($input[strlen($input) - 1] == '"')){
-            echo "exact match";
-            return $this->searchExact(substr($input, 1, strlen($input) - 2));
+            return $this->searchExactUser(substr($input, 1, strlen($input) - 2));
         }
-        return $this->searchFTS($input);
+        return $this->searchFtsUser($input);
     } 
 }
