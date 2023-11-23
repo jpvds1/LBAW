@@ -228,6 +228,7 @@ LANGUAGE plpgsql;
 -- Create a trigger before insert or update on 'Users'
 CREATE TRIGGER user_FTS
 BEFORE INSERT OR UPDATE ON Users
+FOR EACH ROW
 EXECUTE PROCEDURE user_FTS();
 
 -- Create a GIN index for ts_vectors
@@ -265,6 +266,7 @@ LANGUAGE plpgsql;
 -- Create a trigger before insert or update on 'Projects'
 CREATE TRIGGER project_FTS
 BEFORE INSERT OR UPDATE ON Projects
+FOR EACH ROW
 EXECUTE PROCEDURE project_FTS();
 
 -- Create a GIN index for ts_vectors

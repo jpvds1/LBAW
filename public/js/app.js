@@ -179,3 +179,26 @@ function addEventListeners() {
   
   addEventListeners();
   
+/*
+  // Search
+  async function getAPIResult(type, search) {
+    const query = '../api/' + type + '?search=' + search
+    const response = await fetch(query)
+    return response.text()
+}
+
+async function search(input) {
+    document.querySelector('#results-users').innerHTML = await getAPIResult('user', input)
+}
+
+function init() {
+    const search_bar = document.querySelector("#search")
+    if (search_bar) {
+        search_bar.addEventListener('input', async function() {
+            search(this.value);
+        })
+    }
+}
+
+init()
+*/
