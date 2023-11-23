@@ -179,7 +179,7 @@ function addEventListeners() {
   
   addEventListeners();
   
-
+/*
   // Search
   async function getAPIResult(type, search) {
     const query = '../api/' + type + '?search=' + search
@@ -201,3 +201,4 @@ function init() {
 }
 
 init()
+*/

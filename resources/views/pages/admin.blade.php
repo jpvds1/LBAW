@@ -22,8 +22,6 @@
     </form>
     </div>
 
-    <a href="/searchtest"><button type="submit">SearchTest</button></a>
-    
 
     @if ($users->count() > 0)
         @foreach ($users as $user)
