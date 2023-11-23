@@ -61,7 +61,7 @@ class ProjectController extends Controller
 
         $this->authorize('showProjectTasks', $project);
 
-        return view('pages.tasks', ['project' => $project]);
+        return view('pages.tasks', ['project' => $project, 'tasks' => $project->tasks]);
     }
 
     public function showProjectMembers(string $id)
