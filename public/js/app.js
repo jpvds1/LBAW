@@ -179,26 +179,29 @@ function addEventListeners() {
   
   addEventListeners();
   
-/*
+  
   // Search
   async function getAPIResult(type, search) {
-    const query = '../api/' + type + '?search=' + search
+    const query = '../search' + type + '?search' + type + '=' + search
     const response = await fetch(query)
     return response.text()
-}
+  }
 
-async function search(input) {
-    document.querySelector('#results-users').innerHTML = await getAPIResult('user', input)
-}
+  async function search(input, type) {
+    document.querySelector('#resultSearch' + type).innerHTML = await getAPIResult(type, input)
+  }
 
-function init() {
-    const search_bar = document.querySelector("#search")
-    if (search_bar) {
-        search_bar.addEventListener('input', async function() {
-            search(this.value);
+  function init() {
+    const searchBarUser = document.querySelector("#searchUser")
+    const searchBarProject = document.querySelector("#searchProject")
+    if (searchBarUser && searchBarProject) {
+        searchBarUser.addEventListener('input', async function() {
+            search(this.value, 'User');
         })
+        searchBarProject.addEventListener('input', async function() {
+          search(this.value, 'Project');
+      })
     }
-}
+  }
 
 init()
-*/
