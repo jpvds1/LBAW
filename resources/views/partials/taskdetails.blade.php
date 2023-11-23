@@ -13,7 +13,11 @@
     
     <article class="t_details">
     <p>Date: {{$task->date}}</p>
-    <p>Author: {{$task->getAuthorName()}}</p>
+    <p>Author: 
+        <a href = "/user/{{ $task->idauthor }}">
+            {{$task->getAuthorName()}}
+        </a>
+    </p>
     <p>Priority: {{$task->priority}}</p>
     <p>Status: {{$task->status}} </p>
     </article>

@@ -1,13 +1,20 @@
 <div class="projectmember">
     @if ($project->isCoordinator($member->getId()))
-        <p>{{$member->getName()}} (Coordinator)
+        <p>
+            <a href = "/user/{{ $member->getId() }}">
+                {{$member->getName()}}
+            </a> 
+            (Coordinator)
             <form action="{{route('demotemember', ['idproject' => request('id'), 'iduser' => $member->getId()])}}" method="POST">
                 @csrf
                 <button type="submit">Demote</button>
             </form>
         </p>
     @else
-        <p>{{$member->getName()}}
+        <p>
+            <a href = "/user/{{ $member->getId() }}">
+                {{$member->getName()}}
+            </a>
             <article class="team_buttons">
             <form action="{{route('promotemember', ['idproject' => request('id'), 'iduser' => $member->getId()])}}" method="POST">
                 @csrf
