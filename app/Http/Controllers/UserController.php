@@ -88,4 +88,21 @@ class UserController extends Controller
 
         return redirect('user/'.strval($id))->withSuccess('You have successfully unblocked the user!');
     }
+
+    public function search(Request $request) {
+        
+        if (!Auth::check()) return null;
+        $input = $request->get('search') ? $request->get('search').':*' : "*";
+        $users = User::select('users.iduser', 'users.name', 'users.username', 'users.email')
+                    ->whereRaw("users.tsvectors @@ to_tsquery(?)", [$input])
+                    ->where('users.name', '<>', 'deleted')
+                    ->orderByRaw("ts_rank(users.tsvectors, to_tsquery(?)) ASC", [$input])
+                    ->get();
+    
+        return view('partials.searchUser', compact('users'))->render();
+    }
+
+    public function showSearchTest() : View{
+        return view('pages.searchtest');
+    }
 }
