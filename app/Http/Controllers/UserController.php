@@ -92,6 +92,14 @@ class UserController extends Controller
     // Search User
     private function searchFtsUser(String $input) {
         $input = empty($input) ? "*" : $input.':*';
+        $length = strlen($input);
+
+        for ($i = 0; $i < $length; $i++) {
+            if ($input[$i] == ' ') {
+                $input[$i] = '&';
+            }
+        }
+        
         $users = User::select('users.iduser', 'users.name', 'users.username', 'users.email')
                     ->whereRaw("users.tsvectors @@ to_tsquery(?)", [$input])
                     ->where('users.name', '<>', 'deleted')
@@ -126,6 +134,14 @@ class UserController extends Controller
     // Search Projects
     private function searchFtsProject(String $input) {
         $input = empty($input) ? "*" : $input.':*';
+        $length = strlen($input);
+
+        for ($i = 0; $i < $length; $i++) {
+            if ($input[$i] == ' ') {
+                $input[$i] = '&';
+            }
+        }
+
         $projects = Project::select('projects.idproject', 'projects.name', 'projects.description', 'projects.category')
                     ->whereRaw("projects.tsvectors @@ to_tsquery(?)", [$input])
                     ->where('projects.name', '<>', 'deleted')
