@@ -13,14 +13,15 @@
         <option value="projects">Projects</option>
     </select>-->
     <h2>All Users</h2>
-    <form action="/search" method="get">
+    <form action="/searchUser" method="get">
+    {{ csrf_field() }}
     <label for="searchQuery">Search:</label>
-    <input type="text" id="searchQuery" name="q" placeholder="Enter your search query">
+    <input type="text" id="searchUser" name="searchUser" placeholder="Enter your search query">
 
     <button class="search_button" type="submit">Search</button>
     </form>
     </div>
-    
+
 
     @if ($users->count() > 0)
         @foreach ($users as $user)
@@ -38,9 +39,10 @@
     <div id="project-search">
         <div class= "top">
         <h2>All Projects</h2>
-        <form action="/search" method="get">
+        <form action="/searchProject" method="get">
+        {{ csrf_field() }}
         <label for="searchQuery">Search:</label>
-        <input type="text" id="searchQuery" name="q" placeholder="Enter your search query">
+        <input type="text" id="searchProject" name="searchProject" placeholder="Enter your search query">
 
         <button class="search_button" type="submit">Search</button>
         </div>

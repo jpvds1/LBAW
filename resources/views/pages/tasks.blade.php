@@ -11,17 +11,9 @@
     <a class="create_button" href="{{route('createtask', ['id' => $project->idproject])}}">Create Task</a>
     </article>
     <article class="task_inf">
-    <h2>All Tasks</h2>
 
-    @if ($project->tasks->count() > 0)
-        @foreach ($project->tasks as $task)
-        <article class="task_border">
-            @include('partials.task', ['task' => $task, 'project' => $project])
-        </article>
-        @endforeach
-    @else
-        <p>No tasks found for this project.</p>
-    @endif
+    @include('partials.tasksearch', ['tasks' => $tasks, 'project' => $project])
+
     </article>
     </section>
 </div>

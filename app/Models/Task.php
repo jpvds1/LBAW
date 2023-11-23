@@ -68,4 +68,9 @@ class Task extends Model
         $user = User::findOrFail($this->idauthor);
         return $user->getName();
     }
+
+    public function getTaskFromId() : Task
+    {
+        return Task::findOrFail($this->idtask);
+    }
 }

@@ -88,4 +88,88 @@ class UserController extends Controller
 
         return redirect('user/'.strval($id))->withSuccess('You have successfully unblocked the user!');
     }
+
+    // Search User
+    private function searchFtsUser(String $input) {
+        $input = empty($input) ? "*" : $input.':*';
+        $length = strlen($input);
+
+        for ($i = 0; $i < $length; $i++) {
+            if ($input[$i] == ' ') {
+                $input[$i] = '&';
+            }
+        }
+        
+        $users = User::select('users.iduser', 'users.name', 'users.username', 'users.email')
+                    ->whereRaw("users.tsvectors @@ to_tsquery(?)", [$input])
+                    ->where('users.name', '<>', 'deleted')
+                    ->orderByRaw("ts_rank(users.tsvectors, to_tsquery(?)) ASC", [$input])
+                    ->get();
+    
+        return view('pages.admin', ['users' => $users, 'projects' => Project::all()]);
+    }
+
+    private function searchExactUser(String $input) {
+        
+        $users = User::select('users.iduser', 'users.name', 'users.username', 'users.email')
+                    ->where('users.username', $input)
+                    ->orderBy('users.iduser')
+                    ->get();
+
+        return view('pages.admin', ['users' => $users, 'projects' => Project::all()]);
+    }
+
+    public function searchUser(Request $request){
+        if (!Auth::check()) return null;
+        $input = $request->get('searchUser');
+        if($input == NULL){
+            return view('pages.admin', ['users' => User::all(), 'projects' => Project::all()]);
+        }
+        if((strlen($input) > 2) and ($input[0] == '"') and ($input[strlen($input) - 1] == '"')){
+            return $this->searchExactUser(substr($input, 1, strlen($input) - 2));
+        }
+        return $this->searchFtsUser($input);
+    }
+
+    // Search Projects
+    private function searchFtsProject(String $input) {
+        $input = empty($input) ? "*" : $input.':*';
+        $length = strlen($input);
+
+        for ($i = 0; $i < $length; $i++) {
+            if ($input[$i] == ' ') {
+                $input[$i] = '&';
+            }
+        }
+
+        $projects = Project::select('projects.idproject', 'projects.name', 'projects.description', 'projects.category')
+                    ->whereRaw("projects.tsvectors @@ to_tsquery(?)", [$input])
+                    ->where('projects.name', '<>', 'deleted')
+                    ->orderByRaw("ts_rank(projects.tsvectors, to_tsquery(?)) ASC", [$input])
+                    ->get();
+    
+        return view('pages.admin', ['users' => User::all(), 'projects' => $projects]);
+    }
+
+    private function searchExactProject(String $input) {
+        
+        $projects = Project::select('projects.idproject', 'projects.name', 'projects.description', 'projects.category')
+                    ->where('projects.name', $input)
+                    ->orderBy('projects.idproject')
+                    ->get();
+
+        return view('pages.admin', ['users' => User::all(), 'projects' => $projects]);
+    }
+
+    public function searchProject(Request $request){
+        if (!Auth::check()) return null;
+        $input = $request->get('searchProject');
+        if($input == NULL){
+            return view('pages.admin', ['users' => User::all(), 'projects' => Project::all()]);
+        }
+        if((strlen($input) > 2) and ($input[0] == '"') and ($input[strlen($input) - 1] == '"')){
+            return $this->searchExactProject(substr($input, 1, strlen($input) - 2));
+        }
+        return $this->searchFtsProject($input);
+    }
 }

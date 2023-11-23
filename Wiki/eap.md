@@ -1580,7 +1580,65 @@ This sections identifys the user stories that were implemented in the prototype.
 
 This sections identifys the web resources that were implemented in the prototype.
 
-> Module M01: Module Name  
+#### Module M01: Authentication
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R101: Login Form | GET /login |
+| R102: Login Action | POST /login |
+| R103: Logout Action | GET /logout |
+| R104: Register Form | GET /register |
+| R105: Register Action | POST /register |
+
+...
+
+#### Module M02: User
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R01: View User Home Page | GET /home |
+| R01: View User Profile   | GET /user/{id} |
+| R01: Edit User Profile Form | GET /editprofile |
+| R01: Edit User Profile Action | POST /editprofile |
+
+...
+
+#### Module M03: Project
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R01: Create Project Form | GET /createproject |
+| R01: Create Project Action | POST /createproject |
+| R01: View Project Details | GET /project/{id} |
+
+
+
+...
+
+#### Module M04: Task
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R01: View All Project Tasks | GET /project/{id}/tasks |
+| R01: View Task Details | GET /project/{idproject}/task/{idtask} |
+| R01: Create Task Form | GET /project/{id}/createtask |
+| R01: Create Task Action | POST /project/{id}/createtask |
+| R01: Edit Task Form | GET /project/{idproject}/task/{idtask}/edit |
+| R01: Edit Task Action | POST /project/{idproject}/task/{idtask}/edit |
+| R01: Assign Task Action | POST /project/{idproject}/task/{idtask}/assign |
+| R01: Unassign Task Action | POST /project/{idproject}/task/{idtask}/assign |
+
+...
+
+#### Module M05: Comment
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R01: Comment On Task Action | POST /project/{idproject}/task/{idtask}/comment |
+
+...
+
+#### Module M06: Post
 
 | Web Resource Reference | URL                            |
 | ---------------------- | ------------------------------ |
@@ -1588,7 +1646,19 @@ This sections identifys the web resources that were implemented in the prototype
 
 ...
 
-> Module M02: Module Name  
+#### Module M07: Search
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R01: Web resource name | URL to access the web resource |
+
+...
+#### Module M08: Administration
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R01: Block User Action | POST /user/{id}/block |
+| R01: Unblock User Action | POST /user/{id}/unblock  |
 
 ...
 
