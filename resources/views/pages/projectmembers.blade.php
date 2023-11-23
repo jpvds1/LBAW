@@ -23,10 +23,13 @@
     </article>
     <div id="member-search">
         
-        <div>
-            <h2>All Users</h2>
+        <div class="top">
+            <h2>Add User:</h2>
+        </div>
+        <article class="add_m_search">
             <label for="searchQuery">Search:</label>
             <input type="text" id="searchMember" name="searchMember" placeholder="Enter your search query">
+        </article>
         </div>
 
         <section id="resultSearchMember">

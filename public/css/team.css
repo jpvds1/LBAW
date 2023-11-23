@@ -48,3 +48,63 @@
     flex-direction: row;
     gap: 1%;
 }
+
+#member-search
+{
+    
+    margin-top: 3%;
+    margin-left: 1%;
+
+}
+.add_m_search
+{
+    margin-left: 3%;
+    margin-right: 3%;
+}
+
+.add_m_search label
+{
+    font-size: 2.2rem;
+}
+.add_m_search input
+{
+    font-size: 2rem;
+    margin-left: 2%;
+    height: auto;
+    border-color: rgb(130, 128, 128);
+}
+.add_m_search input:focus
+{
+    border-width: 0.1em;
+    border-color:#6699CC;
+}
+
+#resultSearchMember
+{
+    margin-left: 5%;
+    margin-right: 5%;
+}
+.to_be_added
+{
+    display: flex;
+    flex-direction: row;
+    padding: 2%;
+    border: 0.2em solid #6699CC;
+    padding-bottom: 0;
+}
+.add_m_button
+{
+    margin-left: auto;
+}
+
+.a_button
+{
+    margin-left: auto;
+    font-size: 1rem;
+    width: 100px;
+    border: 0.2em solid #6699CC;
+    border-radius: 0.5em;
+    background-color: #6699CC;
+    color: white;
+    text-decoration: none;
+}
