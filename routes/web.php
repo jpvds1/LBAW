@@ -80,6 +80,7 @@ Route::controller(UserController::class)->group(function () {
     Route::get('/user/{id}', 'showUserProfile');
     Route::get('/searchUser', 'searchUser')->name('searchUser');
     Route::get('/searchProject', 'searchProject')->name('searchProject');
+    Route::get('/searchMember', 'searchMember')->name('searchMember');
     Route::get('/editprofile', 'showUserForm')->name('editprofile');
     Route::post('/editprofile', 'update');
     Route::post('/user/{id}/block', 'blockUser');

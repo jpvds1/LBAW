@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use Illuminate\View\View;
 use App\Models\Project;
+use Illuminate\Support\Facades\Log;
 
 class UserController extends Controller
 {
@@ -120,6 +121,7 @@ class UserController extends Controller
     }
 
     public function searchUser(Request $request){
+        Log::info("searchUser");
         if (!Auth::check()) return null;
         $input = $request->get('searchUser');
         if($input == NULL){
@@ -129,6 +131,48 @@ class UserController extends Controller
             return $this->searchExactUser(substr($input, 1, strlen($input) - 2));
         }
         return $this->searchFtsUser($input);
+    }
+
+    // Search Member
+    private function searchFtsMember(String $input) {
+        $input = empty($input) ? "*" : $input.':*';
+        $length = strlen($input);
+
+        for ($i = 0; $i < $length; $i++) {
+            if ($input[$i] == ' ') {
+                $input[$i] = '&';
+            }
+        }
+
+        $users = User::select('users.iduser', 'users.name', 'users.username', 'users.email')
+                    ->whereRaw("users.tsvectors @@ to_tsquery(?)", [$input])
+                    ->where('users.name', '<>', 'deleted')
+                    ->orderByRaw("ts_rank(users.tsvectors, to_tsquery(?)) ASC", [$input])
+                    ->get();
+    
+        return view('partials.searchmember', compact('users'))->render();
+    }
+
+    private function searchExactMember(String $input) {
+        $users = User::select('users.iduser', 'users.name', 'users.username', 'users.email')
+                    ->where('users.username', $input)
+                    ->orderBy('users.iduser')
+                    ->get();
+
+        return view('partials.searchmember', compact('users'))->render();
+    }
+
+    public function searchMember(Request $request){
+        Log::info("searchMember");
+        if (!Auth::check()) return null;
+        $input = $request->get('searchUser');
+        if($input == NULL){
+            return "";
+        }
+        if((strlen($input) > 2) and ($input[0] == '"') and ($input[strlen($input) - 1] == '"')){
+            return $this->searchExactMember(substr($input, 1, strlen($input) - 2));
+        }
+        return $this->searchFtsMember($input);
     }
 
     // Search Projects
@@ -162,6 +206,7 @@ class UserController extends Controller
     }
 
     public function searchProject(Request $request){
+        Log::info("searchProject");
         if (!Auth::check()) return null;
         $input = $request->get('searchProject');
         if($input == NULL){

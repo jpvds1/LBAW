@@ -21,7 +21,17 @@
         <p>No members found for this project.</p>
     @endif
     </article>
+    <div id="member-search">
+        
+        <div>
+            <h2>All Users</h2>
+            <label for="searchQuery">Search:</label>
+            <input type="text" id="searchMember" name="searchMember" placeholder="Enter your search query">
+        </div>
+
+        <section id="resultSearchMember">
+        </section>
+    </div>
     </section>
-</div>
 @endsection
 
