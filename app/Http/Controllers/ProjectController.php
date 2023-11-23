@@ -18,7 +18,7 @@ class ProjectController extends Controller
     {
         $project = Project::findOrFail($id);
 
-        //$this->authorize('show', $project);
+        $this->authorize('show', $project);
 
         return view('pages.projectdetails', ['project' => $project]);
 
@@ -26,11 +26,20 @@ class ProjectController extends Controller
 
     public function showProjectForm(): View
     {
+        $this->authorize('showProjectForm', Project::class);
         return view('pages.createproject');
     }
     
     public function createProject(Request $request)
     {
+        $request->validate([
+            'name' => 'required|string|max:30',
+            'category' => 'required',
+            'description' => 'required|string|max:400'
+        ]);
+
+        $this->authorize('createProject', Project::class);
+
         $userid = Auth::user()->getId();
 
 
@@ -47,29 +56,27 @@ class ProjectController extends Controller
     }
 
     public function showProjectTasks(string $id)
-    {
-        if(!Auth::check()) {
-            return redirect('/project');
-        }
-        
+    {   
         $project = Project::findOrFail($id);
 
-        return view('pages.tasks', ['project' => $project, 'tasks' => $project->tasks]);
+        $this->authorize('showProjectTasks', $project);
+
+        return view('pages.tasks', ['project' => $project]);
     }
 
     public function showProjectMembers(string $id)
     {
-        if(!Auth::check()) {
-            return redirect('/project');
-        }
-        
         $project = Project::findOrFail($id);
+
+        $this->authorize('showProjectMembers', $project);
 
         return view('pages.projectmembers', ['project' => $project]);
     }
 
     public function demoteMember(Request $request)
     {
+        $project = Project::findOrFail($request->idproject);
+        $this->authorize('demoteMember', $project);
         $membership = Membership::where('iduser', $request->iduser)->where('idproject', $request->idproject)->firstOrFail();
         $membership->is_coordinator = false;
         $membership->save();
@@ -79,6 +86,9 @@ class ProjectController extends Controller
 
     public function promoteMember(Request $request)
     {
+        $project = Project::findOrFail($request->idproject);
+        $this->authorize('promoteMember', $project);
+
         $membership = Membership::where('iduser', $request->iduser)->where('idproject', $request->idproject)->firstOrFail();
         $membership->is_coordinator = true;
         $membership->save();
@@ -88,6 +98,9 @@ class ProjectController extends Controller
 
     public function removeMember(Request $request)
     {
+        $project = Project::findOrFail($request->idproject);
+        $this->authorize('removeMember', $project);
+
         $membership = Membership::where('iduser', $request->iduser)->where('idproject', $request->idproject)->firstOrFail();
         $membership->delete();
 

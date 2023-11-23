@@ -28,10 +28,19 @@ class RegisterController extends Controller
     public function register(Request $request)
     {
         $request->validate([
-            'username' => 'required|string|max:250',
-            'email' => 'required|email|max:250|unique:users'   ,
+            'username' => 'required|string|max:30',
+            'email' => 'required|email|max:50|unique:users',
             'password' => 'required|min:8|confirmed',
-            'date_of_birth' => 'required|date'
+            'date_of_birth' => [
+                'required',
+                'date',
+                function ($attribute, $value, $fail) {
+                    $maxDate = now()->subYears(18)->format('Y-m-d');
+                    if ($value >= $maxDate) {
+                        $fail("The date of birth must be before $maxDate.");
+                    }
+                },
+            ],
         ]);
 
         User::create([
