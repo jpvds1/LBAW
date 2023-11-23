@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\UserController;
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
@@ -103,7 +104,38 @@ class ProjectController extends Controller
 
         $membership = Membership::where('iduser', $request->iduser)->where('idproject', $request->idproject)->firstOrFail();
         $membership->delete();
-
         return redirect('project/'.strval($request->idproject).'/members')->withSuccess('You have successfully removed a member!');
+    }
+
+    public function searchAddMembers(Request $request)
+    {
+        $project = Project::findOrFail($request->idproject);
+
+        $members = searchUserReturn($request);
+
+        $membersToBeAdded = $members->filter(function ($user) use ($project) {
+            $userProjects = $user->projects;
+        
+            return $userProjects->contains(function ($project2) use ($project) {
+                return $project2->id === $project->id;
+            });
+        });
+
+
+        return view('pages.projectmembers', ['project' => $project, 'membersToBeAdded' => $membersToBeAdded]);
+    }
+
+    public function addMember(Request $request)
+    {
+        $project = Project::findOrFail($request->idproject);
+        $user = User::findOrFail($request->iduser);
+
+        Membership::create([
+            'iduser' => $user->iduser,
+            'idproject' => $project->idproject,
+            'is_coordinator' => false
+        ]);
+
+        return redirect('project/'.strval($request->idproject).'/members')->withSuccess('You have successfully added a member!');
     }
 }
