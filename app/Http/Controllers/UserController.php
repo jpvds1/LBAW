@@ -134,8 +134,9 @@ class UserController extends Controller
     }
 
     // Search Member
-    private function searchFtsMember(String $input) {
+    private function searchFtsMember(String $input, Project $project) {
         Log::info("searchFtsMember");
+        Log::info($project->idproject);
         $input = empty($input) ? "*" : $input.':*';
         $length = strlen($input);
 
@@ -151,28 +152,29 @@ class UserController extends Controller
                     ->orderByRaw("ts_rank(users.tsvectors, to_tsquery(?)) ASC", [$input])
                     ->get();
     
-        return view('partials.searchmember', compact('users'))->render();
+        return view('partials.searchmember', ['users' => $users, 'project' => $project])->render();
     }
 
-    private function searchExactMember(String $input) {
+    private function searchExactMember(string $input, Project $project) {
         Log::info("searchExactMember");
         $users = User::select('users.iduser', 'users.name', 'users.username', 'users.email')
                     ->where('users.username', $input)
                     ->orderBy('users.iduser')
                     ->get();
 
-        return view('partials.searchmember', compact('users'))->render();
+        return view('partials.searchmember', ['users' => $users, 'project' => $project])->render();
     }
 
     public function searchMember(Request $request){
         $input = $request->get('searchMember');
+        $project = Project::findOrFail($request->idproject);
         if($input == NULL){
             return "";
         }
         if((strlen($input) > 2) and ($input[0] == '"') and ($input[strlen($input) - 1] == '"')){
-            return $this->searchExactMember(substr($input, 1, strlen($input) - 2));
+            return $this->searchExactMember(substr($input, 1, strlen($input) - 2), $project);
         }
-        return $this->searchFtsMember($input);
+        return $this->searchFtsMember($input, $project);
     }
 
     // Search Projects
