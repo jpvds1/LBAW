@@ -25,7 +25,7 @@ class UserPolicy
     }
 
     public function showUserProjects(User $user){
-        return !($user->blocked) && Auth::check();
+        return Auth::check();
     }
 
     public function showUserProfile(User $user){
