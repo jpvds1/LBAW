@@ -16,7 +16,7 @@
     <form action="/search" method="get">
     {{ csrf_field() }}
     <label for="searchQuery">Search:</label>
-    <input type="text" id="searchQuery" name="q" placeholder="Enter your search query">
+    <input type="text" id="searchQuery" name="search" placeholder="Enter your search query">
 
     <button class="search_button" type="submit">Search</button>
     </form>

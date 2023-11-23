@@ -188,10 +188,7 @@ function addEventListeners() {
 }
 
 async function search(input) {
-    document.querySelector('#results-posts').innerHTML = await getAPIResult('post', input);
     document.querySelector('#results-users').innerHTML = await getAPIResult('user', input)
-    document.querySelector('#results-groups').innerHTML = await getAPIResult('group', input)
-    document.querySelector('#results-comments').innerHTML = await getAPIResult('comment', input)
 }
 
 function init() {
