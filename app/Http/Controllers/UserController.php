@@ -135,6 +135,7 @@ class UserController extends Controller
 
     // Search Member
     private function searchFtsMember(String $input) {
+        Log::info("searchFtsMember");
         $input = empty($input) ? "*" : $input.':*';
         $length = strlen($input);
 
@@ -154,6 +155,7 @@ class UserController extends Controller
     }
 
     private function searchExactMember(String $input) {
+        Log::info("searchExactMember");
         $users = User::select('users.iduser', 'users.name', 'users.username', 'users.email')
                     ->where('users.username', $input)
                     ->orderBy('users.iduser')
@@ -163,9 +165,7 @@ class UserController extends Controller
     }
 
     public function searchMember(Request $request){
-        Log::info("searchMember");
-        if (!Auth::check()) return null;
-        $input = $request->get('searchUser');
+        $input = $request->get('searchMember');
         if($input == NULL){
             return "";
         }

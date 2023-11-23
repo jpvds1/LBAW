@@ -1,1 +1,1 @@
-<p>user</p>
+<p>{{$user->getName()}}</p>
