@@ -99,14 +99,14 @@ class UserController extends Controller
                 $input[$i] = '&';
             }
         }
-        
+
         $users = User::select('users.iduser', 'users.name', 'users.username', 'users.email')
                     ->whereRaw("users.tsvectors @@ to_tsquery(?)", [$input])
                     ->where('users.name', '<>', 'deleted')
                     ->orderByRaw("ts_rank(users.tsvectors, to_tsquery(?)) ASC", [$input])
                     ->get();
     
-        return view('pages.admin', ['users' => $users, 'projects' => Project::all()]);
+        return view('partials.searchuser', compact('users'))->render();
     }
 
     private function searchExactUser(String $input) {
@@ -116,14 +116,14 @@ class UserController extends Controller
                     ->orderBy('users.iduser')
                     ->get();
 
-        return view('pages.admin', ['users' => $users, 'projects' => Project::all()]);
+        return view('partials.searchuser', compact('users'))->render();
     }
 
     public function searchUser(Request $request){
         if (!Auth::check()) return null;
         $input = $request->get('searchUser');
         if($input == NULL){
-            return view('pages.admin', ['users' => User::all(), 'projects' => Project::all()]);
+            return "";
         }
         if((strlen($input) > 2) and ($input[0] == '"') and ($input[strlen($input) - 1] == '"')){
             return $this->searchExactUser(substr($input, 1, strlen($input) - 2));
@@ -148,7 +148,7 @@ class UserController extends Controller
                     ->orderByRaw("ts_rank(projects.tsvectors, to_tsquery(?)) ASC", [$input])
                     ->get();
     
-        return view('pages.admin', ['users' => User::all(), 'projects' => $projects]);
+        return view('partials.searchproject', compact('projects'))->render();
     }
 
     private function searchExactProject(String $input) {
@@ -158,14 +158,14 @@ class UserController extends Controller
                     ->orderBy('projects.idproject')
                     ->get();
 
-        return view('pages.admin', ['users' => User::all(), 'projects' => $projects]);
+        return view('partials.searchproject', compact('projects'))->render();
     }
 
     public function searchProject(Request $request){
         if (!Auth::check()) return null;
         $input = $request->get('searchProject');
         if($input == NULL){
-            return view('pages.admin', ['users' => User::all(), 'projects' => Project::all()]);
+            return "";
         }
         if((strlen($input) > 2) and ($input[0] == '"') and ($input[strlen($input) - 1] == '"')){
             return $this->searchExactProject(substr($input, 1, strlen($input) - 2));
