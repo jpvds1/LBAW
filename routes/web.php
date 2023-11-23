@@ -97,6 +97,7 @@ Route::controller(ProjectController::class)->group(function () {
 Route::controller(TaskController::class)->group(function () {
     Route::get('/project/{idproject}/task/{idtask}','showTask');
     ROute::post('/project/{idproject}/task/{idtask}/comment','createComment')->name('createcomment');
+    Route::get('/searchtask/{idproject}', 'searchTask')->name('searchtask');
 });
 
 // Task Management

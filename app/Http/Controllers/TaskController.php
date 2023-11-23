@@ -147,4 +147,49 @@ class TaskController extends Controller
             return redirect('project/'.strval($idproject).'/task/'.strval($idtask))->withErrors('Member assignment not found!');
         }
     }
+
+    private function searchTaskFTS(string $input, string $idproject) {
+        $input = empty($input) ? "*" : $input.':*';
+        $length = strlen($input);
+
+        for ($i = 0; $i < $length; $i++) {
+            if ($input[$i] == ' ') {
+                $input[$i] = '&';
+            }
+        }
+
+        $project = Project::findOrFail($idproject);
+        $tasks = Task::select('tasks.idtask', 'tasks.name')
+                    ->whereRaw("tasks.tsvectors @@ to_tsquery(?)", [$input])
+                    ->where('tasks.idproject', $idproject)
+                    ->orderByRaw("ts_rank(tasks.tsvectors, to_tsquery(?)) ASC", [$input])
+                    ->get();
+                    
+        return view('pages.tasks', ['project' => $project, 'tasks' => $tasks]);
+    }
+
+    private function searchTaskExact(string $input, string $idproject) {
+        $project = Project::findOrFail($idproject);
+        $tasks = Task::select('tasks.idtask', 'tasks.name')
+                    ->where('tasks.name', $input)
+                    ->where('tasks.idproject', $idproject)
+                    ->orderBy('tasks.idauthor')
+                    ->get();
+
+        return view('pages.tasks', ['project' => $project, 'tasks' => $tasks]);
+    }
+
+    public function searchTask(string $idproject, Request $request)
+    {
+        $input = $request->get('searchtask');
+        if($input == NULL)
+        {
+            $project = Project::findOrFail($idproject);
+            return view('pages.tasks', ['project' => $project, 'tasks' => $project->tasks]);
+        }
+        if((strlen($input) > 2) and ($input[0] == '"') and ($input[strlen($input) - 1] == '"')){
+            return $this->searchTaskExact(substr($input, 1, strlen($input) - 2), $idproject);
+        }
+        return $this->searchTaskFTS($input, $idproject);
+    }
 }
