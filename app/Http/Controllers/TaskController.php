@@ -20,7 +20,7 @@ class TaskController extends Controller
         $task = Task::findOrFail($idtask);
         $author = User::findOrFail($task->idauthor);
 
-        //$this->authorize('show', $project);
+        $this->authorize('showTask', $task);
 
         return view('pages.taskdetails', ['task' => $task, 'project' => $project, 'author' => $author]);
 
@@ -30,12 +30,20 @@ class TaskController extends Controller
     
     public function showTaskForm(): View
     {
+        $this->authorize('showTaskForm', Task::class);
         return view('pages.createtask');
     }
 
     public function createComment(Request $request)
     {
         $userid = Auth::user()->getId();
+        $task = Task::findOrFail($request->idtask);
+
+        $request->validate([
+            'content' => 'required|string|max:400',
+        ]);
+
+        $this->authorize('createComment', $task);
         Comment::create([
             'iduser' => $userid,
             'idtask' => $request->idtask,
@@ -50,6 +58,15 @@ class TaskController extends Controller
     public function createTask(Request $request)
     {
         $userid = Auth::user()->getId();
+
+        $request->validate([
+            'name' => 'required|string|max:30',
+            'description' => 'required|string|max:400',
+            'status' => 'required',
+            'priority' => 'required'
+        ]);
+
+        //$this->authorize('createTask', $request->idproject, Task::class);
 
         Task::create([
             'idproject' => $request->id,
@@ -66,18 +83,26 @@ class TaskController extends Controller
     
     public function showTaskEditForm(string $idproject, string $idtask) : View
     {
+
         $project = Project::findOrFail($idproject);
         $task = Task::findOrFail($idtask);
         $author = User::findOrFail($task->idauthor);
 
-        //$this->authorize('show', $project);
+        $this->authorize('showTaskEditForm', $task);
 
         return view('pages.edittask', ['task' => $task, 'project' => $project, 'author' => $author]);
     }
 
     public function editTask(Request $request)
     {
+        $request->validate([
+            'name' => 'required|string|max:30',
+            'description' => 'required|string|max:400',
+            'priority' =>'required',
+            'status' => 'required'
+        ]);
         $task = Task::findOrFail($request->idtask);
+        $this->authorize('editTask', $task);
         $task->update([
             'idauthor' => $task->idauthor,
             'name' => $request->name,
@@ -93,6 +118,8 @@ class TaskController extends Controller
     {
         $task = Task::findOrFail($request->idtask);
 
+        $this->authorize('assignMember', $task);
+
         $task->assignments()->create([
             'iduser' => $request->iduser,
             'idtask' => $request->idtask
@@ -104,6 +131,8 @@ class TaskController extends Controller
     public function unassignMember(string $idproject, string $idtask, string $iduser)
     {
         $task = Task::findOrFail($idtask);
+
+        $this->authorize('usassignMember', $task);
         $assignment = Assigned::where('iduser', $iduser)
                                 ->where('idtask', $idtask)
                                 ->first();

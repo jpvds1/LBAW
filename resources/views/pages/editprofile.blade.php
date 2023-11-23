@@ -20,7 +20,7 @@
 
     <article class="editinput">
     <label for="name">Name</label>
-    <input id="name" type="text" name="name" value="{{ $user->getName() }}" required>
+    <input id="name" type="text" name="name" value="{{ $user->getName() }}">
     @if ($errors->has('email'))
       <span class="error">
           {{ $errors->first('email') }}
@@ -30,7 +30,7 @@
 
     <article class="editinput">
     <label for="description">Description</label>
-    <textarea id="description" type="text" name="description" required>{{ $user->getDescription() }}</textarea>
+    <textarea id="description" type="text" name="description">{{ $user->getDescription() }}</textarea>
     @if ($errors->has('email'))
       <span class="error">
           {{ $errors->first('email') }}

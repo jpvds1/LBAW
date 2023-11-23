@@ -124,4 +124,9 @@ class User extends Authenticatable
     {
         return $this->belongsToMany(Project::class, 'projectmemberships', 'iduser', 'idproject');
     }
+
+    public function belongsToProject(Project $project)
+    {
+        return Membership::where('iduser', $this->iduser)->where('idproject', $project->idproject)->exists();
+    }
 }

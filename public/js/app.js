@@ -179,26 +179,47 @@ function addEventListeners() {
   
   addEventListeners();
   
-/*
+  
   // Search
   async function getAPIResult(type, search) {
-    const query = '../api/' + type + '?search=' + search
-    const response = await fetch(query)
-    return response.text()
-}
+    const query = './search' + type + '?search' + type + '=' + search;
+    const response = await fetch(query);
+    return response.text();
+  }
 
-async function search(input) {
-    document.querySelector('#results-users').innerHTML = await getAPIResult('user', input)
-}
+  async function search(input, type) {
+    document.querySelector('#resultSearch' + type).innerHTML = await getAPIResult(type, input)
+  }
 
-function init() {
-    const search_bar = document.querySelector("#search")
-    if (search_bar) {
-        search_bar.addEventListener('input', async function() {
-            search(this.value);
-        })
+  function init() {
+    const searchBarMember = document.querySelector("#searchMember");
+    const searchBarUser = document.querySelector("#searchUser");
+    const searchBarProject = document.querySelector("#searchProject");
+  
+    if (searchBarUser) {
+      searchBarUser.addEventListener('input', async function () {
+        handleSearch(this.value, 'User');
+      });
     }
-}
+  
+    if (searchBarProject) {
+      searchBarProject.addEventListener('input', async function () {
+        handleSearch(this.value, 'Project');
+      });
+    }
+  
+    if (searchBarMember) {
+      searchBarMember.addEventListener('input', async function () {
+        handleSearch(this.value, 'Member');
+      });
+    }
+  }
+  
+  async function handleSearch(value, type) {
+    console.log(value);
+    // You can perform additional actions related to the search here
+    await search(value, type);
+  }
+  
 
 init()
-*/

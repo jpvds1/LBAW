@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\UserController;
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
@@ -18,7 +19,7 @@ class ProjectController extends Controller
     {
         $project = Project::findOrFail($id);
 
-        //$this->authorize('show', $project);
+        $this->authorize('show', $project);
 
         return view('pages.projectdetails', ['project' => $project]);
 
@@ -26,11 +27,20 @@ class ProjectController extends Controller
 
     public function showProjectForm(): View
     {
+        $this->authorize('showProjectForm', Project::class);
         return view('pages.createproject');
     }
     
     public function createProject(Request $request)
     {
+        $request->validate([
+            'name' => 'required|string|max:30',
+            'category' => 'required',
+            'description' => 'required|string|max:400'
+        ]);
+
+        $this->authorize('createProject', Project::class);
+
         $userid = Auth::user()->getId();
 
 
@@ -47,29 +57,27 @@ class ProjectController extends Controller
     }
 
     public function showProjectTasks(string $id)
-    {
-        if(!Auth::check()) {
-            return redirect('/project');
-        }
-        
+    {   
         $project = Project::findOrFail($id);
+
+        $this->authorize('showProjectTasks', $project);
 
         return view('pages.tasks', ['project' => $project, 'tasks' => $project->tasks]);
     }
 
     public function showProjectMembers(string $id)
     {
-        if(!Auth::check()) {
-            return redirect('/project');
-        }
-        
         $project = Project::findOrFail($id);
+
+        $this->authorize('showProjectMembers', $project);
 
         return view('pages.projectmembers', ['project' => $project]);
     }
 
     public function demoteMember(Request $request)
     {
+        $project = Project::findOrFail($request->idproject);
+        $this->authorize('demoteMember', $project);
         $membership = Membership::where('iduser', $request->iduser)->where('idproject', $request->idproject)->firstOrFail();
         $membership->is_coordinator = false;
         $membership->save();
@@ -79,6 +87,9 @@ class ProjectController extends Controller
 
     public function promoteMember(Request $request)
     {
+        $project = Project::findOrFail($request->idproject);
+        $this->authorize('promoteMember', $project);
+
         $membership = Membership::where('iduser', $request->iduser)->where('idproject', $request->idproject)->firstOrFail();
         $membership->is_coordinator = true;
         $membership->save();
@@ -88,9 +99,43 @@ class ProjectController extends Controller
 
     public function removeMember(Request $request)
     {
+        $project = Project::findOrFail($request->idproject);
+        $this->authorize('removeMember', $project);
+
         $membership = Membership::where('iduser', $request->iduser)->where('idproject', $request->idproject)->firstOrFail();
         $membership->delete();
-
         return redirect('project/'.strval($request->idproject).'/members')->withSuccess('You have successfully removed a member!');
+    }
+
+    public function searchAddMembers(Request $request)
+    {
+        $project = Project::findOrFail($request->idproject);
+
+        $members = searchUserReturn($request);
+
+        $membersToBeAdded = $members->filter(function ($user) use ($project) {
+            $userProjects = $user->projects;
+        
+            return $userProjects->contains(function ($project2) use ($project) {
+                return $project2->id === $project->id;
+            });
+        });
+
+
+        return view('pages.projectmembers', ['project' => $project, 'membersToBeAdded' => $membersToBeAdded]);
+    }
+
+    public function addMember(Request $request)
+    {
+        $project = Project::findOrFail($request->idproject);
+        $user = User::findOrFail($request->iduser);
+
+        Membership::create([
+            'iduser' => $user->iduser,
+            'idproject' => $project->idproject,
+            'is_coordinator' => false
+        ]);
+
+        return redirect('project/'.strval($request->idproject).'/members')->withSuccess('You have successfully added a member!');
     }
 }
