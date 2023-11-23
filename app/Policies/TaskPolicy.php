@@ -1,0 +1,71 @@
+<?php
+
+namespace App\Policies;
+
+use App\Models\Task;
+use App\Models\User;
+use App\Models\Project;
+use App\Models\Membership;
+use App\Models\Assigned;
+
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Collection;
+
+class TaskPolicy
+{
+    /**
+     * Create a new policy instance.
+     */
+    public function __construct()
+    {
+        //
+    }
+
+    public function showTask(User $user, Task $task){
+        $membership = Membership::where('idproject', $task->idproject)->where('iduser', Auth::user()->getId());
+        return Auth::check() && $membership;
+    }
+
+    public function showTaskForm(User $user){
+        return Auth::check();
+    }
+
+    public function createComment(User $user, Task $task){
+        $membership = Membership::where('idproject', $task->idproject)->where('iduser', Auth::user()->getId());
+        return Auth::check() && $membership;
+    }
+
+    public function createTask(User $user, string $idproject){
+        $membership = Membership::where('idproject', $idproject)->where('iduser', Auth::user()->getId());
+        return Auth::check() && $membership;
+    }
+
+    public function showTaskEditForm(User $user, Task $task){
+        $membership = Membership::where('idproject', $task->idproject)->where('iduser', Auth::user()->getId());
+        return Auth::check() && $membership;
+    }
+
+    public function editTask(User $user, Task $task){
+        $coordinator = Membership::where('idproject', $task->idproject)->where('iduser', Auth::user()->getId())->where('is_coordinator', true);
+        $author = Task::where('idauthor', $user->getId())->where('idproject', $task->idproject);
+        $assigned = Assigned::where('idtask', $task->getId())->where('iduser', $user->getId());
+
+        return Auth::check() && ($coordinator || $author || $assigned);
+    }
+
+    public function assignMember(User $user, Task $task){
+        $coordinator = Membership::where('idproject', $task->idproject)->where('iduser', Auth::user()->getId())->where('is_coordinator', true);
+        $author = Task::where('idauthor', $user->getId())->where('idproject', $task->idproject);
+        $assigned = Assigned::where('idtask', $task->getId())->where('iduser', $user->getId());
+
+        return Auth::check() && ($coordinator || $author || $assigned);
+    }
+
+    public function unassignMember(User $user, Task $task){
+        $coordinator = Membership::where('idproject', $task->idproject)->where('iduser', Auth::user()->getId())->where('is_coordinator', true);
+        $author = Task::where('idauthor', $user->getId())->where('idproject', $task->idproject);
+        $assigned = Assigned::where('idtask', $task->getId())->where('iduser', $user->getId());
+
+        return Auth::check() && ($coordinator || $author || $assigned);
+    }
+}
