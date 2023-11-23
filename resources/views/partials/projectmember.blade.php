@@ -1,7 +1,16 @@
 <div class="projectmember">
-    @if ($project->isCoordinator($member->iduser))
-        <p>{{$member->name}} (Coordinator)</p>
+    @if ($project->isCoordinator($member->getId()))
+        <p>
+            <a href = "/user/{{ $member->getId() }}">
+                {{$member->getName()}}
+            </a>
+            (Coordinator)
+        </p>
     @else
-        <p>{{$member->name}}</p>
+        <p>
+            <a href = "/user/{{ $member->getId() }}">
+                {{$member->getName()}}
+            </a>
+        </p>
     @endif
 </div>

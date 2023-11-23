@@ -1798,6 +1798,12 @@ VALUES
 
 ## Revision history
 
+Changes made to the first submission:
+1. Changed Blocked into a attribute of User_Table
+2. Small corrections to the database schema
+3. Added Enum for notifications with another check
+
+
 GROUP23145, 25/10/2023
 ***
 * Bruno Pinto da Silva Drumond - up201202666@up.pt

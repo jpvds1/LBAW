@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $user->name)
+@section('title', $user->getName())
 
 @section('content')
 
@@ -14,7 +14,7 @@
             
         <article class="top">
         <article class="username">
-        <p>{{$user->username}}</p>
+        <p>{{$user->getUsername()}}</p>
         </article>
 
         @if(Auth::user()->admin and $edit == FALSE)
@@ -37,31 +37,31 @@
         </article>
 
         <article class="name">
-        <p>{{$user->name}}</p>
+        <p>{{$user->getName()}}</p>
         </article>
 
         <article class="email">
-        <p>{{$user->email}}</p>
+        <p>{{$user->getEmail()}}</p>
         </article>
         
         <article class="id_user">
         <p>ID User:</p>
-        <p>{{$user->iduser}}</p>
+        <p>{{$user->getId()}}</p>
         </article>
 
         <article class="date_of_entry">
         <p>Entry Date:</p>
-        <p>{{$user->date_of_entry}}</p>
+        <p>{{$user->getDateOfEntry()}}</p>
         </article>
 
         <article class="date_of_birth">
         <p>Date of Birth:</p>
-        <p>{{$user->date_of_birth}}</p>
+        <p>{{$user->getDateOfBirth()}}</p>
         </article>
 
         <article class="description">
         <p>Description:</p>
-        <p>{{$user->description}}</p>
+        <p>{{$user->getDescription()}}</p>
         </article>
     
         </section>

@@ -1545,7 +1545,34 @@ This sections identifys the user stories that were implemented in the prototype.
 
 | User Story reference | Name | Priority | Description |
 | -------------------- | ---- | -------- | ----------- |
-| US01| Name | Priority | Description of the user story |
+| US1        | Authentication | High     | As a user, I want to be able to authenticate into the website, so that I can browse the projects I am a part of. |
+| US2        | Registration | High     | As a user, I want to be able to register an account into the system, so that I can authenticate myself and access the features of the system. |
+| US11        | Create Project | High     | As an authenticated user, I want to be able to create a new project, so that I can organize my work and collaborate with my team. |
+| US12       | View Project  | High     | As an authenticated user, I want to view my projects, so that I can keep track of their progress and stay up-to-date with their status.    |
+| US13       | Logout | High   | As an authenticated user, I want to log out of my account, so that I can protect my privacy and security. |
+| US14       | View Profile Page | High      | As an authenticated user, I want to have access to a profile page, so that I can view my personal information, preferences, and settings.|
+| US15       | Edit Profile Page | High      | As an authenticated user, I want to be able to change the details of my profile, so that I can keep it up-to-date with relevant information. |
+| US45        | Browse Projects | High   | As an administrator, I want to browse projects, so that I can view all the projects in the system, in order to manage them effectively. |
+| US46        | View All Project Details  | High   | As an administrator, I want to view the details of any project, so that I can access all the information related to said project and manage it more effectively. |
+| US47        | View all users | High      | As an administrator, I want to view all the users in the system, so that I can manage them effectively. |
+| US53       | Create Task   | High     | As a project member, I want to be able to create tasks, so that I can organize the work and keep track of everyone's progress. |
+| US54       | Manage Tasks  | High     | As a project member, I want to manage tasks, so that I can update them and keep them up-to-date. |
+| US55       | View Task Details  | High     | As a project member, I want to be able to view task details, so that I can get more information about the tasks assigned to me and understand their requirements better. |
+| US56       | Complete an Assigned Task | High     | As a project member, I want to be able to complete an assigned task, so that I can keep track of my progress and ensure that the project is moving forward. |
+| US57       | Search Tasks | High     | As a project member, I want to be able to search for tasks, so that I can quickly find the tasks I need to work on and stay organized.|
+| US84       | Add User to Project            | High  | As a project coordinator, I want to be able to add a user to a project, so that I can delegate work to new team members. |
+| US48        | Ban Users | Medium      | As an administrator, I want to be able to ban a user, so that I can keep the behavior on the website appropriate. |
+| US49        | Unban Users | Medium      | As an administrator, I want to be able to unban a user, so that I can give them a second chance if they have improved their behavior. |
+| US59       | Comment on Task  | Medium   | As a project member, I want to be able to comment on a task, so that I can provide additional information, ask questions, and collaborate with my team more effectively. |
+| US61       | View Project Team | Medium   | As a project member, I want to be able to view the project team, so that I can see who is working on the project and their roles. |
+| US85       | Assign New Coordinator  | Medium   | As a project coordinator, I want to be able to assign new coordinators, so that other members are also able to delegate tasks and responsibilities to other team members. |
+| US88       | Remove Project Member | Medium   | As a project coordinator, I need to be able to remove project members, so that I can manage the project team effectively. |
+| US87       | Assign Task to Member  | Medium   | As a project coordinator, I want to be able to assign tasks to members, so that I can delegate work and ensure that the project is moving forward efficiently.  |
+| US97       | Step Down | Low      | As a project coordinator, I want to be able to step down as a coordinator, so that I can transfer the responsibility and authority of managing the project to another qualified member. |
+| US19       | Home Page | Low      | As an authenticated user, I want to be able to go to a home page, so that I can access different parts of the system more easily.          |
+| US22       | Edit Profile Page | Low      | As an authenticated user, I want to be able to change the details of my profile, so that I can keep it up-to-date with relevant information. |
+| US44       | Project Categories | Low      | As an authenticated user, I want to view the category of each project I belong to, so that I can easily recognize the projects I intend to work on. |
+| US97       | Step Down | Low      | As a project coordinator, I want to be able to step down as a coordinator, so that I can transfer the responsibility and authority of managing the project to another qualified member. |
 
 <p style="text-align: center"> Table X: TeamUP vertical prototype implemented user stories </p>
 
@@ -1580,9 +1607,10 @@ Changes made to the first submission:
 1. Item 1
 1. ..
 
+
+GROUP23145, 25/10/2023
 ***
-GROUPYYgg, DD/MM/20YY
- 
-* Group member 1 name, email (Editor)
-* Group member 2 name, email
-* ...
+* Bruno Pinto da Silva Drumond - up201202666@up.pt
+* Gonçalo Pedro Nadais de Pinho - up202108672@up.pt
+* João Pacheco Veiga Dias da Silva - up202108713@up.pt
+* Maria Sofia Vasconcelos e Sousa Minnemann - up202007342@up.pt (Editor)

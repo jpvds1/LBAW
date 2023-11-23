@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $user->username)
+@section('title', $user->getUsername())
 
 @section('content')
 <section id="editprofile">
@@ -10,7 +10,7 @@
 
     <article class="editinput">
     <label for="username">Username</label>
-    <input id="username" type="text" name="username" value="{{ $user->username }}" required autofocus>
+    <input id="username" type="text" name="username" value="{{ $user->getUsername() }}" required autofocus>
     @if ($errors->has('username'))
       <span class="error">
           {{ $errors->first('username') }}
@@ -20,7 +20,7 @@
 
     <article class="editinput">
     <label for="name">Name</label>
-    <input id="name" type="text" name="name" value="{{ $user->name }}" required>
+    <input id="name" type="text" name="name" value="{{ $user->getName() }}" required>
     @if ($errors->has('email'))
       <span class="error">
           {{ $errors->first('email') }}
@@ -30,7 +30,7 @@
 
     <article class="editinput">
     <label for="description">Description</label>
-    <textarea id="description" type="text" name="description" required>{{ $user->description }}</textarea>
+    <textarea id="description" type="text" name="description" required>{{ $user->getDescription() }}</textarea>
     @if ($errors->has('email'))
       <span class="error">
           {{ $errors->first('email') }}

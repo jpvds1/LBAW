@@ -3,7 +3,7 @@
     
     <article class="top_task">
     <h3>{{$task->name}}</h3>
-    @if ($task->idauthor == Auth::user()->iduser || $task->isUserAssigned(Auth::user()->iduser))
+    @if ($task->idauthor == Auth::user()->getId() || $task->isUserAssigned(Auth::user()->getId()))
         <a href = "/project/{{ $project->idproject }}/task/{{$task->idtask}}/edit"><button class="edit_t_b" type="submit">Edit</button></a>
     @endif
     </article>
@@ -13,7 +13,11 @@
     
     <article class="t_details">
     <p>Date: {{$task->date}}</p>
-    <p>Author: {{$author->name}}</p>
+    <p>Author: 
+        <a href = "/user/{{ $task->idauthor }}">
+            {{$task->getAuthorName()}}
+        </a>
+    </p>
     <p>Priority: {{$task->priority}}</p>
     <p>Status: {{$task->status}} </p>
     </article>
