@@ -54,7 +54,7 @@ class ProjectController extends Controller
         
         $project = Project::findOrFail($id);
 
-        return view('pages.tasks', ['project' => $project]);
+        return view('pages.tasks', ['project' => $project, 'tasks' => $project->tasks]);
     }
 
     public function showProjectMembers(string $id)
