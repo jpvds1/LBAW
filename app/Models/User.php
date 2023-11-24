@@ -120,6 +120,16 @@ class User extends Authenticatable
             return $this->date_of_birth;
     }
 
+    public function getBlocked()
+    {
+        return $this->blocked;
+    }
+
+    public function getAdmin()
+    {
+        return $this->admin;
+    }
+
     public function projects()
     {
         return $this->belongsToMany(Project::class, 'projectmemberships', 'iduser', 'idproject');
