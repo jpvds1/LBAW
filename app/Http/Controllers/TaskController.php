@@ -10,6 +10,7 @@ use App\Models\Comment;
 use App\Models\Assigned;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class TaskController extends Controller
 {
@@ -40,17 +41,19 @@ class TaskController extends Controller
         $task = Task::findOrFail($request->idtask);
 
         $request->validate([
-            'content' => 'required|string|max:400',
+            'comment' => 'required|string|max:400',
         ]);
 
         $this->authorize('createComment', $task);
+
         Comment::create([
             'iduser' => $userid,
             'idtask' => $request->idtask,
             'content' => $request->comment,
             'date' => date('Y-m-d')
         ]);
-        return redirect('project/'.strval($request->idproject).'/task/'.strval($request->idtask))->withSuccess('You have successfully created a comment!');
+
+        return redirect('project/'.strval($request->idproject).'/task/'.strval($request->idtask))->withSuccess('You have successfully created a comment!')->withError('Comment failed!');
     }
     
     
@@ -132,7 +135,7 @@ class TaskController extends Controller
     {
         $task = Task::findOrFail($idtask);
 
-        $this->authorize('usassignMember', $task);
+        $this->authorize('unassignMember', $task);
         $assignment = Assigned::where('iduser', $iduser)
                                 ->where('idtask', $idtask)
                                 ->first();

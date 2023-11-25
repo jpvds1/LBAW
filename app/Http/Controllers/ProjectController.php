@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\UserController;
+use Illuminate\Support\Facades\Log;
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
@@ -76,14 +77,24 @@ class ProjectController extends Controller
 
     public function demoteMember(Request $request)
     {
+        
         $project = Project::findOrFail($request->idproject);
+
         $this->authorize('demoteMember', $project);
-        $membership = Membership::where('iduser', $request->iduser)->where('idproject', $request->idproject)->firstOrFail();
+
+        if($project->getCoordinators()->count() == 1){
+            return redirect('project/'.strval($request->idproject).'/members')->withSuccess('You cannot demote the last coordinator!');
+        }
+
+        $membership = Membership::where('iduser', $request->iduser)
+            ->where('idproject', $request->idproject)
+            ->firstOrFail();
         $membership->is_coordinator = false;
         $membership->save();
 
         return redirect('project/'.strval($request->idproject).'/members')->withSuccess('You have successfully demoted a member!');
     }
+
 
     public function promoteMember(Request $request)
     {

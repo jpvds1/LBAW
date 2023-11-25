@@ -27,7 +27,7 @@ class TaskPolicy
     }
 
     public function showTaskForm(User $user){
-        return Auth::check() && !user->blocked;
+        return Auth::check() && !$user->blocked;
     }
 
     public function createComment(User $user, Task $task){

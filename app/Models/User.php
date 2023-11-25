@@ -76,6 +76,8 @@ class User extends Authenticatable
     {
         if($this->blocked == 1)
             return "Blocked User";
+        if($this->name == null)
+            return $this->getUsername();
         else
             return $this->name;
     }
@@ -100,6 +102,8 @@ class User extends Authenticatable
     {
         if($this->blocked == 1)
             return "Blocked User";
+        if($this->description == null)
+            return "No description";
         else
             return $this->description;
     }
@@ -118,6 +122,26 @@ class User extends Authenticatable
             return "Blocked User";
         else
             return $this->date_of_birth;
+    }
+
+    public function getImage()
+    {
+        if($this->blocked == 1)
+            return "Blocked User";
+        if($this->image == null)
+            return "No image";
+        else
+            return $this->image;
+    }
+
+    public function getBlocked()
+    {
+        return $this->blocked;
+    }
+
+    public function getAdmin()
+    {
+        return $this->admin;
     }
 
     public function projects()

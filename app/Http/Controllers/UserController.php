@@ -147,7 +147,7 @@ class UserController extends Controller
             }
         }
 
-        $users = User::select('users.iduser', 'users.name', 'users.username', 'users.email')
+        $users = User::select('*')
                     ->whereRaw("users.tsvectors @@ to_tsquery(?)", [$input])
                     ->where('users.name', '<>', 'deleted')
                     ->orderByRaw("ts_rank(users.tsvectors, to_tsquery(?)) ASC", [$input])
@@ -158,10 +158,14 @@ class UserController extends Controller
 
     private function searchExactMember(string $input, Project $project) {
         Log::info("searchExactMember");
-        $users = User::select('users.iduser', 'users.name', 'users.username', 'users.email')
-                    ->where('users.username', $input)
-                    ->orderBy('users.iduser')
-                    ->get();
+        $users = User::select('*')
+                ->where(function ($query) use ($input) {
+                    $query->where('users.username', $input)
+                        ->orWhere('users.name', $input);
+                })
+                ->orderBy('users.iduser')
+                ->get();
+
 
         return view('partials.searchmember', ['users' => $users, 'project' => $project])->render();
     }

@@ -21,20 +21,22 @@
         <p>No members found for this project.</p>
     @endif
     </article>
-    <div id="member-search">
-        
-        <div class="top">
-            <h2>Add User:</h2>
-        </div>
-        <article class="add_m_search">
-            <label for="searchQuery">Search:</label>
-            <input type="text" id="searchMember" name="searchMember" placeholder="Enter your search query">
-        </article>
-        </div>
+    @if ($project->isCoordinator(Auth::user()->getId()))
+        <div id="member-search">
+            
+            <div class="top">
+                <h2>Add User:</h2>
+            </div>
+            <article class="add_m_search">
+                <label for="searchQuery">Search:</label>
+                <input type="text" id="searchMember" name="searchMember" placeholder="Enter your search query">
+            </article>
+            </div>
 
-        <section id="resultSearchMember">
-        </section>
-    </div>
+            <section id="resultSearchMember">
+            </section>
+        </div>
+    @endif
     </section>
 @endsection
 
