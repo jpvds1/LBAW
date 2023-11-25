@@ -53,7 +53,7 @@ class TaskController extends Controller
             'date' => date('Y-m-d')
         ]);
 
-        return redirect('project/'.strval($request->idproject).'/task/'.strval($request->idtask))->withSuccess('You have successfully created a comment!');
+        return redirect('project/'.strval($request->idproject).'/task/'.strval($request->idtask))->withSuccess('You have successfully created a comment!')->withError('Comment failed!');
     }
     
     
