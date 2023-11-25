@@ -76,6 +76,8 @@ class User extends Authenticatable
     {
         if($this->blocked == 1)
             return "Blocked User";
+        if($this->name == null)
+            return $this->getUsername();
         else
             return $this->name;
     }
@@ -100,6 +102,8 @@ class User extends Authenticatable
     {
         if($this->blocked == 1)
             return "Blocked User";
+        if($this->description == null)
+            return "No description";
         else
             return $this->description;
     }
