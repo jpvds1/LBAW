@@ -500,30 +500,6 @@ EXECUTE FUNCTION prevent_duplicate_follow();
 
 
 
--- **BR17**. A user can only promote another user to project coordinator if he is a project coordinator
-CREATE OR REPLACE FUNCTION promote_to_coordinator_authorization()
-RETURNS TRIGGER AS $$
-BEGIN
-    SELECT is_coordinator INTO NEW.is_coordinator
-    FROM ProjectMemberships
-    WHERE idProject = NEW.idProject AND idUser = NEW.idUser;
-
-    IF NEW.is_coordinator <> TRUE THEN
-        RAISE EXCEPTION 'A user can only promote another user to coordinator if they are a coordinator.';
-    END IF;
-
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER promote_to_coordinator_authorization_trigger
-BEFORE INSERT ON ProjectMemberships
-FOR EACH ROW
-WHEN (NEW.is_coordinator = TRUE) -- so ativa o trigger se o user for promovido a coordinator
-EXECUTE FUNCTION promote_to_coordinator_authorization();
-
-
-
 -- **BR18**. Only a project coordinator can change the project details
 CREATE OR REPLACE FUNCTION project_coordinator_only()
 RETURNS TRIGGER AS $$

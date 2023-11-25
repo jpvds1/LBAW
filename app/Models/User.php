@@ -124,6 +124,16 @@ class User extends Authenticatable
             return $this->date_of_birth;
     }
 
+    public function getImage()
+    {
+        if($this->blocked == 1)
+            return "Blocked User";
+        if($this->image == null)
+            return "No image";
+        else
+            return $this->image;
+    }
+
     public function getBlocked()
     {
         return $this->blocked;

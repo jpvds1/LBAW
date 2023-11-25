@@ -10,6 +10,7 @@ use App\Models\Comment;
 use App\Models\Assigned;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class TaskController extends Controller
 {
@@ -132,7 +133,7 @@ class TaskController extends Controller
     {
         $task = Task::findOrFail($idtask);
 
-        $this->authorize('usassignMember', $task);
+        $this->authorize('unassignMember', $task);
         $assignment = Assigned::where('iduser', $iduser)
                                 ->where('idtask', $idtask)
                                 ->first();

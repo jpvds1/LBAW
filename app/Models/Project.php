@@ -56,6 +56,6 @@ class Project extends Model
 
     public function isCoordinator(string $iduser)
     {
-        return !$this->users()->where('users.iduser', $iduser)->where('projectmemberships.is_coordinator', false)->exists();
+        return $this->users()->where('users.iduser', $iduser)->where('projectmemberships.is_coordinator', true)->exists();
     }
 }
