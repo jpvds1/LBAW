@@ -36,4 +36,8 @@ class UserPolicy
         return !($user->blocked) && Auth::check();
     }
 
+    public function deleteProfile(User $user){
+        return Auth::check();
+    }
+
 }

@@ -83,6 +83,7 @@ Route::controller(UserController::class)->group(function () {
     Route::get('/project/{idproject}/searchMember', 'searchMember')->name('searchMember');
     Route::get('/editprofile', 'showUserForm')->name('editprofile');
     Route::post('/editprofile', 'update');
+    Route::post('/deleteprofile', 'deleteProfile')->name('deleteprofile');
     Route::post('/user/{id}/block', 'blockUser');
     Route::post('/user/{id}/unblock', 'unblockUser');
 });
