@@ -143,7 +143,6 @@ class UserController extends Controller
     }
 
     public function searchUser(Request $request){
-        Log::info("searchUser");
         if (!Auth::check()) return null;
         $input = $request->get('searchUser');
         if($input == NULL){
@@ -157,8 +156,6 @@ class UserController extends Controller
 
     // Search Member
     private function searchFtsMember(String $input, Project $project) {
-        Log::info("searchFtsMember");
-        Log::info($project->idproject);
         $input = empty($input) ? "*" : $input.':*';
         $length = strlen($input);
 
@@ -178,7 +175,6 @@ class UserController extends Controller
     }
 
     private function searchExactMember(string $input, Project $project) {
-        Log::info("searchExactMember");
         $users = User::select('*')
                 ->where(function ($query) use ($input) {
                     $query->where('users.username', $input)
@@ -234,7 +230,6 @@ class UserController extends Controller
     }
 
     public function searchProject(Request $request){
-        Log::info("searchProject");
         if (!Auth::check()) return null;
         $input = $request->get('searchProject');
         if($input == NULL){

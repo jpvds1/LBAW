@@ -57,6 +57,16 @@ class ProjectController extends Controller
         return redirect('project/'.strval($project->getId()))->withSuccess('You have successfully created a project!');
     }
 
+    public function leaveProject(Request $request)
+    {
+        $project = Project::findOrFail($request->idproject);
+        $this->authorize('leaveProject', $project);
+
+        $membership = Membership::where('iduser', Auth::user()->getId())->where('idproject', $request->idproject)->firstOrFail();
+        $membership->delete();
+        return redirect('/home')->withSuccess('You have successfully left a project!');
+    }
+
     public function showProjectTasks(string $id)
     {   
         $project = Project::findOrFail($id);
