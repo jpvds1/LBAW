@@ -37,6 +37,7 @@ CREATE TABLE Users (
     date_of_birth DATE NOT NULL CHECK (date_of_birth <= CURRENT_DATE),
     image VARCHAR(100),
     blocked BOOLEAN NOT NULL DEFAULT false,
+    deleted BOOLEAN NOT NULL DEFAULT false,
     sex CHAR(1),
     private BOOLEAN NOT NULL DEFAULT false,
     admin BOOLEAN NOT NULL DEFAULT false

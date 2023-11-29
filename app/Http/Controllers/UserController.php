@@ -71,6 +71,27 @@ class UserController extends Controller
         return redirect('user/'.strval($user))->withSuccess('You have successfully registered & logged in!');
     }
 
+    public function deleteProfile(){
+        $user = Auth::user();
+        $this->authorize('deleteProfile', $user);
+        $user->update([
+            "deleted" => TRUE,
+            "username" => "deleted".$user->getId(),
+            "name" => "deleted",
+            "email" => "deleted".$user->getId(),
+            "password" => "deleted",
+            "description" => "deleted",
+            "date_of_entry" => "1900-01-01",
+            "date_of_birth" => "1900-01-01",
+            "blocked" => FALSE,
+            "admin" => FALSE
+        ]);
+
+        Auth::logout();
+
+        return redirect('/login')->withSuccess('You have successfully deleted your profile!');
+    }
+
     public function blockUser(string $id){
         $user = User::findOrFail($id);
         $this->authorize('blockUser', User::class);
@@ -102,7 +123,7 @@ class UserController extends Controller
             }
         }
 
-        $users = User::select('users.iduser', 'users.name', 'users.username', 'users.email')
+        $users = User::select("*")
                     ->whereRaw("users.tsvectors @@ to_tsquery(?)", [$input])
                     ->where('users.name', '<>', 'deleted')
                     ->orderByRaw("ts_rank(users.tsvectors, to_tsquery(?)) ASC", [$input])
@@ -113,7 +134,7 @@ class UserController extends Controller
 
     private function searchExactUser(String $input) {
         
-        $users = User::select('users.iduser', 'users.name', 'users.username', 'users.email')
+        $users = User::select("*")
                     ->where('users.username', $input)
                     ->orderBy('users.iduser')
                     ->get();

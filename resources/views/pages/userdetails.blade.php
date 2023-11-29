@@ -32,6 +32,11 @@
             </form>
             @endif
         @elseif($edit == TRUE)
+        <form method="POST" action="{{route('deleteprofile')}}">
+            @method('POST')
+            {{ csrf_field() }}
+            <button type="submit">Delete Profile</button>
+        </form>
         <a href="/editprofile"><button type="submit">Edit Profile</button></a>
         @endif
         </article>
