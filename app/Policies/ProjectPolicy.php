@@ -7,6 +7,7 @@ use App\Models\Project;
 use App\Models\Membership;
 
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class ProjectPolicy
 {
@@ -54,5 +55,9 @@ class ProjectPolicy
     public function removeMember(User $user, Project $project){
         $coordinator = Membership::where('idproject', $project->getId())->where('iduser', $user->getId())->where('is_coordinator', true);
         return Auth::check() && $coordinator && !$user->blocked;
+    }
+
+    public function leaveProject(User $user, Project $project){
+        return Auth::check() && !$user->getBlocked() && Membership::where('idproject', $project->getId())->where('iduser', $user->getId())->exists();
     }
 }
