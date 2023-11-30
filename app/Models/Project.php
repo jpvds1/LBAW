@@ -73,4 +73,9 @@ class Project extends Model
     {
         return $this->users()->where('projectmemberships.is_coordinator', true)->get();
     }
+
+    public function isFavorite()
+    {
+        return Favorite::where('idproject', $this->idproject)->where('iduser', auth()->user()->getId())->exists();
+    }
 }

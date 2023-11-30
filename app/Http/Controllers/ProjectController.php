@@ -13,6 +13,7 @@ use Illuminate\View\View;
 use App\Models\User;
 use App\Models\Project;
 use App\Models\Membership;
+use App\Models\Favorite;
 
 class ProjectController extends Controller
 {
@@ -158,5 +159,32 @@ class ProjectController extends Controller
         ]);
 
         return redirect('project/'.strval($request->idproject).'/members')->withSuccess('You have successfully added a member!');
+    }
+
+    public function favoriteProject(Request $request)
+    {
+        $project = Project::findOrFail($request->idproject);
+        //$this->authorize('favoriteProject', $project);
+        
+        $user = Auth::user();
+        Favorite::create([
+            'iduser' => $user->getId(),
+            'idproject' => $project->getId()
+        ]);
+
+        return redirect('/home')->withSuccess('You have successfully added a project to your favorites!');
+    }
+
+    public function unfavoriteProject(Request $request)
+    {
+        $project = Project::findOrFail($request->idproject);
+        //$this->authorize('unfavoriteProject', $project);
+
+        $user = Auth::user();
+        
+        $favorite = Favorite::where('iduser', $user->getId())->where('idproject', $project->getId())->firstOrFail();
+        $favorite->delete();
+
+        return redirect('/home')->withSuccess('You have successfully removed a project from your favorites!');
     }
 }

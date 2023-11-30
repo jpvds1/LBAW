@@ -153,4 +153,9 @@ class User extends Authenticatable
     {
         return Membership::where('iduser', $this->iduser)->where('idproject', $project->idproject)->exists();
     }
+
+    public function Favorites()
+    {
+        return $this->hasMany(Favorite::class, 'iduser', 'iduser');
+    }
 }
