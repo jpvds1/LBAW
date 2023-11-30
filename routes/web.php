@@ -11,6 +11,7 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\TaskController;
+use App\Http\Controllers\ReportController;
 
 /*
 |--------------------------------------------------------------------------
@@ -122,4 +123,10 @@ Route::controller(ProjectController::class)->group(function () {
     Route::delete('/project/{idproject}/members/{iduser}/remove','removeMember')->name('removemember');
     Route::post('/project/{idproject}/members/{iduser}/add','addMember')->name('addmember');
     Route::post('/project/{idproject}/members/leave','leaveProject')->name('leaveproject');
+});
+
+//Reports
+Route::controller(ReportController::class)->group(function () {
+    Route::get('/user/{id}/report', 'showUserReportForm');
+    Route::post('/user/{id}/report', 'createUserReport')->name('reportuser');
 });

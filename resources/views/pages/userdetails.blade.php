@@ -37,6 +37,7 @@
             {{ csrf_field() }}
             <button type="submit">Delete Profile</button>
         </form>
+        <a href = "/user/{{request('id')}}/report"><button type="submit">Report User</button></a>
         <a href="/editprofile"><button type="submit">Edit Profile</button></a>
         @endif
         </article>

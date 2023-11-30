@@ -195,7 +195,7 @@ function addEventListeners() {
     const searchBarMember = document.querySelector("#searchMember");
     const searchBarUser = document.querySelector("#searchUser");
     const searchBarProject = document.querySelector("#searchProject");
-  
+    
     if (searchBarUser) {
       searchBarUser.addEventListener('input', async function () {
         handleSearch(this.value, 'User');
