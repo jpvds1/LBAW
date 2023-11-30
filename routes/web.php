@@ -70,6 +70,8 @@ Route::controller(ProjectController::class)->group(function(){
 // Project Details
 Route::controller(ProjectController::class)->group(function(){
     Route::get('/project/{id}', 'show');
+    Route::post('/project/favorite', 'favoriteProject')->name('favorite');
+    Route::post('/project/unfavorite', 'unfavoriteProject')->name('unfavorite');
 });
 
 

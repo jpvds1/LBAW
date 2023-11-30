@@ -8,6 +8,7 @@ DROP TABLE IF EXISTS Users;
 DROP TABLE IF EXISTS Blocked;
 DROP TABLE IF EXISTS Follows;
 DROP TABLE IF EXISTS Projects;
+DROP TABLE IF EXISTS FavoriteProjects;
 DROP TABLE IF EXISTS ProjectMemberships;
 DROP TABLE IF EXISTS Logbooks;
 DROP TABLE IF EXISTS Posts;
@@ -68,6 +69,14 @@ CREATE TABLE Projects (
     description VARCHAR(400) NOT NULL,
     date_of_creation DATE NOT NULL CHECK (date_of_creation <= CURRENT_DATE),
     idAuthor INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE
+);
+
+
+-- Create the FavoriteProjects table
+CREATE TABLE FavoriteProjects (
+    idFavorite serial PRIMARY KEY,
+    idUser INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE,
+    idProject INTEGER NOT NULL REFERENCES Projects(idProject) ON UPDATE CASCADE
 );
 
 --Creates the ProjectMemberships table
@@ -771,6 +780,11 @@ VALUES
     ('Project 1', false, 'business', 'Description for Project 1', '2023-10-25', 2),
     ('Project 2', false, 'research', 'Description for Project 2', '2023-10-25', 7),
     ('Project 3', false, 'management', 'Description for Project 3', '2023-10-25', 9);
+
+INSERT INTO FavoriteProjects (idUser, idProject)
+VALUES
+    (7, 2),
+    (2, 1);
 
 
 
