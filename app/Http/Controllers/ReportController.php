@@ -10,9 +10,10 @@ use App\Models\Report;
 
 class ReportController extends Controller
 {
-    public function showUserReportForm()
+    public function showReports()
     {
-        return view('pages.reportuser');
+        $reports = Report::all();
+        return view('pages.reports', ['reports' => $reports]);
     }
 
 

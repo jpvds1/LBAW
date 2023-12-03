@@ -5,6 +5,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+use App\Models\User;
+use App\Models\Project;
+
 class Report extends Model
 {
     use HasFactory;
@@ -56,5 +59,20 @@ class Report extends Model
     public function getIdReporter(): int
     {
         return $this->idreporter;
+    }
+
+    public function getProject()
+    {
+        return Project::findOrFail($this->idproject);
+    }
+
+    public function getUser()
+    {
+        return User::findOrFail($this->iduser);
+    }
+
+    public function getReporter()
+    {
+        return User::findOrFail($this->idreporter);
     }
 }
