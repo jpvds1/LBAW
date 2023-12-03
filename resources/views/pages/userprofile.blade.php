@@ -31,6 +31,15 @@
     <p>Description:</p>
     <p>{{$user->getDescription()}}</p>
     </article>
+
+    <form method="POST" action="{{route('reportuser', ['id' => request('id')])}}">
+        @method('POST')
+        {{ csrf_field() }}
+        <label for="reason">Reason</label>
+        <input id="reason" type="text" name="reason" value="{{ old('reason') }}" required> 
+        <input id="iduser" type="hidden" name="iduser" value="{{ request('id') }}">
+        <button type="submit">Report User</button>
+    </form>
     </section>
 </section>
 @endsection

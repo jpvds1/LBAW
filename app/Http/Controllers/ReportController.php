@@ -18,13 +18,19 @@ class ReportController extends Controller
 
     public function createUserReport(Request $request)
     {
+        $request->validate([
+            'reason' => 'required|string|max:400'
+        ]);
+
         Report::create([
             'reason' => $request->reason,
             'date' => date('Y-m-d'),
             'target' => "user",
-            'idUser' => $request->iduser,
+            'iduser' => $request->iduser,
             'idreporter' => Auth::user()->getId()
         ]);
+
+        return redirect('user/'.strval($request->iduser))->withSuccess('You have reported this user');
     }
 
     public function createProjectReport(Request $request)

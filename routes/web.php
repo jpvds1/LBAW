@@ -127,6 +127,5 @@ Route::controller(ProjectController::class)->group(function () {
 
 //Reports
 Route::controller(ReportController::class)->group(function () {
-    Route::get('/user/{id}/report', 'showUserReportForm');
     Route::post('/user/{id}/report', 'createUserReport')->name('reportuser');
 });
