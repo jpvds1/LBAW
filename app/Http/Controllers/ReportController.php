@@ -22,6 +22,8 @@ class ReportController extends Controller
             'reason' => 'required|string|max:400'
         ]);
 
+        $this->authorize('createUserReport', Report::class);
+
         Report::create([
             'reason' => $request->reason,
             'date' => date('Y-m-d'),
@@ -38,6 +40,8 @@ class ReportController extends Controller
         $request->validate([
             'reason' => 'required|string|max:400'
         ]);
+
+        $this->authorize('createProjectReport', Report::class);
 
         Report::create([
             'reason' => $request->reason,

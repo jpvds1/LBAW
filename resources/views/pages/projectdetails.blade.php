@@ -15,6 +15,11 @@
                 {{ csrf_field() }}
                 <label for="reason">Reason</label>
                 <input id="reason" type="text" name="reason" value="{{ old('reason') }}" required> 
+                @if ($errors->has('reason'))
+                <span class="error">
+                    {{ $errors->first('reason') }}
+                </span>
+                @endif
                 <input id="idproject" type="hidden" name="idproject" value="{{ request('id') }}">
                 <button type="submit">Report Project</button>
             </form>
