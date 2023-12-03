@@ -35,6 +35,10 @@ class ReportController extends Controller
 
     public function createProjectReport(Request $request)
     {
+        $request->validate([
+            'reason' => 'required|string|max:400'
+        ]);
+
         Report::create([
             'reason' => $request->reason,
             'date' => date('Y-m-d'),
@@ -42,5 +46,7 @@ class ReportController extends Controller
             'idproject' => $request->idproject,
             'idreporter' => Auth::user()->getId()
         ]);
+
+        return redirect('project/'.strval($request->idproject))->withSuccess('You have reported this project');
     }
 }

@@ -10,6 +10,14 @@
             <p>Category: {{$project->category}}</p>
             <line></line>
             <p>{{$project->description}}</p>
+            <form method="POST" action="{{route('reportproject', ['id' => request('id')])}}">
+                @method('POST')
+                {{ csrf_field() }}
+                <label for="reason">Reason</label>
+                <input id="reason" type="text" name="reason" value="{{ old('reason') }}" required> 
+                <input id="idproject" type="hidden" name="idproject" value="{{ request('id') }}">
+                <button type="submit">Report Project</button>
+            </form>
         </section>
     </div>
 @endsection
