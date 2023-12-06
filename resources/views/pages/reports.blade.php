@@ -2,7 +2,10 @@
 
 @section('title', 'Reports')
 
+<p>giggers</p>
+
 @section('content')
+    <p>nate</p>
     <section id="reports">
         <div class= "top">
         <h2>All Reports:</h2>

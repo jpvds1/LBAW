@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
+use Illuminate\Support\Facades\Log;
+
 
 use App\Models\Report;
 
@@ -13,6 +15,7 @@ class ReportController extends Controller
     public function showReports()
     {
         $reports = Report::all();
+        Log::info("o eclipse devia morrer");
         return view('pages.reports', ['reports' => $reports]);
     }
 

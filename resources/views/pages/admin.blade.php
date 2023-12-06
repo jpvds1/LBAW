@@ -2,6 +2,7 @@
 
 @section('content')
 <section id="admin">
+    <a href="/reports"><button type="submit">Reports</button></a>
     
     <div id="user-search">
         
