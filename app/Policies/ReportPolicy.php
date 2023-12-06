@@ -22,4 +22,12 @@ class ReportPolicy
     public function createProjectReport(User $user){
         return Auth::check();
     }
+
+    public function deleteReport(User $user){
+        return Auth::check() && Auth::user()->admin == TRUE;
+    }
+
+    public function showReports(User $user){
+        return Auth::check() && Auth::user()->admin == TRUE;
+    }
 }

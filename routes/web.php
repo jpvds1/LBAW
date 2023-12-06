@@ -130,4 +130,5 @@ Route::controller(ReportController::class)->group(function () {
     Route::post('/user/{id}/report', 'createUserReport')->name('reportuser');
     Route::post('/project/{id}/report', 'createProjectReport')->name('reportproject');
     Route::get('/reports', 'showReports');
+    Route::post('/reports/{id}/delete', 'deleteReport')->name('deletereport');
 });

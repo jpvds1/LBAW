@@ -14,6 +14,7 @@ class ReportController extends Controller
 {
     public function showReports()
     {
+        $this->authorize('showReports', Report::class);
         $reports = Report::all();
         return view('pages.reports', ['reports' => $reports]);
     }
@@ -55,5 +56,16 @@ class ReportController extends Controller
         ]);
 
         return redirect('project/'.strval($request->idproject))->withSuccess('You have reported this project');
+    }
+
+    public function deleteReport(Request $request)
+    {
+        $this->authorize('deleteReport', Report::class);
+
+        $report = Report::findOrFail($request->id);
+
+        $report->delete();
+
+        return redirect('reports')->withSuccess('You have deleted this report');
     }
 }
