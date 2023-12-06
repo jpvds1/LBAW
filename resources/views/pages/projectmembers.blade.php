@@ -7,10 +7,13 @@
     @include('partials.sidebar', ['id' => $project->idproject])
     <section id="team">
     <h2>{{$project->name}}</h2>
-    <form method="POST" action="{{route('leaveproject', ['idproject' => $project->idproject])}}">
-        @method('POST')
-        {{ csrf_field() }}
-        <button type="submit">Leave Project</button>
+    @if (Auth::user()->getAdmin() == FALSE)
+        <form method="POST" action="{{route('leaveproject', ['idproject' => $project->idproject])}}">
+            @method('POST')
+            {{ csrf_field() }}
+            <button type="submit">Leave Project</button>
+        </form>
+    @endif
     <h3>All Members</h3>
     <article class="team_members">
     @if ($project->users->count() > 0)

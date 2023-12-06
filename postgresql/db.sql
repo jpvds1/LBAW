@@ -166,8 +166,7 @@ CREATE TABLE Reports (
     ),
     idProject INTEGER REFERENCES Projects(idProject) ON UPDATE CASCADE,
     idUser INTEGER REFERENCES Users(idUser) ON UPDATE CASCADE,
-    idReporter INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE,
-    idAdmin INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE
+    idReporter INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE
 );
 
 -- INDEXES
@@ -892,7 +891,7 @@ VALUES
 
 
 
-INSERT INTO Reports (reason, date, target, idProject, idUser, idReporter, idAdmin)
+INSERT INTO Reports (reason, date, target, idProject, idUser, idReporter)
 VALUES 
-    ('Harassment', '2023-10-25', 'user', null, 1, 9, 3),
-    ('Spam', '2023-10-25', 'user', null, 5, 14, 3);
+    ('Harassment', '2023-10-25', 'user', null, 1, 9),
+    ('Spam', '2023-10-25', 'user', null, 5, 14);

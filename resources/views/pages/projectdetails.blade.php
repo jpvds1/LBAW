@@ -10,6 +10,21 @@
             <p>Category: {{$project->category}}</p>
             <line></line>
             <p>{{$project->description}}</p>
+            @if (Auth::user()->getAdmin() == FALSE)
+                <form method="POST" action="{{route('reportproject', ['id' => request('id')])}}">
+                    @method('POST')
+                    {{ csrf_field() }}
+                    <label for="reason">Reason</label>
+                    <input id="reason" type="text" name="reason" value="{{ old('reason') }}" required> 
+                    @if ($errors->has('reason'))
+                    <span class="error">
+                        {{ $errors->first('reason') }}
+                    </span>
+                    @endif
+                    <input id="idproject" type="hidden" name="idproject" value="{{ request('id') }}">
+                    <button type="submit">Report Project</button>
+                </form>
+            @endif
         </section>
     </div>
 @endsection
