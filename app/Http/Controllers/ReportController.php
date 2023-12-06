@@ -15,7 +15,6 @@ class ReportController extends Controller
     public function showReports()
     {
         $reports = Report::all();
-        Log::info("o eclipse devia morrer");
         return view('pages.reports', ['reports' => $reports]);
     }
 
