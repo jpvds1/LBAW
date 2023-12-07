@@ -38,5 +38,11 @@
             @endif
         </article>
     </form>
+
+    <a href="{{ route('forgotpassword') }}">
+        <div class="d-flex justify-content-center">
+            <button class="btn btn-primary">Forgot</button>
+        </div>
+    </a>
 </section>
 @endsection

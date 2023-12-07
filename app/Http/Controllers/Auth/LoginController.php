@@ -25,6 +25,16 @@ class LoginController extends Controller
         }
     }
 
+    public function showForgotPasswordForm()
+    {
+        return view('auth.forgotpassword');
+    }
+
+    public function showResetPasswordForm($email)
+    {
+        return view('auth.resetpassword', ['email' => $email]);
+    }
+
     /**
      * Handle an authentication attempt.
      */
