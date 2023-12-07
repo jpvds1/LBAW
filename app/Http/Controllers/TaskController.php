@@ -14,8 +14,8 @@ use Illuminate\Support\Facades\Log;
 
 class TaskController extends Controller
 {
-    
-    public function showTask(string $idproject, string $idtask) : View
+
+    public function showTask(string $idproject, string $idtask): View
     {
         $project = Project::findOrFail($idproject);
         $task = Task::findOrFail($idtask);
@@ -26,9 +26,9 @@ class TaskController extends Controller
         return view('pages.taskdetails', ['task' => $task, 'project' => $project, 'author' => $author]);
 
     }
-    
 
-    
+
+
     public function showTaskForm(): View
     {
         $this->authorize('showTaskForm', Task::class);
@@ -53,11 +53,11 @@ class TaskController extends Controller
             'date' => date('Y-m-d')
         ]);
 
-        return redirect('project/'.strval($request->idproject).'/task/'.strval($request->idtask))->withSuccess('You have successfully created a comment!')->withError('Comment failed!');
+        return redirect('project/' . strval($request->idproject) . '/task/' . strval($request->idtask))->withSuccess('You have successfully created a comment!')->withError('Comment failed!');
     }
-    
-    
-    
+
+
+
     public function createTask(Request $request)
     {
         $userid = Auth::user()->getId();
@@ -80,11 +80,11 @@ class TaskController extends Controller
             'priority' => $request->priority,
             'status' => $request->status
         ]);
-        
-        return redirect('project/'.strval($request->id).'/tasks')->withSuccess('You have successfully created a task!');   
+
+        return redirect('project/' . strval($request->id) . '/tasks')->withSuccess('You have successfully created a task!');
     }
-    
-    public function showTaskEditForm(string $idproject, string $idtask) : View
+
+    public function showTaskEditForm(string $idproject, string $idtask): View
     {
 
         $project = Project::findOrFail($idproject);
@@ -101,7 +101,7 @@ class TaskController extends Controller
         $request->validate([
             'name' => 'required|string|max:30',
             'description' => 'required|string|max:400',
-            'priority' =>'required',
+            'priority' => 'required',
             'status' => 'required'
         ]);
         $task = Task::findOrFail($request->idtask);
@@ -113,8 +113,8 @@ class TaskController extends Controller
             'priority' => $request->priority,
             'status' => $request->status
         ]);
-        
-        return redirect('project/'.strval($request->idproject).'/task/'.strval($request->idtask))->withSuccess('You have successfully edited a task!');   
+
+        return redirect('project/' . strval($request->idproject) . '/task/' . strval($request->idtask))->withSuccess('You have successfully edited a task!');
     }
 
     public function assignMember(Request $request)
@@ -128,7 +128,7 @@ class TaskController extends Controller
             'idtask' => $request->idtask
         ]);
 
-        return redirect('project/'.strval($request->idproject).'/task/'.strval($request->idtask))->withSuccess('Member assigned successfully!');
+        return redirect('project/' . strval($request->idproject) . '/task/' . strval($request->idtask))->withSuccess('Member assigned successfully!');
     }
 
     public function unassignMember(string $idproject, string $idtask, string $iduser)
@@ -137,22 +137,20 @@ class TaskController extends Controller
 
         $this->authorize('unassignMember', $task);
         $assignment = Assigned::where('iduser', $iduser)
-                                ->where('idtask', $idtask)
-                                ->first();
+            ->where('idtask', $idtask)
+            ->first();
 
-        if ($assignment) 
-        {
+        if ($assignment) {
             $assignment->delete();
-            return redirect('project/'.strval($idproject).'/task/'.strval($idtask))->withSuccess('Member unassigned successfully!');
-        } 
-        else 
-        {
-            return redirect('project/'.strval($idproject).'/task/'.strval($idtask))->withErrors('Member assignment not found!');
+            return redirect('project/' . strval($idproject) . '/task/' . strval($idtask))->withSuccess('Member unassigned successfully!');
+        } else {
+            return redirect('project/' . strval($idproject) . '/task/' . strval($idtask))->withErrors('Member assignment not found!');
         }
     }
 
-    private function searchTaskFTS(string $input, string $idproject) {
-        $input = empty($input) ? "*" : $input.':*';
+    private function searchTaskFTS(string $input, string $idproject)
+    {
+        $input = empty($input) ? "*" : $input . ':*';
         $length = strlen($input);
 
         for ($i = 0; $i < $length; $i++) {
@@ -163,21 +161,22 @@ class TaskController extends Controller
 
         $project = Project::findOrFail($idproject);
         $tasks = Task::select('tasks.idtask', 'tasks.name')
-                    ->whereRaw("tasks.tsvectors @@ to_tsquery(?)", [$input])
-                    ->where('tasks.idproject', $idproject)
-                    ->orderByRaw("ts_rank(tasks.tsvectors, to_tsquery(?)) ASC", [$input])
-                    ->get();
-                    
+            ->whereRaw("tasks.tsvectors @@ to_tsquery(?)", [$input])
+            ->where('tasks.idproject', $idproject)
+            ->orderByRaw("ts_rank(tasks.tsvectors, to_tsquery(?)) ASC", [$input])
+            ->get();
+
         return view('pages.tasks', ['project' => $project, 'tasks' => $tasks]);
     }
 
-    private function searchTaskExact(string $input, string $idproject) {
+    private function searchTaskExact(string $input, string $idproject)
+    {
         $project = Project::findOrFail($idproject);
         $tasks = Task::select('tasks.idtask', 'tasks.name')
-                    ->where('tasks.name', $input)
-                    ->where('tasks.idproject', $idproject)
-                    ->orderBy('tasks.idauthor')
-                    ->get();
+            ->where('tasks.name', $input)
+            ->where('tasks.idproject', $idproject)
+            ->orderBy('tasks.idauthor')
+            ->get();
 
         return view('pages.tasks', ['project' => $project, 'tasks' => $tasks]);
     }
@@ -185,12 +184,11 @@ class TaskController extends Controller
     public function searchTask(string $idproject, Request $request)
     {
         $input = $request->get('searchtask');
-        if($input == NULL)
-        {
+        if ($input == NULL) {
             $project = Project::findOrFail($idproject);
             return view('pages.tasks', ['project' => $project, 'tasks' => $project->tasks]);
         }
-        if((strlen($input) > 2) and ($input[0] == '"') and ($input[strlen($input) - 1] == '"')){
+        if ((strlen($input) > 2) and ($input[0] == '"') and ($input[strlen($input) - 1] == '"')) {
             return $this->searchTaskExact(substr($input, 1, strlen($input) - 2), $idproject);
         }
         return $this->searchTaskFTS($input, $idproject);

@@ -43,9 +43,9 @@ class Task extends Model
         'idauthor',
     ];
 
-    public function getId() : int 
+    public function getId(): int
     {
-        return $this->idtask;   
+        return $this->idtask;
     }
 
     public function comments(): HasMany
@@ -63,13 +63,13 @@ class Task extends Model
         return $this->assignments()->where('iduser', $userId)->exists();
     }
 
-    public function getAuthorName() : string
+    public function getAuthorName(): string
     {
         $user = User::findOrFail($this->idauthor);
         return $user->getName();
     }
 
-    public function getTaskFromId() : Task
+    public function getTaskFromId(): Task
     {
         return Task::findOrFail($this->idtask);
     }

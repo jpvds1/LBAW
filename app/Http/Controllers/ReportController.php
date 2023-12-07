@@ -36,7 +36,7 @@ class ReportController extends Controller
             'idreporter' => Auth::user()->getId()
         ]);
 
-        return redirect('user/'.strval($request->iduser))->withSuccess('You have reported this user');
+        return redirect('user/' . strval($request->iduser))->withSuccess('You have reported this user');
     }
 
     public function createProjectReport(Request $request)
@@ -55,7 +55,7 @@ class ReportController extends Controller
             'idreporter' => Auth::user()->getId()
         ]);
 
-        return redirect('project/'.strval($request->idproject))->withSuccess('You have reported this project');
+        return redirect('project/' . strval($request->idproject))->withSuccess('You have reported this project');
     }
 
     public function deleteReport(Request $request)

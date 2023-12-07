@@ -14,10 +14,10 @@ class UserController extends Controller
     public function showUserProjects()
     {
         $this->authorize('showUserProjects', User::class);
-        
+
         $user = Auth::user();
-        
-        if($user->admin == TRUE){
+
+        if ($user->admin == TRUE) {
 
             $allUsers = User::all();
             $allProjects = Project::all();
@@ -38,7 +38,7 @@ class UserController extends Controller
         $authuserid = Auth::user()->getId();
         $edit = $user->getId() == $authuserid;
 
-        if(Auth::user()->admin == TRUE or $edit == TRUE){
+        if (Auth::user()->admin == TRUE or $edit == TRUE) {
             return view('pages.userdetails', ['user' => $user, 'edit' => $edit]);
         } else {
             return view('pages.userprofile', ['user' => $user]);
@@ -50,12 +50,13 @@ class UserController extends Controller
         $this->authorize('showUserForm', User::class);
 
         $user = Auth::user();
-        
+
         return view('pages.editprofile', ['user' => $user]);
     }
 
 
-    public function update(Request $request){
+    public function update(Request $request)
+    {
         $request->validate([
             'username' => 'required|string|max:30',
             'name' => 'string|max:30',
@@ -68,17 +69,18 @@ class UserController extends Controller
             "description" => $request->description
         ]);
 
-        return redirect('user/'.strval($user))->withSuccess('You have successfully registered & logged in!');
+        return redirect('user/' . strval($user))->withSuccess('You have successfully registered & logged in!');
     }
 
-    public function deleteProfile(){
+    public function deleteProfile()
+    {
         $user = Auth::user();
         $this->authorize('deleteProfile', $user);
         $user->update([
             "deleted" => TRUE,
-            "username" => "deleted".$user->getId(),
+            "username" => "deleted" . $user->getId(),
             "name" => "deleted",
-            "email" => "deleted".$user->getId(),
+            "email" => "deleted" . $user->getId(),
             "password" => "deleted",
             "description" => "deleted",
             "date_of_entry" => "1900-01-01",
@@ -92,29 +94,32 @@ class UserController extends Controller
         return redirect('/login')->withSuccess('You have successfully deleted your profile!');
     }
 
-    public function blockUser(string $id){
+    public function blockUser(string $id)
+    {
         $user = User::findOrFail($id);
         $this->authorize('blockUser', User::class);
         $user->update([
             "blocked" => TRUE
         ]);
 
-        return redirect('user/'.strval($id))->withSuccess('You have successfully blocked the user!');
+        return redirect('user/' . strval($id))->withSuccess('You have successfully blocked the user!');
     }
 
-    public function unblockUser(string $id){
+    public function unblockUser(string $id)
+    {
         $user = User::findOrFail($id);
         $this->authorize('unblockUser', User::class);
         $user->update([
             "blocked" => FALSE
         ]);
 
-        return redirect('user/'.strval($id))->withSuccess('You have successfully unblocked the user!');
+        return redirect('user/' . strval($id))->withSuccess('You have successfully unblocked the user!');
     }
 
     // Search User
-    private function searchFtsUser(String $input) {
-        $input = empty($input) ? "*" : $input.':*';
+    private function searchFtsUser(string $input)
+    {
+        $input = empty($input) ? "*" : $input . ':*';
         $length = strlen($input);
 
         for ($i = 0; $i < $length; $i++) {
@@ -124,39 +129,43 @@ class UserController extends Controller
         }
 
         $users = User::select("*")
-                    ->whereRaw("users.tsvectors @@ to_tsquery(?)", [$input])
-                    ->where('users.name', '<>', 'deleted')
-                    ->orderByRaw("ts_rank(users.tsvectors, to_tsquery(?)) ASC", [$input])
-                    ->get();
-    
+            ->whereRaw("users.tsvectors @@ to_tsquery(?)", [$input])
+            ->where('users.name', '<>', 'deleted')
+            ->orderByRaw("ts_rank(users.tsvectors, to_tsquery(?)) ASC", [$input])
+            ->get();
+
         return view('partials.searchuser', compact('users'))->render();
     }
 
-    private function searchExactUser(String $input) {
-        
+    private function searchExactUser(string $input)
+    {
+
         $users = User::select("*")
-                    ->where('users.username', $input)
-                    ->orderBy('users.iduser')
-                    ->get();
+            ->where('users.username', $input)
+            ->orderBy('users.iduser')
+            ->get();
 
         return view('partials.searchuser', compact('users'))->render();
     }
 
-    public function searchUser(Request $request){
-        if (!Auth::check()) return null;
+    public function searchUser(Request $request)
+    {
+        if (!Auth::check())
+            return null;
         $input = $request->get('searchUser');
-        if($input == NULL){
+        if ($input == NULL) {
             return "";
         }
-        if((strlen($input) > 2) and ($input[0] == '"') and ($input[strlen($input) - 1] == '"')){
+        if ((strlen($input) > 2) and ($input[0] == '"') and ($input[strlen($input) - 1] == '"')) {
             return $this->searchExactUser(substr($input, 1, strlen($input) - 2));
         }
         return $this->searchFtsUser($input);
     }
 
     // Search Member
-    private function searchFtsMember(String $input, Project $project) {
-        $input = empty($input) ? "*" : $input.':*';
+    private function searchFtsMember(string $input, Project $project)
+    {
+        $input = empty($input) ? "*" : $input . ':*';
         $length = strlen($input);
 
         for ($i = 0; $i < $length; $i++) {
@@ -166,42 +175,45 @@ class UserController extends Controller
         }
 
         $users = User::select('*')
-                    ->whereRaw("users.tsvectors @@ to_tsquery(?)", [$input])
-                    ->where('users.name', '<>', 'deleted')
-                    ->orderByRaw("ts_rank(users.tsvectors, to_tsquery(?)) ASC", [$input])
-                    ->get();
-    
+            ->whereRaw("users.tsvectors @@ to_tsquery(?)", [$input])
+            ->where('users.name', '<>', 'deleted')
+            ->orderByRaw("ts_rank(users.tsvectors, to_tsquery(?)) ASC", [$input])
+            ->get();
+
         return view('partials.searchmember', ['users' => $users, 'project' => $project])->render();
     }
 
-    private function searchExactMember(string $input, Project $project) {
+    private function searchExactMember(string $input, Project $project)
+    {
         $users = User::select('*')
-                ->where(function ($query) use ($input) {
-                    $query->where('users.username', $input)
-                        ->orWhere('users.name', $input);
-                })
-                ->orderBy('users.iduser')
-                ->get();
+            ->where(function ($query) use ($input) {
+                $query->where('users.username', $input)
+                    ->orWhere('users.name', $input);
+            })
+            ->orderBy('users.iduser')
+            ->get();
 
 
         return view('partials.searchmember', ['users' => $users, 'project' => $project])->render();
     }
 
-    public function searchMember(Request $request){
+    public function searchMember(Request $request)
+    {
         $input = $request->get('searchMember');
         $project = Project::findOrFail($request->idproject);
-        if($input == NULL){
+        if ($input == NULL) {
             return "";
         }
-        if((strlen($input) > 2) and ($input[0] == '"') and ($input[strlen($input) - 1] == '"')){
+        if ((strlen($input) > 2) and ($input[0] == '"') and ($input[strlen($input) - 1] == '"')) {
             return $this->searchExactMember(substr($input, 1, strlen($input) - 2), $project);
         }
         return $this->searchFtsMember($input, $project);
     }
 
     // Search Projects
-    private function searchFtsProject(String $input) {
-        $input = empty($input) ? "*" : $input.':*';
+    private function searchFtsProject(string $input)
+    {
+        $input = empty($input) ? "*" : $input . ':*';
         $length = strlen($input);
 
         for ($i = 0; $i < $length; $i++) {
@@ -211,31 +223,34 @@ class UserController extends Controller
         }
 
         $projects = Project::select('projects.idproject', 'projects.name', 'projects.description', 'projects.category')
-                    ->whereRaw("projects.tsvectors @@ to_tsquery(?)", [$input])
-                    ->where('projects.name', '<>', 'deleted')
-                    ->orderByRaw("ts_rank(projects.tsvectors, to_tsquery(?)) ASC", [$input])
-                    ->get();
-    
+            ->whereRaw("projects.tsvectors @@ to_tsquery(?)", [$input])
+            ->where('projects.name', '<>', 'deleted')
+            ->orderByRaw("ts_rank(projects.tsvectors, to_tsquery(?)) ASC", [$input])
+            ->get();
+
         return view('partials.searchproject', compact('projects'))->render();
     }
 
-    private function searchExactProject(String $input) {
-        
+    private function searchExactProject(string $input)
+    {
+
         $projects = Project::select('projects.idproject', 'projects.name', 'projects.description', 'projects.category')
-                    ->where('projects.name', $input)
-                    ->orderBy('projects.idproject')
-                    ->get();
+            ->where('projects.name', $input)
+            ->orderBy('projects.idproject')
+            ->get();
 
         return view('partials.searchproject', compact('projects'))->render();
     }
 
-    public function searchProject(Request $request){
-        if (!Auth::check()) return null;
+    public function searchProject(Request $request)
+    {
+        if (!Auth::check())
+            return null;
         $input = $request->get('searchProject');
-        if($input == NULL){
+        if ($input == NULL) {
             return "";
         }
-        if((strlen($input) > 2) and ($input[0] == '"') and ($input[strlen($input) - 1] == '"')){
+        if ((strlen($input) > 2) and ($input[0] == '"') and ($input[strlen($input) - 1] == '"')) {
             return $this->searchExactProject(substr($input, 1, strlen($input) - 2));
         }
         return $this->searchFtsProject($input);

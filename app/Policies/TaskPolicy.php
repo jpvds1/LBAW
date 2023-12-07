@@ -21,31 +21,37 @@ class TaskPolicy
         //
     }
 
-    public function showTask(User $user, Task $task){
+    public function showTask(User $user, Task $task)
+    {
         $membership = Membership::where('idproject', $task->idproject)->where('iduser', Auth::user()->getId());
         return Auth::check() && $membership && !$user->blocked;
     }
 
-    public function showTaskForm(User $user){
+    public function showTaskForm(User $user)
+    {
         return Auth::check() && !$user->blocked;
     }
 
-    public function createComment(User $user, Task $task){
+    public function createComment(User $user, Task $task)
+    {
         $membership = Membership::where('idproject', $task->idproject)->where('iduser', Auth::user()->getId());
         return Auth::check() && $membership && !$user->blocked;
     }
 
-    public function createTask(User $user, string $idproject){
+    public function createTask(User $user, string $idproject)
+    {
         $membership = Membership::where('idproject', $idproject)->where('iduser', Auth::user()->getId());
         return Auth::check() && $membership && !$user->blocked;
     }
 
-    public function showTaskEditForm(User $user, Task $task){
+    public function showTaskEditForm(User $user, Task $task)
+    {
         $membership = Membership::where('idproject', $task->idproject)->where('iduser', Auth::user()->getId());
         return Auth::check() && $membership && !$user->blocked;
     }
 
-    public function editTask(User $user, Task $task){
+    public function editTask(User $user, Task $task)
+    {
         $coordinator = Membership::where('idproject', $task->idproject)->where('iduser', Auth::user()->getId())->where('is_coordinator', true);
         $author = Task::where('idauthor', $user->getId())->where('idproject', $task->idproject);
         $assigned = Assigned::where('idtask', $task->getId())->where('iduser', $user->getId());
@@ -53,7 +59,8 @@ class TaskPolicy
         return Auth::check() && ($coordinator || $author || $assigned) && !$user->blocked;
     }
 
-    public function assignMember(User $user, Task $task){
+    public function assignMember(User $user, Task $task)
+    {
         $coordinator = Membership::where('idproject', $task->idproject)->where('iduser', Auth::user()->getId())->where('is_coordinator', true);
         $author = Task::where('idauthor', $user->getId())->where('idproject', $task->idproject);
         $assigned = Assigned::where('idtask', $task->getId())->where('iduser', $user->getId());
@@ -61,7 +68,8 @@ class TaskPolicy
         return Auth::check() && ($coordinator || $author || $assigned) && !$user->blocked;
     }
 
-    public function unassignMember(User $user, Task $task){
+    public function unassignMember(User $user, Task $task)
+    {
         $coordinator = Membership::where('idproject', $task->idproject)->where('iduser', Auth::user()->getId())->where('is_coordinator', true);
         $author = Task::where('idauthor', $user->getId())->where('idproject', $task->idproject);
         $assigned = Assigned::where('idtask', $task->getId())->where('iduser', $user->getId());

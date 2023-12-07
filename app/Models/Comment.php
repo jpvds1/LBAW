@@ -38,12 +38,12 @@ class Comment extends Model
         'idtask',
     ];
 
-    public function get_id() : int 
+    public function get_id(): int
     {
-        return $this->idtask;   
+        return $this->idtask;
     }
 
-    public function get_user() : string
+    public function get_user(): string
     {
         $user = User::findOrFail($this->iduser);
         return $user->getName();

@@ -1,6 +1,6 @@
 <div class="comment">
     <p>
-        <a href = "/user/{{ $comment->iduser }}">
+        <a href="/user/{{ $comment->iduser }}">
             {{$comment->get_user()}}
         </a>
     </p>

@@ -34,12 +34,13 @@ class Assigned extends Model
         'iduser'
     ];
 
-    public function get_id() : int 
+    public function get_id(): int
     {
-        return $this->idassignment;;   
+        return $this->idassignment;
+        ;
     }
 
-    public function get_user() : string
+    public function get_user(): string
     {
         $user = User::findOrFail($this->iduser);
         return $user->getName();

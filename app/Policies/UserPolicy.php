@@ -16,27 +16,33 @@ class UserPolicy
         //
     }
 
-    public function blockUser(User $user){
+    public function blockUser(User $user)
+    {
         return $user->admin;
     }
 
-    public function unblockUser(User $user){
+    public function unblockUser(User $user)
+    {
         return $user->admin;
     }
 
-    public function showUserProjects(User $user){
+    public function showUserProjects(User $user)
+    {
         return Auth::check();
     }
 
-    public function showUserProfile(User $user){
+    public function showUserProfile(User $user)
+    {
         return !($user->blocked) && Auth::check();
     }
 
-    public function showUserForm(User $user){
+    public function showUserForm(User $user)
+    {
         return !($user->blocked) && Auth::check();
     }
 
-    public function deleteProfile(User $user){
+    public function deleteProfile(User $user)
+    {
         return Auth::check();
     }
 

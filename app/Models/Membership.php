@@ -10,18 +10,20 @@ use App\Models\Project;
 class Membership extends Model
 {
     use HasFactory;
-    public $timestamps  = false;
+    public $timestamps = false;
     protected $table = 'projectmemberships';
     protected $fillable = [
         'iduser', 'idproject', 'is_coordinator'
     ];
     protected $primaryKey = 'idmembership';
 
-    public function user() {
+    public function user()
+    {
         return User::find($this->user_id);
     }
 
-    public function project() {
+    public function project()
+    {
         return Project::find($this->project_id);
     }
 }

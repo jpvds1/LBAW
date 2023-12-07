@@ -26,7 +26,7 @@ class User extends Authenticatable
     protected $primaryKey = 'iduser';
 
     // Don't add create and update timestamps in database.
-    public $timestamps  = false;
+    public $timestamps = false;
 
     /**
      * The attributes that are mass assignable.
@@ -66,7 +66,7 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
-    
+
     public function getId()
     {
         return $this->iduser;
@@ -74,9 +74,9 @@ class User extends Authenticatable
 
     public function getName()
     {
-        if($this->blocked == 1)
+        if ($this->blocked == 1)
             return "Blocked User";
-        if($this->name == null)
+        if ($this->name == null)
             return $this->getUsername();
         else
             return $this->name;
@@ -84,7 +84,7 @@ class User extends Authenticatable
 
     public function getUsername()
     {
-        if($this->blocked == 1)
+        if ($this->blocked == 1)
             return "Blocked User";
         else
             return $this->username;
@@ -92,7 +92,7 @@ class User extends Authenticatable
 
     public function getEmail()
     {
-        if($this->blocked == 1)
+        if ($this->blocked == 1)
             return "Blocked User";
         else
             return $this->email;
@@ -100,9 +100,9 @@ class User extends Authenticatable
 
     public function getDescription()
     {
-        if($this->blocked == 1)
+        if ($this->blocked == 1)
             return "Blocked User";
-        if($this->description == null)
+        if ($this->description == null)
             return "No description";
         else
             return $this->description;
@@ -110,7 +110,7 @@ class User extends Authenticatable
 
     public function getDateOfEntry()
     {
-        if($this->blocked == 1)
+        if ($this->blocked == 1)
             return "Blocked User";
         else
             return $this->date_of_entry;
@@ -118,7 +118,7 @@ class User extends Authenticatable
 
     public function getDateOfBirth()
     {
-        if($this->blocked == 1)
+        if ($this->blocked == 1)
             return "Blocked User";
         else
             return $this->date_of_birth;
@@ -126,9 +126,9 @@ class User extends Authenticatable
 
     public function getImage()
     {
-        if($this->blocked == 1)
+        if ($this->blocked == 1)
             return "Blocked User";
-        if($this->image == null)
+        if ($this->image == null)
             return "No image";
         else
             return $this->image;
