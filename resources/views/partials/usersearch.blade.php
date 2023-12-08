@@ -1,0 +1,11 @@
+<div id="user-search">
+
+    <div class="top">
+        <h2>All Users</h2>
+        <label for="searchQuery">Search:</label>
+        <input type="text" id="searchUser" name="searchUser" placeholder="Enter your search query">
+    </div>
+
+    <section id="resultSearchUser">
+    </section>
+</div>

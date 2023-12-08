@@ -1,6 +1,12 @@
 // Search
 async function getAPIResult(type, search) {
-  const query = './search' + type + '?search' + type + '=' + search;
+  query = '';
+  if (type == 'User' || type == 'Project') {
+    query = '/search' + type + '?search' + type + '=' + search;
+  }
+  else {
+    query = './search' + type + '?search' + type + '=' + search;
+  }
   const response = await fetch(query);
   return response.text();
 }

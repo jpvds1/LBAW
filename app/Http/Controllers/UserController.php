@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\View\View;
 use App\Models\Project;
 use App\Models\Task;
+use App\Models\Report;
 use Illuminate\Support\Facades\Log;
 
 class UserController extends Controller
@@ -23,12 +24,39 @@ class UserController extends Controller
             $allUsers = User::all();
             $allProjects = Project::all();
 
-            return view('pages.admin', ['users' => $allUsers, 'projects' => $allProjects]);
+            return redirect('/admin/projects');
         }
 
         $projects = $user->projects;
 
         return view('pages.projects', compact('projects'));
+    }
+
+    public function showAdminProjects()
+    {
+        $this->authorize('showAdminProjects', User::class);
+
+        $allProjects = Project::all();
+
+        return view('pages.adminprojects', ['projects' => $allProjects]);
+    }
+
+    public function showAdminUsers()
+    {
+        $this->authorize('showAdminUsers', User::class);
+
+        $allUsers = User::all();
+
+        return view('pages.adminusers', ['users' => $allUsers]);
+    }
+
+    public function showAdminReports()
+    {
+        $this->authorize('showAdminReports', User::class);
+
+        $allReports = Report::all();
+
+        return view('pages.adminreports', ['reports' => $allReports]);
     }
 
     public function showUserProfile(string $id): View
