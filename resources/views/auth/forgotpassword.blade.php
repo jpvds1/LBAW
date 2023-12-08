@@ -10,6 +10,11 @@
         <label for="email">Your email</label>
         <input id="email" type="email" name="email" placeholder="Email" required>
         <button type="submit">Send</button>
+        @if ($errors->any())
+        @foreach ($errors->all() as $error)
+        <p>{{ $error }}</p>
+        @endforeach
+        @endif
     </form>
 </div>
 @endsection

@@ -7,6 +7,9 @@ use Illuminate\Http\Request;
 
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+
+use App\Models\User;
 
 use Illuminate\View\View;
 
@@ -34,6 +37,22 @@ class LoginController extends Controller
     {
         $email = $request->email;
         return view('auth.resetpassword', ['email' => $email]);
+    }
+
+    public function resetPassword(Request $request)
+    {
+        $email = $request->email;
+        $password = $request->password;
+        $password_confirmation = $request->password_confirmation;
+
+        if ($password == $password_confirmation) {
+            $user = User::where('email', $email)->first();
+            $user->password = Hash::make($password);
+            $user->save();
+            return redirect()->route('login')->with('success', 'Password reset successfully');
+        } else {
+            return redirect()->route('resetpassword')->with('error', 'Passwords do not match');
+        }
     }
 
     /**

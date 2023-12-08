@@ -37,6 +37,7 @@ Route::controller(LoginController::class)->group(function () {
     Route::get('/forgotpassword', 'showForgotPasswordForm')->name('forgotpassword');
     Route::post('/send', [MailController::class, 'send']);
     Route::get('/resetpassword', 'showResetPasswordForm')->name('resetpassword');
+    Route::post('/newpassword', 'resetPassword')->name('newpassword');
 });
 
 Route::controller(RegisterController::class)->group(function () {

@@ -6,7 +6,7 @@
         <div class="col-md-6">
             <h1 class="text-center">Reset Password</h1>
             <p class="text-center">{{$email}}</p>
-            <form method="POST" action="{{ route('resetpassword') }}">
+            <form method="POST" action="{{ route('newpassword') }}">
                 @csrf
                 <input type="hidden" name="email" value="{{$email}}">
                 <div class="form-group">
