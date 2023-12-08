@@ -10,19 +10,14 @@ class MailController extends Controller
 {
     public function send(Request $request)
     {
-        try {
-            $mailData = [
-                'name' => $request->name,
-                'email' => $request->email,
-            ];
+        $mailData = [
+            'name' => $request->name,
+            'email' => $request->email,
+        ];
 
-            Mail::to($request->email)->send(new MailModel($mailData));
+        Mail::to($request->email)->send(new MailModel($mailData));
 
-            return redirect()->route('login')->with('success', 'Email sent successfully');
-        } catch (\Exception $e) {
-            logger($e->getMessage());
-            return redirect()->route('login')->with('error', 'Failed to send email. Please try again.');
-        }
+        return redirect()->route('login')->with('success', 'Email sent successfully');
     }
 }
 

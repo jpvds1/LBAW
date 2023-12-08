@@ -17,7 +17,7 @@ class MailModel extends Mailable
 
     public function __construct($mailData)
     {
-        $this->mailData = $mailData;    
+        $this->mailData = $mailData;
     }
 
     /**
@@ -35,12 +35,17 @@ class MailModel extends Mailable
     /**
      * Get the message content definition.
      */
-    public function content(): Content
+    /**
+     * Get the message content definition.
+     */
+    public function content()
     {
         return new Content(
-            view('emails.recoverpassword', ['mailData' => $this->mailData])
+            view: 'emails.recoverpassword',
         );
     }
+
+
 
     /**
      * Get the attachments for the message.
