@@ -154,7 +154,8 @@ class UserController extends Controller
             return null;
         $input = $request->get('searchUser');
         if ($input == NULL) {
-            return "";
+            $users = User::all();
+            return view('partials.searchuser', compact('users'))->render();
         }
         if ((strlen($input) > 2) and ($input[0] == '"') and ($input[strlen($input) - 1] == '"')) {
             return $this->searchExactUser(substr($input, 1, strlen($input) - 2));
@@ -248,7 +249,8 @@ class UserController extends Controller
             return null;
         $input = $request->get('searchProject');
         if ($input == NULL) {
-            return "";
+            $projects = Project::all();
+            return view('partials.searchproject', compact('projects'))->render();
         }
         if ((strlen($input) > 2) and ($input[0] == '"') and ($input[strlen($input) - 1] == '"')) {
             return $this->searchExactProject(substr($input, 1, strlen($input) - 2));
