@@ -4,21 +4,15 @@
     </div>
     <article class="task_search">
         <form action="/searchtask/{{$project->idproject}}" method="GET">
-            <label for="searchQuery">Search:</label>
             <article class="s_t_button">
-                <input type="text" id="searchQuery" name="searchtask" placeholder="Enter your search query">
+                <label for="searchQuery">Search:</label>
+                <input type="text" id="searchTask" name="searchTask" placeholder="Enter your search query">
+                <input type="hidden" name="idproject" value="{{ $project->idproject }}">
 
                 <button class="search_button" type="submit">Search</button>
             </article>
     </article>
 
-    @if ($tasks->count() > 0)
-    @foreach ($tasks as $task)
-    <article class="task_border">
-        @include('partials.task', ['task' => $task->getTaskFromId(), 'project' => $project])
-    </article>
-    @endforeach
-    @else
-    <p>No tasks found.</p>
-    @endif
+    <section id="resultSearchTask">
+    </section>
 </div>

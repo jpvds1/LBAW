@@ -68,6 +68,7 @@ Route::controller(UserController::class)->group(function () {
     Route::get('/user/{id}', 'showUserProfile');
     Route::get('/searchUser', 'searchUser')->name('searchUser');
     Route::get('/searchProject', 'searchProject')->name('searchProject');
+    Route::get('/project/{idproject}/searchTask', 'searchTask')->name('searchTask');
     Route::get('/project/{idproject}/searchMember', 'searchMember')->name('searchMember');
     Route::get('/editprofile', 'showUserForm')->name('editprofile');
     Route::post('/editprofile', 'update');

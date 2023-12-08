@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use Illuminate\View\View;
 use App\Models\Project;
+use App\Models\Task;
 use Illuminate\Support\Facades\Log;
 
 class UserController extends Controller
@@ -256,5 +257,53 @@ class UserController extends Controller
             return $this->searchExactProject(substr($input, 1, strlen($input) - 2));
         }
         return $this->searchFtsProject($input);
+    }
+
+    // Search Tasks
+    private function searchFtsTask(string $input, Project $project)
+    {
+        $input = empty($input) ? "*" : $input . ':*';
+        $length = strlen($input);
+
+        for ($i = 0; $i < $length; $i++) {
+            if ($input[$i] == ' ') {
+                $input[$i] = '&';
+            }
+        }
+
+        $tasks = Task::select('*')
+            ->whereRaw("tasks.tsvectors @@ to_tsquery(?)", [$input])
+            ->where('tasks.idproject', $project->getId())
+            ->orderByRaw("ts_rank(tasks.tsvectors, to_tsquery(?)) ASC", [$input])
+            ->get();
+
+        return view('partials.searchtask', ['tasks' => $tasks, 'project' => $project])->render();
+    }
+
+    private function searchExactTask(string $input, Project $project)
+    {
+        $tasks = Task::select('*')
+            ->where('tasks.name', $input)
+            ->where('tasks.idproject', $project->getId())
+            ->orderBy('tasks.idtask')
+            ->get();
+
+            return view('partials.searchtask', ['tasks' => $tasks, 'project' => $project])->render();
+    }
+
+    public function searchTask(Request $request)
+    {
+        if (!Auth::check())
+            return null;
+        $project = Project::findOrFail($request->idproject);
+        $input = $request->get('searchTask');
+        if ($input == NULL) {
+            $tasks = Task::all()->where('idproject', $project->getId());
+            return view('partials.searchtask', ['tasks' => $tasks, 'project' => $project])->render();
+        }
+        if ((strlen($input) > 2) and ($input[0] == '"') and ($input[strlen($input) - 1] == '"')) {
+            return $this->searchExactTask(substr($input, 1, strlen($input) - 2), $project);
+        }
+        return $this->searchFtsTask($input, $project);
     }
 }

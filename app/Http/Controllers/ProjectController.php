@@ -187,4 +187,6 @@ class ProjectController extends Controller
 
         return redirect('/home')->withSuccess('You have successfully removed a project from your favorites!');
     }
+
+    
 }
