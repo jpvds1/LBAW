@@ -1,4 +1,4 @@
-@include('layouts.app')
+@extends('layouts.app')
 
 
 @section('content')
@@ -13,3 +13,5 @@
             @endif
             <button type="submit">Submit</button>
     </form>
+</div>
+@endsection
