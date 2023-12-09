@@ -1612,6 +1612,11 @@ This sections identifys the web resources that were implemented in the prototype
 | R301: Create Project Form | GET [/createproject](http://lbaw23145.lbaw.fe.up.pt/createproject) |
 | R302: Create Project Action | POST /createproject |
 | R303: View Project Details | GET [/project/{id}](http://lbaw23145.lbaw.fe.up.pt/project/{id}) |
+| R304: Promote Member Action | POST /project/{idproject}/members/{iduser}/promote |
+| R305: Demote Member Action | POST /project/{idproject}/members/{iduser}/demote |
+| R306: Remove Member Action | POST /project/{idproject}/members/{iduser}/remove |
+| R307: Add Member Action | POST /project/{idproject}/members/{iduser}/add |
+
 
 
 
@@ -1677,7 +1682,7 @@ The source code is available at: https://git.fe.up.pt/lbaw/lbaw2324/lbaw23145
 ## Revision history
 
 
-GROUP23145, 25/10/2023
+GROUP23145, 23/11/2023
 ***
 * Bruno Pinto da Silva Drumond - up201202666@up.pt
 * Gonçalo Pedro Nadais de Pinho - up202108672@up.pt
