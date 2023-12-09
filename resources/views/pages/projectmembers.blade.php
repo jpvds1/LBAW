@@ -18,7 +18,7 @@
         <article class="team_members">
             @if ($project->users->count() > 0)
             @foreach ($project->users as $member)
-            @if ($project->isCoordinator(Auth::user()->getId()))
+            @if ($project->isCoordinator(Auth::user()->getId()) && $project->archived == FALSE)
             @include('partials.projectmemberviewcoordinator', ['member' => $member, 'project' => $project])
             @else
             @include('partials.projectmember', ['member' => $member, 'project' => $project])
@@ -28,7 +28,7 @@
             <p>No members found for this project.</p>
             @endif
         </article>
-        @if ($project->isCoordinator(Auth::user()->getId()))
+        @if ($project->isCoordinator(Auth::user()->getId()) && $project->archived == FALSE)
         <div id="member-search">
 
             <div class="top">
@@ -39,10 +39,10 @@
                 <input type="text" id="searchMember" name="searchMember" placeholder="Enter your search query">
             </article>
         </div>
+        @endif
 
         <section id="resultSearchMember">
         </section>
 </div>
-@endif
 </section>
 @endsection
