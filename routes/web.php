@@ -68,12 +68,16 @@ Route::controller(UserController::class)->group(function () {
     Route::get('/user/{id}', 'showUserProfile');
     Route::get('/searchUser', 'searchUser')->name('searchUser');
     Route::get('/searchProject', 'searchProject')->name('searchProject');
+    Route::get('/project/{idproject}/searchTask', 'searchTask')->name('searchTask');
     Route::get('/project/{idproject}/searchMember', 'searchMember')->name('searchMember');
     Route::get('/editprofile', 'showUserForm')->name('editprofile');
     Route::post('/editprofile', 'update');
     Route::post('/deleteprofile', 'deleteProfile')->name('deleteprofile');
     Route::post('/user/{id}/block', 'blockUser');
     Route::post('/user/{id}/unblock', 'unblockUser');
+    Route::get('/admin/users', 'showAdminUsers');
+    Route::get('/admin/projects', 'showAdminProjects');
+    Route::get('/admin/reports', 'showAdminReports');
 });
 
 
@@ -114,6 +118,5 @@ Route::controller(ProjectController::class)->group(function () {
 Route::controller(ReportController::class)->group(function () {
     Route::post('/user/{id}/report', 'createUserReport')->name('reportuser');
     Route::post('/project/{id}/report', 'createProjectReport')->name('reportproject');
-    Route::get('/reports', 'showReports');
     Route::post('/reports/{id}/delete', 'deleteReport')->name('deletereport');
 });

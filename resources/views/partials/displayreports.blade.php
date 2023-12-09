@@ -1,11 +1,5 @@
-@extends('layouts.app')
-
-@section('title', 'Reports')
-
-
-@section('content')
 <section id="reports">
-    <div class="top">
+    <div class="top justify-content-center">
         <h2>All Reports:</h2>
     </div>
     @if ($reports->count() > 0)
@@ -18,4 +12,3 @@
     <p>No reports found.</p>
     @endif
 </section>
-@endsection

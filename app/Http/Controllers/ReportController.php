@@ -66,6 +66,6 @@ class ReportController extends Controller
 
         $report->delete();
 
-        return redirect('reports')->withSuccess('You have deleted this report');
+        return redirect('/admin/reports')->withSuccess('You have deleted this report');
     }
 }

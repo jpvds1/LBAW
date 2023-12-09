@@ -46,4 +46,18 @@ class UserPolicy
         return Auth::check();
     }
 
+    public function showAdminUsers(User $user)
+    {
+        return $user->getAdmin();
+    }
+
+    public function showAdminProjects(User $user)
+    {
+        return $user->getAdmin();
+    }
+
+    public function showAdminReports(User $user)
+    {
+        return $user->getAdmin();
+    }
 }
