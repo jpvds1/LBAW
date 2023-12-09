@@ -82,7 +82,7 @@ class ProjectController extends Controller
         $project = Project::findOrFail($request->idproject);
         $this->authorize('archiveProject', $project);
 
-        $project->archived = TRUE;
+        $project->archived = !$project->archived;
         $project->save();
         return redirect('/project/'.strval($project->idproject))->withSuccess('You have successfully archived a project!');
     }

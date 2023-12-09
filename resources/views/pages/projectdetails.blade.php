@@ -20,7 +20,11 @@
                 @method('POST')
                 {{ csrf_field() }}
                 <input id="idproject" type="hidden" name="idproject" value="{{ $project->idproject }}">
-                <button type="submit">Archive Project</button>
+                @if ($project->archived == TRUE)
+                    <button type="submit">Unarchive Project</button>
+                @else
+                    <button type="submit">Archive Project</button>
+                @endif
             </form>
         @endif
         <p>Category: {{$project->category}}</p>
