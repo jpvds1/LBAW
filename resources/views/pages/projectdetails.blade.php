@@ -7,12 +7,22 @@
     @include('partials.sidebar', ['id' => $project->idproject])
     <section id="project">
         <h2>{{$project->name}}</h2>
-        <form method="POST" action="{{route('deleteproject', ['id' => $project->idproject])}}">
-            @method('DELETE')
-            {{ csrf_field() }}
-            <input id="idproject" type="hidden" name="idproject" value="{{ $project->idproject }}">
-            <button type="submit">Delete Project</button>
-        </form>
+        @if (Auth::user()->getAdmin() == TRUE)
+            <form method="POST" action="{{route('deleteproject', ['id' => $project->idproject])}}">
+                @method('DELETE')
+                {{ csrf_field() }}
+                <input id="idproject" type="hidden" name="idproject" value="{{ $project->idproject }}">
+                <button type="submit">Delete Project</button>
+            </form>
+        @endif
+        @if ($project->isCoordinator(Auth::user()->getId()) == TRUE)
+            <form method="POST" action="{{route('archiveproject', ['id' => $project->idproject])}}">
+                @method('POST')
+                {{ csrf_field() }}
+                <input id="idproject" type="hidden" name="idproject" value="{{ $project->idproject }}">
+                <button type="submit">Archive Project</button>
+            </form>
+        @endif
         <p>Category: {{$project->category}}</p>
         <line></line>
         <p>{{$project->description}}</p>

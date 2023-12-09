@@ -74,4 +74,9 @@ class ProjectPolicy
     {
         return Auth::check() && $user->getAdmin();
     }
+
+    public function archiveProject(User $user, Project $project)
+    {
+        return Auth::check() && $project->isCoordinator($user->getId());
+    }
 }

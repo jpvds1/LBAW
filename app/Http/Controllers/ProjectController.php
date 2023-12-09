@@ -70,15 +70,21 @@ class ProjectController extends Controller
 
     public function deleteProject(Request $request)
     {
-        log::info('abcdefg');
         $project = Project::findOrFail($request->idproject);
         $this->authorize('deleteProject', $project);
 
-        log::info($project);
-
         $project->deletethis();
-        log::info('abcdefghij');
         return redirect('/admin/projects')->withSuccess('You have successfully deleted a project!');
+    }
+
+    public function archiveProject(Request $request)
+    {
+        $project = Project::findOrFail($request->idproject);
+        $this->authorize('archiveProject', $project);
+
+        $project->archived = TRUE;
+        $project->save();
+        return redirect('/project/'.strval($project->idproject))->withSuccess('You have successfully archived a project!');
     }
 
     public function showProjectTasks(string $id)
