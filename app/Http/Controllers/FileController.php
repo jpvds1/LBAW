@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use Intervention\Image\Image as Image;
 
 class FileController extends Controller
 {
@@ -70,6 +71,7 @@ class FileController extends Controller
     
         // Save in correct folder and disk
         $file->storeAs($type, $fileName, self::$diskName);
+        
         return $fileName;
     }
 
