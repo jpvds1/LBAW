@@ -9,6 +9,7 @@ use Illuminate\View\View;
 use App\Models\Project;
 use App\Models\Task;
 use App\Models\Report;
+use App\Models\Block;
 use Illuminate\Support\Facades\Log;
 
 class UserController extends Controller
@@ -123,26 +124,27 @@ class UserController extends Controller
         return redirect('/login')->withSuccess('You have successfully deleted your profile!');
     }
 
-    public function blockUser(string $id)
+    public function blockUser(Request $request)
     {
-        $user = User::findOrFail($id);
         $this->authorize('blockUser', User::class);
-        $user->update([
-            "blocked" => TRUE
-        ]);
 
-        return redirect('user/' . strval($id))->withSuccess('You have successfully blocked the user!');
+        $block = new Block();
+        $block->iduser = $request->iduser;
+        $block->date = date("Y-m-d");
+        $block->reason = $request->reason;
+        $block->save();
+
+        return redirect('user/' . strval($request->iduser))->withSuccess('You have successfully blocked the user!');
     }
 
-    public function unblockUser(string $id)
+    public function unblockUser(Request $request)
     {
-        $user = User::findOrFail($id);
         $this->authorize('unblockUser', User::class);
-        $user->update([
-            "blocked" => FALSE
-        ]);
 
-        return redirect('user/' . strval($id))->withSuccess('You have successfully unblocked the user!');
+        $block = Block::where('iduser', $request->iduser)->first();
+        $block->delete();
+
+        return redirect('user/' . strval($request->iduser))->withSuccess('You have successfully unblocked the user!');
     }
 
     // Search User

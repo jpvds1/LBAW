@@ -18,16 +18,19 @@
             </article>
 
             @if(Auth::user()->admin and $edit == FALSE)
-            @if($user->blocked == TRUE)
+            @if($user->getBlocked() == TRUE)
             <form method="POST" action="/user/{{request('id')}}/unblock">
-                @method('POST')
+                @method('DELETE')
                 {{ csrf_field() }}
+                <input id="iduser" type="hidden" name="iduser" value="{{ $user->getId() }}">
                 <button type="submit">Unblock</button>
             </form>
             @else
             <form method="POST" action="/user/{{request('id')}}/block">
                 @method('POST')
                 {{ csrf_field() }}
+                <input id="iduser" type="hidden" name="iduser" value="{{ $user->getId() }}">
+                <input id="reason" type="text" name="reason" value="{{ old('reason') }}" required>
                 <button type="submit">Block</button>
             </form>
             @endif
