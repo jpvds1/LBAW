@@ -87,6 +87,33 @@ class ProjectController extends Controller
         return redirect('/project/'.strval($project->idproject))->withSuccess('You have successfully archived a project!');
     }
 
+    public function showProjectEditForm(Request $request)
+    {
+        $project = Project::findOrFail($request->idproject);
+        $this->authorize('editProject', $project);
+
+        return view('pages.editproject', ['project' => $project]);
+    }
+
+    public function editProject(Request $request)
+    {
+        $project = Project::findOrFail($request->id);
+        $this->authorize('editProject', $project);
+
+        $request->validate([
+            'name' => 'required|string|max:30',
+            'category' => 'required',
+            'description' => 'required|string|max:400'
+        ]);
+
+        $project->name = $request->name;
+        $project->category = $request->category;
+        $project->description = $request->description;
+        $project->save();
+
+        return redirect('/project/'.strval($project->idproject))->withSuccess('You have successfully edited a project!');
+    }
+
     public function showProjectTasks(string $id)
     {
         $project = Project::findOrFail($id);

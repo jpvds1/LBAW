@@ -79,4 +79,9 @@ class ProjectPolicy
     {
         return Auth::check() && $project->isCoordinator($user->getId());
     }
+    
+    public function editProject(User $user, Project $project)
+    {
+        return Auth::check() && $project->isCoordinator($user->getId());
+    }
 }
