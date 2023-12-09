@@ -11,6 +11,7 @@ use Illuminate\Contracts\Auth\CanResetPassword as CanResetPasswordContract;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Http\Request;
+use App\Http\Controllers\FileController;
 
 // Added to define Eloquent relationships.
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -128,10 +129,8 @@ class User extends Authenticatable
     {
         if ($this->blocked == 1)
             return "Blocked User";
-        if ($this->image == null)
-            return "No image";
         else
-            return $this->image;
+            return FileController::get('profile', $this->iduser);
     }
 
     public function getBlocked()
