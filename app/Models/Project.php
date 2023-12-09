@@ -78,4 +78,26 @@ class Project extends Model
     {
         return Favorite::where('idproject', $this->idproject)->where('iduser', auth()->user()->getId())->exists();
     }
+
+    public function deletethis()
+    {
+        foreach ($this->tasks()->get() as $task) {
+            foreach ($task->assignments()->get() as $assignment) {
+                $assignment->delete();
+            }
+            foreach ($task->comments()->get() as $comment) {
+                $comment->delete();
+            }
+            $task->delete();
+        }
+        foreach ($this->users()->get() as $user) {
+            $membership = Membership::where('idproject', $this->idproject)->where('iduser', $user->getId())->firstOrFail();
+            $membership->delete();
+        }
+        $favorite = Favorite::where('idproject', $this->idproject)->get();
+        foreach ($favorite as $fav) {
+            $fav->delete();
+        }
+        $this->delete();
+    }
 }

@@ -69,4 +69,9 @@ class ProjectPolicy
     {
         return Auth::check() && !$user->getBlocked() && Membership::where('idproject', $project->getId())->where('iduser', $user->getId())->exists();
     }
+
+    public function deleteProject(User $user, Project $project)
+    {
+        return Auth::check() && $user->getAdmin();
+    }
 }
