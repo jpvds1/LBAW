@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\User;
+use Illuminate\Support\Facades\Log;
 
 class FileController extends Controller
 {
@@ -28,7 +29,7 @@ class FileController extends Controller
         $fileName = null;
         switch($type) {
             case 'profile':
-                $fileName = User::find($id)->profile_image;
+                $fileName = User::find($id)->image;
                 break;
             case 'post':
                 // other models
@@ -54,5 +55,22 @@ class FileController extends Controller
         // Not found: returns default asset
         return self::defaultAsset($type);
     }
+
+    static function upload(Request $request) {
+
+        // Parameters
+        $file = $request->file('file');
+        $type = $request->type;
+        $id = $request->id;
+        $extension = $file->getClientOriginalExtension();
+    
+        // Hashing
+        $fileName = $file->hashName(); // generate a random unique id
+    
+        // Save in correct folder and disk
+        $file->storeAs($type, $fileName, self::$diskName);
+        return $fileName;
+    }
+    
     
 }

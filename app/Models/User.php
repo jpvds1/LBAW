@@ -46,6 +46,7 @@ class User extends Authenticatable
         'sex',
         'private',
         'admin',
+        'image',
     ];
 
     /**
