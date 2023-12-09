@@ -3,7 +3,7 @@
 
     <article class="top_task">
         <h3>{{$task->name}}</h3>
-        @if ($task->idauthor == Auth::user()->getId() || $task->isUserAssigned(Auth::user()->getId()))
+        @if (($task->idauthor == Auth::user()->getId() || $task->isUserAssigned(Auth::user()->getId())) && $project->archived == FALSE)
         <a href="/project/{{ $project->idproject }}/task/{{$task->idtask}}/edit"><button class="edit_t_b"
                 type="submit">Edit</button></a>
         @endif

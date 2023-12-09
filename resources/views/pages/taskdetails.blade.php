@@ -17,7 +17,7 @@
             @endif
         </article>
         <article class="assign_member">
-            @if ($task->idauthor == Auth::user()->iduser || $task->isUserAssigned(Auth::user()->iduser))
+            @if (($task->idauthor == Auth::user()->iduser || $task->isUserAssigned(Auth::user()->iduser)) && $project->archived == FALSE)
             @include('partials.assignmember', ['task' => $task])
             @endif
         </article>
@@ -31,9 +31,11 @@
             @else
             <p class="not_found">No comments found for this task.</p>
             @endif
-            <article class="comment_form">
-                @include('partials.commentform', ['task' => $task, 'project' => $project])
-            </article>
+            @if ($project->archived == FALSE)
+                <article class="comment_form">
+                    @include('partials.commentform', ['task' => $task, 'project' => $project])
+                </article>
+            @endif
         </article>
     </section>
 </div>
