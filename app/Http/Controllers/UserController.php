@@ -10,6 +10,7 @@ use App\Models\Project;
 use App\Models\Task;
 use App\Models\Report;
 use App\Models\Block;
+use App\Models\Appeal;
 use Illuminate\Support\Facades\Log;
 
 class UserController extends Controller
@@ -26,6 +27,11 @@ class UserController extends Controller
             $allProjects = Project::all();
 
             return redirect('/admin/projects');
+        }
+
+        if ($user->getBlocked() == TRUE)
+        {
+            return redirect('appealblock');
         }
 
         $projects = $user->projects;
@@ -58,6 +64,43 @@ class UserController extends Controller
         $allReports = Report::all();
 
         return view('pages.adminreports', ['reports' => $allReports]);
+    }
+
+    public function showAdminAppeals()
+    {
+        $this->authorize('showAdminAppeals', User::class);
+
+        $allAppeals = Appeal::all();
+
+        return view('pages.adminappeals', ['appeals' => $allAppeals]);
+    }
+
+    public function showAppealBlockPage()
+    {
+        $user = Auth::user();
+        $this->authorize('showAppealBlockPage', $user);
+        $block = Block::where('iduser', $user->getId())->first();
+        return view('pages.appealblockpage', ['block' => $block]);
+    }
+
+    public function appealBlock(Request $request)
+    {
+        $this->authorize('appealBlock', User::class);
+        $appeal = new Appeal();
+        $appeal->reason = $request->reason;
+        $appeal->idblock = $request->idblock;
+        $appeal->date = date("Y-m-d");
+        $appeal->save();
+        return redirect('appealblock')->withSuccess('You have successfully appealed your block!');
+    }
+
+    public function deleteAppeal(Request $request)
+    {
+        $this->authorize('deleteAppeal', User::class);
+        log::info($request->idappeal);
+        $appeal = Appeal::findOrFail($request->idappeal);
+        $appeal->delete();
+        return redirect('admin/appeals')->withSuccess('You have successfully deleted the appeal!');
     }
 
     public function showUserProfile(string $id): View

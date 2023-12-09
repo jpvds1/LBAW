@@ -14,6 +14,9 @@
                 <li class="nav-item">
                     <a class="nav-link" href="/admin/reports">Reports</a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/admin/appeals">Appeals</a>
+                </li>
             </ul>
         </div>
         <div class="col">

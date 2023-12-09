@@ -32,7 +32,7 @@ class Block extends Model
     protected $fillable = [
         'reason',
         'date',
-        'iduser',
+        'iduser'
     ];
 
     public function getId(): int
@@ -45,12 +45,12 @@ class Block extends Model
         return $this->iduser;
     }
 
-    public function getDate(): int
+    public function getDate()
     {
         return $this->date;
     }
 
-    public function getReason(): int
+    public function getReason()
     {
         return $this->reason;
     }

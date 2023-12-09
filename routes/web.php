@@ -82,6 +82,10 @@ Route::controller(UserController::class)->group(function () {
     Route::get('/admin/users', 'showAdminUsers');
     Route::get('/admin/projects', 'showAdminProjects');
     Route::get('/admin/reports', 'showAdminReports');
+    Route::get('/admin/appeals', 'showAdminAppeals');
+    Route::get('/appealblock', 'showAppealBlockPage')->name('appealblock');
+    Route::post('/appealblock', 'appealBlock')->name('appealblock');
+    Route::delete('/deleteappeal', 'deleteAppeal')->name('deleteappeal');
 });
 
 

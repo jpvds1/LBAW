@@ -12,6 +12,7 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Http\Request;
 use App\Models\Block;
+use App\Models\Appeal;
 
 // Added to define Eloquent relationships.
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -156,5 +157,17 @@ class User extends Authenticatable
     public function Favorites()
     {
         return $this->hasMany(Favorite::class, 'iduser', 'iduser');
+    }
+
+    public function hasAppeal()
+    {
+        $block = Block::where('iduser', $this->iduser)->firstOrFail();
+        return Appeal::where('idblock', $block->idblock)->exists();
+    }
+
+    public function getAppeal()
+    {
+        $block = Block::where('iduser', $this->iduser)->firstOrFail();
+        return Appeal::where('idblock', $block->idblock)->firstOrFail();
     }
 }

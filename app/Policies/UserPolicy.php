@@ -51,12 +51,32 @@ class UserPolicy
         return Auth::check() && $user->getAdmin();
     }
 
+    public function showAdminAppeals(User $user)
+    {
+        return Auth::check() && $user->getAdmin();
+    }
+
     public function blockUser(User $user)
     {
         return Auth::check() && $user->getAdmin();
     }
 
     public function unblockUser(User $user)
+    {
+        return Auth::check() && $user->getAdmin();
+    }
+
+    public function showAppealBlockPage(User $user)
+    {
+        return Auth::check() && $user->getBlocked();
+    }
+
+    public function appealBlock(User $user)
+    {
+        return Auth::check() && $user->getBlocked();
+    }
+
+    public function deleteAppeal(User $user)
     {
         return Auth::check() && $user->getAdmin();
     }
