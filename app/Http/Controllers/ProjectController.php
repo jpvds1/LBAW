@@ -68,6 +68,19 @@ class ProjectController extends Controller
         return redirect('/home')->withSuccess('You have successfully left a project!');
     }
 
+    public function deleteProject(Request $request)
+    {
+        log::info('abcdefg');
+        $project = Project::findOrFail($request->idproject);
+        $this->authorize('deleteProject', $project);
+
+        log::info($project);
+
+        $project->deletethis();
+        log::info('abcdefghij');
+        return redirect('/admin/projects')->withSuccess('You have successfully deleted a project!');
+    }
+
     public function showProjectTasks(string $id)
     {
         $project = Project::findOrFail($id);

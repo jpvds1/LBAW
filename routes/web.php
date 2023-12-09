@@ -58,6 +58,7 @@ Route::controller(ProjectController::class)->group(function(){
     Route::get('/project/{id}', 'show');
     Route::post('/project/favorite', 'favoriteProject')->name('favorite');
     Route::post('/project/unfavorite', 'unfavoriteProject')->name('unfavorite');
+    Route::delete('/project/{id}/delete', 'deleteProject')->name('deleteproject');
 });
 
 

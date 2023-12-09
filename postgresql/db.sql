@@ -612,28 +612,7 @@ EXECUTE FUNCTION create_tasks_in_own_projects();
 -- **BR22**. Only a coordinator of a project can delete the project
 -- in 2 parts
 -- only a coordinator can delete the project
-CREATE OR REPLACE FUNCTION coordinator_can_delete_project()
-RETURNS TRIGGER AS $$
-BEGIN
-  IF OLD.idProject IS NOT NULL AND OLD.idAuthor IS NOT NULL THEN
-    IF NOT EXISTS (
-      SELECT 1
-      FROM ProjectMemberships
-      WHERE idUser = OLD.idAuthor
-      AND idProject = OLD.idProject
-      AND is_coordinator = TRUE
-    ) THEN
-      RAISE EXCEPTION 'Only project coordinators can delete a project.';
-    END IF;
-  END IF;
-  RETURN OLD;
-END;
-$$ LANGUAGE plpgsql;
 
-CREATE TRIGGER coordinator_delete_project_trigger
-BEFORE DELETE ON Projects
-FOR EACH ROW
-EXECUTE FUNCTION coordinator_can_delete_project();
 
 -- delete erverything associated with the project
 CREATE OR REPLACE FUNCTION delete_project_details()
@@ -668,51 +647,11 @@ EXECUTE FUNCTION delete_project_details();
 --**BR23**. A user can only delete a task if he is the author of that task or a coordinator of that project
 -- in 2 parts
 -- only a coordinator or author can delete the task
-CREATE OR REPLACE FUNCTION author_or_coordinator_can_delete_task()
-RETURNS TRIGGER AS $$
-BEGIN
-  IF OLD.idAuthor IS NOT NULL AND OLD.idAuthor = current_setting('jwt.claims.user_id')::INTEGER THEN
-    RETURN OLD;  -- deixa o author apagar a task
-  END IF;
 
-  IF OLD.idProject IS NOT NULL THEN
-    IF current_setting('jwt.claims.user_id')::INTEGER IN (
-      SELECT idUser
-      FROM ProjectMemberships
-      WHERE idProject = OLD.idProject
-      AND is_coordinator = TRUE
-    ) THEN
-      RETURN OLD;  -- deixa o coordinator apagar a task
-    ELSE
-      RAISE EXCEPTION 'Only the task author or a project coordinator can delete the task.';
-    END IF;
-  END IF;
-
-  RETURN NULL;  -- de resto nao deixa apagar
-END;
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER author_or_coordinator_delete_task_trigger
-BEFORE DELETE ON Tasks
-FOR EACH ROW
-EXECUTE FUNCTION author_or_coordinator_can_delete_task();
 
 -- delete everything associated with the task
 
-CREATE OR REPLACE FUNCTION delete_comments_on_task_delete()
-RETURNS TRIGGER AS $$
-BEGIN
-    DELETE FROM Comments
-    WHERE idPost IN (SELECT idPost FROM Posts WHERE idTask = OLD.idTask);
 
-    RETURN OLD;
-END;
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER delete_task_comments
-BEFORE DELETE ON Tasks
-FOR EACH ROW
-EXECUTE FUNCTION delete_comments_on_task_delete();
 
 -- povoar
 
