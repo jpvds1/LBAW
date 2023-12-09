@@ -60,6 +60,8 @@ Route::controller(ProjectController::class)->group(function(){
     Route::post('/project/unfavorite', 'unfavoriteProject')->name('unfavorite');
     Route::delete('/project/{id}/delete', 'deleteProject')->name('deleteproject');
     Route::post('/project/{id}/archive', 'archiveProject')->name('archiveproject');
+    Route::get('/project/{id}/edit', 'showProjectEditForm')->name('editproject');
+    Route::post('/project/{id}/edit', 'editProject')->name('editproject');
 });
 
 

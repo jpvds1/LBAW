@@ -31,7 +31,7 @@
             @else
             <p class="not_found">No comments found for this task.</p>
             @endif
-            @if ($project->archived == FALSE)
+            @if ($project->archived == FALSE && Auth::user()->getAdmin() == FALSE)
                 <article class="comment_form">
                     @include('partials.commentform', ['task' => $task, 'project' => $project])
                 </article>
