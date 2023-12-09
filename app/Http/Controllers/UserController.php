@@ -93,10 +93,12 @@ class UserController extends Controller
             'description' => 'string|max:400'
         ]);
         $user = Auth::user()->getId();
-        $image = null;
+        $image = Auth::user()->image;
         if ($request->hasFile('file') && $request->file('file')->isValid()) {
             $image = FileController::upload($request);
+            FileController::delete('profile/'.Auth::user()->image);
         }
+        
         User::where("iduser", $user)->update([
             "username" => $request->username,
             "name" => $request->name,

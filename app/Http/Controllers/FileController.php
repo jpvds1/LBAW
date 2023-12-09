@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
 
 class FileController extends Controller
 {
@@ -65,11 +66,17 @@ class FileController extends Controller
         $extension = $file->getClientOriginalExtension();
     
         // Hashing
-        $fileName = $file->hashName(); // generate a random unique id
+        $fileName = $file->hashName();
     
         // Save in correct folder and disk
         $file->storeAs($type, $fileName, self::$diskName);
         return $fileName;
+    }
+
+    static function delete(String $image){
+        if (Storage::disk('public')->exists($image)) {
+            Storage::disk('public')->delete($image);
+        }
     }
     
     
