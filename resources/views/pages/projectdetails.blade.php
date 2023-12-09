@@ -26,6 +26,10 @@
                     <button type="submit">Archive Project</button>
                 @endif
             </form>
+        @else
+            @if ($project->archived == TRUE)
+                <p>Archived</p>
+            @endif
         @endif
         <p>Category: {{$project->category}}</p>
         <line></line>
