@@ -88,8 +88,8 @@ class UserController extends Controller
         $this->authorize('appealBlock', User::class);
         $appeal = new Appeal();
         $appeal->reason = $request->reason;
-        $appeal->idblock = $request->idblock;
         $appeal->date = date("Y-m-d");
+        $appeal->iduser = Auth::user()->getId();
         $appeal->save();
         return redirect('appealblock')->withSuccess('You have successfully appealed your block!');
     }

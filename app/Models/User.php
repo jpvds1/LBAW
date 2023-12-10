@@ -71,7 +71,6 @@ class User extends Authenticatable
     {
         return $this->iduser;
     }
-
     public function getName()
     {
         if ($this->getBlocked() == 1)
@@ -138,7 +137,6 @@ class User extends Authenticatable
     {
         return Block::where('iduser', $this->iduser)->exists();
     }
-
     public function getAdmin()
     {
         return $this->admin;
@@ -161,13 +159,11 @@ class User extends Authenticatable
 
     public function hasAppeal()
     {
-        $block = Block::where('iduser', $this->iduser)->firstOrFail();
-        return Appeal::where('idblock', $block->idblock)->exists();
+        return Appeal::where('iduser', $this->iduser)->exists();
     }
 
     public function getAppeal()
     {
-        $block = Block::where('iduser', $this->iduser)->firstOrFail();
-        return Appeal::where('idblock', $block->idblock)->firstOrFail();
+        return Appeal::findOrFail($this->iduser);
     }
 }

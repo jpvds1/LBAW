@@ -17,7 +17,7 @@ class Appeal extends Model
      * @var string
      */
     protected $table = 'appeals';
-    protected $primaryKey = 'idappeal';
+    protected $primaryKey = 'iduser';
 
     /**
      * Indicates if the model should be timestamped.
@@ -33,28 +33,27 @@ class Appeal extends Model
      */
     protected $fillable = [
         'reason',
-        'date',
-        'idblock'
+        'date'
     ];
 
     public function getId(): int
     {
-        return $this->idblock;
+        return $this->iduser;
     }
 
     public function getIdBlock(): int
     {
-        return $this->idblock;
+        return Block::where('iduser', $this->iduser)->first()->idblock;
     }
 
     public function getBlock()
     {
-        return Block::findOrFail($this->idblock);
+        return Block::findOrFail($this->getIdBlock());
     }
 
     public function getIdUser(): int
     {
-        return $this->getBlock()->getIdUser();
+        return $this->iduser;
     }
 
     public function getDate()
