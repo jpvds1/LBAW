@@ -16,16 +16,6 @@ class UserPolicy
         //
     }
 
-    public function blockUser(User $user)
-    {
-        return $user->admin;
-    }
-
-    public function unblockUser(User $user)
-    {
-        return $user->admin;
-    }
-
     public function showUserProjects(User $user)
     {
         return Auth::check();
@@ -33,12 +23,12 @@ class UserPolicy
 
     public function showUserProfile(User $user)
     {
-        return !($user->blocked) && Auth::check();
+        return !($user->getBlocked()) && Auth::check();
     }
 
     public function showUserForm(User $user)
     {
-        return !($user->blocked) && Auth::check();
+        return !($user->getBlocked()) && Auth::check();
     }
 
     public function deleteProfile(User $user)
@@ -48,16 +38,46 @@ class UserPolicy
 
     public function showAdminUsers(User $user)
     {
-        return $user->getAdmin();
+        return Auth::check() && $user->getAdmin();
     }
 
     public function showAdminProjects(User $user)
     {
-        return $user->getAdmin();
+        return Auth::check() && $user->getAdmin();
     }
 
     public function showAdminReports(User $user)
     {
-        return $user->getAdmin();
+        return Auth::check() && $user->getAdmin();
+    }
+
+    public function showAdminAppeals(User $user)
+    {
+        return Auth::check() && $user->getAdmin();
+    }
+
+    public function blockUser(User $user)
+    {
+        return Auth::check() && $user->getAdmin();
+    }
+
+    public function unblockUser(User $user)
+    {
+        return Auth::check() && $user->getAdmin();
+    }
+
+    public function showAppealBlockPage(User $user)
+    {
+        return Auth::check() && $user->getBlocked();
+    }
+
+    public function appealBlock(User $user)
+    {
+        return Auth::check() && $user->getBlocked();
+    }
+
+    public function deleteAppeal(User $user)
+    {
+        return Auth::check() && $user->getAdmin();
     }
 }

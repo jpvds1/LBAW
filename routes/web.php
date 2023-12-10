@@ -78,10 +78,14 @@ Route::controller(UserController::class)->group(function () {
     Route::post('/editprofile', 'update');
     Route::post('/deleteprofile', 'deleteProfile')->name('deleteprofile');
     Route::post('/user/{id}/block', 'blockUser');
-    Route::post('/user/{id}/unblock', 'unblockUser');
+    Route::delete('/user/{id}/unblock', 'unblockUser');
     Route::get('/admin/users', 'showAdminUsers');
     Route::get('/admin/projects', 'showAdminProjects');
     Route::get('/admin/reports', 'showAdminReports');
+    Route::get('/admin/appeals', 'showAdminAppeals');
+    Route::get('/appealblock', 'showAppealBlockPage')->name('appealblock');
+    Route::post('/appealblock', 'appealBlock')->name('appealblock');
+    Route::delete('/deleteappeal', 'deleteAppeal')->name('deleteappeal');
 });
 
 
