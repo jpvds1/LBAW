@@ -34,14 +34,16 @@ CREATE TABLE Users (
     username VARCHAR(30) NOT NULL UNIQUE,
 	name VARCHAR(30),
     email VARCHAR(50) NOT NULL UNIQUE,
-    password VARCHAR(200) NOT NULL,
+    password VARCHAR(200),
     description VARCHAR(400),
     date_of_entry DATE NOT NULL CHECK (date_of_entry <= CURRENT_DATE),
     date_of_birth DATE NOT NULL CHECK (date_of_birth <= CURRENT_DATE),
     image VARCHAR(100),
     deleted BOOLEAN NOT NULL DEFAULT false,
     private BOOLEAN NOT NULL DEFAULT false,
-    admin BOOLEAN NOT NULL DEFAULT false
+    admin BOOLEAN NOT NULL DEFAULT false,
+    idGoogle VARCHAR
+
 );
 
 /*
