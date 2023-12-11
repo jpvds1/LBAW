@@ -48,6 +48,16 @@ class Project extends Model
         return $this->idproject;
     }
 
+    public function getArchived()
+    {
+        return $this->archived;
+    }
+
+    public function getName()
+    {
+        return $this->name;
+    }
+
     public function users()
     {
         return $this->belongsToMany(User::class, 'projectmemberships', 'idproject', 'iduser');

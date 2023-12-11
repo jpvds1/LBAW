@@ -35,7 +35,8 @@ class Logbook extends Model
         'date',
         'action',
         'idproject',
-        'idauthor'
+        'idauthor',
+        'description'
     ];
 
     public function getId(): int
@@ -61,6 +62,11 @@ class Logbook extends Model
     public function getIdAuthor(): int
     {
         return $this->idauthor;
+    }
+
+    public function getDescription(): string
+    {
+        return $this->description;
     }
 
     public function getProject(): Project

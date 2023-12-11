@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Models\Project;
 use App\Models\Comment;
 use App\Models\Assigned;
+use App\Models\Logbook;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -81,6 +82,14 @@ class TaskController extends Controller
             'status' => $request->status
         ]);
 
+        $logbook = new Logbook();
+        $logbook->idproject = $request->id;
+        $logbook->idauthor = $userid;
+        $logbook->date = date('Y-m-d H:i:s');
+        $logbook->action = 'create task';
+        $logbook->description = User::findOrFail($userid)->getName() . ' created task ' . $request->name;
+        $logbook->save();
+
         return redirect('project/' . strval($request->id) . '/tasks')->withSuccess('You have successfully created a task!');
     }
 
@@ -114,6 +123,14 @@ class TaskController extends Controller
             'status' => $request->status
         ]);
 
+        $logbook = new Logbook();
+        $logbook->idproject = $request->idproject;
+        $logbook->idauthor = Auth::user()->getId();
+        $logbook->date = date('Y-m-d H:i:s');
+        $logbook->action = 'edit task';
+        $logbook->description = Auth::user()->getName() . ' edited task ' . $request->name;
+        $logbook->save();
+
         return redirect('project/' . strval($request->idproject) . '/task/' . strval($request->idtask))->withSuccess('You have successfully edited a task!');
     }
 
@@ -127,6 +144,14 @@ class TaskController extends Controller
             'iduser' => $request->iduser,
             'idtask' => $request->idtask
         ]);
+
+        $logbook = new Logbook();
+        $logbook->idproject = $request->idproject;
+        $logbook->idauthor = Auth::user()->getId();
+        $logbook->date = date('Y-m-d H:i:s');
+        $logbook->action = 'assign task';
+        $logbook->description = Auth::user()->getName() . ' assigned member ' . User::findOrFail($request->iduser)->getName() . ' to task ' . $task->name;
+        $logbook->save();
 
         return redirect('project/' . strval($request->idproject) . '/task/' . strval($request->idtask))->withSuccess('Member assigned successfully!');
     }
@@ -142,6 +167,15 @@ class TaskController extends Controller
 
         if ($assignment) {
             $assignment->delete();
+
+            $logbook = new Logbook();
+            $logbook->idproject = $idproject;
+            $logbook->idauthor = Auth::user()->getId();
+            $logbook->date = date('Y-m-d H:i:s');
+            $logbook->action = 'unassign task';
+            $logbook->description = Auth::user()->getName() . ' unassigned member ' . User::findOrFail($iduser)->getName() . ' from task ' . $task->name;
+            $logbook->save();
+
             return redirect('project/' . strval($idproject) . '/task/' . strval($idtask))->withSuccess('Member unassigned successfully!');
         } else {
             return redirect('project/' . strval($idproject) . '/task/' . strval($idtask))->withErrors('Member assignment not found!');

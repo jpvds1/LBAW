@@ -14,6 +14,7 @@ use App\Models\User;
 use App\Models\Project;
 use App\Models\Membership;
 use App\Models\Favorite;
+use App\Models\Logbook;
 
 class ProjectController extends Controller
 {
@@ -64,6 +65,14 @@ class ProjectController extends Controller
             'idauthor' => $userid
         ]);
 
+        $logbook = new Logbook();
+        $logbook->idproject = $project->getId();
+        $logbook->date = date('Y-m-d H:i:s');
+        $logbook->idauthor = $userid;
+        $logbook->action = 'create project';
+        $logbook->description = strval(Auth::user()->getName()) . ' created the project ' . strval($project->getName());
+        $logbook->save();
+
         return redirect('project/' . strval($project->getId()))->withSuccess('You have successfully created a project!');
     }
 
@@ -74,6 +83,15 @@ class ProjectController extends Controller
 
         $membership = Membership::where('iduser', Auth::user()->getId())->where('idproject', $request->idproject)->firstOrFail();
         $membership->delete();
+
+        $logbook = new Logbook();
+        $logbook->idproject = $project->getId();
+        $logbook->date = date('Y-m-d H:i:s');
+        $logbook->idauthor = Auth::user()->getId();
+        $logbook->action = 'leave project';
+        $logbook->description = strval(Auth::user()->getName()) . ' left the project';
+        $logbook->save();
+
         return redirect('/home')->withSuccess('You have successfully left a project!');
     }
 
@@ -91,8 +109,25 @@ class ProjectController extends Controller
         $project = Project::findOrFail($request->idproject);
         $this->authorize('archiveProject', $project);
 
-        $project->archived = !$project->archived;
+        $project->archived = !$project->getArchived();
         $project->save();
+
+        $logbook = new Logbook();
+        $logbook->idproject = $project->getId();
+        $logbook->date = date('Y-m-d H:i:s');
+        $logbook->idauthor = Auth::user()->getId();
+        if ($project->getArchived())
+        {
+            $logbook->action = 'archive';
+            $logbook->description = strval(Auth::user()->getName()) . ' archived the project';
+        }
+        else
+        {
+            $logbook->action = 'unarchive';
+            $logbook->description = strval(Auth::user()->getName()) . ' unarchived the project';
+        }
+        $logbook->save();
+        
         return redirect('/project/'.strval($project->idproject))->withSuccess('You have successfully archived a project!');
     }
 
@@ -119,6 +154,14 @@ class ProjectController extends Controller
         $project->category = $request->category;
         $project->description = $request->description;
         $project->save();
+
+        $logbook = new Logbook();
+        $logbook->idproject = $project->getId();
+        $logbook->date = date('Y-m-d H:i:s');
+        $logbook->idauthor = Auth::user()->getId();
+        $logbook->action = 'edit project';
+        $logbook->description = strval(Auth::user()->getName()) . ' edited the project details';
+        $logbook->save();
 
         return redirect('/project/'.strval($project->idproject))->withSuccess('You have successfully edited a project!');
     }
@@ -158,6 +201,14 @@ class ProjectController extends Controller
         $membership->is_coordinator = false;
         $membership->save();
 
+        $logbook = new Logbook();
+        $logbook->idproject = $project->getId();
+        $logbook->date = date('Y-m-d H:i:s');
+        $logbook->idauthor = Auth::user()->getId();
+        $logbook->action = 'demote member';
+        $logbook->description = strval(Auth::user()->getName()) . ' demoted ' . User::findOrFail($request->iduser)->getName();
+        $logbook->save();
+
         return redirect('project/' . strval($request->idproject) . '/members')->withSuccess('You have successfully demoted a member!');
     }
 
@@ -171,6 +222,14 @@ class ProjectController extends Controller
         $membership->is_coordinator = true;
         $membership->save();
 
+        $logbook = new Logbook();
+        $logbook->idproject = $project->getId();
+        $logbook->date = date('Y-m-d H:i:s');
+        $logbook->idauthor = Auth::user()->getId();
+        $logbook->action = 'promote member';
+        $logbook->description = strval(Auth::user()->getName()) . ' promoted ' . User::findOrFail($request->iduser)->getName();
+        $logbook->save();
+
         return redirect('project/' . strval($request->idproject) . '/members')->withSuccess('You have successfully promoted a member!');
     }
 
@@ -181,6 +240,15 @@ class ProjectController extends Controller
 
         $membership = Membership::where('iduser', $request->iduser)->where('idproject', $request->idproject)->firstOrFail();
         $membership->delete();
+
+        $logbook = new Logbook();
+        $logbook->idproject = $project->getId();
+        $logbook->date = date('Y-m-d H:i:s');
+        $logbook->idauthor = Auth::user()->getId();
+        $logbook->action = 'remove member';
+        $logbook->description = strval(Auth::user()->getName()) . ' removed ' . User::findOrFail($request->iduser)->getName();
+        $logbook->save();
+
         return redirect('project/' . strval($request->idproject) . '/members')->withSuccess('You have successfully removed a member!');
     }
 
@@ -213,6 +281,14 @@ class ProjectController extends Controller
             'is_coordinator' => false
         ]);
 
+        $logbook = new Logbook();
+        $logbook->idproject = $project->getId();
+        $logbook->date = date('Y-m-d H:i:s');
+        $logbook->idauthor = Auth::user()->getId();
+        $logbook->action = 'add member';
+        $logbook->description = strval(Auth::user()->getName()) . ' added ' . $user->getName();
+        $logbook->save();
+
         return redirect('project/' . strval($request->idproject) . '/members')->withSuccess('You have successfully added a member!');
     }
 
@@ -242,6 +318,4 @@ class ProjectController extends Controller
 
         return redirect('/home')->withSuccess('You have successfully removed a project from your favorites!');
     }
-
-    
 }

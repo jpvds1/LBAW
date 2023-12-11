@@ -4,7 +4,7 @@
             {{$action->getAuthor()->getName()}} 
         </div>
         <div class="row">
-            {{$action->getAction()}}
+            {{$action->getDescription()}}
         </div>
     </div>
     <div class="col">
