@@ -164,6 +164,11 @@ class User extends Authenticatable
         return $this->hasMany(Follow::class, 'idfollower', 'iduser');
     }
 
+    public function follows(string $userid)
+    {
+        return Follow::where('idfollower', $this->iduser)->where('idfollowed', $userid)->exists();
+    }
+
     public function Favorites()
     {
         return $this->hasMany(Favorite::class, 'iduser', 'iduser');

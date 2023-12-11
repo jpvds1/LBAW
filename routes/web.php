@@ -102,8 +102,8 @@ Route::controller(UserController::class)->group(function () {
 Route::controller(FollowController::class)->group(function () {
     Route::get('/user/{id}/followers', 'showFollowers');
     Route::get('/user/{id}/following', 'showFollowing');
-    Route::post('/user/{id}/follow', 'followUser')->name('followuser');
-    Route::post('/user/{id}/unfollow', 'unfollowUser')->name('unfollowuser');
+    Route::post('/user/{id}/follow', 'followUser')->name('follow');
+    Route::delete('/user/{id}/unfollow', 'unfollowUser')->name('unfollow');
 });
 
 

@@ -29,4 +29,26 @@ class FollowController extends Controller
         $following = $user->following;
         return view('pages.following', ['following' => $following]);
     }
+
+    public function followUser(Request $request)
+    {
+        $this->authorize('follow', Follow::class);
+
+        $follow = new Follow();
+        $follow->idfollowed = $request->iduser;
+        $follow->idfollower = Auth::user()->getId();
+        $follow->save();
+
+        return redirect()->back();
+    }
+
+    public function unfollowUser(Request $request)
+    {
+        $this->authorize('unfollow', Follow::class);
+
+        $follow = Follow::where('idfollowed', $request->iduser)->where('idfollower', Auth::user()->getId())->first();
+        $follow->delete();
+
+        return redirect()->back();
+    }
 }
