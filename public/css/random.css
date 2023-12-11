@@ -1,0 +1,17 @@
+.square {
+    width: 2em; /* Set the desired width */
+    height: 2em; /* Set the desired height */
+    background-color: #ffffff; /* Set the background color for the empty square */
+    border: 0.2em solid #ccc; /* Add a border for better visibility (optional) */
+  }
+  
+  .check::after {
+    content: '\2713'; /* Unicode checkmark character */
+    font-size: 2em; /* Set the font size for the checkmark */
+    color: #4caf50; /* Set the color for the checkmark */
+    position: relative;
+    top: -35%;
+    left: 0%;
+    transform: translate(-50%, -50%);
+  }
+  

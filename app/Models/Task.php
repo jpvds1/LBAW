@@ -48,6 +48,16 @@ class Task extends Model
         return $this->idtask;
     }
 
+    public function getStatus(): string
+    {
+        return $this->status;
+    }
+
+    public function getName(): string
+    {
+        return $this->name;
+    }
+
     public function comments(): HasMany
     {
         return $this->hasMany(Comment::class, 'idtask', 'idtask');
