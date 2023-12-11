@@ -17,20 +17,22 @@
                     <p>{{$user->getUsername()}}</p>
                 </article>
             </div>
-            @if (!Auth::user()->follows($user->getId()))
-                <form class="col" method="POST" action="{{route('follow', ['id' => request('id')])}}">
-                    @method('POST')
-                    {{ csrf_field() }}
-                    <input id="iduser" type="hidden" name="iduser" value="{{ request('id') }}">
-                    <button type="submit">Follow</button>
-                </form>
-            @else
-                <form class="col" method="POST" action="{{route('unfollow', ['id' => request('id')])}}">
-                    @method('DELETE')
-                    {{ csrf_field() }}
-                    <input id="iduser" type="hidden" name="iduser" value="{{ request('id') }}">
-                    <button type="submit">Unfollow</button>
-                </form>
+            @if (!Auth::user()->getAdmin())
+                @if (!Auth::user()->follows($user->getId()))
+                    <form class="col" method="POST" action="{{route('follow', ['id' => request('id')])}}">
+                        @method('POST')
+                        {{ csrf_field() }}
+                        <input id="iduser" type="hidden" name="iduser" value="{{ request('id') }}">
+                        <button type="submit">Follow</button>
+                    </form>
+                @else
+                    <form class="col" method="POST" action="{{route('unfollow', ['id' => request('id')])}}">
+                        @method('DELETE')
+                        {{ csrf_field() }}
+                        <input id="iduser" type="hidden" name="iduser" value="{{ request('id') }}">
+                        <button type="submit">Unfollow</button>
+                    </form>
+                @endif
             @endif
         </div>      
 
