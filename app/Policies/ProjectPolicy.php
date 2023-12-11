@@ -21,8 +21,7 @@ class ProjectPolicy
 
     public function show(User $user, Project $project)
     {
-        $membership = Membership::where('idproject', $project->getId())->where('iduser', $user->getId());
-        return Auth::check() && $membership && !$user->getBlocked();
+        return Auth::check() && Membership::where('idproject', $project->getId())->where('iduser', $user->getId())->exists() && !$user->getBlocked();
     }
 
     public function showProjectForm(User $user)
@@ -37,14 +36,12 @@ class ProjectPolicy
 
     public function showProjectTasks(User $user, Project $project)
     {
-        $membership = Membership::where('idproject', $project->getId())->where('iduser', $user->getId());
-        return Auth::check() && $membership && !$user->getBlocked();
+        return Auth::check() && Membership::where('idproject', $project->getId())->where('iduser', $user->getId())->exists() && !$user->getBlocked();
     }
 
     public function showProjectMembers(User $user, Project $project)
     {
-        $membership = Membership::where('idproject', $project->getId())->where('iduser', $user->getId());
-        return Auth::check() && $membership && !$user->getBlocked();
+        return Auth::check() && Membership::where('idproject', $project->getId())->where('iduser', $user->getId())->exists() && !$user->getBlocked();
     }
 
     public function demoteMember(User $user, Project $project)
@@ -83,5 +80,10 @@ class ProjectPolicy
     public function editProject(User $user, Project $project)
     {
         return Auth::check() && $project->isCoordinator($user->getId());
+    }
+
+    public function showProjectLogbook(User $user, Project $project)
+    {
+        return Auth::check() && Membership::where('idproject', $project->getId())->where('iduser', $user->getId())->exists() && !$user->getBlocked();
     }
 }

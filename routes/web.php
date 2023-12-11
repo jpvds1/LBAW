@@ -63,6 +63,7 @@ Route::controller(ProjectController::class)->group(function(){
     Route::post('/project/{id}/archive', 'archiveProject')->name('archiveproject');
     Route::get('/project/{id}/edit', 'showProjectEditForm')->name('editproject');
     Route::post('/project/{id}/edit', 'editProject')->name('editproject');
+    Route::get('/project/{id}/logbook', 'showProjectLogbook')->name('logbook');
 });
 
 

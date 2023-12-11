@@ -91,7 +91,7 @@ CREATE TABLE ProjectMemberships (
 CREATE TABLE Logbooks (
     idLogbook serial PRIMARY KEY,
     date DATE NOT NULL CHECK (date <= CURRENT_DATE),
-    actions action_types NOT NULL,
+    action action_types NOT NULL,
     idProject INTEGER NOT NULL REFERENCES Projects(idProject) ON UPDATE CASCADE
 );
 
@@ -770,7 +770,7 @@ VALUES
 
 
 
-INSERT INTO Logbooks (date, actions, idProject)
+INSERT INTO Logbooks (date, action, idProject)
 VALUES 
     ('2023-10-25', 'create task', 1),
     ('2023-10-26', 'assign task', 2),

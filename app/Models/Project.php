@@ -6,6 +6,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+use App\Models\User;
+use App\Models\Task;
+use App\Models\Logbook;
+
 class Project extends Model
 {
     use HasFactory;
@@ -52,6 +56,16 @@ class Project extends Model
     public function tasks(): HasMany
     {
         return $this->hasMany(Task::class, 'idproject', 'idproject');
+    }
+
+    public function logbooks(): HasMany
+    {
+        return $this->hasMany(Logbook::class, 'idproject', 'idproject');
+    }
+
+    public function logbooksOrdered()
+    {
+        return $this->logbooks()->orderBy('date', 'desc')->get();
     }
 
     public function isCoordinator(string $iduser)

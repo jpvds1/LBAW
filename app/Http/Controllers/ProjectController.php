@@ -33,6 +33,15 @@ class ProjectController extends Controller
         return view('pages.createproject');
     }
 
+    public function showProjectLogbook(string $id): View
+    {
+        $project = Project::findOrFail($id);
+
+        $this->authorize('showProjectLogbook', $project);
+
+        return view('pages.logbook', ['project' => $project]);
+    }
+
     public function createProject(Request $request)
     {
         $request->validate([
