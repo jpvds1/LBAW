@@ -22,7 +22,7 @@ class FileController extends Controller
         return array_key_exists($type, self::$systemTypes);
     }
     
-    private static function defaultAsset(String $type) {
+    public static function defaultAsset(String $type) {
         return asset($type . '/' . self::$default);
     }
     
