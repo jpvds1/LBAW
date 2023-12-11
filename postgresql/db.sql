@@ -23,7 +23,7 @@ DROP TABLE IF EXISTS Appeals;
 
 -- Create ENUMs
 CREATE TYPE category_types AS ENUM('business', 'product development', 'service development', 'research', 'management', 'not defined');
-CREATE TYPE action_types AS ENUM('create task', 'assign task', 'complete task', 'delete task', 'add member', 'remove member', 'promote member', 'demote Project_coordinator', 'change description', 'archive');
+CREATE TYPE action_types AS ENUM('create task', 'edit task', 'assign task', 'unassign task', 'complete task', 'delete task', 'add member', 'remove member', 'promote member', 'demote member', 'change description', 'archive', 'unarchive', 'create project', 'leave project', 'edit project');
 CREATE TYPE status_types AS ENUM('unfinished', 'finished', 'in progress', 'idle');
 CREATE TYPE priority_types AS ENUM('low', 'medium', 'high');
 
@@ -90,9 +90,11 @@ CREATE TABLE ProjectMemberships (
 -- Create the Logbooks table
 CREATE TABLE Logbooks (
     idLogbook serial PRIMARY KEY,
-    date DATE NOT NULL CHECK (date <= CURRENT_DATE),
-    actions action_types NOT NULL,
-    idProject INTEGER NOT NULL REFERENCES Projects(idProject) ON UPDATE CASCADE
+    date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    action action_types NOT NULL,
+    idProject INTEGER NOT NULL REFERENCES Projects(idProject) ON UPDATE CASCADE,
+    idAuthor INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE,
+    description VARCHAR(400) NOT NULL
 );
 
 -- Create the Posts table
@@ -770,13 +772,13 @@ VALUES
 
 
 
-INSERT INTO Logbooks (date, actions, idProject)
+INSERT INTO Logbooks (date, action, idProject, idAuthor, description)
 VALUES 
-    ('2023-10-25', 'create task', 1),
-    ('2023-10-26', 'assign task', 2),
-	('2023-10-26', 'create task', 2),
-	('2023-10-26', 'add member', 3),
-	('2023-10-26', 'add member', 3);
+    ('2023-10-25', 'create task', 1, 2, 'Jane Doe created task ?'),
+    ('2023-10-26', 'assign task', 2, 2, 'Jane Doe assigned ? to ?'),
+	('2023-10-26', 'create task', 2, 2, 'Jane Doe created task ?'),
+	('2023-10-26', 'add member', 3, 2, 'Jane Doe added member ?'),
+	('2023-10-26', 'add member', 3, 2, 'Jane Doe added member ?');
 
 
 
