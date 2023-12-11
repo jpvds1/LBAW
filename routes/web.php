@@ -140,3 +140,10 @@ Route::controller(ReportController::class)->group(function () {
 });
 
 Route::post('/file/upload', [FileController::class, 'upload']);
+
+
+// Google Auth
+Route::controller(GoogleController::class)->group(function () {
+    Route::get('auth/google', 'redirect')->name('google-auth');
+    Route::get('auth/google/call-back', 'callbackGoogle')->name('google-call-back');
+});
