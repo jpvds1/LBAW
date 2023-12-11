@@ -105,6 +105,48 @@ class TaskController extends Controller
         return view('pages.edittask', ['task' => $task, 'project' => $project, 'author' => $author]);
     }
 
+    public function completeTask(Request $request)
+    {
+        $task = Task::findOrFail($request->idtask);
+
+        $this->authorize('completeTask', $task);
+
+        $task->update([
+            'status' => 'finished'
+        ]);
+
+        $logbook = new Logbook();
+        $logbook->idproject = $task->getIdProject();
+        $logbook->idauthor = Auth::user()->getId();
+        $logbook->date = date('Y-m-d H:i:s');
+        $logbook->action = 'complete task';
+        $logbook->description = Auth::user()->getName() . ' completed task ' . $task->name;
+        $logbook->save();
+
+        return redirect('project/' . strval($task->getIdProject()) . '/checklist')->withSuccess('Task completed successfully!');
+    }
+
+    public function uncompleteTask(Request $request)
+    {
+        $task = Task::findOrFail($request->idtask);
+
+        $this->authorize('uncompleteTask', $task);
+
+        $task->update([
+            'status' => 'in progress'
+        ]);
+
+        $logbook = new Logbook();
+        $logbook->idproject = $task->getIdProject();
+        $logbook->idauthor = Auth::user()->getId();
+        $logbook->date = date('Y-m-d H:i:s');
+        $logbook->action = 'revert task status';
+        $logbook->description = Auth::user()->getName() . ' reverted status of task ' . $task->name;
+        $logbook->save();
+
+        return redirect('project/' . strval($task->getIdProject()) . '/checklist')->withSuccess('Task completed successfully!');
+    }
+
     public function editTask(Request $request)
     {
         $request->validate([

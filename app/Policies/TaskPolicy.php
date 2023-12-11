@@ -76,4 +76,14 @@ class TaskPolicy
 
         return Auth::check() && ($coordinator || $author || $assigned) && !$user->getBlocked();
     }
+
+    public function completeTask(User $user, Task $task)
+    {
+        return Auth::check() && !$user->getBlocked() && ($task->isUserAssigned($user->getId()) || $user->isCoordinator($task->idproject));
+    }
+
+    public function uncompleteTask(User $user, Task $task)
+    {
+        return Auth::check() && !$user->getBlocked() && ($task->isUserAssigned($user->getId()) || $user->isCoordinator($task->idproject));
+    }
 }

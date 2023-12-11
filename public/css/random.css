@@ -10,8 +10,8 @@
     font-size: 2em; /* Set the font size for the checkmark */
     color: #4caf50; /* Set the color for the checkmark */
     position: relative;
-    top: -35%;
-    left: 0%;
+    top: -90%;
+    left: -650%;
     transform: translate(-50%, -50%);
   }
   

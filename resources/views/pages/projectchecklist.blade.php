@@ -14,7 +14,9 @@
         </div>
         <div class="row" style="margin-left: 1%">
             @foreach ($project->tasks as $task)
-                @include ('partials.checklisttask', ['task' => $task])
+                @if (Auth::user()->isCoordinator($project->idproject) || $task->isUserAssigned(Auth::user()->iduser))
+                    @include ('partials.checklisttask', ['task' => $task])
+                @endif
             @endforeach
         </div>
     </div>

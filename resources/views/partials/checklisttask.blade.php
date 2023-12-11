@@ -5,14 +5,22 @@
                 {{$task->getName()}}
             </div>
             <div class="col">
-                <div class="square check"></div>
+                <form action="{{route('uncompletetask')}}" method="POST">
+                    @csrf
+                    <input type="hidden" name="idtask" value="{{$task->getId()}}">
+                    <button class="btn square check"></button>
+                </form>
             </div>
         @else
             <div class="col d-flex flex-column">
                 {{$task->getName()}}
             </div>
             <div class="col">
-                <div class="square"></div>
+                <form action="{{route('completetask')}}" method="POST">
+                    @csrf
+                    <input type="hidden" name="idtask" value="{{$task->getId()}}">
+                    <button class="btn square"></button>
+                </form>
             </div>
         @endif
     </div>

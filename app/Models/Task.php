@@ -58,6 +58,21 @@ class Task extends Model
         return $this->name;
     }
 
+    public function getPriority(): string
+    {
+        return $this->priority;
+    }
+
+    public function getIdAuthor(): int
+    {
+        return $this->idauthor;
+    }
+
+    public function getIdProject(): int
+    {
+        return $this->idproject;
+    }
+
     public function comments(): HasMany
     {
         return $this->hasMany(Comment::class, 'idtask', 'idtask');
