@@ -15,6 +15,7 @@ use App\Http\Controllers\TaskController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\MailController;
 use App\Http\Controllers\FileController;
+use App\Http\Controllers\FollowController;
 
 /*
 |--------------------------------------------------------------------------
@@ -96,6 +97,13 @@ Route::controller(UserController::class)->group(function () {
     Route::get('/appealblock', 'showAppealBlockPage')->name('appealblock');
     Route::post('/appealblock', 'appealBlock')->name('appealblock');
     Route::delete('/deleteappeal', 'deleteAppeal')->name('deleteappeal');
+});
+
+Route::controller(FollowController::class)->group(function () {
+    Route::get('/user/{id}/followers', 'showFollowers');
+    Route::get('/user/{id}/following', 'showFollowing');
+    Route::post('/user/{id}/follow', 'followUser')->name('followuser');
+    Route::post('/user/{id}/unfollow', 'unfollowUser')->name('unfollowuser');
 });
 
 

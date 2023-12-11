@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Log;
 
 class Follow extends Model
 {
@@ -15,7 +16,7 @@ class Follow extends Model
      * @var string
      */
     protected $table = 'follows';
-    protected $primaryKey = 'idFollow';
+    protected $primaryKey = 'idfollow';
 
     /**
      * Indicates if the model should be timestamped.
@@ -30,9 +31,33 @@ class Follow extends Model
      * @var array
      */
     protected $fillable = [
-        'idFollowed',
-        'idFollower',
+        'idfollowed',
+        'idfollower',
     ];
 
+    public function getId(): int
+    {
+        log::info($this);
+        return $this->idfollow;
+    }
 
+    public function getIdFollowed(): int
+    {
+        return $this->idfollowed;
+    }
+
+    public function getIdFollower(): int
+    {
+        return $this->idfollower;
+    }
+
+    public function getFollowed()
+    {
+        return User::findOrFail($this->idfollowed);
+    }
+
+    public function getFollower()
+    {
+        return User::findOrFail($this->idfollower);
+    }
 }

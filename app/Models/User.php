@@ -156,12 +156,12 @@ class User extends Authenticatable
 
     public function followers()
     {
-        return $this->hasMany(Follow::class, 'idfollower', 'iduser');
+        return $this->hasMany(Follow::class, 'idfollowed', 'iduser');
     }
 
-    public function follows()
+    public function following()
     {
-        return $this->hasMany(Follow::class, 'idfollowed', 'iduser');
+        return $this->hasMany(Follow::class, 'idfollower', 'iduser');
     }
 
     public function Favorites()

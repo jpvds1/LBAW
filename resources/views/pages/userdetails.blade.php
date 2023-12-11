@@ -60,12 +60,12 @@
 
         <div class="row">
             <article class="col">
-                <p>Followers</p>
+                <a href="/user/{{request('id')}}/followers" class="text-dark"><p>Followers</p></a>
                 <p>{{$user->followers->count()}}</p>
             </article>
             <article class="col">
-                <p>Following</p>
-                <p>{{$user->follows->count()}}</p>
+                <a href="/user/{{request('id')}}/following" class="text-dark"><p>Follows</p></a>
+                <p>{{$user->following->count()}}</p>
             </article>
         </div>
 
