@@ -48,7 +48,7 @@ class User extends Authenticatable
         'private',
         'admin',
         'image',
-        'google_id',
+        'idgoogle',
     ];
 
     /**

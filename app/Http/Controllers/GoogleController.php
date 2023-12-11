@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Laravel\Socialite\Facades\Socialite;
 
 class GoogleController extends Controller
 {
@@ -12,28 +15,37 @@ class GoogleController extends Controller
 
     public function callbackGoogle() {
 
+        // Creates user via google authentication
         $google_user = Socialite::driver('google')->stateless()->user();
-        $user = User::where('google_id', $google_user->getId())->first();
-        
-        // If the user does not exist, create one
-        if (!$user) {
-
-            // Store the provided name, email, and Google ID in the database
-            $new_user = User::create([
-                'name' => $google_user->getName(),
-                'email' => $google_user->getEmail(),
-                'google_id' => $google_user->getId(),
-            ]);
-
-            Auth::login($new_user);
-
-        // Otherwise, simply log in with the existing user
-        } else {
+        if(User::where('idgoogle', $google_user->getId())->exists()){
+            $user = User::where('idgoogle', $google_user->getId())->first();
             Auth::login($user);
+            return redirect()->intended('home');
         }
-
-        // After login, redirect to homepage
-        return redirect()->intended('home');
+        // Otherwise, simply log in with the existing user
+        else {
+            return view('auth.defineusername', ['name' => $google_user->getName(),'email' => $google_user->getEmail(),'idGoogle' => $google_user->getId()]);
+        }
     }
-    
+
+    public function oAuthRegister(Request $request){
+        $request->validate(['username'=>'required|string', 'date_of_birth' => ['required', 'date',
+            function ($attribute, $value, $fail) {
+                $maxDate = now()->subYears(18)->format('Y-m-d');
+                if ($value >= $maxDate) {
+                    $fail("The date of birth must be before $maxDate.");
+                }
+            },
+        ],]);
+        $user = new User();
+        $user->username=$request->username;
+        $user->name=$request->name;
+        $user->email=$request->email;
+        $user->idgoogle=$request->idGoogle;
+        $user->date_of_entry=date('Y-m-d');
+        $user->date_of_birth=$request->date_of_birth;
+        $user->save();
+        Auth::login($user);
+        return redirect('/');
+    }
 }
