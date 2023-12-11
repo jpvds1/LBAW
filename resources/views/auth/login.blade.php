@@ -39,6 +39,8 @@
         </article>
     </form>
 
+    <a href="{{ route('google-auth') }}">Continue with Google</a>
+
     <a href="{{ route('forgotpassword') }}">
         <div class="d-flex justify-content-center">
             <button class="btn btn-primary">Forgot</button>
