@@ -71,6 +71,7 @@ Route::controller(ProjectController::class)->group(function(){
 // Project Forum
 Route::controller(PostController::class)->group(function(){
     Route::post('/project/{idproject}/forum', 'createPost')->name('addpost');
+    Route::delete('/project/{idproject}/forum/{idpost}/delete', 'deletePost')->name('deletepost');
 });
 
 
