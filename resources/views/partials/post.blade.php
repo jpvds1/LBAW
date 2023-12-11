@@ -12,7 +12,6 @@
                         options
                     </button>
                     <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="/home">Edit</a></li>
                         <li>
                             <form class="dropdown-item" action="{{route('deletepost', ['idproject' => $post->getIdProject(), 'idpost' => $post->getId()])}}" method="POST">
                                 @csrf
