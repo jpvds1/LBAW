@@ -92,7 +92,8 @@ CREATE TABLE Logbooks (
     idLogbook serial PRIMARY KEY,
     date DATE NOT NULL CHECK (date <= CURRENT_DATE),
     action action_types NOT NULL,
-    idProject INTEGER NOT NULL REFERENCES Projects(idProject) ON UPDATE CASCADE
+    idProject INTEGER NOT NULL REFERENCES Projects(idProject) ON UPDATE CASCADE,
+    idAuthor INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE
 );
 
 -- Create the Posts table
@@ -770,13 +771,13 @@ VALUES
 
 
 
-INSERT INTO Logbooks (date, action, idProject)
+INSERT INTO Logbooks (date, action, idProject, idAuthor)
 VALUES 
-    ('2023-10-25', 'create task', 1),
-    ('2023-10-26', 'assign task', 2),
-	('2023-10-26', 'create task', 2),
-	('2023-10-26', 'add member', 3),
-	('2023-10-26', 'add member', 3);
+    ('2023-10-25', 'create task', 1, 2),
+    ('2023-10-26', 'assign task', 2, 2),
+	('2023-10-26', 'create task', 2, 2),
+	('2023-10-26', 'add member', 3, 2),
+	('2023-10-26', 'add member', 3, 2);
 
 
 

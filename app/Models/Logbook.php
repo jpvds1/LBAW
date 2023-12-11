@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+use App\Models\User;
+
 class Logbook extends Model
 {
     use HasFactory;
@@ -32,7 +34,8 @@ class Logbook extends Model
     protected $fillable = [
         'date',
         'action',
-        'idproject'
+        'idproject',
+        'idauthor'
     ];
 
     public function getId(): int
@@ -55,8 +58,18 @@ class Logbook extends Model
         return $this->idproject;
     }
 
+    public function getIdAuthor(): int
+    {
+        return $this->idauthor;
+    }
+
     public function getProject(): Project
     {
         return Project::findOrFail($this->idproject);
+    }
+
+    public function getAuthor(): User
+    {
+        return User::findOrFail($this->idauthor);
     }
 }
