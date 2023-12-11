@@ -4,36 +4,47 @@
 
 @section('content')
 <section id="userprofile">
-    
+
     <article class="image">
-    <h3>Image:</h3>
+        <p>Image:</p>
     </article>
 
     <section id="userinfo">
-    <article class="username">
-    <h3>Username:</h3>
-    <h4>{{$user->getUsername()}}</h4>
-    </article>
+        <article class="username">
+            <p>{{$user->getUsername()}}</p>
+        </article>
 
-    <article class="name">
-    <h3>Name:</h3>
-    <h4>{{$user->getName()}}</h4>
-    </article>
+        <article class="name">
+            <p>{{$user->getName()}}</p>
+        </article>
 
-    <article class="email">
-    <h3>Email:</h3>
-    <h4>{{$user->getEmail()}}</h4>
-    </article>
+        <article class="email">
+            <p>{{$user->getEmail()}}</p>
+        </article>
 
-    <article class="date_of_entry">
-    <h3>Entry Date:</h3>
-    <h4>{{$user->getDateOfEntry()}}</h4>
-    </article>
+        <article class="date_of_entry">
+            <p>Entry Date:</p>
+            <p>{{$user->getDateOfEntry()}}</p>
+        </article>
 
-    <article class="description">
-    <h3>Description:</h3>
-    <h4>{{$user->getDescription()}}</h4>
-    </article>
+        <article class="description">
+            <p>Description:</p>
+            <p>{{$user->getDescription()}}</p>
+        </article>
+
+        <form method="POST" action="{{route('reportuser', ['id' => request('id')])}}">
+            @method('POST')
+            {{ csrf_field() }}
+            <label for="reason">Reason</label>
+            <input id="reason" type="text" name="reason" value="{{ old('reason') }}" required>
+            @if ($errors->has('reason'))
+            <span class="error">
+                {{ $errors->first('reason') }}
+            </span>
+            @endif
+            <input id="iduser" type="hidden" name="iduser" value="{{ request('id') }}">
+            <button type="submit">Report User</button>
+        </form>
     </section>
 </section>
 @endsection

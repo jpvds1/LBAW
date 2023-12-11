@@ -6,6 +6,10 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+use App\Models\User;
+use App\Models\Task;
+use App\Models\Logbook;
+
 class Project extends Model
 {
     use HasFactory;
@@ -44,6 +48,16 @@ class Project extends Model
         return $this->idproject;
     }
 
+    public function getArchived()
+    {
+        return $this->archived;
+    }
+
+    public function getName()
+    {
+        return $this->name;
+    }
+
     public function users()
     {
         return $this->belongsToMany(User::class, 'projectmemberships', 'idproject', 'iduser');
@@ -54,8 +68,60 @@ class Project extends Model
         return $this->hasMany(Task::class, 'idproject', 'idproject');
     }
 
+    public function logbooks(): HasMany
+    {
+        return $this->hasMany(Logbook::class, 'idproject', 'idproject');
+    }
+
+    public function logbooksOrdered()
+    {
+        return $this->logbooks()->orderBy('date', 'desc')->get();
+    }
+
     public function isCoordinator(string $iduser)
     {
-        return !$this->users()->where('users.iduser', $iduser)->where('projectmemberships.is_coordinator', false)->exists();
+        return $this->users()->where('users.iduser', $iduser)->where('projectmemberships.is_coordinator', true)->exists();
+    }
+
+    public function isMember(string $iduser)
+    {
+        return $this->users()->where('users.iduser', $iduser)->exists();
+    }
+
+    public function isAuthor(string $iduser)
+    {
+        return $this->idauthor == $iduser;
+    }
+
+    public function getCoordinators()
+    {
+        return $this->users()->where('projectmemberships.is_coordinator', true)->get();
+    }
+
+    public function isFavorite()
+    {
+        return Favorite::where('idproject', $this->idproject)->where('iduser', auth()->user()->getId())->exists();
+    }
+
+    public function deletethis()
+    {
+        foreach ($this->tasks()->get() as $task) {
+            foreach ($task->assignments()->get() as $assignment) {
+                $assignment->delete();
+            }
+            foreach ($task->comments()->get() as $comment) {
+                $comment->delete();
+            }
+            $task->delete();
+        }
+        foreach ($this->users()->get() as $user) {
+            $membership = Membership::where('idproject', $this->idproject)->where('iduser', $user->getId())->firstOrFail();
+            $membership->delete();
+        }
+        $favorite = Favorite::where('idproject', $this->idproject)->get();
+        foreach ($favorite as $fav) {
+            $fav->delete();
+        }
+        $this->delete();
     }
 }

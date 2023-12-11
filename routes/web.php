@@ -11,6 +11,9 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\TaskController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\MailController;
+use App\Http\Controllers\FileController;
 
 /*
 |--------------------------------------------------------------------------
@@ -27,31 +30,15 @@ use App\Http\Controllers\TaskController;
 // Home
 Route::redirect('/', '/login');
 
-// Cards
-Route::controller(CardController::class)->group(function () {
-    Route::get('/cards', 'list')->name('cards');
-    Route::get('/cards/{id}', 'show');
-});
-
-
-// API
-Route::controller(CardController::class)->group(function () {
-    Route::put('/api/cards', 'create');
-    Route::delete('/api/cards/{card_id}', 'delete');
-});
-
-Route::controller(ItemController::class)->group(function () {
-    Route::put('/api/cards/{card_id}', 'create');
-    Route::post('/api/item/{id}', 'update');
-    Route::delete('/api/item/{id}', 'delete');
-});
-
-
 // Authentication
 Route::controller(LoginController::class)->group(function () {
     Route::get('/login', 'showLoginForm')->name('login');
     Route::post('/login', 'authenticate');
     Route::get('/logout', 'logout')->name('logout');
+    Route::get('/forgotpassword', 'showForgotPasswordForm')->name('forgotpassword');
+    Route::post('/send', [MailController::class, 'send']);
+    Route::get('/resetpassword', 'showResetPasswordForm')->name('resetpassword');
+    Route::post('/newpassword', 'resetPassword')->name('newpassword');
 });
 
 Route::controller(RegisterController::class)->group(function () {
@@ -70,17 +57,37 @@ Route::controller(ProjectController::class)->group(function(){
 // Project Details
 Route::controller(ProjectController::class)->group(function(){
     Route::get('/project/{id}', 'show');
+    Route::post('/project/favorite', 'favoriteProject')->name('favorite');
+    Route::post('/project/unfavorite', 'unfavoriteProject')->name('unfavorite');
+    Route::delete('/project/{id}/delete', 'deleteProject')->name('deleteproject');
+    Route::post('/project/{id}/archive', 'archiveProject')->name('archiveproject');
+    Route::get('/project/{id}/edit', 'showProjectEditForm')->name('editproject');
+    Route::post('/project/{id}/edit', 'editProject')->name('editproject');
+    Route::get('/project/{id}/logbook', 'showProjectLogbook')->name('logbook');
 });
 
 
 // Users
 Route::controller(UserController::class)->group(function () {
     Route::get('/home', [UserController::class, 'showUserProjects']);
+    // Route::get('api/user', [UserController::class, 'search']);
     Route::get('/user/{id}', 'showUserProfile');
+    Route::get('/searchUser', 'searchUser')->name('searchUser');
+    Route::get('/searchProject', 'searchProject')->name('searchProject');
+    Route::get('/project/{idproject}/searchTask', 'searchTask')->name('searchTask');
+    Route::get('/project/{idproject}/searchMember', 'searchMember')->name('searchMember');
     Route::get('/editprofile', 'showUserForm')->name('editprofile');
     Route::post('/editprofile', 'update');
+    Route::post('/deleteprofile', 'deleteProfile')->name('deleteprofile');
     Route::post('/user/{id}/block', 'blockUser');
-    Route::post('/user/{id}/unblock', 'unblockUser');
+    Route::delete('/user/{id}/unblock', 'unblockUser');
+    Route::get('/admin/users', 'showAdminUsers');
+    Route::get('/admin/projects', 'showAdminProjects');
+    Route::get('/admin/reports', 'showAdminReports');
+    Route::get('/admin/appeals', 'showAdminAppeals');
+    Route::get('/appealblock', 'showAppealBlockPage')->name('appealblock');
+    Route::post('/appealblock', 'appealBlock')->name('appealblock');
+    Route::delete('/deleteappeal', 'deleteAppeal')->name('deleteappeal');
 });
 
 
@@ -94,6 +101,7 @@ Route::controller(ProjectController::class)->group(function () {
 Route::controller(TaskController::class)->group(function () {
     Route::get('/project/{idproject}/task/{idtask}','showTask');
     ROute::post('/project/{idproject}/task/{idtask}/comment','createComment')->name('createcomment');
+    Route::get('/searchtask/{idproject}', 'searchTask')->name('searchtask');
 });
 
 // Task Management
@@ -112,4 +120,15 @@ Route::controller(ProjectController::class)->group(function () {
     Route::post('/project/{idproject}/members/{iduser}/promote','promoteMember')->name('promotemember');
     Route::post('/project/{idproject}/members/{iduser}/demote','demoteMember')->name('demotemember');
     Route::delete('/project/{idproject}/members/{iduser}/remove','removeMember')->name('removemember');
+    Route::post('/project/{idproject}/members/{iduser}/add','addMember')->name('addmember');
+    Route::post('/project/{idproject}/members/leave','leaveProject')->name('leaveproject');
 });
+
+//Reports
+Route::controller(ReportController::class)->group(function () {
+    Route::post('/user/{id}/report', 'createUserReport')->name('reportuser');
+    Route::post('/project/{id}/report', 'createProjectReport')->name('reportproject');
+    Route::post('/reports/{id}/delete', 'deleteReport')->name('deletereport');
+});
+
+Route::post('/file/upload', [FileController::class, 'upload']);

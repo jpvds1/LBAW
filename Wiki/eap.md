@@ -4,7 +4,7 @@ The TeamUP is a project management website that is dedicated to simplify the way
 
 ## A7: Web Resources Specification
 
-This OpenAPI (YAML) document outlines the architecture of the TeamUp web application, featuring an overview of modules, resource catalogs, and JSON response formats. It specifies web resources, their properties, and access permissions for the vertical prototype, serving as a comprehensive guide for development.
+In this artifact is the overview of the modules, permissions, and OpenAPI specification of the TeamUp web application.
 
 ### 1. Overview
 
@@ -41,7 +41,9 @@ Permissions used in the TeamUp web application.
 
 ### 3. OpenAPI Specification
 
-This section provides the OpenAPI specification of the TeamUp web application, including the web resources, their properties, and access permissions.
+This section provides the [TeamUp OpenAPI specification](https://git.fe.up.pt/lbaw/lbaw2324/lbaw23145/-/blob/main/a7_openapi.yaml) , including the web resources, their properties, and access permissions.
+
+
 
 
 ```yaml
@@ -1580,35 +1582,107 @@ This sections identifys the user stories that were implemented in the prototype.
 
 This sections identifys the web resources that were implemented in the prototype.
 
-> Module M01: Module Name  
+#### Module M01: Authentication
 
 | Web Resource Reference | URL                            |
 | ---------------------- | ------------------------------ |
-| R01: Web resource name | URL to access the web resource |
+| R101: Login Form | GET [/login](http://lbaw23145.lbaw.fe.up.pt/login) |
+| R102: Login Action | POST /login |
+| R103: Logout Action | GET [/logout](http://lbaw23145.lbaw.fe.up.pt/logout) |
+| R104: Register Form | GET [/register](http://lbaw23145.lbaw.fe.up.pt/register) |
+| R105: Register Action | POST /register |
 
 ...
 
-> Module M02: Module Name  
+#### Module M02: User
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R201: View User Home Page | GET [/home](http://lbaw23145.lbaw.fe.up.pt/home) |
+| R202: View User Profile   | GET [/user/{id}](http://lbaw23145.lbaw.fe.up.pt/user/{id}) |
+| R203: Edit User Profile Form | GET [/editprofile](http://lbaw23145.lbaw.fe.up.pt/) |
+| R204: Edit User Profile Action | POST /editprofile |
+
+...
+
+#### Module M03: Project
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R301: Create Project Form | GET [/createproject](http://lbaw23145.lbaw.fe.up.pt/createproject) |
+| R302: Create Project Action | POST /createproject |
+| R303: View Project Details | GET [/project/{id}](http://lbaw23145.lbaw.fe.up.pt/project/{id}) |
+| R304: Promote Member Action | POST /project/{idproject}/members/{iduser}/promote |
+| R305: Demote Member Action | POST /project/{idproject}/members/{iduser}/demote |
+| R306: Remove Member Action | POST /project/{idproject}/members/{iduser}/remove |
+| R307: Add Member Action | POST /project/{idproject}/members/{iduser}/add |
+
+
+
+
+...
+
+#### Module M04: Task
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R401: View All Project Tasks | GET [/project/{id}/tasks](http://lbaw23145.lbaw.fe.up.pt/project/{id}/tasks) |
+| R402: View Task Details | GET [/project/{idproject}/task/{idtask}](http://lbaw23145.lbaw.fe.up.pt/project/{id}/task/{idtask}) |
+| R403: Create Task Form | GET [/project/{id}/createtask](http://lbaw23145.lbaw.fe.up.pt/project/{id}/createtask) |
+| R404: Create Task Action | POST /project/{id}/createtask |
+| R405: Edit Task Form | GET [/project/{idproject}/task/{idtask}/edit](http://lbaw23145.lbaw.fe.up.pt/project/{idproject}/task/{idtask}/edit) |
+| R406: Edit Task Action | POST /project/{idproject}/task/{idtask}/edit |
+| R407: Assign Task Action | POST /project/{idproject}/task/{idtask}/assign |
+| R408: Unassign Task Action | POST /project/{idproject}/task/{idtask}/assign |
+
+...
+
+#### Module M05: Comment
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R501: Comment On Task Action | POST /project/{idproject}/task/{idtask}/comment |
+
+...
+
+#### Module M07: Search
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R701: Search Users | GET [/searchUser](http://lbaw23145.lbaw.fe.up.pt/searchUser) |
+| R702: Search Projects | GET [/searchProject](http://lbaw23145.lbaw.fe.up.pt/searchProject) |
+| R703: Search Task | GET [/searchtask/{idproject}](http://lbaw23145.lbaw.fe.up.pt/searchtask/{idproject}) |
+
+...
+#### Module M08: Administration
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R801: View admin page | GET [/home](http://lbaw23145.lbaw.fe.up.pt/home)  |
+| R802: Block User Action | POST /user/{id}/block |
+| R803: Unblock User Action | POST /user/{id}/unblock  |
 
 ...
 
 ### 2. Prototype
 
-> URL of the prototype plus user credentials necessary to test all features.  
-> Link to the prototype source code in the group's git repository.  
+For this prototype we focused on developing the feautures with higher priority and some with medium and lower priority. We also made sure that the visual aspect of the prototype was easy to understand and navigate through.
 
+The prototype is available at: http://lbaw23145.lbaw.fe.up.pt
+
+Credentials for testing:
+* Admin: user1@example.com / password: 1234
+* User: user2@example.com / password: 1234
+
+The source code is available at: https://git.fe.up.pt/lbaw/lbaw2324/lbaw23145
 
 ---
 
 
 ## Revision history
 
-Changes made to the first submission:
-1. Item 1
-1. ..
 
-
-GROUP23145, 25/10/2023
+GROUP23145, 23/11/2023
 ***
 * Bruno Pinto da Silva Drumond - up201202666@up.pt
 * Gonçalo Pedro Nadais de Pinho - up202108672@up.pt

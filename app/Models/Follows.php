@@ -9,7 +9,7 @@ class Follows extends Model
 {
     use HasFactory;
 
-     /**
+    /**
      * The table associated with the model.
      *
      * @var string
@@ -33,5 +33,5 @@ class Follows extends Model
         'idFollower',
     ];
 
-    
+
 }

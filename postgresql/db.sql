@@ -8,6 +8,7 @@ DROP TABLE IF EXISTS Users;
 DROP TABLE IF EXISTS Blocked;
 DROP TABLE IF EXISTS Follows;
 DROP TABLE IF EXISTS Projects;
+DROP TABLE IF EXISTS FavoriteProjects;
 DROP TABLE IF EXISTS ProjectMemberships;
 DROP TABLE IF EXISTS Logbooks;
 DROP TABLE IF EXISTS Posts;
@@ -17,10 +18,12 @@ DROP TABLE IF EXISTS Comments;
 DROP TABLE IF EXISTS DirectMessages;
 DROP TABLE IF EXISTS Notifications;
 DROP TABLE IF EXISTS Reports;
+DROP TABLE IF EXISTS Blocks;
+DROP TABLE IF EXISTS Appeals;
 
 -- Create ENUMs
 CREATE TYPE category_types AS ENUM('business', 'product development', 'service development', 'research', 'management', 'not defined');
-CREATE TYPE action_types AS ENUM('create task', 'assign task', 'complete task', 'delete task', 'add member', 'remove member', 'promote member', 'demote Project_coordinator', 'change description', 'archive');
+CREATE TYPE action_types AS ENUM('create task', 'edit task', 'assign task', 'unassign task', 'complete task', 'delete task', 'add member', 'remove member', 'promote member', 'demote member', 'change description', 'archive', 'unarchive', 'create project', 'leave project', 'edit project');
 CREATE TYPE status_types AS ENUM('unfinished', 'finished', 'in progress', 'idle');
 CREATE TYPE priority_types AS ENUM('low', 'medium', 'high');
 
@@ -36,8 +39,7 @@ CREATE TABLE Users (
     date_of_entry DATE NOT NULL CHECK (date_of_entry <= CURRENT_DATE),
     date_of_birth DATE NOT NULL CHECK (date_of_birth <= CURRENT_DATE),
     image VARCHAR(100),
-    blocked BOOLEAN NOT NULL DEFAULT false,
-    sex CHAR(1),
+    deleted BOOLEAN NOT NULL DEFAULT false,
     private BOOLEAN NOT NULL DEFAULT false,
     admin BOOLEAN NOT NULL DEFAULT false
 );
@@ -69,6 +71,14 @@ CREATE TABLE Projects (
     idAuthor INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE
 );
 
+
+-- Create the FavoriteProjects table
+CREATE TABLE FavoriteProjects (
+    idFavorite serial PRIMARY KEY,
+    idUser INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE,
+    idProject INTEGER NOT NULL REFERENCES Projects(idProject) ON UPDATE CASCADE
+);
+
 --Creates the ProjectMemberships table
 CREATE TABLE ProjectMemberships (
     idMembership serial PRIMARY KEY,
@@ -80,9 +90,11 @@ CREATE TABLE ProjectMemberships (
 -- Create the Logbooks table
 CREATE TABLE Logbooks (
     idLogbook serial PRIMARY KEY,
-    date DATE NOT NULL CHECK (date <= CURRENT_DATE),
-    actions action_types NOT NULL,
-    idProject INTEGER NOT NULL REFERENCES Projects(idProject) ON UPDATE CASCADE
+    date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    action action_types NOT NULL,
+    idProject INTEGER NOT NULL REFERENCES Projects(idProject) ON UPDATE CASCADE,
+    idAuthor INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE,
+    description VARCHAR(400) NOT NULL
 );
 
 -- Create the Posts table
@@ -156,8 +168,21 @@ CREATE TABLE Reports (
     ),
     idProject INTEGER REFERENCES Projects(idProject) ON UPDATE CASCADE,
     idUser INTEGER REFERENCES Users(idUser) ON UPDATE CASCADE,
-    idReporter INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE,
-    idAdmin INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE
+    idReporter INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE
+);
+
+CREATE TABLE Blocks (
+    idBlock serial PRIMARY KEY,
+    idUser INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE,
+    reason VARCHAR(400) NOT NULL,
+    date DATE NOT NULL CHECK (date <= CURRENT_DATE)
+);
+
+
+CREATE TABLE Appeals (
+    idUser INTEGER PRIMARY KEY REFERENCES Users(idUser) ON UPDATE CASCADE,
+    reason VARCHAR(400) NOT NULL,
+    date DATE NOT NULL CHECK (date <= CURRENT_DATE)
 );
 
 -- INDEXES
@@ -228,6 +253,7 @@ LANGUAGE plpgsql;
 -- Create a trigger before insert or update on 'Users'
 CREATE TRIGGER user_FTS
 BEFORE INSERT OR UPDATE ON Users
+FOR EACH ROW
 EXECUTE PROCEDURE user_FTS();
 
 -- Create a GIN index for ts_vectors
@@ -265,10 +291,46 @@ LANGUAGE plpgsql;
 -- Create a trigger before insert or update on 'Projects'
 CREATE TRIGGER project_FTS
 BEFORE INSERT OR UPDATE ON Projects
+FOR EACH ROW
 EXECUTE PROCEDURE project_FTS();
 
 -- Create a GIN index for ts_vectors
 CREATE INDEX project_FTS ON Projects USING GIN(tsvectors);
+
+
+ALTER TABLE Tasks
+ADD COLUMN tsvectors TSVECTOR;
+
+
+-- Create a function to automatically update tsvectors
+CREATE FUNCTION task_FTS() RETURNS TRIGGER AS $$
+BEGIN
+   IF TG_OP = 'INSERT' THEN
+       NEW.tsvectors = (
+           setweight(to_tsvector('simple', NEW.name), 'A') ||
+           setweight(to_tsvector('simple', NEW.description), 'B')
+       );
+   END IF;
+   IF TG_OP = 'UPDATE' THEN
+       IF (NEW.name <> OLD.name OR NEW.description <> OLD.description) THEN
+           NEW.tsvectors = (
+               setweight(to_tsvector('simple', NEW.name), 'A') ||
+               setweight(to_tsvector('simple', NEW.description), 'B')
+           );
+       END IF;
+   END IF;
+   RETURN NEW;
+END $$
+LANGUAGE plpgsql;
+
+-- Create a trigger before insert or update on 'Tasks'
+CREATE TRIGGER task_FTS
+BEFORE INSERT OR UPDATE ON Tasks
+FOR EACH ROW
+EXECUTE PROCEDURE task_FTS();
+
+-- Create a GIN index for ts_vectors
+CREATE INDEX task_FTS ON Tasks USING GIN(tsvectors);
 
 
 
@@ -293,6 +355,7 @@ FOR EACH ROW
 EXECUTE FUNCTION set_project_coordinator();
 
 -- A coordinator cant leave a project or demote to project member if he is the only coordinator
+/*
 CREATE OR REPLACE FUNCTION check_coordinator()
 RETURNS TRIGGER AS $$
 BEGIN
@@ -311,6 +374,7 @@ BEFORE UPDATE ON ProjectMemberships
 FOR EACH ROW
 WHEN (NEW.is_coordinator = FALSE AND OLD.is_coordinator = TRUE)
 EXECUTE FUNCTION check_coordinator();
+*/
 
 -- if a banned user was the only coordinator, another member is promoted to coordinator
 CREATE OR REPLACE FUNCTION banned_coordinator()
@@ -463,30 +527,6 @@ EXECUTE FUNCTION prevent_duplicate_follow();
 
 
 
--- **BR17**. A user can only promote another user to project coordinator if he is a project coordinator
-CREATE OR REPLACE FUNCTION promote_to_coordinator_authorization()
-RETURNS TRIGGER AS $$
-BEGIN
-    SELECT is_coordinator INTO NEW.is_coordinator
-    FROM ProjectMemberships
-    WHERE idProject = NEW.idProject AND idUser = NEW.idUser;
-
-    IF NEW.is_coordinator <> TRUE THEN
-        RAISE EXCEPTION 'A user can only promote another user to coordinator if they are a coordinator.';
-    END IF;
-
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER promote_to_coordinator_authorization_trigger
-BEFORE INSERT ON ProjectMemberships
-FOR EACH ROW
-WHEN (NEW.is_coordinator = TRUE) -- so ativa o trigger se o user for promovido a coordinator
-EXECUTE FUNCTION promote_to_coordinator_authorization();
-
-
-
 -- **BR18**. Only a project coordinator can change the project details
 CREATE OR REPLACE FUNCTION project_coordinator_only()
 RETURNS TRIGGER AS $$
@@ -588,28 +628,7 @@ EXECUTE FUNCTION create_tasks_in_own_projects();
 -- **BR22**. Only a coordinator of a project can delete the project
 -- in 2 parts
 -- only a coordinator can delete the project
-CREATE OR REPLACE FUNCTION coordinator_can_delete_project()
-RETURNS TRIGGER AS $$
-BEGIN
-  IF OLD.idProject IS NOT NULL AND OLD.idAuthor IS NOT NULL THEN
-    IF NOT EXISTS (
-      SELECT 1
-      FROM ProjectMemberships
-      WHERE idUser = OLD.idAuthor
-      AND idProject = OLD.idProject
-      AND is_coordinator = TRUE
-    ) THEN
-      RAISE EXCEPTION 'Only project coordinators can delete a project.';
-    END IF;
-  END IF;
-  RETURN OLD;
-END;
-$$ LANGUAGE plpgsql;
 
-CREATE TRIGGER coordinator_delete_project_trigger
-BEFORE DELETE ON Projects
-FOR EACH ROW
-EXECUTE FUNCTION coordinator_can_delete_project();
 
 -- delete erverything associated with the project
 CREATE OR REPLACE FUNCTION delete_project_details()
@@ -644,81 +663,41 @@ EXECUTE FUNCTION delete_project_details();
 --**BR23**. A user can only delete a task if he is the author of that task or a coordinator of that project
 -- in 2 parts
 -- only a coordinator or author can delete the task
-CREATE OR REPLACE FUNCTION author_or_coordinator_can_delete_task()
-RETURNS TRIGGER AS $$
-BEGIN
-  IF OLD.idAuthor IS NOT NULL AND OLD.idAuthor = current_setting('jwt.claims.user_id')::INTEGER THEN
-    RETURN OLD;  -- deixa o author apagar a task
-  END IF;
 
-  IF OLD.idProject IS NOT NULL THEN
-    IF current_setting('jwt.claims.user_id')::INTEGER IN (
-      SELECT idUser
-      FROM ProjectMemberships
-      WHERE idProject = OLD.idProject
-      AND is_coordinator = TRUE
-    ) THEN
-      RETURN OLD;  -- deixa o coordinator apagar a task
-    ELSE
-      RAISE EXCEPTION 'Only the task author or a project coordinator can delete the task.';
-    END IF;
-  END IF;
-
-  RETURN NULL;  -- de resto nao deixa apagar
-END;
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER author_or_coordinator_delete_task_trigger
-BEFORE DELETE ON Tasks
-FOR EACH ROW
-EXECUTE FUNCTION author_or_coordinator_can_delete_task();
 
 -- delete everything associated with the task
 
-CREATE OR REPLACE FUNCTION delete_comments_on_task_delete()
-RETURNS TRIGGER AS $$
-BEGIN
-    DELETE FROM Comments
-    WHERE idPost IN (SELECT idPost FROM Posts WHERE idTask = OLD.idTask);
 
-    RETURN OLD;
-END;
-$$ LANGUAGE plpgsql;
-
-CREATE TRIGGER delete_task_comments
-BEFORE DELETE ON Tasks
-FOR EACH ROW
-EXECUTE FUNCTION delete_comments_on_task_delete();
 
 -- povoar
 
-INSERT INTO Users (username, name, email, password, description, date_of_entry, date_of_birth, image, sex, private, admin)
+INSERT INTO Users (username, name, email, password, description, date_of_entry, date_of_birth, image, private, admin)
 VALUES 
-    ('user1', 'John Doe', 'user1@example.com', '$2y$10$OQxUmxZ0y8EJEpAi8Btgo.VGTDxL51wYSA35hRK01584eY2Rsxf/K', 'Description for user1', '2023-10-25', '1990-01-01', 'image1.jpg', 'M', false, true),
-    ('user2', 'Jane Doe', 'user2@example.com', '$2y$10$OQxUmxZ0y8EJEpAi8Btgo.VGTDxL51wYSA35hRK01584eY2Rsxf/K', 'Description for user2', '2023-10-25', '1985-02-15', 'image2.jpg', 'F', true, false),
-    ('user3', 'Bob Smith', 'user3@example.com', 'password3', 'Description for user3', '2023-10-25', '1998-07-30', 'image3.jpg', 'M', false, true),
-    ('user4', 'Samantha Johnson', 'user4@example.com', 'password4', 'Description for user4', '2023-10-25', '1982-11-10', 'image4.jpg', 'F', true, false),
-    ('user5', 'Michael Brown', 'user5@example.com', 'password5', 'Description for user5', '2023-10-25', '1995-04-20', 'image5.jpg', 'M', false, false),
-    ('user6', 'Emily Davis', 'user6@example.com', 'password6', 'Description for user6', '2023-10-25', '2000-09-05', 'image6.jpg', 'F', false, false),
-    ('user7', 'David Wilson', 'user7@example.com', '$2y$10$OQxUmxZ0y8EJEpAi8Btgo.VGTDxL51wYSA35hRK01584eY2Rsxf/K', 'Description for user7', '2023-10-25', '1993-03-25', 'image7.jpg', 'M', true, false),
-    ('user8', 'Olivia Taylor', 'user8@example.com', 'password8', 'Description for user8', '2023-10-25', '1989-06-15', 'image8.jpg', 'F', true, true),
-    ('user9', 'Ethan Anderson', 'user9@example.com', 'password9', 'Description for user9', '2023-10-25', '1996-08-08', 'image9.jpg', 'M', false, false),
-    ('user10', 'Ava Martinez', 'user10@example.com', 'password10', 'Description for user10', '2023-10-25', '1987-12-05', 'image10.jpg', 'F', false, false),
-    ('user11', 'Liam Thomas', 'user11@example.com', 'password11', 'Description for user11', '2023-10-25', '1994-01-02', 'image11.jpg', 'M', true, false),
-    ('user12', 'Emma Hernandez', 'user12@example.com', 'password12', 'Description for user12', '2023-10-25', '1997-02-18', 'image12.jpg', 'F', true, false),
-    ('user13', 'Noah Moore', 'user13@example.com', 'password13', 'Description for user13', '2023-10-25', '1986-06-21', 'image13.jpg', 'M', false, false),
-    ('user14', 'Sophia Davis', 'user14@example.com', 'password14', 'Description for user14', '2023-10-25', '1983-09-14', 'image14.jpg', 'F', false, true),
-    ('user15', 'Mason Johnson', 'user15@example.com', 'password15', 'Description for user15', '2023-10-25', '1991-04-03', 'image15.jpg', 'M', true, false),
-    ('user16', 'Isabella Wilson', 'user16@example.com', 'password16', 'Description for user16', '2023-10-25', '1988-10-27', 'image16.jpg', 'F', true, false),
-    ('user17', 'Logan Smith', 'user17@example.com', 'password17', 'Description for user17', '2023-10-25', '1999-03-07', 'image17.jpg', 'M', false, false),
-    ('user18', 'Avery Taylor', 'user18@example.com', 'password18', 'Description for user18', '2023-10-25', '1984-05-11', 'image18.jpg', 'F', false, false),
-    ('user19', 'Elijah Brown', 'user19@example.com', 'password19', 'Description for user19', '2023-10-25', '1992-08-22', 'image19.jpg', 'M', true, true),
-    ('user20', 'Charlotte Davis', 'user20@example.com', 'password20', 'Description for user20', '2023-10-25', '1997-12-17', 'image20.jpg', 'F', true, false),
-    ('user21', 'Carter Martinez', 'user21@example.com', 'password21', 'Description for user21', '2023-10-25', '1996-01-30', 'image21.jpg', 'M', false, false),
-    ('user22', 'Luna Hernandez', 'user22@example.com', 'password22', 'Description for user22', '2023-10-25', '1995-02-14', 'image22.jpg', 'F', false, false),
-    ('user23', 'Jackson Moore', 'user23@example.com', 'password23', 'Description for user23', '2023-10-25', '1981-07-26', 'image23.jpg', 'M', true, false),
-    ('user24', 'Mia Davis', 'user24@example.com', 'password24', 'Description for user24', '2023-10-25', '1980-11-09', 'image24.jpg', 'F', true, false),
-    ('user25', 'Aiden Wilson', 'user25@example.com', 'password25', 'Description for user25', '2023-10-25', '1998-09-03', 'image25.jpg', 'M', false, false);
+    ('user1', 'John Doe', 'user1@example.com', '$2y$10$OQxUmxZ0y8EJEpAi8Btgo.VGTDxL51wYSA35hRK01584eY2Rsxf/K', 'Description for user1', '2023-10-25', '1990-01-01', 'image1.jpg', false, true),
+    ('user2', 'Jane Doe', 'user2@example.com', '$2y$10$OQxUmxZ0y8EJEpAi8Btgo.VGTDxL51wYSA35hRK01584eY2Rsxf/K', 'Description for user2', '2023-10-25', '1985-02-15', 'image2.jpg', true, false),
+    ('user3', 'Bob Smith', 'user3@example.com', 'password3', 'Description for user3', '2023-10-25', '1998-07-30', 'image3.jpg', false, true),
+    ('user4', 'Samantha Johnson', 'user4@example.com', 'password4', 'Description for user4', '2023-10-25', '1982-11-10', 'image4.jpg', true, false),
+    ('user5', 'Michael Brown', 'user5@example.com', 'password5', 'Description for user5', '2023-10-25', '1995-04-20', 'image5.jpg', false, false),
+    ('user6', 'Emily Davis', 'user6@example.com', 'password6', 'Description for user6', '2023-10-25', '2000-09-05', 'image6.jpg', false, false),
+    ('user7', 'David Wilson', 'user7@example.com', '$2y$10$OQxUmxZ0y8EJEpAi8Btgo.VGTDxL51wYSA35hRK01584eY2Rsxf/K', 'Description for user7', '2023-10-25', '1993-03-25', 'image7.jpg', true, false),
+    ('user8', 'Olivia Taylor', 'user8@example.com', 'password8', 'Description for user8', '2023-10-25', '1989-06-15', 'image8.jpg', true, true),
+    ('user9', 'Ethan Anderson', 'user9@example.com', 'password9', 'Description for user9', '2023-10-25', '1996-08-08', 'image9.jpg', false, false),
+    ('user10', 'Ava Martinez', 'user10@example.com', 'password10', 'Description for user10', '2023-10-25', '1987-12-05', 'image10.jpg', false, false),
+    ('user11', 'Liam Thomas', 'user11@example.com', 'password11', 'Description for user11', '2023-10-25', '1994-01-02', 'image11.jpg', true, false),
+    ('user12', 'Emma Hernandez', 'user12@example.com', 'password12', 'Description for user12', '2023-10-25', '1997-02-18', 'image12.jpg', true, false),
+    ('user13', 'Noah Moore', 'user13@example.com', 'password13', 'Description for user13', '2023-10-25', '1986-06-21', 'image13.jpg', false, false),
+    ('user14', 'Sophia Davis', 'user14@example.com', 'password14', 'Description for user14', '2023-10-25', '1983-09-14', 'image14.jpg', false, true),
+    ('user15', 'Mason Johnson', 'user15@example.com', 'password15', 'Description for user15', '2023-10-25', '1991-04-03', 'image15.jpg', true, false),
+    ('user16', 'Isabella Wilson', 'user16@example.com', 'password16', 'Description for user16', '2023-10-25', '1988-10-27', 'image16.jpg', true, false),
+    ('user17', 'Logan Smith', 'user17@example.com', 'password17', 'Description for user17', '2023-10-25', '1999-03-07', 'image17.jpg', false, false),
+    ('user18', 'Avery Taylor', 'user18@example.com', 'password18', 'Description for user18', '2023-10-25', '1984-05-11', 'image18.jpg', false, false),
+    ('user19', 'Elijah Brown', 'user19@example.com', 'password19', 'Description for user19', '2023-10-25', '1992-08-22', 'image19.jpg', true, true),
+    ('user20', 'Charlotte Davis', 'user20@example.com', 'password20', 'Description for user20', '2023-10-25', '1997-12-17', 'image20.jpg', true, false),
+    ('user21', 'Carter Martinez', 'user21@example.com', 'password21', 'Description for user21', '2023-10-25', '1996-01-30', 'image21.jpg', false, false),
+    ('user22', 'Luna Hernandez', 'user22@example.com', 'password22', 'Description for user22', '2023-10-25', '1995-02-14', 'image22.jpg', false, false),
+    ('user23', 'Jackson Moore', 'user23@example.com', 'password23', 'Description for user23', '2023-10-25', '1981-07-26', 'image23.jpg', true, false),
+    ('user24', 'Mia Davis', 'user24@example.com', 'password24', 'Description for user24', '2023-10-25', '1980-11-09', 'image24.jpg', true, false),
+    ('user25', 'Aiden Wilson', 'user25@example.com', 'password25', 'Description for user25', '2023-10-25', '1998-09-03', 'image25.jpg', false, false);
 
 
 INSERT INTO Follows (idFollowed, idFollower)
@@ -756,6 +735,11 @@ VALUES
     ('Project 2', false, 'research', 'Description for Project 2', '2023-10-25', 7),
     ('Project 3', false, 'management', 'Description for Project 3', '2023-10-25', 9);
 
+INSERT INTO FavoriteProjects (idUser, idProject)
+VALUES
+    (7, 2),
+    (2, 1);
+
 
 
 INSERT INTO ProjectMemberships (idUser, idProject, is_coordinator)
@@ -788,13 +772,13 @@ VALUES
 
 
 
-INSERT INTO Logbooks (date, actions, idProject)
+INSERT INTO Logbooks (date, action, idProject, idAuthor, description)
 VALUES 
-    ('2023-10-25', 'create task', 1),
-    ('2023-10-26', 'assign task', 2),
-	('2023-10-26', 'create task', 2),
-	('2023-10-26', 'add member', 3),
-	('2023-10-26', 'add member', 3);
+    ('2023-10-25', 'create task', 1, 2, 'Jane Doe created task ?'),
+    ('2023-10-26', 'assign task', 2, 2, 'Jane Doe assigned ? to ?'),
+	('2023-10-26', 'create task', 2, 2, 'Jane Doe created task ?'),
+	('2023-10-26', 'add member', 3, 2, 'Jane Doe added member ?'),
+	('2023-10-26', 'add member', 3, 2, 'Jane Doe added member ?');
 
 
 
@@ -862,7 +846,7 @@ VALUES
 
 
 
-INSERT INTO Reports (reason, date, target, idProject, idUser, idReporter, idAdmin)
+INSERT INTO Reports (reason, date, target, idProject, idUser, idReporter)
 VALUES 
-    ('Harassment', '2023-10-25', 'user', null, 1, 9, 3),
-    ('Spam', '2023-10-25', 'user', null, 5, 14, 3);
+    ('Harassment', '2023-10-25', 'user', null, 1, 9),
+    ('Spam', '2023-10-25', 'user', null, 5, 14);
