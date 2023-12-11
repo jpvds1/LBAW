@@ -91,4 +91,9 @@ class ProjectPolicy
     {
         return Auth::check() && Membership::where('idproject', $project->getId())->where('iduser', $user->getId())->exists() && !$user->getBlocked();
     }
+
+    public function showProjectChecklist(User $user, Project $project)
+    {
+        return Auth::check() && Membership::where('idproject', $project->getId())->where('iduser', $user->getId())->exists() && !$user->getBlocked();
+    }
 }

@@ -53,6 +53,15 @@ class ProjectController extends Controller
         return view('pages.logbook', ['project' => $project]);
     }
 
+    public function showProjectChecklist(string $id): View
+    {
+        $project = Project::findOrFail($id);
+
+        $this->authorize('showProjectChecklist', $project);
+
+        return view('pages.projectchecklist', ['project' => $project]);
+    }
+
     public function createProject(Request $request)
     {
         $request->validate([

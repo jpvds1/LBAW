@@ -23,7 +23,7 @@ DROP TABLE IF EXISTS Appeals;
 
 -- Create ENUMs
 CREATE TYPE category_types AS ENUM('business', 'product development', 'service development', 'research', 'management', 'not defined');
-CREATE TYPE action_types AS ENUM('create task', 'edit task', 'assign task', 'unassign task', 'complete task', 'delete task', 'add member', 'remove member', 'promote member', 'demote member', 'change description', 'archive', 'unarchive', 'create project', 'leave project', 'edit project');
+CREATE TYPE action_types AS ENUM('create task', 'edit task', 'assign task', 'unassign task', 'complete task', 'revert task status', 'delete task', 'add member', 'remove member', 'promote member', 'demote member', 'change description', 'archive', 'unarchive', 'create project', 'leave project', 'edit project');
 CREATE TYPE status_types AS ENUM('unfinished', 'finished', 'in progress', 'idle');
 CREATE TYPE priority_types AS ENUM('low', 'medium', 'high');
 

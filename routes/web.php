@@ -67,6 +67,7 @@ Route::controller(ProjectController::class)->group(function(){
     Route::post('/project/{id}/edit', 'editProject')->name('editproject');
     Route::get('/project/{id}/logbook', 'showProjectLogbook')->name('logbook');
     Route::get('/project/{id}/forum', 'showProjectForum')->name('forum');
+    Route::get('/project/{id}/checklist', 'showProjectChecklist')->name('checklist');
 });
 
 // Project Forum
@@ -118,6 +119,8 @@ Route::controller(TaskController::class)->group(function () {
     Route::get('/project/{idproject}/task/{idtask}','showTask');
     ROute::post('/project/{idproject}/task/{idtask}/comment','createComment')->name('createcomment');
     Route::get('/searchtask/{idproject}', 'searchTask')->name('searchtask');
+    Route::post('/task/complete', 'completeTask')->name('completetask');
+    Route::post('/task/uncomplete', 'uncompleteTask')->name('uncompletetask');
 });
 
 // Task Management
