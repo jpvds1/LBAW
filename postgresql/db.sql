@@ -55,7 +55,7 @@ CREATE TABLE Blocked (
 
 -- Create the Follows table
 CREATE TABLE Follows (
-    idFollows serial PRIMARY KEY,
+    idFollow serial PRIMARY KEY,
     idFollowed INTEGER NOT NULL REFERENCES Users(idUser),
     idFollower INTEGER NOT NULL REFERENCES Users(idUser)
 );
