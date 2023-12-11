@@ -17,6 +17,14 @@ use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 
+use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\TaskController;
+use App\Http\Controllers\ReportController;
+use App\Http\Controllers\MailController;
+use App\Http\Controllers\FileController;
+use App\Http\Controllers\FollowController;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -67,6 +75,7 @@ Route::controller(ProjectController::class)->group(function(){
     Route::post('/project/{id}/edit', 'editProject')->name('editproject');
     Route::get('/project/{id}/logbook', 'showProjectLogbook')->name('logbook');
     Route::get('/project/{id}/forum', 'showProjectForum')->name('forum');
+    Route::get('/project/{id}/checklist', 'showProjectChecklist')->name('checklist');
 });
 
 // Project Forum
@@ -99,6 +108,13 @@ Route::controller(UserController::class)->group(function () {
     Route::delete('/deleteappeal', 'deleteAppeal')->name('deleteappeal');
 });
 
+Route::controller(FollowController::class)->group(function () {
+    Route::get('/user/{id}/followers', 'showFollowers');
+    Route::get('/user/{id}/following', 'showFollowing');
+    Route::post('/user/{id}/follow', 'followUser')->name('follow');
+    Route::delete('/user/{id}/unfollow', 'unfollowUser')->name('unfollow');
+});
+
 
 // Project Tasks
 Route::controller(ProjectController::class)->group(function () {
@@ -111,6 +127,8 @@ Route::controller(TaskController::class)->group(function () {
     Route::get('/project/{idproject}/task/{idtask}','showTask');
     ROute::post('/project/{idproject}/task/{idtask}/comment','createComment')->name('createcomment');
     Route::get('/searchtask/{idproject}', 'searchTask')->name('searchtask');
+    Route::post('/task/complete', 'completeTask')->name('completetask');
+    Route::post('/task/uncomplete', 'uncompleteTask')->name('uncompletetask');
 });
 
 // Task Management
