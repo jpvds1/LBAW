@@ -24,4 +24,14 @@ class FollowPolicy
     {
         return Auth::check() && !Auth::user()->getBlocked() && !Auth::user()->getAdmin();
     }
+
+    public function showFollowers(User $user)
+    {
+        return Auth::check() && !Auth::user()->getBlocked();
+    }
+
+    public function showFollowing(User $user)
+    {
+        return Auth::check() && !Auth::user()->getBlocked();
+    }
 }

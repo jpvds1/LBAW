@@ -11,6 +11,8 @@ class FollowController extends Controller
 {
     public function showFollowers(Request $request)
     {
+        $this->authorize('showFollowers', Follow::class);
+
         $user = User::findOrFail(Auth::user()->getId());
         $followers = $user->followers;
         return view('pages.followers', ['followers' => $followers]);
@@ -18,16 +20,11 @@ class FollowController extends Controller
 
     public function showFollowing(Request $request)
     {
+        $this->authorize('showFollowin', Follow::class);
+
         $user = User::findOrFail(Auth::user()->getId());
         $followings = $user->following;
         return view('pages.following', ['followings' => $followings]);
-    }
-
-    public function showFollowed(Request $request)
-    {
-        $user = User::findOrFail(Auth::user()->getId());
-        $following = $user->following;
-        return view('pages.following', ['following' => $following]);
     }
 
     public function followUser(Request $request)
