@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\CardController;
@@ -64,6 +65,12 @@ Route::controller(ProjectController::class)->group(function(){
     Route::get('/project/{id}/edit', 'showProjectEditForm')->name('editproject');
     Route::post('/project/{id}/edit', 'editProject')->name('editproject');
     Route::get('/project/{id}/logbook', 'showProjectLogbook')->name('logbook');
+    Route::get('/project/{id}/forum', 'showProjectForum')->name('forum');
+});
+
+// Project Forum
+Route::controller(PostController::class)->group(function(){
+    Route::post('/project/{idproject}/forum', 'createPost')->name('addpost');
 });
 
 
