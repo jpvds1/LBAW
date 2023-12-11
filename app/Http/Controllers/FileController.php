@@ -26,15 +26,12 @@ class FileController extends Controller
         return asset($type . '/' . self::$default);
     }
     
-    private static function getFileName (String $type, int $id) {
+    private static function getFileName (String $type, int $userId) {
             
         $fileName = null;
         switch($type) {
             case 'profile':
-                $fileName = User::find($id)->image;
-                break;
-            case 'post':
-                // other models
+                $fileName = User::find($userId)->image;
                 break;
             }
     
@@ -43,33 +40,33 @@ class FileController extends Controller
     
     static function get(String $type, int $userId) {
     
-        // Validation: upload type
+        
         if (!self::isValidType($type)) {
             return self::defaultAsset($type);
         }
     
-        // Validation: file exists
+        
         $fileName = self::getFileName($type, $userId);
         if ($fileName) {
             return asset($type . '/' . $fileName);
         }
     
-        // Not found: returns default asset
+        
         return self::defaultAsset($type);
     }
 
     static function upload(Request $request) {
 
-        // Parameters
+        
         $file = $request->file('file');
         $type = $request->type;
         $id = $request->id;
         $extension = $file->getClientOriginalExtension();
     
-        // Hashing
+        
         $fileName = $file->hashName();
     
-        // Save in correct folder and disk
+        
         $file->storeAs($type, $fileName, self::$diskName);
         
         return $fileName;
