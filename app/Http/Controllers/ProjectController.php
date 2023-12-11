@@ -34,6 +34,16 @@ class ProjectController extends Controller
         return view('pages.createproject');
     }
 
+    public function showProjectForum(string $id): View
+    {
+        log::info('showProjectForum');
+        $project = Project::findOrFail($id);
+
+        $this->authorize('showProjectForum', $project);
+
+        return view('pages.projectforum', ['project' => $project]);
+    }
+
     public function showProjectLogbook(string $id): View
     {
         $project = Project::findOrFail($id);

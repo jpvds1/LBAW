@@ -86,4 +86,9 @@ class ProjectPolicy
     {
         return Auth::check() && $project->isCoordinator($user->getId()) && !$user->getBlocked();
     }
+
+    public function showProjectForum(User $user, Project $project)
+    {
+        return Auth::check() && Membership::where('idproject', $project->getId())->where('iduser', $user->getId())->exists() && !$user->getBlocked();
+    }
 }

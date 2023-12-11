@@ -9,6 +9,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use App\Models\User;
 use App\Models\Task;
 use App\Models\Logbook;
+use App\Models\Favorite;
+use App\Models\Membership;
+use App\Models\Post;
 
 class Project extends Model
 {
@@ -71,6 +74,16 @@ class Project extends Model
     public function logbooks(): HasMany
     {
         return $this->hasMany(Logbook::class, 'idproject', 'idproject');
+    }
+
+    public function posts(): HasMany
+    {
+        return $this->hasMany(Post::class, 'idproject', 'idproject');
+    }
+
+    public function postsOrdered()
+    {
+        return $this->posts()->orderBy('date', 'desc')->get();
     }
 
     public function logbooksOrdered()
