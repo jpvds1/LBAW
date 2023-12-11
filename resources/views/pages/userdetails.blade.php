@@ -14,7 +14,7 @@
 
         <article class="top">
             <article class="username">
-                <p>{{$user->getUsername()}}</p>
+                <p>{{$user->username}}</p>
             </article>
 
             @if(Auth::user()->admin and $edit == FALSE)
@@ -45,32 +45,38 @@
         </article>
 
         <article class="name">
-            <p>{{$user->getName()}}</p>
+            <p>{{$user->name}}</p>
         </article>
 
         <article class="email">
-            <p>{{$user->getEmail()}}</p>
+            <p>{{$user->email}}</p>
         </article>
 
         <article class="id_user">
             <p>ID User:</p>
-            <p>{{$user->getId()}}</p>
+            <p>{{$user->iduser}}</p>
         </article>
 
         <article class="date_of_entry">
             <p>Entry Date:</p>
-            <p>{{$user->getDateOfEntry()}}</p>
+            <p>{{$user->date_of_entry}}</p>
         </article>
 
         <article class="date_of_birth">
             <p>Date of Birth:</p>
-            <p>{{$user->getDateOfBirth()}}</p>
+            <p>{{$user->date_of_birth}}</p>
         </article>
 
         <article class="description">
             <p>Description:</p>
-            <p>{{$user->getDescription()}}</p>
+            <p>{{$user->description}}</p>
         </article>
+
+        @if ($user->getBlocked() == TRUE)
+        <article class="blocked fs-1">
+            <p>Blocked</p>
+        </article>
+        @endif
 
     </section>
 </section>
