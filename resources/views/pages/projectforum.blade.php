@@ -3,7 +3,7 @@
 @section('content')
 <div class="container-fluid">
     <div class="col">
-        @include('partials.sidebar', ['id' => request('id')])
+        @include('partials.sidebar', ['id' => $project->getId()])
     </div>
     <div class="col" style="margin-left: 11%">
         <h1 class="row">{{$project->getName()}}</h1>

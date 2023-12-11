@@ -19,6 +19,6 @@ class PostController extends Controller
         $post->idproject = $request->idproject;
         $post->save();
 
-        return view('/project/{{request->idproject}}/forum', ['project' => $project]);
+        return view('pages.projectforum', ['project' => $project]);
     }
 }
