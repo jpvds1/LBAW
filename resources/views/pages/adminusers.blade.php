@@ -6,13 +6,16 @@
         <div class="col">
             <ul class="nav justify-content-center">
                 <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="/admin/projects">Projects</a>
+                    <a class="nav-link" href="/admin/projects">Projects</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/admin/users">Users</a>
+                    <a class="nav-link active" aria-current="page" href="/admin/users">Users</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="/admin/reports">Reports</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/admin/appeals">Appeals</a>
                 </li>
             </ul>
         </div>

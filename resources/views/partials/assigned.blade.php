@@ -1,5 +1,5 @@
 <div class="m_assigned">
-    @if ($task->idauthor == Auth::user()->iduser || $task->isUserAssigned(Auth::user()->iduser))
+    @if (($task->idauthor == Auth::user()->iduser || $task->isUserAssigned(Auth::user()->iduser)) && $project->archived == FALSE)
     <p>
         <a href="/user/{{ $assignment->iduser }}">
             {{$assignment->get_user()}}

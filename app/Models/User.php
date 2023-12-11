@@ -12,6 +12,9 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Http\Request;
 use App\Http\Controllers\FileController;
+use App\Models\Block;
+use App\Models\Appeal;
+
 
 // Added to define Eloquent relationships.
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -42,8 +45,6 @@ class User extends Authenticatable
         'description',
         'date_of_entry',
         'date_of_birth',
-        'blocked',
-        'sex',
         'private',
         'admin',
         'image',
@@ -73,10 +74,9 @@ class User extends Authenticatable
     {
         return $this->iduser;
     }
-
     public function getName()
     {
-        if ($this->blocked == 1)
+        if ($this->getBlocked() == 1)
             return "Blocked User";
         if ($this->name == null)
             return $this->getUsername();
@@ -86,7 +86,7 @@ class User extends Authenticatable
 
     public function getUsername()
     {
-        if ($this->blocked == 1)
+        if ($this->getBlocked() == 1)
             return "Blocked User";
         else
             return $this->username;
@@ -94,7 +94,7 @@ class User extends Authenticatable
 
     public function getEmail()
     {
-        if ($this->blocked == 1)
+        if ($this->getBlocked() == 1)
             return "Blocked User";
         else
             return $this->email;
@@ -102,7 +102,7 @@ class User extends Authenticatable
 
     public function getDescription()
     {
-        if ($this->blocked == 1)
+        if ($this->getBlocked() == 1)
             return "Blocked User";
         if ($this->description == null)
             return "No description";
@@ -112,7 +112,7 @@ class User extends Authenticatable
 
     public function getDateOfEntry()
     {
-        if ($this->blocked == 1)
+        if ($this->getBlocked() == 1)
             return "Blocked User";
         else
             return $this->date_of_entry;
@@ -120,7 +120,7 @@ class User extends Authenticatable
 
     public function getDateOfBirth()
     {
-        if ($this->blocked == 1)
+        if ($this->getBlocked() == 1)
             return "Blocked User";
         else
             return $this->date_of_birth;
@@ -128,7 +128,7 @@ class User extends Authenticatable
 
     public function getImage()
     {
-        if ($this->blocked == 1)
+        if ($this->getBlocked() == 1)
             return "Blocked User";
         else
             return FileController::get('profile', $this->iduser);
@@ -136,9 +136,8 @@ class User extends Authenticatable
 
     public function getBlocked()
     {
-        return $this->blocked;
+        return Block::where('iduser', $this->iduser)->exists();
     }
-
     public function getAdmin()
     {
         return $this->admin;
@@ -157,5 +156,15 @@ class User extends Authenticatable
     public function Favorites()
     {
         return $this->hasMany(Favorite::class, 'iduser', 'iduser');
+    }
+
+    public function hasAppeal()
+    {
+        return Appeal::where('iduser', $this->iduser)->exists();
+    }
+
+    public function getAppeal()
+    {
+        return Appeal::findOrFail($this->iduser);
     }
 }

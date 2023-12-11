@@ -60,6 +60,9 @@ Route::controller(ProjectController::class)->group(function(){
     Route::post('/project/favorite', 'favoriteProject')->name('favorite');
     Route::post('/project/unfavorite', 'unfavoriteProject')->name('unfavorite');
     Route::delete('/project/{id}/delete', 'deleteProject')->name('deleteproject');
+    Route::post('/project/{id}/archive', 'archiveProject')->name('archiveproject');
+    Route::get('/project/{id}/edit', 'showProjectEditForm')->name('editproject');
+    Route::post('/project/{id}/edit', 'editProject')->name('editproject');
 });
 
 
@@ -76,10 +79,14 @@ Route::controller(UserController::class)->group(function () {
     Route::post('/editprofile', 'update');
     Route::post('/deleteprofile', 'deleteProfile')->name('deleteprofile');
     Route::post('/user/{id}/block', 'blockUser');
-    Route::post('/user/{id}/unblock', 'unblockUser');
+    Route::delete('/user/{id}/unblock', 'unblockUser');
     Route::get('/admin/users', 'showAdminUsers');
     Route::get('/admin/projects', 'showAdminProjects');
     Route::get('/admin/reports', 'showAdminReports');
+    Route::get('/admin/appeals', 'showAdminAppeals');
+    Route::get('/appealblock', 'showAppealBlockPage')->name('appealblock');
+    Route::post('/appealblock', 'appealBlock')->name('appealblock');
+    Route::delete('/deleteappeal', 'deleteAppeal')->name('deleteappeal');
 });
 
 

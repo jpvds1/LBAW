@@ -22,47 +22,47 @@ class ProjectPolicy
     public function show(User $user, Project $project)
     {
         $membership = Membership::where('idproject', $project->getId())->where('iduser', $user->getId());
-        return Auth::check() && $membership && !$user->blocked;
+        return Auth::check() && $membership && !$user->getBlocked();
     }
 
     public function showProjectForm(User $user)
     {
-        return Auth::check() && !$user->blocked;
+        return Auth::check() && !$user->getBlocked();
     }
 
     public function createProject(User $user)
     {
-        return Auth::check() && !$user->admin && !$user->blocked;
+        return Auth::check() && !$user->admin && !$user->getBlocked();
     }
 
     public function showProjectTasks(User $user, Project $project)
     {
         $membership = Membership::where('idproject', $project->getId())->where('iduser', $user->getId());
-        return Auth::check() && $membership && !$user->blocked;
+        return Auth::check() && $membership && !$user->getBlocked();
     }
 
     public function showProjectMembers(User $user, Project $project)
     {
         $membership = Membership::where('idproject', $project->getId())->where('iduser', $user->getId());
-        return Auth::check() && $membership && !$user->blocked;
+        return Auth::check() && $membership && !$user->getBlocked();
     }
 
     public function demoteMember(User $user, Project $project)
     {
         $coordinator = Membership::where('idproject', $project->getId())->where('iduser', $user->getId())->where('is_coordinator', true);
-        return Auth::check() && $coordinator && !$user->blocked;
+        return Auth::check() && $coordinator && !$user->getBlocked();
     }
 
     public function promoteMember(User $user, Project $project)
     {
         $coordinator = Membership::where('idproject', $project->getId())->where('iduser', $user->getId())->where('is_coordinator', true);
-        return Auth::check() && $coordinator && !$user->blocked;
+        return Auth::check() && $coordinator && !$user->getBlocked();
     }
 
     public function removeMember(User $user, Project $project)
     {
         $coordinator = Membership::where('idproject', $project->getId())->where('iduser', $user->getId())->where('is_coordinator', true);
-        return Auth::check() && $coordinator && !$user->blocked;
+        return Auth::check() && $coordinator && !$user->getBlocked();
     }
 
     public function leaveProject(User $user, Project $project)
@@ -73,5 +73,15 @@ class ProjectPolicy
     public function deleteProject(User $user, Project $project)
     {
         return Auth::check() && $user->getAdmin();
+    }
+
+    public function archiveProject(User $user, Project $project)
+    {
+        return Auth::check() && $project->isCoordinator($user->getId());
+    }
+    
+    public function editProject(User $user, Project $project)
+    {
+        return Auth::check() && $project->isCoordinator($user->getId());
     }
 }
