@@ -74,16 +74,16 @@ class ProjectPolicy
 
     public function archiveProject(User $user, Project $project)
     {
-        return Auth::check() && $project->isCoordinator($user->getId());
+        return Auth::check() && $project->isCoordinator($user->getId()) && !$user->getBlocked();
     }
     
     public function editProject(User $user, Project $project)
     {
-        return Auth::check() && $project->isCoordinator($user->getId());
+        return Auth::check() && $project->isCoordinator($user->getId()) && !$user->getBlocked();
     }
 
     public function showProjectLogbook(User $user, Project $project)
     {
-        return Auth::check() && Membership::where('idproject', $project->getId())->where('iduser', $user->getId())->exists() && !$user->getBlocked();
+        return Auth::check() && $project->isCoordinator($user->getId()) && !$user->getBlocked();
     }
 }

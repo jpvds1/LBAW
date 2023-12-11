@@ -167,4 +167,9 @@ class User extends Authenticatable
     {
         return Appeal::findOrFail($this->iduser);
     }
+
+    public function isCoordinator(string $idproject)
+    {
+        return Membership::where('idproject', $idproject)->where('iduser', $this->iduser)->where('is_coordinator', true)->exists();
+    }
 }
