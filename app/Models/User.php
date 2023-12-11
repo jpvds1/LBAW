@@ -14,6 +14,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\FileController;
 use App\Models\Block;
 use App\Models\Appeal;
+use App\Models\Follow;
 
 
 // Added to define Eloquent relationships.
@@ -151,6 +152,16 @@ class User extends Authenticatable
     public function belongsToProject(Project $project)
     {
         return Membership::where('iduser', $this->iduser)->where('idproject', $project->idproject)->exists();
+    }
+
+    public function followers()
+    {
+        return $this->hasMany(Follow::class, 'idfollower', 'iduser');
+    }
+
+    public function follows()
+    {
+        return $this->hasMany(Follow::class, 'idfollowed', 'iduser');
     }
 
     public function Favorites()

@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Follows extends Model
+class Follow extends Model
 {
     use HasFactory;
 
@@ -14,7 +14,8 @@ class Follows extends Model
      *
      * @var string
      */
-    protected $table = 'follows_table';
+    protected $table = 'follows';
+    protected $primaryKey = 'idFollow';
 
     /**
      * Indicates if the model should be timestamped.

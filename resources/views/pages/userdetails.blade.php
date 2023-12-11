@@ -51,11 +51,23 @@
         <article class="email">
             <p>{{$user->email}}</p>
         </article>
-
+        @if (Auth::user()->admin)
         <article class="id_user">
             <p>ID User:</p>
             <p>{{$user->iduser}}</p>
         </article>
+        @endif
+
+        <div class="row">
+            <article class="col">
+                <p>Followers</p>
+                <p>{{$user->followers->count()}}</p>
+            </article>
+            <article class="col">
+                <p>Following</p>
+                <p>{{$user->follows->count()}}</p>
+            </article>
+        </div>
 
         <article class="date_of_entry">
             <p>Entry Date:</p>
