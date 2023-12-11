@@ -5,7 +5,7 @@
 @section('content')
 <section id="editprofile">
   <h2>Edit Profile</h2>
-  <form method="POST" action="{{ route('editprofile')}}">
+  <form method="POST" action="{{ route('editprofile')}}" enctype="multipart/form-data">
     {{ csrf_field() }}
 
     <article class="editinput">
@@ -37,6 +37,11 @@
       </span>
       @endif
     </article>
+
+    <input name="file" type="file">
+    <input name="id" type="number" value="{{ $user->id }}" hidden>
+    <input name="type" type="text" value="profile" hidden>
+
 
     <article class="editbuttons">
       <button class="editprofilebutton" type="submit">

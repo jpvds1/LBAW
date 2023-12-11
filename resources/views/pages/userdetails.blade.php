@@ -7,7 +7,7 @@
 <section id="userprofile">
 
     <article class="image">
-        <p>{{$user->getImage()}}</p>
+        <img src="{{ $user->getImage() }}">
     </article>
 
     <section id="userinfo">

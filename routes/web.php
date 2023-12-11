@@ -13,6 +13,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\MailController;
+use App\Http\Controllers\FileController;
 
 /*
 |--------------------------------------------------------------------------
@@ -128,3 +129,5 @@ Route::controller(ReportController::class)->group(function () {
     Route::post('/project/{id}/report', 'createProjectReport')->name('reportproject');
     Route::post('/reports/{id}/delete', 'deleteReport')->name('deletereport');
 });
+
+Route::post('/file/upload', [FileController::class, 'upload']);

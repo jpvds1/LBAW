@@ -12,6 +12,7 @@ use App\Models\Report;
 use App\Models\Block;
 use App\Models\Appeal;
 use Illuminate\Support\Facades\Log;
+use App\Http\Controllers\FileController;
 
 class UserController extends Controller
 {
@@ -136,10 +137,17 @@ class UserController extends Controller
             'description' => 'string|max:400'
         ]);
         $user = Auth::user()->getId();
+        $image = Auth::user()->image;
+        if ($request->hasFile('file') && $request->file('file')->isValid()) {
+            $image = FileController::upload($request);
+            FileController::delete('profile/'.Auth::user()->image);
+        }
+        
         User::where("iduser", $user)->update([
             "username" => $request->username,
             "name" => $request->name,
-            "description" => $request->description
+            "description" => $request->description,
+            "image" => $image
         ]);
 
         return redirect('user/' . strval($user))->withSuccess('You have successfully registered & logged in!');
