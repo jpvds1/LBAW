@@ -139,7 +139,7 @@ CREATE TABLE Comments (
 CREATE TABLE DirectMessages (
     idDirect_Message serial PRIMARY KEY,
     content VARCHAR(400) NOT NULL,
-    date DATE NOT NULL CHECK (date <= CURRENT_DATE),
+    date TIMESTAMP NOT NULL CHECK (date <= CURRENT_DATE),
     read BOOLEAN NOT NULL DEFAULT false,
     sender INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE,
     receiver INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE

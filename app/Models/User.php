@@ -15,6 +15,7 @@ use App\Http\Controllers\FileController;
 use App\Models\Block;
 use App\Models\Appeal;
 use App\Models\Follow;
+use App\Models\DirectMessage;
 
 
 // Added to define Eloquent relationships.
@@ -167,6 +168,23 @@ class User extends Authenticatable
     public function follows(string $userid)
     {
         return Follow::where('idfollower', $this->iduser)->where('idfollowed', $userid)->exists();
+    }
+
+    public function sender()
+    {
+        return $this->hasMany(DirectMessage::class, 'sender', 'iduser');
+
+    }
+
+    public function receiver()
+    {
+        return $this->hasMany(DirectMessage::class, 'receiver', 'iduser');
+
+    }
+
+    public function messages()
+    {
+        return DirectMessage::where('sender', $this->iduser)->orWhere('receiver', $this->iduser)->get();
     }
 
     public function Favorites()
