@@ -34,7 +34,6 @@ class DirectMessage extends Model
     protected $fillable = [
         'content',
         'date',
-        'date',
         'read',
         'sender',
         'receiver'
