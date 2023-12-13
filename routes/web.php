@@ -163,7 +163,14 @@ Route::post('/file/upload', [FileController::class, 'upload']);
 
 // Google Auth
 Route::controller(GoogleController::class)->group(function () {
-    Route::post('auth/google/oauthregister', 'oAuthRegister')->name('oauthregister');
-    Route::get('auth/google', 'redirect')->name('google-auth');
+    Route::post('auth/google/oauthregister', 'oAuthRegister')->name('oauthregistergoogle');
+    Route::get('auth/google', 'redirectGoogle')->name('google-auth');
     Route::get('auth/google/call-back', 'callbackGoogle')->name('google-call-back');
+});
+
+// Github Auth
+Route::controller(GoogleController::class)->group(function () {
+    Route::post('auth/github/oauthregister', 'oAuthRegister')->name('oauthregistergithub');
+    Route::get('auth/github', 'redirect')->name('github-auth');
+    Route::get('auth/github/call-back', 'callbackGithub')->name('github-call-back');
 });
