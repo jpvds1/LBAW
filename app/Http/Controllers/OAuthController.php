@@ -9,7 +9,7 @@ use Laravel\Socialite\Facades\Socialite;
 
 class GoogleController extends Controller
 {
-    public function redirect() {
+    public function redirectGoogle() {
         return Socialite::driver('google')->redirect();
     }
 
@@ -25,6 +25,24 @@ class GoogleController extends Controller
         // Otherwise, simply log in with the existing user
         else {
             return view('auth.defineusername', ['name' => $google_user->getName(),'email' => $google_user->getEmail(),'idGoogle' => $google_user->getId()]);
+        }
+    }
+
+    public function redirectGithub() {
+        return Socialite::driver('github')->redirect();
+    }
+
+    public function callbackGithub() {
+        // Creates user via github authentication
+        $github_user = Socialite::driver('google')->stateless()->user();
+        if(User::where('idgoogle', $github_user->getId())->exists()){
+            $user = User::where('idgoogle', $github_user->getId())->first();
+            Auth::login($user);
+            return redirect()->intended('home');
+        }
+        // Otherwise, simply log in with the existing user
+        else {
+            return view('auth.defineusername', ['name' => $github_user->getName(),'email' => $github_user->getEmail(),'idGoogle' => $github_user->getId()]);
         }
     }
 
