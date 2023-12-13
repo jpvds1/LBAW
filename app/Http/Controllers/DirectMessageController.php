@@ -49,7 +49,9 @@ class DirectMessageController extends Controller
         $message->read = false;
         $message->save();
 
-        return redirect('/messages/'.strval($request->receiverid));
+        $newMessage = DirectMessage::find($message->getId());
+
+        return response()->json(['message' => $newMessage]);
     }
 
     public function deleteMessage(Request $request)

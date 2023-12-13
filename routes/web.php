@@ -80,7 +80,7 @@ Route::controller(PostController::class)->group(function(){
 // Users
 Route::controller(UserController::class)->group(function () {
     Route::get('/home', [UserController::class, 'showUserProjects']);
-    // Route::get('api/user', [UserController::class, 'search']);
+    Route::get('/api/user/{id}', 'getAPIUser');
     Route::get('/user/{id}', 'showUserProfile');
     Route::get('/searchUser', 'searchUser')->name('searchUser');
     Route::get('/searchProject', 'searchProject')->name('searchProject');

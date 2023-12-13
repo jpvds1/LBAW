@@ -391,4 +391,9 @@ class UserController extends Controller
         }
         return $this->searchFtsTask($input, $project);
     }
+
+    public function getAPIUser(string $id){
+        $user = User::findOrFail($id);
+        return response()->json(['user' => $user]);
+    }
 }
