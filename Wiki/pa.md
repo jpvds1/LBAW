@@ -262,6 +262,14 @@ This sections identifys the web resources that were implemented in the prototype
 
 #### 9.1. Libraries Used
 
+- Laravel  for the server side management
+- Bootstrap 
+- Pusher
+- Integration
+- Socialite
+
+METER REFERENCIAS E DESCRIÇOES
+
 > Include reference to all the libraries and frameworks used in the product.  
 > Include library name and reference, description of the use, and link to the example where it's used in the product.  
 
@@ -273,12 +281,12 @@ This sections identifys the web resources that were implemented in the prototype
 > The owner of the user story should have the name in **bold**.
 > This table should be updated when a user story is completed and another one started. 
 
-| US Identifier | Name    | Module | Priority                       | Team Members               | State  |
-| ------------- | ------- | ------ | ------------------------------ | -------------------------- | ------ |
-|  US01          | US Name 1 | Module A | High | **John Silva**, Ana Alice   |  100%  |
-|  US02          | US Name 2 | Module A | Medium | **Ana Alice**, John Silva                 |   75%  | 
-|  US03          | US Name 3 | Module B | Low | **Francisco Alves**                 |   5%  | 
-|  US04          | US Name 4 | Module A | Low | -                 |   0%  | 
+| US Identifier | Name | Module | Priority | Team Members | State |
+| ------------- | ---- | ------ | -------- | ------------ | ----- |
+| US01  |  |  |  | **John Silva**, Ana Alice   |  100%  |
+| US02  |  |  |  | **Ana Alice**, John Silva                 |   75%  | 
+| US03  |  |  |  | **Francisco Alves**                 |   5%  | 
+| US04  |  |  |  | -                 |   0%  | 
 
 
 ---
