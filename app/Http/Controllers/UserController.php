@@ -32,7 +32,7 @@ class UserController extends Controller
 
         if ($user->getBlocked() == TRUE)
         {
-            return redirect('appealblock');
+            return redirect('appealblockget');
         }
 
         if($user->blocked == TRUE){
@@ -96,7 +96,7 @@ class UserController extends Controller
         $appeal->date = date("Y-m-d");
         $appeal->iduser = Auth::user()->getId();
         $appeal->save();
-        return redirect('appealblock')->withSuccess('You have successfully appealed your block!');
+        return redirect('appealblockget')->withSuccess('You have successfully appealed your block!');
     }
 
     public function deleteAppeal(Request $request)

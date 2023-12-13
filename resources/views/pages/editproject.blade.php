@@ -4,7 +4,7 @@
 
 @section('content')
 <form method="POST"
-    action="{{ route('editproject', ['id' => $project->idproject])}}">
+    action="{{ route('editprojectpost', ['id' => $project->idproject])}}">
     @method('POST')
     {{ csrf_field() }}
 
