@@ -283,10 +283,83 @@ METER REFERENCIAS E DESCRIÇOES
 
 | US Identifier | Name | Module | Priority | Team Members | State |
 | ------------- | ---- | ------ | -------- | ------------ | ----- |
-| US01  |  |  |  | **John Silva**, Ana Alice   |  100%  |
-| US02  |  |  |  | **Ana Alice**, John Silva                 |   75%  | 
-| US03  |  |  |  | **Francisco Alves**                 |   5%  | 
-| US04  |  |  |  | -                 |   0%  | 
+| US01  | Authentication |  | High | |  100%  |
+| US02  | Registration |  | High | |   100%  | 
+| US03  | Delete Account |  | Medium | |  100%  |  TANTO USER CM ADMIN PODEM Q MODULE POR ????
+| US04  | Recover Password |  | Medium |  100%  |
+| US04  | Register with Google Api |  | Low |100% |
+| US04  | Login with Google Api |  | Low | 100% |
+| US04  | About us Page |  | Medium | 100% |
+| US04  | Features |  | Medium | 100% |
+| US04  | FAQ |  | Low | 100% |
+| US04  | Contact us |  | Low | 100% |
+| US04  | Create Project |  | High | 100% |
+| US04  | View Project |  | High | 100% |
+| US04  | Logout |  | High | 100% |
+| US04  | View Profile Page |  | High | 100% |
+| US04  | Edit Profile Page |  | High | 100% |
+| US04  | Mark Project as Favorite |  | Medium | 100% |
+| US04  | Delete Project |  | Low | 100% |
+| US04  | Report User |  | Medium | 100% |
+| US04  | Report Project |  | Medium | 100% |
+| US04  | Profile Picture |  | Medium | 100% |
+| US04  | Home Page |  | High | 100% |
+| US04  | Appeal Unblock |  | Medium | 100% |
+| US04  | View Other's Profile Page |  | Low | 100% |
+| US04  | Follow User |  | Low | 100% |
+| US04  | Unfollow User |  | Low | 100% |
+| US04  | View Followers Page |  | Low | 100% |
+| US04  | View Following Page |  | Low | 100% |
+| US04  | View other user followers Page |  | Low | 100% |
+| US04  | View other user following Page |  | Low | 100% |
+| US04  | Project Categories |  | Low | 100% |
+| US04  | Admin Browse Projects |  | High | 100% |
+| US04  | Admin View All Projects Details |  | High | 100% |
+| US04  | Admin View All Users |  | High | 100% |
+| US04  | Admin Ban Users |  | Medium | 100% |
+| US04  | Admin Delete Users |  | Medium | 100% |
+| US04  | Admin Delete Projects |  | Low | 100% |
+| US04  | Admin Unban Users |  | Medium | 100% |
+| US04  | View All reports |  | Medium | 100% |
+| US04  | View All Appeals |  | Low | 100% |
+| US04  | Appeal to Ban |  | Low | 100% |
+| US04  | Create Task |  | High | 100% |
+| US04  | Manage Task |  | High | 100% |
+| US04  | View Task Details |  | High | 100% |
+| US04  | Complete an Assigned Task |  | High | 100% |
+| US04  | Assign Users to TAsks |  | Medium | 100% |
+| US04  | Comment on Tasks |  | Medium | 100% |
+| US04  | Leave Project |  | Medium | 100% |
+| US04  | View Project Team |  | Medium | 100% |
+| US04  | View Team Member Profile |  | Medium | 100% |
+| US04  | Browse Project Forum |  | Low | 100% |
+| US04  | Make a Post in the Forum |  | Low | 100% |
+| US04  | Delete Post |  | Low | 100% |
+| US04  | Checklist |  | Low | 100% |
+| US04  | Delete Task |  | Low | 100% |
+| US04  | Dates on Posts |  | Low | 100% |
+| US04  | Dates on Comments |  | Low | 100% |
+| US04  | Add User to Project |  | High | 100% |
+| US04  | Assign new Coordinator |  | Medium | 100% |
+| US04  | Demote Coordinator |  | Low | 100% |
+| US04  | Edit Project Details |  | Medium | 100% |
+| US04  | Remove Project Member |  | Medium | 100% |
+| US04  | Archive Project |  | Medium | 100% |
+| US04  | Step Down |  | Low | 100% |
+| US04  | Logbook |  | Low | 100% |
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 ---
