@@ -4,16 +4,23 @@ The TeamUP is a project management website that is dedicated to simplify the way
 
 ## A9: Product
 
-> Brief presentation of the product developed.  
+The Teamup product is the culmination of implementing the objectives set forth in the preceding stages. Leveraging PostgreSQL as the database, the Laravel framework, and PHP for dynamic pages, as well as Ajax for seamless interactivity, the system is designed to seamlessly integrate these technologies to deliver a robust and efficient solution.
+
+The objective of this project is the development of a project management product that facilitates the efficient creation and development of projects. Designed for easy accessibility, this product is user-friendly, ensuring that anyone can utilize its features with ease.
 
 ### 1. Installation
 
-> Link to the release with the final version of the source code in the group's Git repository.  
-> Include the full Docker command to start the image available at the group's GitLab Container Registry using the production database.  
+The final version of the product can be found in the group's Git Lab repository:
+METER LINK PARA A TAG PA NO FIM
+
+The Docker command to start the image using the production database is:
+```
+METER O COMANDO
+```
 
 ### 2. Usage
 
-> URL to the product: http://lbawYYgg.lbaw.fe.up.pt  
+The final project is available at https://lbaw23145.lbaw.fe.up.pt
 
 #### 2.1. Administration Credentials
 
@@ -36,8 +43,41 @@ The TeamUP is a project management website that is dedicated to simplify the way
 
 
 ### 3. Application Help
+about us concat us FAQ features
 
-> Describe where help has been implemented, pointing to working examples.  
+All features related to help can be found on the top header. There is the dropdown with the static pages "About us", "FAQ", "Contact us" and "Features" 
+
+You can açsp access these pages using their url path, for example, "/about"
+
+METER IMAGEM
+
+<p style="text-align: center"> Figure X: TeamUP Static Pages </p>
+
+On the "About us" page, there is a small description of the product, along with our objectives and motivations.
+
+METER IMAGEM
+
+<p style="text-align: center"> Figure X: TeamUP About Us Static Page </p>
+
+On the "FAQ" page there are some common questions and answers.
+
+METER IMAGEM
+
+<p style="text-align: center"> Figure X: TeamUP FAQ Static Page </p>
+
+On the "Contact us" page there is some information on how to contact the group
+
+METER IMAGEM
+
+<p style="text-align: center"> Figure X: TeamUP Contact Us Static Page </p>
+
+On the "Features" page there is list of the implemented features.
+
+METER IMAGEM
+
+<p style="text-align: center"> Figure X: TeamUP Features Static Page </p>
+
+MAYBE ERROR/SUCCESS MESSAGES???
 
 ### 4. Input Validation
 
@@ -61,19 +101,162 @@ The TeamUP is a project management website that is dedicated to simplify the way
 
 > Describe the revisions made to the project since the requirements specification stage.  
 
+There were many revisions made:
+
+Database scheme: 
 
 ### 8. Web Resources Specification
 
 > Updated OpenAPI specification in YAML format to describe the final product's web resources.
 
-> Link to the `a9_openapi.yaml` file in the group's repository.
 
+This sections identifys the web resources that were implemented in the prototype.
 
-```yaml
-openapi: 3.0.0
+#### Module M01: Authentication
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R101: Login Form | GET [/login](http://lbaw23145.lbaw.fe.up.pt/login) |
+| R102: Login Action | POST /login |
+| R103: Logout Action | GET [/logout](http://lbaw23145.lbaw.fe.up.pt/logout) |
+| R104: Register Form | GET [/register](http://lbaw23145.lbaw.fe.up.pt/register) |
+| R105: Register Action | POST /register |
+| R106: Forgot Passowrd Form | GET [/forgotpassword](METER LINK INTEIRO)|
+| R107 Send Email Action | Post /send|
+| R108 Reset Password Form | Get [/resetpassword](METER LINK INTEIRO)|
+| R109 New password Action | Post /newpassword |
+
+<p style="text-align: center"> Table X: TeamUP Authenticatoin implementation </p>
+...
+
+#### Module M02: User
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R201: View User Home Page | GET [/home](http://lbaw23145.lbaw.fe.up.pt/home) |
+| R202: View User Profile   | GET [/user/{id}](http://lbaw23145.lbaw.fe.up.pt/user/{id}) |
+| R203: Edit User Profile Form | GET [/editprofile](http://lbaw23145.lbaw.fe.up.pt/) |
+| R204: Edit User Profile Action | POST /editprofile |
+| R205: Delete User Profile Action | POST /deleteprofile |
+| R206: Appeal To Block Form | GET [/appealblock](METER LINK INTEIRO) |
+| R207: Appeal To Block Action | POST /appealblock |
+| R208: View Followers | GET [/user/{iduser}/followers](METER LINK INTEIRO) |
+| R209: View Following | GET [/user/{iduser}/following](METER LINK INTEIRO) |
+| R210: Follow User Action | POST /user/{iduser}/follow |
+| R211: Unfollow User Action | POST /user/{iduser}/unfollow | post ou delete ?????
+| R212: Report User Action | POST /user/{iduser}/report | 
+| R213: Report Project Action | POST /project/{idproject}/report |
+| R214: Upload Image Action | POST
+
 
 ...
-```
+
+#### Module M03: Project
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R301: Create Project Form | GET [/createproject](http://lbaw23145.lbaw.fe.up.pt/createproject) |
+| R302: Create Project Action | POST /createproject |
+| R303: View Project Details | GET [/project/{idproject}](http://lbaw23145.lbaw.fe.up.pt/project/{id}) |
+| R304: Promote Member Action | POST /project/{idproject}/members/{iduser}/promote |
+| R305: Demote Member Action | POST /project/{idproject}/members/{iduser}/demote |
+| R306: Remove Member Action | POST /project/{idproject}/members/{iduser}/remove |
+| R307: Add Member Action | POST /project/{idproject}/members/{iduser}/add |
+| R308: Add Project to Favorite Action | POST /project/favorite|
+| R309: Remove Project from Favorite Action | POST /project/unfavorite|
+| R310: Delete Project Action Post/delete??? | POST /project/{idproject}/delete|
+| R311: Archive Project Action | POST project/{idproject}/archive| 
+| R312: Edit Project Form | GET [/project/{idproject}/edit](METER LINK INTEIRO)|
+| R313: Edit Project Action | POST /project/{idproject}/edit |
+| R314: View Project Logbook| GET [/project/{id}/logbook](METER LINK INTEIRO)|
+| R315: View Project Forum | GET [/project/{idproject}/forum](METER LINK INTEIRO)|
+| R316: View Project Checklist | GET [/project/{idproject}/checklist](METER LINK INTEIRO) |
+| R317: View Project Members | GET [/project/{idproject}/members](METER LINK INTEIRO) |
+| R318: Leave Project Action | POST /project/{idproject}/members/leave | 
+
+
+
+
+
+...
+
+#### Module M04: Task
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R401: View All Project Tasks | GET [/project/{id}/tasks](http://lbaw23145.lbaw.fe.up.pt/project/{id}/tasks) |
+| R402: View Task Details | GET [/project/{idproject}/task/{idtask}](http://lbaw23145.lbaw.fe.up.pt/project/{id}/task/{idtask}) |
+| R403: Create Task Form | GET [/project/{id}/createtask](http://lbaw23145.lbaw.fe.up.pt/project/{id}/createtask) |
+| R404: Create Task Action | POST /project/{id}/createtask |
+| R405: Edit Task Form | GET [/project/{idproject}/task/{idtask}/edit](http://lbaw23145.lbaw.fe.up.pt/project/{idproject}/task/{idtask}/edit) |
+| R406: Edit Task Action | POST /project/{idproject}/task/{idtask}/edit |
+| R407: Assign Task Action | POST /project/{idproject}/task/{idtask}/assign |
+| R408: Unassign Task Action | POST /project/{idproject}/task/{idtask}/assign |
+| R409: Complete Task on Checklist Action | POST /task/complete |
+| R410: Uncomplete Task on Checklist | POST /task/uncomplete | 
+
+...
+
+#### Module M05: Comment
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R501: Comment On Task Action | POST /project/{idproject}/task/{idtask}/comment |
+
+...
+
+#### Module M06: Post
+??? deixo aqui ou meto nos projects 
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R601: Create Post Action | POST /project/{idproject}/forum |
+| R602: Delete Post Action | POST /project/{idproject}/forum/{idpost}/delete | post ou delete???
+
+...
+
+
+
+#### Module M07: Search
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R701: Search Users | GET [/searchUser](http://lbaw23145.lbaw.fe.up.pt/searchUser) |
+| R702: Search Projects | GET [/searchProject](http://lbaw23145.lbaw.fe.up.pt/searchProject) |
+| R703: Search Task | GET [/project/{idproject}/searchTask](http://lbaw23145.lbaw.fe.up.pt/project/{idproject}/searchTask) |
+| R704: Admin Search User | GET [/searchUser](METER LINK INTEIRO)|
+| R705: Admin Search Project | GET [/searchProject](METER LINK INTEIRO) |
+| R706: Search Project Member | GET [/project/{idproject}/searchMember](METER LINK INTEIRO)|
+
+
+...
+#### Module M08: Administration
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R801: View admin page | GET [/home](http://lbaw23145.lbaw.fe.up.pt/home)  |
+| R802: Block User Action | POST /user/{id}/block |
+| R803: Unblock User Action | POST /user/{id}/unblock  |
+| R804: View All Users| GET [/admin/users](METER LINK INTEIRO) |
+| R804: View All Projects| GET [/admin/projects](METER LINK INTEIRO) |
+| R804: View Reports | GET [/admin/reports](METER LINK INTEIRO) |
+| R804: View Appeals | GET [/admin/appeals](METER LINK INTEIRO) |
+| R805: Delete an Appeal Action | POST /deleteappeal | post ou delete ???
+| R806: Delete a Report Acton | POST /reports/{idreport}/delete |
+
+
+...
+
+### Module M09: API
+
+| Web Resource Reference | URL                            |
+| ---------------------- | ------------------------------ |
+| R901: Login With Google Form | GET [auth/google/call-back](METER LINK INTEIRO) |
+| R902 Login With Google Action | POST auth/google/oauthregister |
+| 903: idk q e isto | GET [auth/google](METER LINK INTEIRO)
+
+...
+
 
 ### 9. Implementation Details
 
