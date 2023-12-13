@@ -42,8 +42,8 @@ CREATE TABLE Users (
     deleted BOOLEAN NOT NULL DEFAULT false,
     private BOOLEAN NOT NULL DEFAULT false,
     admin BOOLEAN NOT NULL DEFAULT false,
-    idGoogle VARCHAR
-
+    idGoogle VARCHAR,
+    idGithub VARCHAR
 );
 
 /*

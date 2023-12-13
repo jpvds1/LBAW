@@ -1,27 +1,18 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\CardController;
-
-use App\Http\Controllers\FileController;
-use App\Http\Controllers\ItemController;
 
 use App\Http\Controllers\MailController;
 use App\Http\Controllers\PostController;
 
-use App\Http\Controllers\TaskController;
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\GoogleController;
+use App\Http\Controllers\OAuthController;
 use App\Http\Controllers\ReportController;
-use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\TaskController;
-use App\Http\Controllers\ReportController;
-use App\Http\Controllers\MailController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\FollowController;
 
@@ -161,9 +152,15 @@ Route::controller(ReportController::class)->group(function () {
 Route::post('/file/upload', [FileController::class, 'upload']);
 
 
-// Google Auth
-Route::controller(GoogleController::class)->group(function () {
-    Route::post('auth/google/oauthregister', 'oAuthRegister')->name('oauthregister');
-    Route::get('auth/google', 'redirect')->name('google-auth');
+// OAuth
+Route::controller(OAuthController::class)->group(function () {
+    Route::post('auth/oauthregister', 'oAuthRegister')->name('oauthregister');
+
+    // Google
+    Route::get('auth/google', 'redirectGoogle')->name('google-auth');
     Route::get('auth/google/call-back', 'callbackGoogle')->name('google-call-back');
+
+    // Github
+    Route::get('auth/github', 'redirectGithub')->name('github-auth');
+    Route::get('auth/github/call-back', 'callbackGithub')->name('github-call-back');
 });

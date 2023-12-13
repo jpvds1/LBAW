@@ -45,6 +45,12 @@
         </div>
     </a>
 
+    <a href="{{ route('github-auth') }}">
+        <div class="d-flex justify-content-center">
+            <button class="btn btn-primary">Continue with GitHub</button>
+        </div>
+    </a>
+
     <a href="{{ route('forgotpassword') }}">
         <div class="d-flex justify-content-center">
             <button class="btn btn-primary">Forgot</button>
