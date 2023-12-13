@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Socialite\Facades\Socialite;
 
-class GoogleController extends Controller
+class OAuthController extends Controller
 {
     public function redirectGoogle() {
         return Socialite::driver('google')->redirect();
@@ -24,7 +24,7 @@ class GoogleController extends Controller
         }
         // Otherwise, simply log in with the existing user
         else {
-            return view('auth.defineusername', ['name' => $google_user->getName(),'email' => $google_user->getEmail(),'idGoogle' => $google_user->getId()]);
+            return view('auth.defineusername', ['name' => $google_user->getName(),'email' => $google_user->getEmail(),'idGoogle' => $google_user->getId(), 'idGithub' => null]);
         }
     }
 
@@ -34,15 +34,16 @@ class GoogleController extends Controller
 
     public function callbackGithub() {
         // Creates user via github authentication
-        $github_user = Socialite::driver('google')->stateless()->user();
-        if(User::where('idgoogle', $github_user->getId())->exists()){
-            $user = User::where('idgoogle', $github_user->getId())->first();
+        $github_user = Socialite::driver('github')->stateless()->user();
+        if(User::where('idgithub', $github_user->getId())->exists()){
+            $user = User::where('idgithub', $github_user->getId())->first();
             Auth::login($user);
             return redirect()->intended('home');
         }
         // Otherwise, simply log in with the existing user
         else {
-            return view('auth.defineusername', ['name' => $github_user->getName(),'email' => $github_user->getEmail(),'idGoogle' => $github_user->getId()]);
+            $idgoogle = null;
+            return view('auth.defineusername', ['name' => $github_user->getName(),'email' => $github_user->getEmail(),'idGithub' => $github_user->getId(), 'idGoogle' => null]);
         }
     }
 
@@ -59,9 +60,14 @@ class GoogleController extends Controller
         $user->username=$request->username;
         $user->name=$request->name;
         $user->email=$request->email;
-        $user->idgoogle=$request->idGoogle;
         $user->date_of_entry=date('Y-m-d');
         $user->date_of_birth=$request->date_of_birth;
+        if($request->idGoogle){
+            $user->idgoogle=$request->idGoogle;
+        }
+        else{
+            $user->idgithub=$request->idGithub;
+        }
         $user->save();
         Auth::login($user);
         return redirect('/');

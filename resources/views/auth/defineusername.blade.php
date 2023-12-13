@@ -9,6 +9,7 @@
         <input placeholder="Pick a Username" type="text" name="username" required>
         <input type="hidden" name="name" value="{{$name}}">
         <input type="hidden" name="idGoogle" value="{{$idGoogle}}">
+        <input type="hidden" name="idGithub" value="{{$idGithub}}">
         <input type="hidden" name="email" value="{{$email}}">
         <article class="birth">
             <label for="date_of_birth">Date of Birth</label>

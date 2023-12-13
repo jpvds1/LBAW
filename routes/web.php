@@ -161,6 +161,6 @@ Route::controller(OAuthController::class)->group(function () {
     Route::get('auth/google/call-back', 'callbackGoogle')->name('google-call-back');
 
     // Github
-    Route::get('auth/github', 'redirect')->name('github-auth');
+    Route::get('auth/github', 'redirectGithub')->name('github-auth');
     Route::get('auth/github/call-back', 'callbackGithub')->name('github-call-back');
 });
