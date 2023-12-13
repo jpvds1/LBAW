@@ -159,3 +159,11 @@ Route::controller(GoogleController::class)->group(function () {
     Route::get('auth/google', 'redirect')->name('google-auth');
     Route::get('auth/google/call-back', 'callbackGoogle')->name('google-call-back');
 });
+
+// Direct Messages
+Route::controller(DirectMessageController::class)->group(function(){
+    Route::get('/messages', 'showDMs');
+    Route::get('/messages/{id}', 'showMessages');
+    Route::post('/messages/{id}/createmessage', 'createMessage')->name('createmessage');
+    Route::delete('/messages/{id}/deletemessage', 'deleteMessage')->name('deletemessage');
+});

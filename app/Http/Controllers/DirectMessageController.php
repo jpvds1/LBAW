@@ -28,7 +28,7 @@ class DirectMessageController extends Controller
             $query->where('sender', $authid)->where('receiver', $iduser);
         })->orWhere(function ($query) use ($authid, $iduser) {
             $query->where('sender', $iduser)->where('receiver', $authid);
-        })->limit(10)->get();
+        })->limit(10)->orderBy('date', 'asc')->get();
 
         return view('pages.messages', ['messages' => $messages]);
     }
@@ -49,16 +49,16 @@ class DirectMessageController extends Controller
         $message->read = false;
         $message->save();
 
-        return redirect('/user/messages/'.strval($request->receiverid));
+        return redirect('/messages/'.strval($request->receiverid));
     }
 
     public function deleteMessage(Request $request)
     {
-        $message = DirectMessage::find($request->idmessage);
-        $this->authorize('deleteMessage', ['message' => $message]);
+        $message = DirectMessage::findOrFail($request->messageid);
+        $this->authorize('deleteMessage', $message);
 
         $message->delete();
 
-        return redirect('/user/messages/'.strval($request->receiverid));
+        return redirect('/messages/'.strval($request->receiverid));
     }
 }

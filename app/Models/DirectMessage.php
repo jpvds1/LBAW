@@ -16,7 +16,7 @@ class DirectMessage extends Model
      *
      * @var string
      */
-    protected $table = 'DirectMessages';
+    protected $table = 'directmessages';
     protected $primaryKey = "iddirect_message"; 
 
     /**
@@ -42,6 +42,16 @@ class DirectMessage extends Model
     public function getId(): int
     {
         return $this->iddirect_message;
+    }
+
+    public function getSenderId()
+    {
+        return $this->sender;
+    }
+
+    public function getReceiverId()
+    {
+        return $this->receiver;
     }
 
     public function getSender()

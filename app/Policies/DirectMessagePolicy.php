@@ -30,7 +30,7 @@ class DirectMessagePolicy
     }
 
     public function deleteMessage(User $user, DirectMessage $message){
-        return Auth::check() && !$user->getBlocked() && $message->getSender()->getId() == $user->getId();
+        return Auth::check() && !$user->getBlocked() && $message->getSenderId() == $user->getId();
     }
 
 }
