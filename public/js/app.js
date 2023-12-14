@@ -55,11 +55,11 @@ function init() {
 
                       // Build the HTML content for the new message
                       newMessageElement.innerHTML = `
-                          <p>${senderUsername}</p>
-                          <p>${newMessage.content}</p>
-                          <p>${newMessage.date}</p>
-                          <p>${newMessage.read ? 'Read' : 'Unread'}</p>
-                      `;
+                        <p>${senderUsername}</p>
+                        <p>${newMessage.content}</p>
+                        <p>${newMessage.date}</p>
+                        <p>${newMessage.read ? 'Read' : 'Unread'}</p>
+                    `;
 
                       // Add the new message element to the messages container
                       messagesContainer.appendChild(newMessageElement);
