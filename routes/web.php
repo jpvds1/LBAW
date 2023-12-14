@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MailController;
 use App\Http\Controllers\PostController;
 
+
 use App\Http\Controllers\OAuthController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\Auth\LoginController;
@@ -15,6 +16,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\FollowController;
+use App\Http\Controllers\DirectMessageController;
 
 /*
 |--------------------------------------------------------------------------
@@ -79,7 +81,7 @@ Route::controller(PostController::class)->group(function(){
 // Users
 Route::controller(UserController::class)->group(function () {
     Route::get('/home', [UserController::class, 'showUserProjects']);
-    // Route::get('api/user', [UserController::class, 'search']);
+    Route::get('/api/user/{id}', 'getAPIUser');
     Route::get('/user/{id}', 'showUserProfile');
     Route::get('/searchUser', 'searchUser')->name('searchUser');
     Route::get('/searchProject', 'searchProject')->name('searchProject');
@@ -163,4 +165,12 @@ Route::controller(OAuthController::class)->group(function () {
     // Github
     Route::get('auth/github', 'redirectGithub')->name('github-auth');
     Route::get('auth/github/call-back', 'callbackGithub')->name('github-call-back');
+});
+
+// Direct Messages
+Route::controller(DirectMessageController::class)->group(function(){
+    Route::get('/messages', 'showDMs');
+    Route::get('/messages/{id}', 'showMessages');
+    Route::post('/messages/{id}/createmessage', 'createMessage')->name('createmessage');
+    Route::delete('/messages/{id}/deletemessage', 'deleteMessage')->name('deletemessage');
 });

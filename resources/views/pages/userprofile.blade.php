@@ -18,6 +18,7 @@
                 </article>
             </div>
             @if (!Auth::user()->getAdmin())
+                <a href="/messages/{{request('id')}}"><button type="submit">Message User</button></a>
                 @if (!Auth::user()->follows($user->getId()))
                     <form class="col" method="POST" action="{{route('follow', ['id' => request('id')])}}">
                         @method('POST')
@@ -35,7 +36,6 @@
                 @endif
             @endif
         </div>      
-
         <article class="name">
             <p>{{$user->getName()}}</p>
         </article>
