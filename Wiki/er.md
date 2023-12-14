@@ -192,7 +192,7 @@ For The TeamUp system, consider the user stories presented in the following sect
 | US18       | Report Project | Medium   | As an authenticated user, I want to be able to report a project, so that I can alert the administrators about inappropriate content. |
 | US19       | Manage Project Invitation | Low      | As an authenticated user, I want to manage project invitations, so that I can accept or deny invitations from other users.                |
 | US20        | Profile Picure | Medium | As an authenticated user, I want to have a profile picture so that I can personalize my online presence and make it easier for others to identify me. |
-| US21       | Home Page | Low      | As an authenticated user, I want to be able to go to a home page, so that I can access different parts of the system more easily.          |
+| US21       | Home Page | High      | As an authenticated user, I want to be able to go to a home page, so that I can access different parts of the system more easily.          |
 | US22        | Personal Notifications | Medium      | As an authenticated user, I want to receive notifications about my account, so that I can stay up-to-date with any changes or updates. |
 | US23       | Appeal Unblock | Medium      | As an authenticated user, I want to be able to appeal my unblock, so that I can get my account back if I feel the ban was unjustified. |
 | US24       | Statistics Page | Low      | As an authenticated user, I want to be able to look at my statistics, so that I can keep track of my progress.                            |

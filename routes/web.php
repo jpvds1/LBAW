@@ -5,7 +5,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MailController;
 use App\Http\Controllers\PostController;
 
-use App\Http\Controllers\GoogleController;
+
+use App\Http\Controllers\OAuthController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
@@ -63,8 +64,8 @@ Route::controller(ProjectController::class)->group(function(){
     Route::post('/project/unfavorite', 'unfavoriteProject')->name('unfavorite');
     Route::delete('/project/{id}/delete', 'deleteProject')->name('deleteproject');
     Route::post('/project/{id}/archive', 'archiveProject')->name('archiveproject');
-    Route::get('/project/{id}/edit', 'showProjectEditForm')->name('editproject');
-    Route::post('/project/{id}/edit', 'editProject')->name('editproject');
+    Route::get('/project/{id}/edit', 'showProjectEditForm')->name('editprojectget');
+    Route::post('/project/{id}/edit', 'editProject')->name('editprojectpost');
     Route::get('/project/{id}/logbook', 'showProjectLogbook')->name('logbook');
     Route::get('/project/{id}/forum', 'showProjectForum')->name('forum');
     Route::get('/project/{id}/checklist', 'showProjectChecklist')->name('checklist');
@@ -95,8 +96,8 @@ Route::controller(UserController::class)->group(function () {
     Route::get('/admin/projects', 'showAdminProjects');
     Route::get('/admin/reports', 'showAdminReports');
     Route::get('/admin/appeals', 'showAdminAppeals');
-    Route::get('/appealblock', 'showAppealBlockPage')->name('appealblock');
-    Route::post('/appealblock', 'appealBlock')->name('appealblock');
+    Route::get('/appealblock', 'showAppealBlockPage')->name('appealblockget');
+    Route::post('/appealblock', 'appealBlock')->name('appealblockpost');
     Route::delete('/deleteappeal', 'deleteAppeal')->name('deleteappeal');
 });
 
@@ -153,11 +154,17 @@ Route::controller(ReportController::class)->group(function () {
 Route::post('/file/upload', [FileController::class, 'upload']);
 
 
-// Google Auth
-Route::controller(GoogleController::class)->group(function () {
-    Route::post('auth/google/oauthregister', 'oAuthRegister')->name('oauthregister');
-    Route::get('auth/google', 'redirect')->name('google-auth');
+// OAuth
+Route::controller(OAuthController::class)->group(function () {
+    Route::post('auth/oauthregister', 'oAuthRegister')->name('oauthregister');
+
+    // Google
+    Route::get('auth/google', 'redirectGoogle')->name('google-auth');
     Route::get('auth/google/call-back', 'callbackGoogle')->name('google-call-back');
+
+    // Github
+    Route::get('auth/github', 'redirectGithub')->name('github-auth');
+    Route::get('auth/github/call-back', 'callbackGithub')->name('github-call-back');
 });
 
 // Direct Messages
