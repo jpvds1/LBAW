@@ -190,7 +190,7 @@ CREATE TABLE Appeals (
 -- INDEXES
 
 --notification user hash table
-CREATE INDEX idx_user_notifications on Notifications USING hash(idNotified);
+CREATE INDEX idx_user_notifications on Notifications USING hash(idReceiver);
 
 --task author hash table
 CREATE INDEX idx_authorID_task ON Tasks USING hash(idAuthor);
@@ -837,7 +837,7 @@ VALUES
 
 
 
-INSERT INTO Notifications (date, notification_type, idUser, idNotified, idProject)
+INSERT INTO Notifications (date, notification_type, idSender, idReceiver, idProject)
 VALUES 
     ('2023-10-25', 'follow request', 2, 1, null),
     ('2023-10-25', 'following', 3, 2, null),
