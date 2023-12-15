@@ -152,11 +152,11 @@ CREATE TABLE Notifications (
     idNotification serial PRIMARY KEY,
     date DATE NOT NULL CHECK (date <= CURRENT_DATE),
     notification_type VARCHAR(100) NOT NULL CHECK (
-        (notification_type IN ('follow request', 'following', 'unfollow', 'ban', 'promoted') AND idUser IS NOT NULL) OR
+        (notification_type IN ('follow request', 'following', 'unfollow', 'ban', 'promoted') AND idSender IS NOT NULL) OR
         (notification_type IN ('task assigned', 'coordinator change', 'task completed', 'accepted into project') AND idProject IS NOT NULL)
     ),
-    idUser INTEGER REFERENCES Users(idUser) ON UPDATE CASCADE,
-    idNotified INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE,
+    idSender INTEGER REFERENCES Users(idUser) ON UPDATE CASCADE,
+    idReceiver INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE,
     idProject INTEGER REFERENCES Projects(idProject) ON UPDATE CASCADE
 );
 
