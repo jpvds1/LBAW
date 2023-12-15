@@ -51,7 +51,7 @@ class LoginController extends Controller
             $user->save();
             return redirect()->route('login')->with('success', 'Password reset successfully');
         } else {
-            return redirect()->route('resetpassword')->with('error', 'Passwords do not match');
+            return redirect()->route('resetpassword', ['email' => $email])->with('error', 'Passwords do not match');
         }
     }
 

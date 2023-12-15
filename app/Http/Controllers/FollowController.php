@@ -20,7 +20,7 @@ class FollowController extends Controller
 
     public function showFollowing(Request $request)
     {
-        $this->authorize('showFollowin', Follow::class);
+        $this->authorize('showFollowing', Follow::class);
 
         $user = User::findOrFail(Auth::user()->getId());
         $followings = $user->following;
