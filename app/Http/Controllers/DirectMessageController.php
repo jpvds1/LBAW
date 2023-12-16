@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\View\View;
+use Illuminate\View\View;   
+use App\Models\User;
+use Illuminate\Support\Facades\Log;
 
 use App\Models\DirectMessage;
 
@@ -14,8 +16,17 @@ class DirectMessageController extends Controller
     {
         $this->authorize('showDMs', DirectMessage::class);
         $user = Auth::user();
-        //ir buscar a lista de users únicos que me mandaram ou receberam uma mensagem minha
-        return view('pages.directmessages', ['users' => $users]);
+
+        $messageSenderIds = DirectMessage::where('receiver', $user->getId())->pluck('sender')->unique();
+        Log::info($messageSenderIds);
+        $messageReceiverIds = DirectMessage::where('sender', $user->getId())->pluck('receiver')->unique();
+        Log::info($messageReceiverIds);
+
+        $relatedUserIds = $messageSenderIds->merge($messageReceiverIds)->unique();
+
+        $usersWithMessages = User::whereIn('iduser', $relatedUserIds)->get();
+
+        return view('pages.directmessages', ['users' => $usersWithMessages]);
     }
 
     public function showMessages(string $iduser)
@@ -49,9 +60,9 @@ class DirectMessageController extends Controller
         $message->read = false;
         $message->save();
 
-        $newMessage = DirectMessage::find($message->getId());
+        $html = view('partials.message', ['message' => $message])->render();
 
-        return response()->json(['message' => $newMessage]);
+        return response()->json(['html' => $html]);
     }
 
     public function deleteMessage(Request $request)
