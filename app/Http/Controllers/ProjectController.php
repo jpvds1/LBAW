@@ -16,9 +16,17 @@ use App\Models\Membership;
 use App\Models\Favorite;
 use App\Models\Logbook;
 use App\Models\Notification;
+use App\Http\Controllers\NotificationController;
 
 class ProjectController extends Controller
 {
+    private $notificationController;
+
+    public function __construct()
+    {
+        $this->notificationController = new NotificationController();
+    }
+
     public function show(string $id): View
     {
         $project = Project::findOrFail($id);
@@ -229,6 +237,8 @@ class ProjectController extends Controller
         $logbook->description = strval(Auth::user()->getName()) . ' demoted ' . User::findOrFail($request->iduser)->getName();
         $logbook->save();
 
+        $this->notificationController->sendUserProjectNotification($request->iduser, 'demoted', $request->idproject);
+
         return redirect('project/' . strval($request->idproject) . '/members')->withSuccess('You have successfully demoted a member!');
     }
 
@@ -249,6 +259,8 @@ class ProjectController extends Controller
         $logbook->action = 'promote member';
         $logbook->description = strval(Auth::user()->getName()) . ' promoted ' . User::findOrFail($request->iduser)->getName();
         $logbook->save();
+
+        $this->notificationController->sendUserProjectNotification($request->iduser, 'promoted', $request->idproject);
 
         return redirect('project/' . strval($request->idproject) . '/members')->withSuccess('You have successfully promoted a member!');
     }
