@@ -13,6 +13,7 @@ use App\Models\Block;
 use App\Models\Appeal;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\FileController;
+use App\Models\Notification;
 
 class UserController extends Controller
 {
@@ -198,6 +199,13 @@ class UserController extends Controller
 
         $block = Block::where('iduser', $request->iduser)->first();
         $block->delete();
+
+        $notification = new Notification();
+        $notification->date = date('Y-m-d H:i:s');
+        $notification->notification_type = 'unban';
+        $notification->idsender = Auth::user()->getId();
+        $notification->idreceiver = $request->iduser;
+        $notification->save();
 
         return redirect('user/' . strval($request->iduser))->withSuccess('You have successfully unblocked the user!');
     }

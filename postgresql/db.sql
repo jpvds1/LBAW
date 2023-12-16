@@ -150,14 +150,15 @@ CREATE TABLE DirectMessages (
 -- Create the Notifications table
 CREATE TABLE Notifications (
     idNotification serial PRIMARY KEY,
-    date DATE NOT NULL CHECK (date <= CURRENT_DATE),
+    date TIMESTAMP NOT NULL CHECK (date <= CURRENT_TIMESTAMP),
     notification_type VARCHAR(100) NOT NULL CHECK (
-        (notification_type IN ('follow request', 'following', 'unfollow', 'unban', 'promoted') AND idSender IS NOT NULL) OR
-        (notification_type IN ('task assigned', 'coordinator change', 'task completed', 'accepted into project') AND idProject IS NOT NULL)
+        (notification_type IN ('follow request', 'follow', 'unfollow', 'unban') AND idSender IS NOT NULL) OR
+        (notification_type IN ('task assigned', 'coordinator change', 'task completed', 'accepted into project', 'promoted', 'demoted') AND idProject IS NOT NULL)
     ),
     idSender INTEGER REFERENCES Users(idUser) ON UPDATE CASCADE,
     idReceiver INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE,
-    idProject INTEGER REFERENCES Projects(idProject) ON UPDATE CASCADE
+    idProject INTEGER REFERENCES Projects(idProject) ON UPDATE CASCADE,
+    idOther INTEGER
 );
 
 CREATE TABLE Reports (
@@ -839,12 +840,11 @@ VALUES
 
 INSERT INTO Notifications (date, notification_type, idSender, idReceiver, idProject)
 VALUES 
-    ('2023-10-25', 'follow request', 2, 1, null),
-    ('2023-10-25', 'following', 3, 2, null),
-    ('2023-10-25', 'unfollow', 4, 3, null),
-    ('2023-10-25', 'unban', 14, 1, null),
-    ('2023-10-25', 'promoted', 17, 15, null),
-    ('2023-10-25', 'task assigned', null, 6, 1);
+    ('2023-10-25 00:00:00', 'follow request', 2, 1, null),
+    ('2023-10-25 00:00:00', 'follow', 3, 2, null),
+    ('2023-10-25 00:00:00', 'unfollow', 4, 3, null),
+    ('2023-10-25 00:00:00', 'unban', 14, 1, null),
+    ('2023-10-25 00:00:00', 'task assigned', null, 6, 1);
 
 
 

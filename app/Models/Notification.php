@@ -62,6 +62,10 @@ class Notification extends Model
     {
         return $this->idproject;
     }
+    public function getIdOther()
+    {
+        return $this->idother;
+    }
     public function getSender()
     {
         return User::findOrFail($this->idsender);

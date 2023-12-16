@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Follow;
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Notification;
 class FollowController extends Controller
 {
     public function showFollowers(Request $request)
@@ -36,6 +37,13 @@ class FollowController extends Controller
         $follow->idfollower = Auth::user()->getId();
         $follow->save();
 
+        $notification = new Notification();
+        $notification->date = date('Y-m-d H:i:s');
+        $notification->notification_type = 'follow';
+        $notification->idsender = Auth::user()->getId();
+        $notification->idreceiver = $request->iduser;
+        $notification->save();
+
         return redirect()->back();
     }
 
@@ -45,6 +53,13 @@ class FollowController extends Controller
 
         $follow = Follow::where('idfollowed', $request->iduser)->where('idfollower', Auth::user()->getId())->first();
         $follow->delete();
+
+        $notification = new Notification();
+        $notification->date = date('Y-m-d H:i:s');
+        $notification->notification_type = 'unfollow';
+        $notification->idsender = Auth::user()->getId();
+        $notification->idreceiver = $request->iduser;
+        $notification->save();
 
         return redirect()->back();
     }
