@@ -15,6 +15,7 @@ use App\Models\Project;
 use App\Models\Membership;
 use App\Models\Favorite;
 use App\Models\Logbook;
+use App\Models\Notification;
 
 class ProjectController extends Controller
 {

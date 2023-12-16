@@ -12,6 +12,8 @@ use App\Models\Logbook;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use App\Models\Notification;
+
 
 class TaskController extends Controller
 {
@@ -195,6 +197,15 @@ class TaskController extends Controller
         $logbook->description = Auth::user()->getName() . ' assigned member ' . User::findOrFail($request->iduser)->getName() . ' to task ' . $task->name;
         $logbook->save();
 
+        $notification = new Notification();
+        $notification->date = date('Y-m-d H:i:s');
+        $notification->notification_type = 'task assigned';
+        $notification->idsender = Auth::user()->getId();
+        $notification->idreceiver = $request->iduser;
+        $notification->idproject = $request->idproject;
+        $notification->idother = $request->idtask;
+        $notification->save();
+
         return redirect('project/' . strval($request->idproject) . '/task/' . strval($request->idtask))->withSuccess('Member assigned successfully!');
     }
 
@@ -217,6 +228,15 @@ class TaskController extends Controller
             $logbook->action = 'unassign task';
             $logbook->description = Auth::user()->getName() . ' unassigned member ' . User::findOrFail($iduser)->getName() . ' from task ' . $task->name;
             $logbook->save();
+
+            $notification = new Notification();
+            $notification->date = date('Y-m-d H:i:s');
+            $notification->notification_type = 'task unassigned';
+            $notification->idsender = Auth::user()->getId();
+            $notification->idreceiver = $iduser;
+            $notification->idproject = $idproject;
+            $notification->idother = $idtask;
+            $notification->save();
 
             return redirect('project/' . strval($idproject) . '/task/' . strval($idtask))->withSuccess('Member unassigned successfully!');
         } else {

@@ -17,23 +17,24 @@ class NotificationController extends Controller
         return view('pages.notifications', ['notifications' => $notifications]);
     }
 
-    public function sendUserNotification(Request $request)
+    public function sendUserNotification(int $idreceiver, string $notification_type, int $idother = null)
     {
         $this->authorize('sendUserNotification', Notification::class);
 
         $notification = new Notification();
         $notification->date = date('Y-m-d H:i:s');
-        $notification->notification_type = $request->notification_type;
+        $notification->notification_type = $notification_type;
         $notification->idsender = Auth::user()->getId();
-        $notification->idreceiver = $request->idreceiver;
+        $notification->idreceiver = $idreceiver;
+        $notification->idother = $idother;
         $notification->save();
     }
 
-    public function sendProjectNotification(Request $request)
+    public function sendProjectNotification(int $idreceiver, string $notification_type, int $idproject, int $idother = null)
     {
         $this->authorize('sendProjectNotification', Notification::class);
 
-        $project = Project::find($request->project_id);
+        $project = Project::find($idproject);
 
         foreach($project->users as $user)
         {
@@ -41,25 +42,27 @@ class NotificationController extends Controller
             {
                 $notification = new Notification();
                 $notification->date = date('Y-m-d H:i:s');
-                $notification->notification_type = $request->notification_type;
+                $notification->notification_type = $notification_type;
                 $notification->idsender = Auth::user()->getId();
                 $notification->idreceiver = $user->getId();
-                $notification->idproject = $request->project_id;
+                $notification->idproject = $idproject;
+                $notification->idother = $idother;
                 $notification->save();
             }
         }
     }
 
-    public function sendUserProjectNotification(Request $request)
+    public function sendUserProjectNotification(int $idreceiver, string $notification_type, int $idproject, int $idother = null)
     {
         $this->authorize('sendUserProjectNotification', Notification::class);
 
         $notification = new Notification();
         $notification->date = date('Y-m-d H:i:s');
-        $notification->notification_type = $request->notification_type;
+        $notification->notification_type = $notification_type;
         $notification->idsender = Auth::user()->getId();
-        $notification->idreceiver = $request->idreceiver;
-        $notification->idproject = $request->project_id;
+        $notification->idreceiver = $idreceiver;
+        $notification->idproject = $idproject;
+        $notification->idother = $idother;
         $notification->save();
     }
 
