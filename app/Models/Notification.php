@@ -34,7 +34,8 @@ class Notification extends Model
         'notification_type',
         'idsender',
         'idreceiver',
-        'idproject'
+        'idproject',
+        'idother'
     ];
 
     public function getId()
@@ -63,14 +64,14 @@ class Notification extends Model
     }
     public function getSender()
     {
-        return $this->belongsTo(User::class, 'idsender');
+        return User::findOrFail($this->idsender);
     }
     public function getReceiver()
     {
-        return $this->belongsTo(User::class, 'idreceiver');
+        return User::findOrFail($this->idreceiver);
     }
     public function getProject()
     {
-        return $this->belongsTo(Project::class, 'idproject');
+        return Project::findOrFail($this->idproject);
     }
 }

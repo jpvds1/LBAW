@@ -17,6 +17,7 @@ use App\Http\Controllers\TaskController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\FollowController;
 use App\Http\Controllers\DirectMessageController;
+use App\Http\Controllers\NotificationController;
 
 /*
 |--------------------------------------------------------------------------
@@ -99,6 +100,10 @@ Route::controller(UserController::class)->group(function () {
     Route::get('/appealblock', 'showAppealBlockPage')->name('appealblockget');
     Route::post('/appealblock', 'appealBlock')->name('appealblockpost');
     Route::delete('/deleteappeal', 'deleteAppeal')->name('deleteappeal');
+});
+
+Route::controller(NotificationController::class)->group(function () {
+    Route::get('/user/{iduser}/notifications', 'showUserNotifications')->name('notifications');
 });
 
 Route::controller(FollowController::class)->group(function () {

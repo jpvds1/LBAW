@@ -3,11 +3,20 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Notification;´
+use App\Models\Notification;
 use Illuminate\Support\Facades\Auth;
+use App\Models\Project;
 
 class NotificationController extends Controller
 {
+    public function showUserNotifications()
+    {
+        $this->authorize('showUserNotifications', Notification::class);
+
+        $notifications = Notification::where('idreceiver', Auth::user()->getId())->orderBy('date', 'desc')->get();
+        return view('pages.notifications', ['notifications' => $notifications]);
+    }
+
     public function sendUserNotification(Request $request)
     {
         $this->authorize('sendUserNotification', Notification::class);
@@ -18,18 +27,39 @@ class NotificationController extends Controller
         $notification->idsender = Auth::user()->getId();
         $notification->idreceiver = $request->idreceiver;
         $notification->save();
+    }
 
-        if($request->notification_type == 'follow request')
+    public function sendProjectNotification(Request $request)
+    {
+        $this->authorize('sendProjectNotification', Notification::class);
+
+        $project = Project::find($request->project_id);
+
+        foreach($project->users as $user)
         {
-            return redirect->route('/user/{{$request->idreceiver}}')->with_success('Follow request sent');
+            if($user->getId() != Auth::user()->getId())
+            {
+                $notification = new Notification();
+                $notification->date = date('Y-m-d H:i:s');
+                $notification->notification_type = $request->notification_type;
+                $notification->idsender = Auth::user()->getId();
+                $notification->idreceiver = $user->getId();
+                $notification->idproject = $request->project_id;
+                $notification->save();
+            }
         }
-        if($request->notificatio_type == 'following')
-        {
-            return redirect->route('/user/{{$request->idreceiver}}')->with_success('Follow request accepted');
-        }
-        if($request->notification_type == 'unfollow')
-        {
-            return redirect->route('/project/{{$request->idproject}}')->with_success('Project request sent');
-        }
+    }
+
+    public function sendUserProjectNotification(Request $request)
+    {
+        $this->authorize('sendUserProjectNotification', Notification::class);
+
+        $notification = new Notification();
+        $notification->date = date('Y-m-d H:i:s');
+        $notification->notification_type = $request->notification_type;
+        $notification->idsender = Auth::user()->getId();
+        $notification->idreceiver = $request->idreceiver;
+        $notification->idproject = $request->project_id;
+        $notification->save();
     }
 }
