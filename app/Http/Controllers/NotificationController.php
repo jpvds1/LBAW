@@ -62,4 +62,14 @@ class NotificationController extends Controller
         $notification->idproject = $request->project_id;
         $notification->save();
     }
+
+    public function deleteNotification(Request $request)
+    {
+        $this->authorize('deleteNotification', Notification::class);
+
+        $notification = Notification::find($request->idnotification);
+        $notification->delete();
+
+        return redirect()->route('notifications', ['iduser' => Auth::user()->getId()])->with('success', 'Notification deleted successfully');
+    }
 }

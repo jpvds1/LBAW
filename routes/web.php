@@ -104,6 +104,7 @@ Route::controller(UserController::class)->group(function () {
 
 Route::controller(NotificationController::class)->group(function () {
     Route::get('/user/{iduser}/notifications', 'showUserNotifications')->name('notifications');
+    Route::delete('/notification/delete/{idnotification}', 'deleteNotification')->name('deletenotification');
 });
 
 Route::controller(FollowController::class)->group(function () {
