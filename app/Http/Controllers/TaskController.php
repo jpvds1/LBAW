@@ -131,9 +131,7 @@ class TaskController extends Controller
         $logbook->description = Auth::user()->getName() . ' completed task ' . $task->name;
         $logbook->save();
 
-        foreach ($task->assignments as $assignment) {
-            $this->notificationController->sendUserProjectNotification($assignment->iduser, 'task completed', $task->getIdProject(), $task->getId());
-        }
+        $this->notificationController->sendTaskNotification('task completed', $task->getIdProject(), $task->getId());
 
         return redirect('project/' . strval($task->getIdProject()) . '/checklist')->withSuccess('Task completed successfully!');
     }
@@ -156,9 +154,7 @@ class TaskController extends Controller
         $logbook->description = Auth::user()->getName() . ' reverted status of task ' . $task->name;
         $logbook->save();
 
-        foreach ($task->assignments as $assignment) {
-            $this->notificationController->sendUserProjectNotification($assignment->iduser, 'task uncompleted', $task->getIdProject(), $task->getId());
-        }
+        $this->notificationController->sendTaskNotification('task uncompleted', $task->getIdProject(), $task->getId());
 
         return redirect('project/' . strval($task->getIdProject()) . '/checklist')->withSuccess('Task completed successfully!');
     }
@@ -174,17 +170,13 @@ class TaskController extends Controller
         $task = Task::findOrFail($request->idtask);
         $this->authorize('editTask', $task);
 
-        if($task->status != 'finished' && $request->status == 'finised')
+        if($task->status != 'finished' && $request->status == 'finished')
         {
-            foreach ($task->assignments as $assignment) {
-                $this->notificationController->sendUserProjectNotification($assignment->iduser, 'task completed', $task->getIdProject(), $task->getId());
-            }
+            $this->notificationController->sendTaskNotification('task completed', $task->getIdProject(), $task->getId());
         }
-        else if($task->status == 'finished' && $request->status != 'finised')
+        else if($task->status == 'finished' && $request->status != 'finished')
         {
-            foreach ($task->assignments as $assignment) {
-                $this->notificationController->sendUserProjectNotification($assignment->iduser, 'task uncompleted', $task->getIdProject(), $task->getId());
-            }
+            $this->notificationController->sendTaskNotification('task uncompleted', $task->getIdProject(), $task->getId());
         }
 
         $task->update([
