@@ -344,6 +344,9 @@ class ProjectController extends Controller
         $logbook->description = strval(Auth::user()->getName()) . ' added ' . $user->getName();
         $logbook->save();
 
+        $notification = Notification::where('idreceiver', $user->getId())->where('idproject', $project->getId())->where('notification_type', 'invite')->firstOrFail();
+        $notification->delete();
+
         return redirect('project/' . strval($request->idproject) . '/members')->withSuccess('You have successfully added a member!');
     }
 
