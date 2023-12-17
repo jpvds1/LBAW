@@ -9,9 +9,17 @@ use App\Models\User;
 use Illuminate\Support\Facades\Log;
 
 use App\Models\DirectMessage;
+use App\Models\Notification;
+use App\Http\Controllers\NotificationController;
 
 class DirectMessageController extends Controller
 {
+    private $notificationController;
+
+    public function __construct()
+    {
+        $this->notificationController = new NotificationController();
+    }
     public function showDMs()
     {
         $this->authorize('showDMs', DirectMessage::class);
@@ -61,6 +69,11 @@ class DirectMessageController extends Controller
         $message->save();
 
         $html = view('partials.message', ['message' => $message])->render();
+
+        if(!Notification::where('idreceiver', $request->receiverid)->where('notification_type', 'direct message')->where('idsender', Auth::user()->getId())->exists())
+        {
+            $this->notificationController->sendUserNotification($request->receiverid, 'direct message');
+        }
 
         return response()->json(['html' => $html]);
     }

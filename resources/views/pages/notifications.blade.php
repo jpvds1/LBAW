@@ -16,6 +16,8 @@
             @include('partials.notifications.completedtask', ['notification' => $notification])
         @elseif($notification->getNotificationType() == 'follow' || $notification->getNotificationType() == 'unfollow')
             @include('partials.notifications.follow', ['notification' => $notification])
+        @elseif($notification->getNotificationType() == 'direct message')
+            @include('partials.notifications.directmessage', ['notification' => $notification])
         @endif
     @endforeach
 </div>
