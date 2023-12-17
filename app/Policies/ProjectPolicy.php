@@ -5,6 +5,7 @@ namespace App\Policies;
 use App\Models\User;
 use App\Models\Project;
 use App\Models\Membership;
+use App\Models\Notification;
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -104,6 +105,6 @@ class ProjectPolicy
 
     public function showProjectNotMember(User $user, Project $project)
     {
-        return Auth::check() && !$user->getBlocked();
+        return Auth::check() && !$user->getBlocked() && Notification::where('idproject', $project->getId())->where('idreceiver', $user->getId())->where('notification_type', 'invite')->exists();
     }
 }
