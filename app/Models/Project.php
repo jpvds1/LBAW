@@ -61,6 +61,11 @@ class Project extends Model
         return $this->name;
     }
 
+    public function getAuthor()
+    {
+        return User::where('iduser', $this->idauthor)->firstOrFail();
+    }
+
     public function users()
     {
         return $this->belongsToMany(User::class, 'projectmemberships', 'idproject', 'iduser');
