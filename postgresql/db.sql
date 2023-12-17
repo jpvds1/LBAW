@@ -153,7 +153,7 @@ CREATE TABLE Notifications (
     date TIMESTAMP NOT NULL CHECK (date <= CURRENT_TIMESTAMP),
     notification_type VARCHAR(100) NOT NULL CHECK (
         (notification_type IN ('follow request', 'follow', 'unfollow', 'unban', 'direct message') AND idSender IS NOT NULL) OR
-        (notification_type IN ('task assigned', 'task unassigned', 'task completed', 'task uncompleted', 'accepted into project', 'promoted', 'demoted', 'invite') AND idProject IS NOT NULL)
+        (notification_type IN ('task assigned', 'task unassigned', 'task completed', 'task uncompleted', 'accepted into project', 'promoted', 'demoted', 'invite', 'coordinator change demoted', 'coordinator change promoted') AND idProject IS NOT NULL)
     ),
     idSender INTEGER REFERENCES Users(idUser) ON UPDATE CASCADE,
     idReceiver INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE,

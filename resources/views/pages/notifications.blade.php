@@ -20,6 +20,8 @@
             @include('partials.notifications.directmessage', ['notification' => $notification])
         @elseif($notification->getNotificationType() == 'accepted into project')
             @include('partials.notifications.joinedproject', ['notification' => $notification])
+        @elseif($notification->getNotificationType() == 'coordinator change promoted' || $notification->getNotificationType() == 'coordinator change demoted')
+            @include('partials.notifications.coordinatorchange', ['notification' => $notification])
         @endif
     @endforeach
 </div>
