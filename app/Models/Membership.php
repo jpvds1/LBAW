@@ -26,4 +26,14 @@ class Membership extends Model
     {
         return Project::find($this->project_id);
     }
+
+    public function getId()
+    {
+        return $this->idmembership;
+    }
+
+    public function getIdUser()
+    {
+        return $this->iduser;
+    }
 }

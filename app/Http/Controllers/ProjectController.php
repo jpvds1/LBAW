@@ -347,6 +347,11 @@ class ProjectController extends Controller
         $notification = Notification::where('idreceiver', $user->getId())->where('idproject', $project->getId())->where('notification_type', 'invite')->firstOrFail();
         $notification->delete();
 
+        foreach($project->getCoordinators() as $coordinator)
+        {
+            $this->notificationController->sendUserProjectNotification($coordinator->getIdUser(), 'accepted into project', $project->getId());
+        }
+
         return redirect('project/' . strval($request->idproject) . '/members')->withSuccess('You have successfully added a member!');
     }
 

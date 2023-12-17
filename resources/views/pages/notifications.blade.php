@@ -18,6 +18,8 @@
             @include('partials.notifications.follow', ['notification' => $notification])
         @elseif($notification->getNotificationType() == 'direct message')
             @include('partials.notifications.directmessage', ['notification' => $notification])
+        @elseif($notification->getNotificationType() == 'accepted into project')
+            @include('partials.notifications.joinedproject', ['notification' => $notification])
         @endif
     @endforeach
 </div>
