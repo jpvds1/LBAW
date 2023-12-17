@@ -150,14 +150,15 @@ CREATE TABLE DirectMessages (
 -- Create the Notifications table
 CREATE TABLE Notifications (
     idNotification serial PRIMARY KEY,
-    date DATE NOT NULL CHECK (date <= CURRENT_DATE),
+    date TIMESTAMP NOT NULL CHECK (date <= CURRENT_TIMESTAMP),
     notification_type VARCHAR(100) NOT NULL CHECK (
-        (notification_type IN ('follow request', 'following', 'unfollow', 'ban', 'promoted') AND idUser IS NOT NULL) OR
-        (notification_type IN ('task assigned', 'coordinator change', 'task completed', 'accepted into project') AND idProject IS NOT NULL)
+        (notification_type IN ('follow request', 'follow', 'unfollow', 'unban') AND idSender IS NOT NULL) OR
+        (notification_type IN ('task assigned', 'task unassigned', 'task completed', 'task uncompleted', 'accepted into project', 'promoted', 'demoted', 'invite') AND idProject IS NOT NULL)
     ),
-    idUser INTEGER REFERENCES Users(idUser) ON UPDATE CASCADE,
-    idNotified INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE,
-    idProject INTEGER REFERENCES Projects(idProject) ON UPDATE CASCADE
+    idSender INTEGER REFERENCES Users(idUser) ON UPDATE CASCADE,
+    idReceiver INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE,
+    idProject INTEGER REFERENCES Projects(idProject) ON UPDATE CASCADE,
+    idOther INTEGER
 );
 
 CREATE TABLE Reports (
@@ -190,7 +191,7 @@ CREATE TABLE Appeals (
 -- INDEXES
 
 --notification user hash table
-CREATE INDEX idx_user_notifications on Notifications USING hash(idNotified);
+CREATE INDEX idx_user_notifications on Notifications USING hash(idReceiver);
 
 --task author hash table
 CREATE INDEX idx_authorID_task ON Tasks USING hash(idAuthor);
@@ -837,14 +838,13 @@ VALUES
 
 
 
-INSERT INTO Notifications (date, notification_type, idUser, idNotified, idProject)
+INSERT INTO Notifications (date, notification_type, idSender, idReceiver, idProject)
 VALUES 
-    ('2023-10-25', 'follow request', 2, 1, null),
-    ('2023-10-25', 'following', 3, 2, null),
-    ('2023-10-25', 'unfollow', 4, 3, null),
-    ('2023-10-25', 'ban', 14, 1, null),
-    ('2023-10-25', 'promoted', 17, 15, null),
-    ('2023-10-25', 'task assigned', null, 6, 1);
+    ('2023-10-25 00:00:00', 'follow request', 2, 1, null),
+    ('2023-10-25 00:00:00', 'follow', 3, 2, null),
+    ('2023-10-25 00:00:00', 'unfollow', 4, 3, null),
+    ('2023-10-25 00:00:00', 'unban', 14, 1, null),
+    ('2023-10-25 00:00:00', 'task assigned', null, 6, 1);
 
 
 

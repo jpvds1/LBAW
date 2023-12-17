@@ -1,0 +1,22 @@
+@extends('layouts.app')
+
+@section('content')
+<div class="container content-justify-center">
+    <h1>Notifications</h1>
+    @foreach($notifications as $notification)
+        @if($notification->getNotificationType() == 'invite')
+            @include('partials.notifications.invite', ['notification' => $notification])
+        @elseif($notification->getNotificationType() == 'promoted' || $notification->getNotificationType() == 'demoted')
+            @include('partials.notifications.promoted', ['notification' => $notification])
+        @elseif($notification->getNotificationType() == 'unban')
+            @include('partials.notifications.unban', ['notification' => $notification])
+        @elseif($notification->getNotificationType() == 'task assigned' || $notification->getNotificationType() == 'task unassigned')
+            @include('partials.notifications.assign', ['notification' => $notification])
+        @elseif($notification->getNotificationType() == 'task completed' || $notification->getNotificationType() == 'task uncompleted')
+            @include('partials.notifications.completedtask', ['notification' => $notification])
+        @elseif($notification->getNotificationType() == 'follow' || $notification->getNotificationType() == 'unfollow')
+            @include('partials.notifications.follow', ['notification' => $notification])
+        @endif
+    @endforeach
+</div>
+@endsection

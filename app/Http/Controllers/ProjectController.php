@@ -15,9 +15,18 @@ use App\Models\Project;
 use App\Models\Membership;
 use App\Models\Favorite;
 use App\Models\Logbook;
+use App\Models\Notification;
+use App\Http\Controllers\NotificationController;
 
 class ProjectController extends Controller
 {
+    private $notificationController;
+
+    public function __construct()
+    {
+        $this->notificationController = new NotificationController();
+    }
+
     public function show(string $id): View
     {
         $project = Project::findOrFail($id);
@@ -60,6 +69,18 @@ class ProjectController extends Controller
         $this->authorize('showProjectChecklist', $project);
 
         return view('pages.projectchecklist', ['project' => $project]);
+    }
+
+    public function showProjectNotMember(Request $request)
+    {
+        $project = Project::findOrFail($request->idproject);
+
+        $this->authorize('showProjectNotMember', $project);
+
+        if($project->isMember(Auth::user()->getId()))
+            return redirect('/project/' . strval($project->getId()));
+
+        return view('pages.projectnotmember', ['project' => $project]);
     }
 
     public function createProject(Request $request)
@@ -203,6 +224,17 @@ class ProjectController extends Controller
         return view('pages.projectmembers', ['project' => $project]);
     }
 
+    public function inviteMember(Request $request)
+    {
+        $project = Project::findOrFail($request->idproject);
+        $this->authorize('inviteMember', $project);
+
+        $this->notificationController->sendUserProjectNotification($request->iduser, 'invite', $request->idproject);
+
+        
+        return redirect('project/' . strval($request->idproject) . '/members')->withSuccess('You have successfully invited a member!');
+    }
+
     public function demoteMember(Request $request)
     {
 
@@ -228,6 +260,8 @@ class ProjectController extends Controller
         $logbook->description = strval(Auth::user()->getName()) . ' demoted ' . User::findOrFail($request->iduser)->getName();
         $logbook->save();
 
+        $this->notificationController->sendUserProjectNotification($request->iduser, 'demoted', $request->idproject);
+
         return redirect('project/' . strval($request->idproject) . '/members')->withSuccess('You have successfully demoted a member!');
     }
 
@@ -248,6 +282,8 @@ class ProjectController extends Controller
         $logbook->action = 'promote member';
         $logbook->description = strval(Auth::user()->getName()) . ' promoted ' . User::findOrFail($request->iduser)->getName();
         $logbook->save();
+
+        $this->notificationController->sendUserProjectNotification($request->iduser, 'promoted', $request->idproject);
 
         return redirect('project/' . strval($request->idproject) . '/members')->withSuccess('You have successfully promoted a member!');
     }
@@ -307,6 +343,9 @@ class ProjectController extends Controller
         $logbook->action = 'add member';
         $logbook->description = strval(Auth::user()->getName()) . ' added ' . $user->getName();
         $logbook->save();
+
+        $notification = Notification::where('idreceiver', $user->getId())->where('idproject', $project->getId())->where('notification_type', 'invite')->firstOrFail();
+        $notification->delete();
 
         return redirect('project/' . strval($request->idproject) . '/members')->withSuccess('You have successfully added a member!');
     }

@@ -39,8 +39,9 @@
         <header>
             <h1><a href="{{ url('/home') }}">TeamUp!</a></h1>
             @if (Auth::check())
-            <a class="button" href="{{ url('/logout') }}"> Logout </a> <span><a
-                    href="/user/{{Auth::user()->getId()}}">{{ Auth::user()->getUsername() }}</a></span>
+            <a class="button" href="{{ url('/logout') }}"> Logout </a> <span>
+            <a href="/user/{{Auth::user()->getId()}}">{{ Auth::user()->getUsername() }}</a></span>
+            <a class="button" style="margin-top: -5%" href="/user/{{Auth::user()->getId() }}/notifications">notifications</a>
             @endif
         </header>
         <section id="content">

@@ -13,9 +13,17 @@ use App\Models\Block;
 use App\Models\Appeal;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\FileController;
+use App\Models\Notification;
+use App\Http\Controllers\NotificationController;
 
 class UserController extends Controller
 {
+    private $notificationController;
+
+    public function __construct()
+    {
+        $this->notificationController = new NotificationController();
+    }
     public function showUserProjects()
     {
         $this->authorize('showUserProjects', User::class);
@@ -32,7 +40,7 @@ class UserController extends Controller
 
         if ($user->getBlocked() == TRUE)
         {
-            return redirect('appealblockget');
+            return redirect()->route('appealblockget');
         }
 
         if($user->blocked == TRUE){
@@ -96,7 +104,7 @@ class UserController extends Controller
         $appeal->date = date("Y-m-d");
         $appeal->iduser = Auth::user()->getId();
         $appeal->save();
-        return redirect('appealblockget')->withSuccess('You have successfully appealed your block!');
+        return redirect()->route('appealblockget')->withSuccess('You have successfully appealed your block!');
     }
 
     public function deleteAppeal(Request $request)
@@ -198,6 +206,8 @@ class UserController extends Controller
 
         $block = Block::where('iduser', $request->iduser)->first();
         $block->delete();
+
+        $this->notificationController->sendUserNotification($request->iduser, 'unban');
 
         return redirect('user/' . strval($request->iduser))->withSuccess('You have successfully unblocked the user!');
     }
