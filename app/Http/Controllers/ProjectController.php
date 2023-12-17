@@ -71,6 +71,18 @@ class ProjectController extends Controller
         return view('pages.projectchecklist', ['project' => $project]);
     }
 
+    public function showProjectNotMember(Request $request)
+    {
+        $project = Project::findOrFail($request->idproject);
+
+        $this->authorize('showProjectNotMember', $project);
+
+        if($project->isMember(Auth::user()->getId()))
+            return redirect('/project/' . strval($project->getId()));
+
+        return view('pages.projectnotmember', ['project' => $project]);
+    }
+
     public function createProject(Request $request)
     {
         $request->validate([
@@ -210,6 +222,17 @@ class ProjectController extends Controller
         $this->authorize('showProjectMembers', $project);
 
         return view('pages.projectmembers', ['project' => $project]);
+    }
+
+    public function inviteMember(Request $request)
+    {
+        $project = Project::findOrFail($request->idproject);
+        $this->authorize('inviteMember', $project);
+
+        $this->notificationController->sendUserProjectNotification($request->iduser, 'invite', $request->idproject);
+
+        
+        return redirect('project/' . strval($request->idproject) . '/members')->withSuccess('You have successfully invited a member!');
     }
 
     public function demoteMember(Request $request)

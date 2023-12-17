@@ -96,4 +96,14 @@ class ProjectPolicy
     {
         return Auth::check() && Membership::where('idproject', $project->getId())->where('iduser', $user->getId())->exists() && !$user->getBlocked();
     }
+
+    public function inviteMember(User $user, Project $project)
+    {
+        return Auth::check() && $project->isCoordinator($user->getId()) && !$user->getBlocked();
+    }
+
+    public function showProjectNotMember(User $user, Project $project)
+    {
+        return Auth::check() && !$user->getBlocked();
+    }
 }

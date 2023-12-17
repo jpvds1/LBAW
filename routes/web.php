@@ -61,6 +61,7 @@ Route::controller(ProjectController::class)->group(function(){
 // Project Details
 Route::controller(ProjectController::class)->group(function(){
     Route::get('/project/{id}', 'show');
+    Route::get('/project/{idproject}/view', 'showProjectNotMember')->name('viewproject');  
     Route::post('/project/favorite', 'favoriteProject')->name('favorite');
     Route::post('/project/unfavorite', 'unfavoriteProject')->name('unfavorite');
     Route::delete('/project/{id}/delete', 'deleteProject')->name('deleteproject');
@@ -147,6 +148,7 @@ Route::controller(ProjectController::class)->group(function () {
     Route::post('/project/{idproject}/members/{iduser}/demote','demoteMember')->name('demotemember');
     Route::delete('/project/{idproject}/members/{iduser}/remove','removeMember')->name('removemember');
     Route::post('/project/{idproject}/members/{iduser}/add','addMember')->name('addmember');
+    Route::post('/project/{idproject}/members/{iduser}/invite','inviteMember')->name('invitemember');
     Route::post('/project/{idproject}/members/leave','leaveProject')->name('leaveproject');
 });
 
