@@ -56,6 +56,7 @@ function init() {
       handleSearch(this.value, 'Task');
     });
   }
+
   document.getElementById('createmessageform').addEventListener('submit', function (event) {
     event.preventDefault();
 
@@ -69,43 +70,15 @@ function init() {
     xhr.setRequestHeader('X-CSRF-TOKEN', formData.get('_token')); // Include CSRF token
 
     // Define a callback function to handle the response
-    xhr.onload = async function () {
+    xhr.onload = function () {
         if (xhr.status >= 200 && xhr.status < 300) {
-            // Success: handle the response data
-            try {
-                const data = JSON.parse(xhr.responseText);
+            // Success: append the new message to the messages container
+            const data = JSON.parse(xhr.responseText);
+            const messagesContainer = document.getElementById('messages');
+            messagesContainer.insertAdjacentHTML('beforeend', data.html);
 
-                // Check if the 'message' property is present in the response
-                if (data && data.message && data.message.content) {
-                    const newMessage = data.message;
-
-                    // Fetch the sender's username
-                    const senderUsername = await fetchSenderUsername(newMessage.sender);
-
-                    // Create HTML elements for the new message
-                    const messagesContainer = document.getElementById('messages');
-                    const newMessageElement = document.createElement('div');
-                    newMessageElement.classList.add('message');
-
-                    // Build the HTML content for the new message
-                    newMessageElement.innerHTML = `
-                      <p>${senderUsername}</p>
-                      <p>${newMessage.content}</p>
-                      <p>${newMessage.date}</p>
-                      <p>${newMessage.read ? 'Read' : 'Unread'}</p>
-                  `;
-
-                    // Add the new message element to the messages container
-                    messagesContainer.appendChild(newMessageElement);
-
-                    // Clear the input field
-                    event.target.querySelector('input[name="message"]').value = '';
-                } else {
-                    console.error('Unexpected response format:', data);
-                }
-            } catch (error) {
-                console.error('Error parsing JSON response:', error);
-            }
+            // Clear the input field
+            event.target.querySelector('input[name="message"]').value = '';
         } else {
             // Error: handle the error
             console.error('Error:', xhr.statusText);
@@ -119,7 +92,7 @@ function init() {
 
     // Send the request with the form data
     xhr.send(formData);
-});
+  });
 }
 
 async function handleSearch(value, type) {
