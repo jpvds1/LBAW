@@ -60,7 +60,7 @@ Route::controller(ProjectController::class)->group(function(){
 
 // Project Details
 Route::controller(ProjectController::class)->group(function(){
-    Route::get('/project/{id}', 'show');
+    Route::get('/project/{id}', 'show')->name('project');
     Route::get('/project/{idproject}/view', 'showProjectNotMember')->name('viewproject');  
     Route::post('/project/favorite', 'favoriteProject')->name('favorite');
     Route::post('/project/unfavorite', 'unfavoriteProject')->name('unfavorite');
@@ -109,8 +109,8 @@ Route::controller(NotificationController::class)->group(function () {
 });
 
 Route::controller(FollowController::class)->group(function () {
-    Route::get('/user/{id}/followers', 'showFollowers');
-    Route::get('/user/{id}/following', 'showFollowing');
+    Route::get('/user/{id}/followers', 'showFollowers')->name('followers');
+    Route::get('/user/{id}/following', 'showFollowing')->name('following');
     Route::post('/user/{id}/follow', 'followUser')->name('follow');
     Route::delete('/user/{id}/unfollow', 'unfollowUser')->name('unfollow');
 });
@@ -124,7 +124,7 @@ Route::controller(ProjectController::class)->group(function () {
 
 // Project Task
 Route::controller(TaskController::class)->group(function () {
-    Route::get('/project/{idproject}/task/{idtask}','showTask');
+    Route::get('/project/{idproject}/task/{idtask}','showTask')->name('projecttask');
     ROute::post('/project/{idproject}/task/{idtask}/comment','createComment')->name('createcomment');
     Route::get('/searchtask/{idproject}', 'searchTask')->name('searchtask');
     Route::post('/task/complete', 'completeTask')->name('completetask');

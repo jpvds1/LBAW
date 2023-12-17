@@ -78,4 +78,9 @@ class Notification extends Model
     {
         return Project::findOrFail($this->idproject);
     }
+
+    public function getTask()
+    {
+        return Task::findOrFail($this->idother);
+    }
 }
