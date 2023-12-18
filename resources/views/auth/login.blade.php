@@ -58,6 +58,8 @@
     </a>
 </section>
 
+@endsection
+
 <footer class="navbar fixed-bottom navbar-light border-top" style="background-color: #6699CC;">
     <div class="container">
         <div class="row justify-content-center">
@@ -79,6 +81,3 @@
         </div>
     </div>
 </footer>
-
-@endsection
-
