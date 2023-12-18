@@ -47,7 +47,7 @@
             <ul class="dropdown-menu">
                 <li><a href="{{ route('about-us') }}" class="dropdown-item" href="#">About Us</a></li>
                 <li><a href="{{ route('main-features') }}" class="dropdown-item" href="#">Features</a></li>
-                <li><a href="{{ route('contact-us') }}" class="dropdown-item" href="#">Contacts</a></li>
+                <li><a href="{{ route('contact-us') }}" class="dropdown-item" href="#">Contact Us</a></li>
                 <li><hr class="dropdown-divider"></li>
                 <li><a href="{{ route('faq') }}" class="dropdown-item" href="#">FAQ</a></li>
             </ul>
