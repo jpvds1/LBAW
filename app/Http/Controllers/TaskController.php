@@ -133,7 +133,7 @@ class TaskController extends Controller
 
         $this->notificationController->sendTaskNotification('task completed', $task->getIdProject(), $task->getId());
 
-        return redirect('project/' . strval($task->getIdProject()) . '/checklist')->withSuccess('Task completed successfully!');
+        return redirect('project/' . strval($task->getIdProject()) . '/tasks')->withSuccess('Task completed successfully!');
     }
 
     public function uncompleteTask(Request $request)
@@ -156,7 +156,7 @@ class TaskController extends Controller
 
         $this->notificationController->sendTaskNotification('task uncompleted', $task->getIdProject(), $task->getId());
 
-        return redirect('project/' . strval($task->getIdProject()) . '/checklist')->withSuccess('Task completed successfully!');
+        return redirect('project/' . strval($task->getIdProject()) . '/tasks')->withSuccess('Task completed successfully!');
     }
 
     public function editTask(Request $request)

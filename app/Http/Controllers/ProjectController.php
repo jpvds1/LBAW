@@ -62,15 +62,6 @@ class ProjectController extends Controller
         return view('pages.logbook', ['project' => $project]);
     }
 
-    public function showProjectChecklist(string $id): View
-    {
-        $project = Project::findOrFail($id);
-
-        $this->authorize('showProjectChecklist', $project);
-
-        return view('pages.projectchecklist', ['project' => $project]);
-    }
-
     public function showProjectNotMember(Request $request)
     {
         $project = Project::findOrFail($request->idproject);

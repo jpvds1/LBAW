@@ -70,7 +70,6 @@ Route::controller(ProjectController::class)->group(function(){
     Route::post('/project/{id}/edit', 'editProject')->name('editprojectpost');
     Route::get('/project/{id}/logbook', 'showProjectLogbook')->name('logbook');
     Route::get('/project/{id}/forum', 'showProjectForum')->name('forum');
-    Route::get('/project/{id}/checklist', 'showProjectChecklist')->name('checklist');
 });
 
 // Project Forum
