@@ -1,9 +1,45 @@
+/* bootstrap */
+:root{
+  --primary: #6699CC;
+  --secondary: #4d66ca;
+  --tertiary: rgb(155, 189, 236);
+  --hover: #8c9caa;
+}
+
+.btn-primary{
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-secondary{
+  background-color: var(--secondary);
+  border-color: var(--secondary);
+}
+
+.btn-tertiary{
+  background-color: var(--tertiary);
+  border-color: var(--tertiary);
+}
+
+.dropdown-menu{
+  font-size: medium;
+  padding: 1rem;
+}
+
+
 body
 {
   background-color: #ffffff;
   margin: 0;
   color: black;
   padding-top: 5em;
+}
+
+.remove_padding
+{
+  width: 10rem;
+  padding-right: 0;
+  padding-left: 0;
 }
 
 main > header 
@@ -36,6 +72,12 @@ main > header span
 {
   margin: 1em;
 }
+
+
+
+
+
+
 
 /*all projects*/
 
@@ -136,7 +178,7 @@ main > header span
     border-bottom: 1px solid rgba(96, 108, 118, 0.4);
   }
 }
-
+*/
 /**
   * Override milligram colors
   * Some styles might be missing
@@ -145,12 +187,7 @@ button
 {
   background-color: #4d66ca;
   border-color: #4d62ca;
-}
-a.button 
-{
-  background-color:  rgb(155, 189, 236);
-  border-color: rgb(155, 189, 236);
-}
+}/*
 a.button.button-outline 
 {
   color:rgb(155, 189, 236);
@@ -164,9 +201,9 @@ input[type=email]:focus,
 input[type=password]:focus {
   border-color: #9b4dca;
 }
-  
+  */
 
-/*each project*/
+/*each project*//*
 .project_info
 {
   padding: 1%; 
@@ -199,3 +236,4 @@ input[type=password]:focus {
 }
 
 
+*/
