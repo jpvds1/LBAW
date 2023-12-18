@@ -26,9 +26,7 @@ class DirectMessageController extends Controller
         $user = Auth::user();
 
         $messageSenderIds = DirectMessage::where('receiver', $user->getId())->pluck('sender')->unique();
-        Log::info($messageSenderIds);
         $messageReceiverIds = DirectMessage::where('sender', $user->getId())->pluck('receiver')->unique();
-        Log::info($messageReceiverIds);
 
         $relatedUserIds = $messageSenderIds->merge($messageReceiverIds)->unique();
 

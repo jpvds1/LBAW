@@ -33,7 +33,6 @@ class PostController extends Controller
 
     public function deletePost(Request $request)
     {
-        log::info($request);
         $post = Post::find($request->idpost);
 
         //$this->authorize('deletePost', $post);

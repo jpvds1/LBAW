@@ -111,7 +111,6 @@ class UserController extends Controller
     public function deleteAppeal(Request $request)
     {
         $this->authorize('deleteAppeal', User::class);
-        log::info($request->idappeal);
         $appeal = Appeal::findOrFail($request->idappeal);
         $appeal->delete();
         return redirect('admin/appeals')->withSuccess('You have successfully deleted the appeal!');
