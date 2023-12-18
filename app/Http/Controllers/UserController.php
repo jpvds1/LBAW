@@ -100,6 +100,9 @@ class UserController extends Controller
     public function appealBlock(Request $request)
     {
         $this->authorize('appealBlock', User::class);
+        $request->validate([
+            'reason' => 'required|string|max:400'
+        ]);
         $appeal = new Appeal();
         $appeal->reason = $request->reason;
         $appeal->date = date("Y-m-d");
@@ -194,6 +197,10 @@ class UserController extends Controller
     public function blockUser(Request $request)
     {
         $this->authorize('blockUser', User::class);
+
+        $request->validate([
+            'reason' => 'required|string|max:400'
+        ]);
 
         $block = new Block();
         $block->iduser = $request->iduser;

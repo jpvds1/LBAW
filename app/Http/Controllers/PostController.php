@@ -17,8 +17,8 @@ class PostController extends Controller
         //$this->authorize('createPost', $project);
 
 
-        $this->validate($request, [
-            'content' => 'required',
+        $request->validate([
+            'content' => 'required|string|max:400'
         ]);
 
         $post = new Post();
