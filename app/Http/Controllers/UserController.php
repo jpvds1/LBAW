@@ -230,7 +230,7 @@ class UserController extends Controller
             ->orderByRaw("ts_rank(users.tsvectors, to_tsquery(?)) ASC", [$input])
             ->get();
 
-        return view('partials.searchuser', compact('users'))->render();
+        return $users;
     }
 
     private function searchExactUser(string $input)
@@ -241,11 +241,14 @@ class UserController extends Controller
             ->orderBy('users.iduser')
             ->get();
 
-        return view('partials.searchuser', compact('users'))->render();
+        return $users;
     }
 
     public function searchUser(Request $request)
     {
+        $users = [];
+        $filteredusers = collect();
+
         if (!Auth::check())
             return null;
         $input = $request->get('searchUser');
@@ -255,9 +258,19 @@ class UserController extends Controller
             return view('partials.searchuser', compact('users'))->render();
         }
         if ((strlen($input) > 2) and ($input[0] == '"') and ($input[strlen($input) - 1] == '"')) {
-            return $this->searchExactUser(substr($input, 1, strlen($input) - 2));
+            $users = $this->searchExactUser(substr($input, 1, strlen($input) - 2));
         }
-        return $this->searchFtsUser($input);
+        else
+        {
+            $users = $this->searchFtsUser($input);
+        }
+
+        foreach($users as $user)
+        {
+            $filteredusers->push($user);
+        }
+
+        return view('partials.searchuser', ['users' => $filteredusers])->render();
     }
 
     // Search Member
@@ -278,7 +291,7 @@ class UserController extends Controller
             ->orderByRaw("ts_rank(users.tsvectors, to_tsquery(?)) ASC", [$input])
             ->get();
 
-        return view('partials.searchmember', ['users' => $users, 'project' => $project])->render();
+        return $users;
     }
 
     private function searchExactMember(string $input, Project $project)
@@ -292,20 +305,25 @@ class UserController extends Controller
             ->get();
 
 
-        return view('partials.searchmember', ['users' => $users, 'project' => $project])->render();
+        return $users;
     }
 
     public function searchMember(Request $request)
     {
+        $users = array();
         $input = $request->get('searchMember');
         $project = Project::findOrFail($request->idproject);
         if ($input == NULL) {
             return "";
         }
         if ((strlen($input) > 2) and ($input[0] == '"') and ($input[strlen($input) - 1] == '"')) {
-            return $this->searchExactMember(substr($input, 1, strlen($input) - 2), $project);
+            $users = $this->searchExactMember(substr($input, 1, strlen($input) - 2), $project);
         }
-        return $this->searchFtsMember($input, $project);
+        else
+        {
+            $users = $this->searchFtsMember($input, $project);
+        }
+        return view('partials.searchmember', ['users' => $users, 'project' => $project])->render();
     }
 
     // Search Projects
