@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
 @section('content')
-<section id="create">
-  <h2> Create a Project:</h2>
-  <form method="POST" action="{{ route('createproject') }}">
+<section id="create" class="mt-1 border border-3 border-tertiary text-align-left">
+  <h2 class="centered_h2 mt-4 mb-0 text-center"> Create a Project:</h2>
+  <form method="POST" action="{{ route('createproject') }}" class="d-flex flex-column">
     {{ csrf_field() }}
 
-    <article class="proj_name">
+    <article class="text-left p-5 pb-1">
       <label for="projectname">Project Name:</label>
       <input id="name" type="text" name="name" value="{{ old('name') }}" required autofocus>
       @if ($errors->has('name'))
@@ -15,7 +15,7 @@
       </span>
       @endif
     </article>
-    <article class="proj_cat">
+    <article class="text-left p-5 pb-1 pt-1">
       <label for="category">Project Category:</label>
       <select name="category">
         <option value="not defined" default>Not defined</option>
@@ -27,7 +27,7 @@
       </select>
     </article>
 
-    <article class="proj_desc">
+    <article class="text-left p-5 pb-1 pt-1">
       <label for="projectdescription">Project Description</label>
       <textarea id="description" type="text" name="description" value="{{ old('description') }}" required></textarea>
       @if ($errors->has('description'))
@@ -37,7 +37,7 @@
       @endif
     </article>
 
-    <button class="sub_create" type="submit">
+    <button class="button btn-primary button_letter ms-auto m-5" type="submit">
       Create
     </button>
   </form>

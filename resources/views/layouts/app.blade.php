@@ -40,7 +40,7 @@
         <h1><a class="text-white" href="{{ url('/home') }}">TeamUp!</a></h1>
 
         <div class="btn-group mt-auto ">
-            <button type="button" class="btn-tertiary align-items-center remove_padding" data-bs-toggle="dropdown"
+            <button type="button" class="text-uppercase btn-tertiary align-items-center remove_padding" data-bs-toggle="dropdown"
                     aria-haspopup="true" aria-expanded="false">
                 Help<span class="dropdown-toggle m-3"></span>
             </button>
@@ -55,11 +55,11 @@
         </div>
 
         @if (Auth::check())
-        <div class="ms-auto me-0">
+        <div class="ms-auto me-0 ">
             <span><a class="text-white" href="/user/{{Auth::user()->getId()}}">{{ Auth::user()->getUsername() }}</a></span>
-            <a class="button btn-tertiary " href="/user/{{Auth::user()->getId() }}/notifications">notifications</a>
-            <a class="button btn-tertiary" href="/messages">messages</a>
-            <a class="button btn-tertiary" href="{{ url('/logout') }}"> Logout </a>
+            <a class="button btn-tertiary text-uppercase " href="/user/{{Auth::user()->getId() }}/notifications">notifications</a>
+            <a class="button btn-tertiary text-uppercase" href="/messages">messages</a>
+            <a class="button btn-tertiary text-uppercase" href="{{ url('/logout') }}"> Logout </a>
         </div>
         @endif
     </header>

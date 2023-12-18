@@ -1,24 +1,24 @@
 /* bootstrap */
 :root{
-  --primary: #6699CC;
-  --secondary: #4d66ca;
-  --tertiary: rgb(155, 189, 236);
-  --hover: #8c9caa;
+  --bs-primary: #6699CC;
+  --bs-secondary: #4d66ca;
+  --bs-tertiary: rgb(155, 189, 236);
+  --bs-hover: #8c9caa;
 }
 
 .btn-primary{
-  background-color: var(--primary);
-  border-color: var(--primary);
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
 }
 
 .btn-secondary{
-  background-color: var(--secondary);
-  border-color: var(--secondary);
+  background-color: var(--bs-secondary);
+  border-color: var(--bs-secondary);
 }
 
 .btn-tertiary{
-  background-color: var(--tertiary);
-  border-color: var(--tertiary);
+  background-color: var(--bs-tertiary);
+  border-color: var(--bs-tertiary);
 }
 
 .dropdown-menu{
@@ -26,6 +26,21 @@
   padding: 1rem;
 }
 
+.border-primary{
+  border-color: var(--bs-primary) !important;
+}
+.border-secondary{
+  border-color: var(--bs-secondary) !important;
+}
+.border-tertiary{
+  border-color: var(--bs-tertiary) !important;
+}
+
+.button_letter
+{
+  font-size: 1.5rem;
+  font-weight: 500;
+}
 
 body
 {
@@ -73,57 +88,97 @@ main > header span
   margin: 1em;
 }
 
+/*home page*/
 
-
-
-
-
-
-/*all projects*/
-
-#projects
+.grid
 {
-  padding-top: 1%;
   display: grid;
   grid-template-columns: repeat(1, 5fr);
 }
-.top
-{
-  display: flex;
-  flex-direction: row;
-}
 
-.top h2
+.h2
 {
   font-weight: 550;
   margin-left: 2%;
   margin-top: 0.5%;
 }
-.top .create_button
-{
-  padding: 0.5%;
-  width: 150px;
-  border-radius: .4em;
-  text-align: center;
-  margin-bottom: auto;
-  margin-top: auto;
-  margin-left: auto;
-  margin-right: 2%;
-  background-color:  rgb(131, 175, 236);
-}
 
 
 #projects .project {
-  display: flex;
-  flex-direction: column;
   margin: 1%;
   margin-top: 0;
 }
 
-
-#content label {
-  font-weight: normal;
+/*each project*/
+.project_info
+{
+  border-style: solid;
+  border-width: 0.1em;
+  border-color: rgb(131, 175, 236);
 }
+
+h3
+{
+  color: var(--bs-tertiary) !important;
+  font-size: 3rem;
+  font-weight: 500;
+}
+
+/*create project*/
+#create
+{
+    margin: 15%;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/*html*/
+
+label {
+  font-size: 2.5rem;
+}
+
+select
+{
+  font-size: 2rem;
+  height: auto;
+  border-color: rgb(130, 128, 128);
+}
+select:focus
+{    
+  border-width: 0.1em;
+  border-color: #6699CC;
+}
+
+input
+{
+  font-size: 2rem;
+  height: auto;
+  border-color: rgb(130, 128, 128);
+}
+input:focus
+{
+  border-width: 0.1em;
+  border-color:#6699CC;
+}
+
+
+textarea
+{   
+  font-family: Arial, Helvetica, sans-serif;
+  height: 10em;
+  resize: vertical;
+  overflow-y: auto;
+  font-size: 2rem;
+  height: auto;
+  border-color: rgb(130, 128, 128);
+}
+textarea:focus
+{
+    border-width: 0.1em;
+    border-color:#6699CC;
+}
+
 #content > form {
   margin: 0 auto;
   padding: 1em;
@@ -140,7 +195,7 @@ main > header span
 }
 #content > form input {
   background-color: white;
-}
+}/*
 @media (max-width: 70em) {
   #projects {
     grid-template-columns: repeat(2, 1fr);
@@ -182,12 +237,8 @@ main > header span
 /**
   * Override milligram colors
   * Some styles might be missing
-  **/
-button 
-{
-  background-color: #4d66ca;
-  border-color: #4d62ca;
-}/*
+  *
+/*
 a.button.button-outline 
 {
   color:rgb(155, 189, 236);
@@ -202,38 +253,3 @@ input[type=password]:focus {
   border-color: #9b4dca;
 }
   */
-
-/*each project*//*
-.project_info
-{
-  padding: 1%; 
-  border-style: solid;
-  border-width: 0.1em;
-  border-color: rgb(131, 175, 236);
-}
-
-.project_info .top_proj
-{
-  display: flex;
-  flex-direction: row;
-}
-
-.project_info h3 a
-{
-  color: #6699CC !important;
-  font-size: 3rem;
-  font-weight: 500;
-  margin-right: auto;
-  margin-top: 0.5%;
-}
-
-.project_info .top_proj p
-{
-  font-size: 1.8rem;
-  margin-left: auto;
-  margin-top: 1%;
-  margin-right: 2em;
-}
-
-
-*/
