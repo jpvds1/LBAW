@@ -10,10 +10,7 @@ main > header
 {
   display: grid;
   grid-template-columns: 1fr auto auto;
-  align-items: center;
   background-color: #6699CC;
-  padding: 1em;
-  margin: 0%;
   position: fixed;
   top: 0;
   width: 100%;
@@ -33,13 +30,11 @@ main > header h1
 main > header a.button 
 {
   margin: 1em;
-  justify-self: center;
 }
 
 main > header span 
 {
   margin: 1em;
-  justify-self: center;
 }
 
 /*all projects*/

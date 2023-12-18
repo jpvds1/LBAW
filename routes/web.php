@@ -18,6 +18,7 @@ use App\Http\Controllers\FileController;
 use App\Http\Controllers\FollowController;
 use App\Http\Controllers\DirectMessageController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\StaticPagesController;
 
 /*
 |--------------------------------------------------------------------------
@@ -180,4 +181,12 @@ Route::controller(DirectMessageController::class)->group(function(){
     Route::get('/messages/{id}', 'showMessages');
     Route::post('/messages/{id}/createmessage', 'createMessage')->name('createmessage');
     Route::delete('/messages/{id}/deletemessage', 'deleteMessage')->name('deletemessage');
+});
+
+// Static Pages
+Route::controller(StaticPagesController::class)->group(function () {
+    Route::get('/mainfeatures', 'showMainFeatures')->name('main-features');
+    Route::get('/contactus', 'showContactUs')->name('contact-us');
+    Route::get('/aboutus', 'showAboutUs')->name('about-us');
+    Route::get('/faq', 'showFaq')->name('faq');
 });
