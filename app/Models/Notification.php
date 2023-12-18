@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\User;
 
 class Notification extends Model
 {
@@ -82,5 +83,10 @@ class Notification extends Model
     public function getTask()
     {
         return Task::findOrFail($this->idother);
+    }
+
+    public function getOtherUser()
+    {
+        return User::findOrFail($this->idother);
     }
 }

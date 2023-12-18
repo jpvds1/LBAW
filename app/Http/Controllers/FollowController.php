@@ -9,6 +9,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Notification;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\ValidationController;
 class FollowController extends Controller
 {
     private $notificationController;
@@ -18,6 +19,10 @@ class FollowController extends Controller
     }
     public function showFollowers(Request $request)
     {
+        $iduser = request('id');
+        if(ValidationController::validateUrl($iduser)){
+            return view('pages.invalidurl');
+        }
         $this->authorize('showFollowers', Follow::class);
 
         $user = User::findOrFail(Auth::user()->getId());
@@ -27,6 +32,10 @@ class FollowController extends Controller
 
     public function showFollowing(Request $request)
     {
+        $iduser = request('id');
+        if(ValidationController::validateUrl($iduser)){
+            return view('pages.invalidurl');
+        }
         $this->authorize('showFollowing', Follow::class);
 
         $user = User::findOrFail(Auth::user()->getId());

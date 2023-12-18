@@ -26,9 +26,7 @@ class DirectMessageController extends Controller
         $user = Auth::user();
 
         $messageSenderIds = DirectMessage::where('receiver', $user->getId())->pluck('sender')->unique();
-        Log::info($messageSenderIds);
         $messageReceiverIds = DirectMessage::where('sender', $user->getId())->pluck('receiver')->unique();
-        Log::info($messageReceiverIds);
 
         $relatedUserIds = $messageSenderIds->merge($messageReceiverIds)->unique();
 
@@ -39,9 +37,12 @@ class DirectMessageController extends Controller
 
     public function showMessages(string $iduser)
     {
-        $authid = Auth::user()->getId();
+        if(ValidationController::validateUrl($iduser)){
+            return view('pages.invalidurl');
+        }
 
         $this->authorize('showMessages', DirectMessage::class);
+        $authid = Auth::user()->getId();
 
         $messages = DirectMessage::where(function ($query) use ($authid, $iduser) {
             $query->where('sender', $authid)->where('receiver', $iduser);

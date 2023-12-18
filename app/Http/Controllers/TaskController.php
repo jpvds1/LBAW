@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use App\Models\Notification;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\ValidationController;
 
 
 class TaskController extends Controller
@@ -26,6 +27,10 @@ class TaskController extends Controller
     }
     public function showTask(string $idproject, string $idtask): View
     {
+        if(ValidationController::validateUrl(null, $idproject, $idtask)){
+            return view('pages.invalidurl');
+        }
+
         $project = Project::findOrFail($idproject);
         $task = Task::findOrFail($idtask);
         $author = User::findOrFail($task->idauthor);
@@ -103,7 +108,9 @@ class TaskController extends Controller
 
     public function showTaskEditForm(string $idproject, string $idtask): View
     {
-
+        if(ValidationController::validateUrl(null, $idproject, $idtask)){
+            return view('pages.invalidurl');
+        }
         $project = Project::findOrFail($idproject);
         $task = Task::findOrFail($idtask);
         $author = User::findOrFail($task->idauthor);
@@ -131,11 +138,9 @@ class TaskController extends Controller
         $logbook->description = Auth::user()->getName() . ' completed task ' . $task->name;
         $logbook->save();
 
-        foreach ($task->assignments as $assignment) {
-            $this->notificationController->sendUserProjectNotification($assignment->iduser, 'task completed', $task->getIdProject(), $task->getId());
-        }
+        $this->notificationController->sendTaskNotification('task completed', $task->getIdProject(), $task->getId());
 
-        return redirect('project/' . strval($task->getIdProject()) . '/checklist')->withSuccess('Task completed successfully!');
+        return redirect('project/' . strval($task->getIdProject()) . '/tasks')->withSuccess('Task completed successfully!');
     }
 
     public function uncompleteTask(Request $request)
@@ -156,11 +161,9 @@ class TaskController extends Controller
         $logbook->description = Auth::user()->getName() . ' reverted status of task ' . $task->name;
         $logbook->save();
 
-        foreach ($task->assignments as $assignment) {
-            $this->notificationController->sendUserProjectNotification($assignment->iduser, 'task uncompleted', $task->getIdProject(), $task->getId());
-        }
+        $this->notificationController->sendTaskNotification('task uncompleted', $task->getIdProject(), $task->getId());
 
-        return redirect('project/' . strval($task->getIdProject()) . '/checklist')->withSuccess('Task completed successfully!');
+        return redirect('project/' . strval($task->getIdProject()) . '/tasks')->withSuccess('Task completed successfully!');
     }
 
     public function editTask(Request $request)
@@ -174,17 +177,13 @@ class TaskController extends Controller
         $task = Task::findOrFail($request->idtask);
         $this->authorize('editTask', $task);
 
-        if($task->status != 'finished' && $request->status == 'finised')
+        if($task->status != 'finished' && $request->status == 'finished')
         {
-            foreach ($task->assignments as $assignment) {
-                $this->notificationController->sendUserProjectNotification($assignment->iduser, 'task completed', $task->getIdProject(), $task->getId());
-            }
+            $this->notificationController->sendTaskNotification('task completed', $task->getIdProject(), $task->getId());
         }
-        else if($task->status == 'finished' && $request->status != 'finised')
+        else if($task->status == 'finished' && $request->status != 'finished')
         {
-            foreach ($task->assignments as $assignment) {
-                $this->notificationController->sendUserProjectNotification($assignment->iduser, 'task uncompleted', $task->getIdProject(), $task->getId());
-            }
+            $this->notificationController->sendTaskNotification('task uncompleted', $task->getIdProject(), $task->getId());
         }
 
         $task->update([
@@ -232,6 +231,9 @@ class TaskController extends Controller
 
     public function unassignMember(string $idproject, string $idtask, string $iduser)
     {
+        if(ValidationController::validateUrl($iduser, $idproject, $idtask)){
+            return view('pages.invalidurl');
+        }
         $task = Task::findOrFail($idtask);
 
         $this->authorize('unassignMember', $task);

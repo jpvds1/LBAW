@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 use App\Models\Comment;
 use App\Models\Assigned;
+use App\Models\Project;
 
 class Task extends Model
 {
@@ -97,5 +98,10 @@ class Task extends Model
     public function getTaskFromId(): Task
     {
         return Task::findOrFail($this->idtask);
+    }
+
+    public function getProject(): Project
+    {
+        return Project::findOrFail($this->idproject);
     }
 }

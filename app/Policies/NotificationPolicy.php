@@ -35,6 +35,11 @@ class NotificationPolicy
         return Auth::check() && !$user->getBlocked();
     }
 
+    public function sendTaskNotification(User $user)
+    {
+        return Auth::check() && !$user->getBlocked();
+    }
+
     public function deleteNotification(User $user)
     {
         return Auth::check() && !$user->getBlocked();
