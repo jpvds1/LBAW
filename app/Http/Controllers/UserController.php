@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\FileController;
 use App\Models\Notification;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\ValidationController;
 
 class UserController extends Controller
 {
@@ -119,6 +120,10 @@ class UserController extends Controller
     public function showUserProfile(string $id): View
     {
         $this->authorize('showUserProfile', User::class);
+    
+        if (ValidationController::validateUrl($id)){
+            return view('pages.invalidurl');
+        }
 
         $user = User::findOrFail($id);
         $authuserid = Auth::user()->getId();
