@@ -1,6 +1,11 @@
 // Search
 async function getAPIResult(type, search, filters) {
-  const filtersJson = JSON.stringify(filters);
+  const filtersObject = {};
+  filters.forEach((value, key) => {
+    filtersObject[key] = value;
+  });
+
+  const filtersJson = JSON.stringify(filtersObject);
 
   console.log(filtersJson);
 
@@ -39,13 +44,13 @@ function init() {
 
   if (searchBarUser) {
     searchBarUser.addEventListener('input', async function () {
-      filters = [];
+      filters = new Map();
 
       const blocked = document.querySelector("#blocked");
       const unblocked = document.querySelector("#unblocked");
 
-      filters.push(blocked.checked);
-      filters.push(unblocked.checked);
+      filters.set('blocked', blocked.checked);
+      filters.set('unblocked', unblocked.checked);
 
       handleSearch(this.value, 'User', filters);
     });

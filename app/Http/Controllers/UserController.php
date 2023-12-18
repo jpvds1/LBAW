@@ -249,10 +249,13 @@ class UserController extends Controller
         $users = [];
         $filteredusers = collect();
 
+        $filters = json_decode($request->get('filters'), true);
+        log::info($filters);
+
         if (!Auth::check())
             return null;
         $input = $request->get('searchUser');
-        log::info($request->get('filters'));
+        
         if ($input == NULL) {
             $users = User::all();
             return view('partials.searchuser', compact('users'))->render();
@@ -267,7 +270,10 @@ class UserController extends Controller
 
         foreach($users as $user)
         {
-            $filteredusers->push($user);
+            if(($filters['blocked'] && $user->getBLocked()) || ($filters['unblocked'] && !$user->getBlocked()) || (!$filters['blocked'] && !$filters['unblocked']))
+            {
+                $filteredusers->push($user);
+            }
         }
 
         return view('partials.searchuser', ['users' => $filteredusers])->render();
