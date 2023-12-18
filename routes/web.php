@@ -187,6 +187,7 @@ Route::controller(DirectMessageController::class)->group(function(){
 // Static Pages
 Route::controller(StaticPagesController::class)->group(function () {
     Route::get('/mainfeatures', 'showMainFeatures')->name('main-features');
-    Route::get('/services', 'showServices')->name('services');
+    Route::get('/contactus', 'showContactUs')->name('contact-us');
     Route::get('/aboutus', 'showAboutUs')->name('about-us');
+    Route::get('/faq', 'showFaq')->name('faq');
 });

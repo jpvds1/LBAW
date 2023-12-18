@@ -69,8 +69,8 @@
                 </a>
             </div>
             <div class="col-md-4 text-center">
-                <a href="{{ route('services') }}" class="text-decoration-none text-white">
-                    <h3>Services</h3>
+                <a href="{{ route('contact-us') }}" class="text-decoration-none text-white">
+                    <h3>AAAA</h3>
                 </a>
             </div>
             <div class="col-md-4 text-center">
