@@ -249,6 +249,7 @@ class UserController extends Controller
         if (!Auth::check())
             return null;
         $input = $request->get('searchUser');
+        log::info($request->get('filters'));
         if ($input == NULL) {
             $users = User::all();
             return view('partials.searchuser', compact('users'))->render();

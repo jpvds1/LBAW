@@ -1,18 +1,23 @@
 // Search
-async function getAPIResult(type, search) {
-  query = '';
+async function getAPIResult(type, search, filters) {
+  const filtersJson = JSON.stringify(filters);
+
+  console.log(filtersJson);
+
+  let query = '';
   if (type == 'User' || type == 'Project') {
-    query = '/search' + type + '?search' + type + '=' + search;
+    query = '/search' + type + '?search' + type + '=' + search + '&filters=' + filtersJson;
   }
   else {
-    query = './search' + type + '?search' + type + '=' + search;
+    query = './search' + type + '?search' + type + '=' + search + '&filters=' + filtersJson;
   }
+
   const response = await fetch(query);
   return response.text();
 }
 
-async function search(input, type) {
-  document.querySelector('#resultSearch' + type).innerHTML = await getAPIResult(type, input)
+async function search(input, type, filters) {
+  document.querySelector('#resultSearch' + type).innerHTML = await getAPIResult(type, input, filters)
 }
 
 async function fetchSenderUsername(senderId) {
@@ -34,26 +39,36 @@ function init() {
 
   if (searchBarUser) {
     searchBarUser.addEventListener('input', async function () {
-      handleSearch(this.value, 'User');
+      filters = [];
+
+      const blocked = document.querySelector("#blocked");
+      const unblocked = document.querySelector("#unblocked");
+
+      filters.push(blocked.checked);
+      filters.push(unblocked.checked);
+
+      handleSearch(this.value, 'User', filters);
     });
   }
 
   if (searchBarProject) {
     searchBarProject.addEventListener('input', async function () {
-      handleSearch(this.value, 'Project');
+      filters = [];
+      handleSearch(this.value, 'Project', filters);
     });
   }
 
   if (searchBarMember) {
     searchBarMember.addEventListener('input', async function () {
-      handleSearch(this.value, 'Member');
+      filters = [];
+      handleSearch(this.value, 'Member', filters);
     });
   }
 
   if (searchBarTask) {
     searchBarTask.addEventListener('input', async function () {
-      console.log(this.value);
-      handleSearch(this.value, 'Task');
+      filters = [];
+      handleSearch(this.value, 'Task', filters);
     });
   }
 
@@ -71,23 +86,23 @@ function init() {
 
     // Define a callback function to handle the response
     xhr.onload = function () {
-        if (xhr.status >= 200 && xhr.status < 300) {
-            // Success: append the new message to the messages container
-            const data = JSON.parse(xhr.responseText);
-            const messagesContainer = document.getElementById('messages');
-            messagesContainer.insertAdjacentHTML('beforeend', data.html);
+      if (xhr.status >= 200 && xhr.status < 300) {
+        // Success: append the new message to the messages container
+        const data = JSON.parse(xhr.responseText);
+        const messagesContainer = document.getElementById('messages');
+        messagesContainer.insertAdjacentHTML('beforeend', data.html);
 
-            // Clear the input field
-            event.target.querySelector('input[name="message"]').value = '';
-        } else {
-            // Error: handle the error
-            console.error('Error:', xhr.statusText);
-        }
+        // Clear the input field
+        event.target.querySelector('input[name="message"]').value = '';
+      } else {
+        // Error: handle the error
+        console.error('Error:', xhr.statusText);
+      }
     };
 
     // Define a callback function to handle network errors
     xhr.onerror = function () {
-        console.error('Network error');
+      console.error('Network error');
     };
 
     // Send the request with the form data
@@ -95,8 +110,8 @@ function init() {
   });
 }
 
-async function handleSearch(value, type) {
-  await search(value, type);
+async function handleSearch(value, type, filters) {
+  await search(value, type, filters);
 }
 
 
