@@ -57,4 +57,28 @@
         </div>
     </a>
 </section>
+
+<footer class="navbar fixed-bottom navbar-light border-top" style="background-color: #6699CC;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-4 text-center">
+                <a href="{{ route('main-features') }}" class="text-decoration-none text-white">
+                    <h3>Main Features</h3>
+                </a>
+            </div>
+            <div class="col-md-4 text-center">
+                <a href="{{ route('services') }}" class="text-decoration-none text-white">
+                    <h3>Services</h3>
+                </a>
+            </div>
+            <div class="col-md-4 text-center">
+                <a href="{{ route('about-us') }}" class="text-decoration-none text-white">
+                    <h3>About Us</h3>
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+
 @endsection
+
