@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\FileController;
 use App\Models\Notification;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\ValidationController;
 
 class UserController extends Controller
 {
@@ -110,7 +111,6 @@ class UserController extends Controller
     public function deleteAppeal(Request $request)
     {
         $this->authorize('deleteAppeal', User::class);
-        log::info($request->idappeal);
         $appeal = Appeal::findOrFail($request->idappeal);
         $appeal->delete();
         return redirect('admin/appeals')->withSuccess('You have successfully deleted the appeal!');
@@ -119,6 +119,10 @@ class UserController extends Controller
     public function showUserProfile(string $id): View
     {
         $this->authorize('showUserProfile', User::class);
+    
+        if (ValidationController::validateUrl($id)){
+            return view('pages.invalidurl');
+        }
 
         $user = User::findOrFail($id);
         $authuserid = Auth::user()->getId();

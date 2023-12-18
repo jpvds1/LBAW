@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use App\Models\Notification;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\ValidationController;
 
 
 class TaskController extends Controller
@@ -26,6 +27,10 @@ class TaskController extends Controller
     }
     public function showTask(string $idproject, string $idtask): View
     {
+        if(ValidationController::validateUrl(null, $idproject, $idtask)){
+            return view('pages.invalidurl');
+        }
+
         $project = Project::findOrFail($idproject);
         $task = Task::findOrFail($idtask);
         $author = User::findOrFail($task->idauthor);
@@ -103,7 +108,9 @@ class TaskController extends Controller
 
     public function showTaskEditForm(string $idproject, string $idtask): View
     {
-
+        if(ValidationController::validateUrl(null, $idproject, $idtask)){
+            return view('pages.invalidurl');
+        }
         $project = Project::findOrFail($idproject);
         $task = Task::findOrFail($idtask);
         $author = User::findOrFail($task->idauthor);
@@ -224,6 +231,9 @@ class TaskController extends Controller
 
     public function unassignMember(string $idproject, string $idtask, string $iduser)
     {
+        if(ValidationController::validateUrl($iduser, $idproject, $idtask)){
+            return view('pages.invalidurl');
+        }
         $task = Task::findOrFail($idtask);
 
         $this->authorize('unassignMember', $task);

@@ -17,6 +17,7 @@ use App\Models\Favorite;
 use App\Models\Logbook;
 use App\Models\Notification;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\ValidationController;
 
 class ProjectController extends Controller
 {
@@ -29,6 +30,10 @@ class ProjectController extends Controller
 
     public function show(string $id): View
     {
+        if(ValidationController::validateUrl(null, $id)){
+            return view('pages.invalidurl');
+        }
+
         $project = Project::findOrFail($id);
 
         $this->authorize('show', $project);
@@ -45,7 +50,10 @@ class ProjectController extends Controller
 
     public function showProjectForum(string $id): View
     {
-        log::info('showProjectForum');
+        if(ValidationController::validateUrl(null, $id)){
+            return view('pages.invalidurl');
+        }
+
         $project = Project::findOrFail($id);
 
         $this->authorize('showProjectForum', $project);
@@ -55,6 +63,10 @@ class ProjectController extends Controller
 
     public function showProjectLogbook(string $id): View
     {
+        if(ValidationController::validateUrl(null, $id)){
+            return view('pages.invalidurl');
+        }
+
         $project = Project::findOrFail($id);
 
         $this->authorize('showProjectLogbook', $project);
@@ -199,6 +211,10 @@ class ProjectController extends Controller
 
     public function showProjectTasks(string $id)
     {
+        if (ValidationController::validateUrl(null, $id)){
+            return view('pages.invalidurl');
+        }
+
         $project = Project::findOrFail($id);
 
         $this->authorize('showProjectTasks', $project);
@@ -208,6 +224,10 @@ class ProjectController extends Controller
 
     public function showProjectMembers(string $id)
     {
+        if (ValidationController::validateUrl(null, $id)){
+            return view('pages.invalidurl');
+        }
+
         $project = Project::findOrFail($id);
 
         $this->authorize('showProjectMembers', $project);
