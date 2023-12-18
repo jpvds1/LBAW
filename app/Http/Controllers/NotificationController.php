@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Notification;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Project;
+use App\Models\Task;
 
 class NotificationController extends Controller
 {
@@ -64,6 +65,29 @@ class NotificationController extends Controller
         $notification->idproject = $idproject;
         $notification->idother = $idother;
         $notification->save();
+    }
+
+    public function sendTaskNotification(string $notification_type, int $idproject, int $idtask)
+    {
+        $this->authorize('sendTaskNotification', Notification::class);
+
+        $project = Project::findOrFail($idproject);
+        $task = Task::findOrFail($idtask);
+
+        foreach($project->users as $user)
+        {
+            if($user->getId() != Auth::user()->getId() && ($project->isCoordinator($user->getId()) || $task->isUserAssigned($user->getId())))
+            {
+                $notification = new Notification();
+                $notification->date = date('Y-m-d H:i:s');
+                $notification->notification_type = $notification_type;
+                $notification->idsender = Auth::user()->getId();
+                $notification->idreceiver = $user->getId();
+                $notification->idproject = $idproject;
+                $notification->idother = $idtask;
+                $notification->save();
+            }
+        }
     }
 
     public function deleteNotification(Request $request)

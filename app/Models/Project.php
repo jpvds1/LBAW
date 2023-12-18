@@ -113,7 +113,7 @@ class Project extends Model
 
     public function getCoordinators()
     {
-        return $this->users()->where('projectmemberships.is_coordinator', true)->get();
+        return Membership::where('idproject', $this->idproject)->where('is_coordinator', true)->get();
     }
 
     public function isFavorite()

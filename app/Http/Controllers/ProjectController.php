@@ -261,6 +261,13 @@ class ProjectController extends Controller
         $logbook->save();
 
         $this->notificationController->sendUserProjectNotification($request->iduser, 'demoted', $request->idproject);
+        foreach($project->users as $user)
+        {
+            if($user->getId() != $request->iduser && $user->getId() != Auth::user()->getId())
+            {
+                $this->notificationController->sendUserProjectNotification($user->getId(), 'coordinator change demoted', $request->idproject, $request->iduser);
+            }
+        }
 
         return redirect('project/' . strval($request->idproject) . '/members')->withSuccess('You have successfully demoted a member!');
     }
@@ -284,6 +291,13 @@ class ProjectController extends Controller
         $logbook->save();
 
         $this->notificationController->sendUserProjectNotification($request->iduser, 'promoted', $request->idproject);
+        foreach($project->users as $user)
+        {
+            if($user->getId() != $request->iduser && $user->getId() != Auth::user()->getId())
+            {
+                $this->notificationController->sendUserProjectNotification($user->getId(), 'coordinator change promoted', $request->idproject, $request->iduser);
+            }
+        }
 
         return redirect('project/' . strval($request->idproject) . '/members')->withSuccess('You have successfully promoted a member!');
     }
@@ -346,6 +360,11 @@ class ProjectController extends Controller
 
         $notification = Notification::where('idreceiver', $user->getId())->where('idproject', $project->getId())->where('notification_type', 'invite')->firstOrFail();
         $notification->delete();
+
+        foreach($project->getCoordinators() as $coordinator)
+        {
+            $this->notificationController->sendUserProjectNotification($coordinator->getIdUser(), 'accepted into project', $project->getId());
+        }
 
         return redirect('project/' . strval($request->idproject) . '/members')->withSuccess('You have successfully added a member!');
     }

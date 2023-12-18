@@ -37,13 +37,28 @@
 <body>
     <main>
         <header>
-            <h1><a href="{{ url('/home') }}">TeamUp!</a></h1>
-            @if (Auth::check())
-            <a class="button" href="{{ url('/logout') }}"> Logout </a> <span>
-            <a href="/user/{{Auth::user()->getId()}}">{{ Auth::user()->getUsername() }}</a></span>
-            <a class="button" style="margin-top: -5%" href="/user/{{Auth::user()->getId() }}/notifications">notifications</a>
-            <a class="button" style="margin-top: -5%" href="/messages">messages</a>
-            @endif
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col">
+                        <h1><a href="{{ url('/home') }}">TeamUp!</a></h1>
+                    </div>
+                    @if (Auth::check())
+                    <div class="col">
+                        <a class="button" href="{{ url('/logout') }}"> Logout </a> <span>
+                    </div>
+                    <div class="col">
+                        <a href="/user/{{Auth::user()->getId()}}">{{ Auth::user()->getUsername() }}</a></span>
+                    </div>
+                    <div class="col">
+                        <a class="button" style="margin-top: -5%"
+                            href="/user/{{Auth::user()->getId() }}/notifications">notifications</a>
+                    </div>
+                    <div class="col">
+                        <a class="button" style="margin-top: -5%" href="/messages">messages</a>
+                    </div>
+                    @endif
+                </div>
+            </div>
         </header>
         <section id="content">
             @yield('content')
