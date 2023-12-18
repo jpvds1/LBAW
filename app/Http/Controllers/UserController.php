@@ -246,20 +246,20 @@ class UserController extends Controller
 
     public function searchUser(Request $request)
     {
-        $users = [];
-        $filteredusers = collect();
-
-        $filters = json_decode($request->get('filters'), true);
-        log::info($filters);
-
         if (!Auth::check())
             return null;
         $input = $request->get('searchUser');
-        
-        if ($input == NULL) {
+
+        $users = [];
+        $filteredusers = collect();
+        $filters = json_decode($request->get('filters'), true);
+        log::info($filters);
+
+        if (($input == NULL) && ($filteredusers->isEmpty())) {
             $users = User::all();
             return view('partials.searchuser', compact('users'))->render();
         }
+
         if ((strlen($input) > 2) and ($input[0] == '"') and ($input[strlen($input) - 1] == '"')) {
             $users = $this->searchExactUser(substr($input, 1, strlen($input) - 2));
         }

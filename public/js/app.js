@@ -1,20 +1,32 @@
 // Search
 async function getAPIResult(type, search, filters) {
-  const filtersObject = {};
-  filters.forEach((value, key) => {
-    filtersObject[key] = value;
-  });
-
-  const filtersJson = JSON.stringify(filtersObject);
-
-  console.log(filtersJson);
 
   let query = '';
-  if (type == 'User' || type == 'Project') {
-    query = '/search' + type + '?search' + type + '=' + search + '&filters=' + filtersJson;
+  
+  if(filters){
+    const filtersObject = {};
+    filters.forEach((value, key) => {
+      filtersObject[key] = value;
+    });
+  
+    const filtersJson = JSON.stringify(filtersObject);
+  
+    console.log(filtersJson);
+  
+    if (type == 'User' || type == 'Project') {
+      query = '/search' + type + '?search' + type + '=' + search + '&filters=' + filtersJson;
+    }
+    else {
+      query = './search' + type + '?search' + type + '=' + search + '&filters=' + filtersJson;
+    }
   }
-  else {
-    query = './search' + type + '?search' + type + '=' + search + '&filters=' + filtersJson;
+  else{
+    if (type == 'User' || type == 'Project') {
+      query = '/search' + type + '?search' + type + '=' + search;
+    }
+    else {
+      query = './search' + type + '?search' + type + '=' + search;
+    }
   }
 
   const response = await fetch(query);
