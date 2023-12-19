@@ -1,4 +1,27 @@
-// Search
+// Search Bar
+const searchBarMember = document.querySelector("#searchMember");
+const searchBarUser = document.querySelector("#searchUser");
+const searchBarProject = document.querySelector("#searchProject");
+const searchBarTask = document.querySelector("#searchTask");
+
+// Check Boxes
+const blockedCheckBox = document.querySelector("#blocked");
+const unblockedCheckBox = document.querySelector("#unblocked");
+const assignedCheckBox = document.querySelector("#assigned");
+const unassignedCheckBox = document.querySelector("#unassigned");
+const finishedCheckBox = document.querySelector("#finished");
+const unfinishedCheckBox = document.querySelector("#unfinished");
+const inprogressCheckBox = document.querySelector("#inprogress");
+const favoriteCheckBox = document.querySelector("#favorite");
+const notfavoriteCheckBox = document.querySelector("#notfavorite");
+const businessCheckBox = document.querySelector("#business");
+const productdevelopmentCheckBox = document.querySelector("#productdevelopment");
+const servicedevelopmentCheckBox = document.querySelector("#servicedevelopment");
+const researchCheckBox = document.querySelector("#research");
+const managementCheckBox = document.querySelector("#management");
+const notdefinedCheckBox = document.querySelector("#notdefined");
+
+// Methods
 async function getAPIResult(type, search, filters) {
 
   let query = '';
@@ -42,14 +65,6 @@ async function fetchSenderUsername(senderId) {
   const userData = await response.json();
   return userData.user.username || 'Unknown Sender';
 }
-
-const searchBarMember = document.querySelector("#searchMember");
-const searchBarUser = document.querySelector("#searchUser");
-const searchBarProject = document.querySelector("#searchProject");
-const searchBarTask = document.querySelector("#searchTask");
-
-const blockedCheckBox = document.querySelector("#blocked");
-const unblockedCheckBox = document.querySelector("#unblocked");
 
 function init() {
 
