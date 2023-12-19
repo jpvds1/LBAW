@@ -27,6 +27,10 @@ class UserController extends Controller
     }
     public function showUserProjects()
     {
+        if(!Auth::check())
+        {
+            return redirect()->route('login');
+        }
         $this->authorize('showUserProjects', User::class);
 
         $user = Auth::user();
