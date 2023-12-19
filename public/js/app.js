@@ -2,17 +2,17 @@
 async function getAPIResult(type, search, filters) {
 
   let query = '';
-  
-  if(filters){
+
+  if (filters) {
     const filtersObject = {};
     filters.forEach((value, key) => {
       filtersObject[key] = value;
     });
-  
+
     const filtersJson = JSON.stringify(filtersObject);
-  
+
     console.log(filtersJson);
-  
+
     if (type == 'User' || type == 'Project') {
       query = '/search' + type + '?search' + type + '=' + search + '&filters=' + filtersJson;
     }
@@ -20,7 +20,7 @@ async function getAPIResult(type, search, filters) {
       query = './search' + type + '?search' + type + '=' + search + '&filters=' + filtersJson;
     }
   }
-  else{
+  else {
     if (type == 'User' || type == 'Project') {
       query = '/search' + type + '?search' + type + '=' + search;
     }
@@ -74,9 +74,22 @@ function init() {
 
       const archived = document.querySelector("#archived");
       const open = document.querySelector("#open");
+      const business = document.querySelector("#business");
+      const productdevelopment = document.querySelector("#productdevelopment");
+      const servicedevelopment = document.querySelector("#servicedevelopment");
+      const research = document.querySelector("#research");
+      const management = document.querySelector("#management");
+      const notdefined = document.querySelector("#notdefined");
+      
 
       filters.set('archived', archived.checked);
       filters.set('open', open.checked);
+      filters.set('business', business.checked);
+      filters.set('product development', productdevelopment.checked);
+      filters.set('service development', servicedevelopment.checked);
+      filters.set('research', research.checked);
+      filters.set('management', management.checked);
+      filters.set('not defined', notdefined.checked);
 
       handleSearch(this.value, 'Project', filters);
     });

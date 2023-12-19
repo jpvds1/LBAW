@@ -384,7 +384,16 @@ class UserController extends Controller
         }
         else
         {
-            $filters = ['archived' => true, 'open' => true];
+            $filters = [
+                'archived' => true, 
+                'open' => true,
+                'business' => true,
+                'product development' => true,
+                'service development' => true,
+                'research' => true,
+                'management' => true,
+                'not defined' => true
+            ];
         }
 
         if ($input == NULL) {
@@ -402,7 +411,10 @@ class UserController extends Controller
         {
             if(($filters['archived'] && $project->getArchived()) || ($filters['open'] && !$project->getArchived()) || (!$filters['open'] && !$filters['archived']))
             {
-                $filteredprojects->push($project);
+                if($filters[$project->getCategory()] || (!$filters['business'] && !$filters['product development'] && !$filters['service development'] && !$filters['research'] && !$filters['management'] && !$filters['not defined']))
+                {
+                    $filteredprojects->push($project);
+                }
             }
         }
         
