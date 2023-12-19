@@ -80,6 +80,8 @@ function init() {
       const research = document.querySelector("#research");
       const management = document.querySelector("#management");
       const notdefined = document.querySelector("#notdefined");
+      const favorite = document.querySelector("#favorite");
+      const notfavorite = document.querySelector("#notfavorite");
       
 
       filters.set('archived', archived.checked);
@@ -90,6 +92,8 @@ function init() {
       filters.set('research', research.checked);
       filters.set('management', management.checked);
       filters.set('not defined', notdefined.checked);
+      filters.set('favorite', favorite.checked);
+      filters.set('not favorite', notfavorite.checked);
 
       handleSearch(this.value, 'Project', filters);
     });

@@ -3,7 +3,14 @@
         <h2>All Projects</h2>
         <div class="col">
             <h3>Filters</h3>
-            Archived
+            @if(Auth::user()->getAdmin())
+                <input type="checkbox" id="favorite" name="favorite" style="display: none;">
+                <input type="checkbox" id="notfavorite" name="notfavorite" style="display: none;">
+            @else
+                <input type="checkbox" id="favorite" name="favorite">favorite
+                <input type="checkbox" id="notfavorite" name="notfavorite">not favorite
+            @endif
+            <br>Archived
             <input type="checkbox" id="archived" name="archived">archived
             <input type="checkbox" id="open" name="open">open
             <br>--------

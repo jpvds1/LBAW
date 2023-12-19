@@ -415,9 +415,19 @@ class UserController extends Controller
             {
                 if($filters[$project->getCategory()] || (!$filters['business'] && !$filters['product development'] && !$filters['service development'] && !$filters['research'] && !$filters['management'] && !$filters['not defined']))
                 {
-                    if(auth()->user()->getAdmin() || $project->isMember(auth()->user()->getId()))
+                    if(auth()->user()->getAdmin())
                     {
                         $filteredprojects->push($project);
+                    }
+                    else
+                    {
+                        if($project->isMember(auth()->user()->getId()))
+                        {
+                            if(($filters['favorite'] && $project->isFavorite(Auth::user()->getId())) || ($filters['not favorite'] && !$project->isFavorite(Auth::user()->getId())) || (!$filters['favorite'] && !$filters['not favorite']))
+                            {
+                                $filteredprojects->push($project);
+                            }
+                        }
                     }
                 }
             }
