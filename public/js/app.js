@@ -175,37 +175,26 @@ async function handleSearch(value, type, filters) {
 }
 
 
-blockedCheckBox.addEventListener('change', async function(event){
-  filters = new Map();
-  if(event.target.checked){
+if(blockedCheckBox)
+{
+  blockedCheckBox.addEventListener('change', async function(event){
+    filters = new Map();
     filters.set('blocked', blockedCheckBox.checked);
-    filters.set('unblocked', unblockedCheckBox.checked);
+      filters.set('unblocked', unblockedCheckBox.checked);
+  
+      handleSearch(searchBarUser.value, 'User', filters);
+  });
+}
 
-    handleSearch(searchBarUser.value, 'User', filters);
-  }
-  else{
-
+if(unblockedCheckBox)
+{
+  unblockedCheckBox.addEventListener('change', async function(event){
+    filters = new Map();
     filters.set('blocked', blockedCheckBox.checked);
-    filters.set('unblocked', unblockedCheckBox.checked);
-
-    handleSearch(searchBarUser.value, 'User', filters);
-  }
-});
-
-unblockedCheckBox.addEventListener('change', async function(event){
-  filters = new Map();
-  if(event.target.checked){
-    filters.set('blocked', blockedCheckBox.checked);
-    filters.set('unblocked', unblockedCheckBox.checked);
-
-    handleSearch(searchBarUser.value, 'User', filters);
-  }
-  else{
-    filters.set('blocked', blockedCheckBox.checked);
-    filters.set('unblocked', unblockedCheckBox.checked);
-
-    handleSearch(searchBarUser.value, 'User', filters);
-  }
-});
+      filters.set('unblocked', unblockedCheckBox.checked);
+  
+      handleSearch(searchBarUser.value, 'User', filters);
+  });
+}
 
 init()
