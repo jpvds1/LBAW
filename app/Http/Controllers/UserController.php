@@ -392,7 +392,9 @@ class UserController extends Controller
                 'service development' => true,
                 'research' => true,
                 'management' => true,
-                'not defined' => true
+                'not defined' => true,
+                'favorite' => true,
+                'not favorite' => true
             ];
         }
 
@@ -413,7 +415,10 @@ class UserController extends Controller
             {
                 if($filters[$project->getCategory()] || (!$filters['business'] && !$filters['product development'] && !$filters['service development'] && !$filters['research'] && !$filters['management'] && !$filters['not defined']))
                 {
-                    $filteredprojects->push($project);
+                    if(auth()->user()->getAdmin() || $project->isMember(auth()->user()->getId()))
+                    {
+                        $filteredprojects->push($project);
+                    }
                 }
             }
         }
