@@ -14,6 +14,8 @@ const unfinishedCheckBox = document.querySelector("#unfinished");
 const inprogressCheckBox = document.querySelector("#inprogress");
 const favoriteCheckBox = document.querySelector("#favorite");
 const notfavoriteCheckBox = document.querySelector("#notfavorite");
+const archivedCheckBox = document.querySelector("#archived");
+const openCheckBox = document.querySelector("#open");
 const businessCheckBox = document.querySelector("#business");
 const productdevelopmentCheckBox = document.querySelector("#productdevelopment");
 const servicedevelopmentCheckBox = document.querySelector("#servicedevelopment");
@@ -191,6 +193,7 @@ async function handleSearch(value, type, filters) {
   await search(value, type, filters);
 }
 
+// Check Box Event Listeners
 
 if (blockedCheckBox) {
   blockedCheckBox.addEventListener('change', async function (event) {
@@ -209,6 +212,186 @@ if (unblockedCheckBox) {
     filters.set('unblocked', unblockedCheckBox.checked);
 
     handleSearch(searchBarUser.value, 'User', filters);
+  });
+}
+
+if (favoriteCheckBox) {
+  favoriteCheckBox.addEventListener('change', async function (event) {
+    filters = new Map();
+    filters.set('favorite', favoriteCheckBox.checked);
+    filters.set('not favorite', notfavoriteCheckBox.checked);
+    filters.set('archived', archivedCheckBox.checked);
+    filters.set('open', openCheckBox.checked);
+    filters.set('business', businessCheckBox.checked);
+    filters.set('product development', productdevelopmentCheckBox.checked);
+    filters.set('service development', servicedevelopmentCheckBox.checked);
+    filters.set('research', researchCheckBox.checked);
+    filters.set('management', managementCheckBox.checked);
+    filters.set('not defined', notdefinedCheckBox.checked);
+
+    handleSearch(searchBarProject.value, 'Project', filters);
+  });
+}
+
+if (notfavoriteCheckBox) {
+  notfavoriteCheckBox.addEventListener('change', async function (event) {
+    filters = new Map();
+    filters.set('favorite', favoriteCheckBox.checked);
+    filters.set('not favorite', notfavoriteCheckBox.checked);
+    filters.set('archived', archivedCheckBox.checked);
+    filters.set('open', openCheckBox.checked);
+    filters.set('business', businessCheckBox.checked);
+    filters.set('product development', productdevelopmentCheckBox.checked);
+    filters.set('service development', servicedevelopmentCheckBox.checked);
+    filters.set('research', researchCheckBox.checked);
+    filters.set('management', managementCheckBox.checked);
+    filters.set('not defined', notdefinedCheckBox.checked);
+
+    handleSearch(searchBarProject.value, 'Project', filters);
+  });
+}
+
+if (archivedCheckBox) {
+  archivedCheckBox.addEventListener('change', async function (event) {
+    filters = new Map();
+    filters.set('favorite', favoriteCheckBox.checked);
+    filters.set('not favorite', notfavoriteCheckBox.checked);
+    filters.set('archived', archivedCheckBox.checked);
+    filters.set('open', openCheckBox.checked);
+    filters.set('business', businessCheckBox.checked);
+    filters.set('product development', productdevelopmentCheckBox.checked);
+    filters.set('service development', servicedevelopmentCheckBox.checked);
+    filters.set('research', researchCheckBox.checked);
+    filters.set('management', managementCheckBox.checked);
+    filters.set('not defined', notdefinedCheckBox.checked);
+
+    handleSearch(searchBarProject.value, 'Project', filters);
+  });
+}
+
+if (openCheckBox) {
+  openCheckBox.addEventListener('change', async function (event) {
+    filters = new Map();
+    filters.set('favorite', favoriteCheckBox.checked);
+    filters.set('not favorite', notfavoriteCheckBox.checked);
+    filters.set('archived', archivedCheckBox.checked);
+    filters.set('open', openCheckBox.checked);
+    filters.set('business', businessCheckBox.checked);
+    filters.set('product development', productdevelopmentCheckBox.checked);
+    filters.set('service development', servicedevelopmentCheckBox.checked);
+    filters.set('research', researchCheckBox.checked);
+    filters.set('management', managementCheckBox.checked);
+    filters.set('not defined', notdefinedCheckBox.checked);
+
+    handleSearch(searchBarProject.value, 'Project', filters);
+  });
+}
+
+if (businessCheckBox) {
+  businessCheckBox.addEventListener('change', async function (event) {
+    filters = new Map();
+    filters.set('favorite', favoriteCheckBox.checked);
+    filters.set('not favorite', notfavoriteCheckBox.checked);
+    filters.set('archived', archivedCheckBox.checked);
+    filters.set('open', openCheckBox.checked);
+    filters.set('business', businessCheckBox.checked);
+    filters.set('product development', productdevelopmentCheckBox.checked);
+    filters.set('service development', servicedevelopmentCheckBox.checked);
+    filters.set('research', researchCheckBox.checked);
+    filters.set('management', managementCheckBox.checked);
+    filters.set('not defined', notdefinedCheckBox.checked);
+
+    handleSearch(searchBarProject.value, 'Project', filters);
+  });
+}
+
+if (productdevelopmentCheckBox) {
+  productdevelopmentCheckBox.addEventListener('change', async function (event) {
+    filters = new Map();
+    filters.set('favorite', favoriteCheckBox.checked);
+    filters.set('not favorite', notfavoriteCheckBox.checked);
+    filters.set('archived', archivedCheckBox.checked);
+    filters.set('open', openCheckBox.checked);
+    filters.set('business', businessCheckBox.checked);
+    filters.set('product development', productdevelopmentCheckBox.checked);
+    filters.set('service development', servicedevelopmentCheckBox.checked);
+    filters.set('research', researchCheckBox.checked);
+    filters.set('management', managementCheckBox.checked);
+    filters.set('not defined', notdefinedCheckBox.checked);
+
+    handleSearch(searchBarProject.value, 'Project', filters);
+  });
+}
+
+if (servicedevelopmentCheckBox) {
+  servicedevelopmentCheckBox.addEventListener('change', async function (event) {
+    filters = new Map();
+    filters.set('favorite', favoriteCheckBox.checked);
+    filters.set('not favorite', notfavoriteCheckBox.checked);
+    filters.set('archived', archivedCheckBox.checked);
+    filters.set('open', openCheckBox.checked);
+    filters.set('business', businessCheckBox.checked);
+    filters.set('product development', productdevelopmentCheckBox.checked);
+    filters.set('service development', servicedevelopmentCheckBox.checked);
+    filters.set('research', researchCheckBox.checked);
+    filters.set('management', managementCheckBox.checked);
+    filters.set('not defined', notdefinedCheckBox.checked);
+
+    handleSearch(searchBarProject.value, 'Project', filters);
+  });
+}
+
+if (researchCheckBox) {
+  researchCheckBox.addEventListener('change', async function (event) {
+    filters = new Map();
+    filters.set('favorite', favoriteCheckBox.checked);
+    filters.set('not favorite', notfavoriteCheckBox.checked);
+    filters.set('archived', archivedCheckBox.checked);
+    filters.set('open', openCheckBox.checked);
+    filters.set('business', businessCheckBox.checked);
+    filters.set('product development', productdevelopmentCheckBox.checked);
+    filters.set('service development', servicedevelopmentCheckBox.checked);
+    filters.set('research', researchCheckBox.checked);
+    filters.set('management', managementCheckBox.checked);
+    filters.set('not defined', notdefinedCheckBox.checked);
+
+    handleSearch(searchBarProject.value, 'Project', filters);
+  });
+}
+
+if (managementCheckBox) {
+  managementCheckBox.addEventListener('change', async function (event) {
+    filters = new Map();
+    filters.set('favorite', favoriteCheckBox.checked);
+    filters.set('not favorite', notfavoriteCheckBox.checked);
+    filters.set('archived', archivedCheckBox.checked);
+    filters.set('open', openCheckBox.checked);
+    filters.set('business', businessCheckBox.checked);
+    filters.set('product development', productdevelopmentCheckBox.checked);
+    filters.set('service development', servicedevelopmentCheckBox.checked);
+    filters.set('research', researchCheckBox.checked);
+    filters.set('management', managementCheckBox.checked);
+    filters.set('not defined', notdefinedCheckBox.checked);
+
+    handleSearch(searchBarProject.value, 'Project', filters);
+  });
+}
+
+if (notdefinedCheckBox) {
+  notdefinedCheckBox.addEventListener('change', async function (event) {
+    filters = new Map();
+    filters.set('favorite', favoriteCheckBox.checked);
+    filters.set('not favorite', notfavoriteCheckBox.checked);
+    filters.set('archived', archivedCheckBox.checked);
+    filters.set('open', openCheckBox.checked);
+    filters.set('business', businessCheckBox.checked);
+    filters.set('product development', productdevelopmentCheckBox.checked);
+    filters.set('service development', servicedevelopmentCheckBox.checked);
+    filters.set('research', researchCheckBox.checked);
+    filters.set('management', managementCheckBox.checked);
+    filters.set('not defined', notdefinedCheckBox.checked);
+
+    handleSearch(searchBarProject.value, 'Project', filters);
   });
 }
 
