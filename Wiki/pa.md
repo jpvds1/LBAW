@@ -81,7 +81,19 @@ MAYBE ERROR/SUCCESS MESSAGES???
 
 ### 4. Input Validation
 
-> Describe how input data was validated, and provide examples to scenarios using both client-side and server-side validation.  
+> For back-end input validation we took advantage of the Illuminate\Http\Request package to use the validate method to employ different types of form validation. We also took advantage of the Illuminate\Support\Facades\Validator to validate Urls, in case the user tries to input an invalid url, for example: ```user/trytobreak```
+
+![](/Images/Backendformvalidation.png)
+<p style="text-align: center"> Figure 1: Back-end Form Validation </p>
+
+
+![](/Images/backendurlvalidation.png)
+<p style="text-align: center"> Figure 1: Back-end Url Validation </p>
+
+> For front-end we used the ```required``` keywork on certain inputs so that the user could not so a certain action without filling some inputs, for example, a user cannot create an account if the boxes for username, email, password and confirm password are empty.
+
+![](/Images/frontendvalidation.png)
+<p style="text-align: center"> Figure 1: Front-end Validation </p>
 
 ### 5. Check Accessibility and Usability
 

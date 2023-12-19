@@ -7,15 +7,8 @@
         <h2 class=>All Projects:</h2>
         <a class="button btn-primary button_letter mr-0" href="/createproject">Create Project</a>
     </div>
-    @if ($projects->count() > 0)
-    @foreach ($projects as $project)
-    <article class="project d-flex flex-column">
-        @include('partials.project', ['project' => $project])
-
-    </article>
-    @endforeach
-    @else
-    <p>No projects found for this user.</p>
-    @endif
+    <div class="col">
+        @include('partials.projectsearch', ['projects' => $projects])
+    </div>
 </section>
 @endsection
