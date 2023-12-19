@@ -494,7 +494,10 @@ class UserController extends Controller
         {
             if(($filters['assigned'] && $task->isUserAssigned(Auth::user()->getId())) || ($filters['unassigned'] && !$task->isUserAssigned(Auth::user()->getId())) || (!$filters['assigned'] && !$filters['unassigned']))
             {
-                $filteredtasks->push($task);
+                if($filters[$task->getStatus()]  || (!$filters['finished'] && !$filters['unfinished'] && !$filters['idle'] && !$filters['in progress']))
+                {
+                    $filteredtasks->push($task);
+                }
             }
         }
 
