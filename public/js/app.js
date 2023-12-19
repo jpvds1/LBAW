@@ -104,7 +104,22 @@ function init() {
 
   if (searchBarTask) {
     searchBarTask.addEventListener('input', async function () {
-      filters = [];
+      filters = new Map();
+
+      const assigned = document.querySelector("#assigned");
+      const unassigned = document.querySelector("#unassigned");
+      const unfinished = document.querySelector("#unfinished");
+      const finished = document.querySelector("#finished");
+      const inprogress = document.querySelector("#inprogress");
+      const idle = document.querySelector("#idle");
+      
+      filters.set('assigned', assigned.checked);
+      filters.set('unassigned', unassigned.checked);
+      filters.set('unfinished', unfinished.checked);
+      filters.set('finished', finished.checked);
+      filters.set('in progress', inprogress.checked);
+      filters.set('idle', idle.checked);
+
       handleSearch(this.value, 'Task', filters);
     });
   }

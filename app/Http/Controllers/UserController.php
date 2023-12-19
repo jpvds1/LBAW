@@ -440,7 +440,7 @@ class UserController extends Controller
             ->orderByRaw("ts_rank(tasks.tsvectors, to_tsquery(?)) ASC", [$input])
             ->get();
 
-        return view('partials.searchtask', ['tasks' => $tasks, 'project' => $project])->render();
+        return $tasks;
     }
 
     private function searchExactTask(string $input, Project $project)
@@ -451,7 +451,7 @@ class UserController extends Controller
             ->orderBy('tasks.idtask')
             ->get();
 
-            return view('partials.searchtask', ['tasks' => $tasks, 'project' => $project])->render();
+        return $tasks;
     }
 
     public function searchTask(Request $request)
@@ -460,14 +460,45 @@ class UserController extends Controller
             return null;
         $project = Project::findOrFail($request->idproject);
         $input = $request->get('searchTask');
+
+        $tasks = [];
+        $filteredtasks = collect();
+        if($request->filters)
+        {
+            $filters = json_decode($request->get('filters'), true);
+        }
+        else
+        {
+            $filters = [
+                'assigned' => true, 
+                'unassigned' => true,
+                'unfinished' => true,
+                'finished' => true,
+                'in progress' => true,
+                'idle' => true
+            ];
+        }
+
         if ($input == NULL) {
             $tasks = Task::all()->where('idproject', $project->getId());
-            return view('partials.searchtask', ['tasks' => $tasks, 'project' => $project])->render();
         }
-        if ((strlen($input) > 2) and ($input[0] == '"') and ($input[strlen($input) - 1] == '"')) {
-            return $this->searchExactTask(substr($input, 1, strlen($input) - 2), $project);
+        elseif ((strlen($input) > 2) and ($input[0] == '"') and ($input[strlen($input) - 1] == '"')) {
+            $tasks = $this->searchExactTask(substr($input, 1, strlen($input) - 2), $project);
         }
-        return $this->searchFtsTask($input, $project);
+        else
+        {
+            $tasks = $this->searchFtsTask($input, $project);
+        }
+
+        foreach($tasks as $task)
+        {
+            if(($filters['assigned'] && $task->isUserAssigned(Auth::user()->getId())) || ($filters['unassigned'] && !$task->isUserAssigned(Auth::user()->getId())) || (!$filters['assigned'] && !$filters['unassigned']))
+            {
+                $filteredtasks->push($task);
+            }
+        }
+
+        return view('partials.searchtask', ['tasks' => $filteredtasks, 'project' => $project])->render();
     }
 
     public function getAPIUser(string $id){
