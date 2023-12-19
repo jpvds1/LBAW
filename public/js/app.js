@@ -12,6 +12,7 @@ const unassignedCheckBox = document.querySelector("#unassigned");
 const finishedCheckBox = document.querySelector("#finished");
 const unfinishedCheckBox = document.querySelector("#unfinished");
 const inprogressCheckBox = document.querySelector("#inprogress");
+const idleCheckBox = document.querySelector("#idle");
 const favoriteCheckBox = document.querySelector("#favorite");
 const notfavoriteCheckBox = document.querySelector("#notfavorite");
 const archivedCheckBox = document.querySelector("#archived");
@@ -212,6 +213,90 @@ if (unblockedCheckBox) {
     filters.set('unblocked', unblockedCheckBox.checked);
 
     handleSearch(searchBarUser.value, 'User', filters);
+  });
+}
+
+if (assignedCheckBox) {
+  assignedCheckBox.addEventListener('change', async function (event) {
+    filters = new Map();
+    filters.set('assigned', assignedCheckBox.checked);
+    filters.set('unassigned', unassignedCheckBox.checked);
+    filters.set('finished', finishedCheckBox.checked);
+    filters.set('unfinished', unfinishedCheckBox.checked);
+    filters.set('in progress', inprogressCheckBox.checked);
+    filters.set('idle', idleCheckBox.checked);
+
+    handleSearch(searchBarTask.value, 'Task', filters);
+  });
+}
+
+if (unassignedCheckBox) {
+  unassignedCheckBox.addEventListener('change', async function (event) {
+    filters = new Map();
+    filters.set('assigned', assignedCheckBox.checked);
+    filters.set('unassigned', unassignedCheckBox.checked);
+    filters.set('finished', finishedCheckBox.checked);
+    filters.set('unfinished', unfinishedCheckBox.checked);
+    filters.set('in progress', inprogressCheckBox.checked);
+    filters.set('idle', idleCheckBox.checked);
+
+    handleSearch(searchBarTask.value, 'Task', filters);
+  });
+}
+
+if (finishedCheckBox) {
+  finishedCheckBox.addEventListener('change', async function (event) {
+    filters = new Map();
+    filters.set('assigned', assignedCheckBox.checked);
+    filters.set('unassigned', unassignedCheckBox.checked);
+    filters.set('finished', finishedCheckBox.checked);
+    filters.set('unfinished', unfinishedCheckBox.checked);
+    filters.set('in progress', inprogressCheckBox.checked);
+    filters.set('idle', idleCheckBox.checked);
+
+    handleSearch(searchBarTask.value, 'Task', filters);
+  });
+}
+
+if (unfinishedCheckBox) {
+  unfinishedCheckBox.addEventListener('change', async function (event) {
+    filters = new Map();
+    filters.set('assigned', assignedCheckBox.checked);
+    filters.set('unassigned', unassignedCheckBox.checked);
+    filters.set('finished', finishedCheckBox.checked);
+    filters.set('unfinished', unfinishedCheckBox.checked);
+    filters.set('in progress', inprogressCheckBox.checked);
+    filters.set('idle', idleCheckBox.checked);
+
+    handleSearch(searchBarTask.value, 'Task', filters);
+  });
+}
+
+if (inprogressCheckBox) {
+  inprogressCheckBox.addEventListener('change', async function (event) {
+    filters = new Map();
+    filters.set('assigned', assignedCheckBox.checked);
+    filters.set('unassigned', unassignedCheckBox.checked);
+    filters.set('finished', finishedCheckBox.checked);
+    filters.set('unfinished', unfinishedCheckBox.checked);
+    filters.set('in progress', inprogressCheckBox.checked);
+    filters.set('idle', idleCheckBox.checked);
+
+    handleSearch(searchBarTask.value, 'Task', filters);
+  });
+}
+
+if (idleCheckBox) {
+  idleCheckBox.addEventListener('change', async function (event) {
+    filters = new Map();
+    filters.set('assigned', assignedCheckBox.checked);
+    filters.set('unassigned', unassignedCheckBox.checked);
+    filters.set('finished', finishedCheckBox.checked);
+    filters.set('unfinished', unfinishedCheckBox.checked);
+    filters.set('in progress', inprogressCheckBox.checked);
+    filters.set('idle', idleCheckBox.checked);
+
+    handleSearch(searchBarTask.value, 'Task', filters);
   });
 }
 
