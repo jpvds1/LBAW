@@ -252,15 +252,21 @@ class UserController extends Controller
 
         $users = [];
         $filteredusers = collect();
-        $filters = json_decode($request->get('filters'), true);
+        if($request->filters)
+        {
+            $filters = json_decode($request->get('filters'), true);
+        }
+        else
+        {
+            $filters = ['blocked' => true, 'unblocked' => true];
+        }
+        
         log::info($filters);
 
         if (($input == NULL) && ($filteredusers->isEmpty())) {
             $users = User::all();
-            return view('partials.searchuser', compact('users'))->render();
         }
-
-        if ((strlen($input) > 2) and ($input[0] == '"') and ($input[strlen($input) - 1] == '"')) {
+        elseif ((strlen($input) > 2) and ($input[0] == '"') and ($input[strlen($input) - 1] == '"')) {
             $users = $this->searchExactUser(substr($input, 1, strlen($input) - 2));
         }
         else
