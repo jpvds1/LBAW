@@ -23,7 +23,7 @@ class FileController extends Controller
     }
     
     public static function defaultAsset(String $type) {
-        return asset($type . '/' . self::$default);
+        return Storage::url($type . '/' . self::$default);
     }
     
     private static function getFileName (String $type, int $userId) {
@@ -48,7 +48,7 @@ class FileController extends Controller
         
         $fileName = self::getFileName($type, $userId);
         if ($fileName) {
-            return asset($type . '/' . $fileName);
+            return Storage::url($type . '/' . $fileName);
         }
     
         

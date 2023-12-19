@@ -61,6 +61,11 @@ class Project extends Model
         return $this->name;
     }
 
+    public function getCategory()
+    {
+        return $this->category;
+    }
+
     public function getAuthor()
     {
         return User::where('iduser', $this->idauthor)->firstOrFail();
