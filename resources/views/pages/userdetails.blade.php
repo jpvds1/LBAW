@@ -37,25 +37,26 @@
                                 @method('DELETE')
                                 {{ csrf_field() }}
                                 <input id="iduser" type="hidden" name="iduser" value="{{ $user->getId() }}">
-                                <button type="submit" class="button btn-primary">Unblock</button>
-                                </div>
+                                <button type="submit" class="button btn-primary button_letter">Unblock</button>
+                                
                             </form>
+                            </div>
                             @else
                             <form method="POST" action="/user/{{request('id')}}/block">
                                 @method('POST')
                                 {{ csrf_field() }}
                                 <input id="iduser" type="hidden" name="iduser" value="{{ $user->getId() }}">
-                                <input id="reason" type="text" name="reason" value="{{ old('reason') }}" required class="color-black">
-                                <button type="submit" class="button btn-primary">Block</button>
+                                <input id="reason" type="text" name="reason" value="{{ old('reason') }}" required class="border-primary">
+                                <button type="submit" class="button btn-primary button_letter">Block</button>
                             </form>
                             @endif
                             @elseif($edit == TRUE)
                             <form method="POST" action="{{route('deleteprofile')}}">
                                 @method('POST')
                                 {{ csrf_field() }}
-                                <button type="submit" class="btn btn-danger m-3 mt-0">Delete Profile</button>
+                                <button type="submit" class="btn btn-danger m-3 mt-0 button_letter">Delete Profile</button>
                             </form>
-                            <a href="/editprofile"><button type="submit" class="button btn-primary m-3 mt-0">Edit
+                            <a href="/editprofile"><button type="submit" class="button btn-primary button_letter m-3 mt-0">Edit
                                     Profile</button></a>
                             @endif
                         </div>
