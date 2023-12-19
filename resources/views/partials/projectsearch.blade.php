@@ -11,16 +11,38 @@
                 </button>
                 <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
                     <li class="dropdown-item">
-                        <input type="checkbox" id="favoriteCheckbox" name="filterCheckbox" value="favorite">
-                        <label for="favoriteCheckbox">Favorite</label>
+                        <input type="checkbox" id="archived" name="archived" value="archived">
+                        <label for="archived">Archived</label>
                     </li>
                     <li class="dropdown-item">
-                        <input type="checkbox" id="archivedCheckbox" name="filterCheckbox" value="archived">
-                        <label for="archivedCheckbox">Archived</label>
+                        <input type="checkbox" id="open" name="open" value="open">
+                        <label for="open">Open</label>
+                    </li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li class="dropdown-item disabled"><p>Categories:</p></li>
+                    <li class="dropdown-item">
+                        <input type="checkbox" id="business" name="business" value="business">
+                        <label for="business">Business</label>
                     </li>
                     <li class="dropdown-item">
-                        <input type="checkbox" id="businessCheckbox" name="filterCheckbox" value="business">
-                        <label for="businessCheckbox">Business</label>
+                        <input type="checkbox" id="productdevelopment" name="productdevelopment" value="productdevelopment">
+                        <label for="productdevelopment">Product development</label>
+                    </li>
+                    <li class="dropdown-item">
+                        <input type="checkbox" id="servicedevelopment" name="servicedevelopment" value="servicedevelopment">
+                        <label for="servicedevelopment">Service development</label>
+                    </li>
+                    <li class="dropdown-item">
+                        <input type="checkbox" id="research" name="research" value="research">
+                        <label for="research">Research</label>
+                    </li>
+                    <li class="dropdown-item">
+                        <input type="checkbox" id="management" name="management" value="management">
+                        <label for="management">Management</label>
+                    </li>
+                    <li class="dropdown-item">
+                        <input type="checkbox" id="notdefined" name="notdefined" value="notdefined">
+                        <label for="notdefined">Not defined</label>
                     </li>
                 </ul>
             </div>

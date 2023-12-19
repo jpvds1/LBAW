@@ -13,16 +13,12 @@
                 </button>
                 <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
                     <li class="dropdown-item">
-                        <input type="checkbox" id="favoriteCheckbox" name="filterCheckbox" value="favorite">
-                        <label for="favoriteCheckbox">Favorite</label>
+                        <input type="checkbox" id="blocked" name="blocked" value="blocked">
+                        <label for="blocked">Blocked</label>
                     </li>
                     <li class="dropdown-item">
-                        <input type="checkbox" id="archivedCheckbox" name="filterCheckbox" value="archived">
-                        <label for="archivedCheckbox">Archived</label>
-                    </li>
-                    <li class="dropdown-item">
-                        <input type="checkbox" id="businessCheckbox" name="filterCheckbox" value="business">
-                        <label for="businessCheckbox">Business</label>
+                        <input type="checkbox" id="unblocked" name="unblocked" value="unblocked">
+                        <label for="unblocked">Unblocked</label>
                     </li>
                 </ul>
             </div>

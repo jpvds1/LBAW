@@ -5,6 +5,7 @@
   --bs-tertiary: rgb(155, 189, 236);
   --bs-hover: #8c9caa;
   --bs-light: #f8f9fa;
+  --bs-danger: #ae2b38;
 }
 .btn{
   font-size: 1.5rem;
@@ -17,6 +18,10 @@
 .btn:hover{
   background-color: var(--bs-tertiary);
   border-color: var(--bs-tertiary);
+}
+.btn-danger:hover{
+  background-color: var(--bs-danger);
+  border-color: var(--bs-danger);
 }
 
 .btn-primary{
@@ -36,6 +41,16 @@
 .btn-tertiary{
   background-color: var(--bs-tertiary);
   border-color: var(--bs-tertiary);
+}
+
+.bg-primary{
+  background-color: var(--bs-primary);
+}
+.bg-secondary{
+  background-color: var(--bs-secondary);
+}
+.bg-tertiary{
+  background-color: var(--bs-tertiary);
 }
 
 .dropdown-menu{
@@ -64,7 +79,15 @@
   font-size: 2.5rem;
   font-weight: 500;
 }
-
+.profile_name
+{
+  font-size: 3rem;
+  font-weight: 500;
+}
+.color-black
+{
+  color: var(--bs-black) !important;
+}
 body
 {
   background-color: #ffffff;
@@ -169,6 +192,19 @@ h3
   grid-template-columns:2fr 3fr;
 }
 
+/*user profile*/
+#userprofile {
+  grid-template-columns: 40% 60%;
+}
+
+#image {
+  object-fit: cover;
+}
+
+#userinfo {
+  min-height: 30em;
+}
+
 /*html*/
 
 label {
@@ -214,6 +250,11 @@ textarea:focus
 {
     border-width: 0.1em;
     border-color:#6699CC;
+}
+
+span a:hover
+{
+  color: var(--bs-black) !important;
 }
 
 #content > form {
