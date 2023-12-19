@@ -70,7 +70,14 @@ function init() {
 
   if (searchBarProject) {
     searchBarProject.addEventListener('input', async function () {
-      filters = [];
+      filters = new Map();
+
+      const archived = document.querySelector("#archived");
+      const open = document.querySelector("#open");
+
+      filters.set('archived', archived.checked);
+      filters.set('open', open.checked);
+
       handleSearch(this.value, 'Project', filters);
     });
   }

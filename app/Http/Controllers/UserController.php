@@ -356,7 +356,7 @@ class UserController extends Controller
             ->orderByRaw("ts_rank(projects.tsvectors, to_tsquery(?)) ASC", [$input])
             ->get();
 
-        return view('partials.searchproject', compact('projects'))->render();
+        return $projects;
     }
 
     private function searchExactProject(string $input)
@@ -367,7 +367,7 @@ class UserController extends Controller
             ->orderBy('projects.idproject')
             ->get();
 
-        return view('partials.searchproject', compact('projects'))->render();
+        return $projects;
     }
 
     public function searchProject(Request $request)
@@ -375,14 +375,39 @@ class UserController extends Controller
         if (!Auth::check())
             return null;
         $input = $request->get('searchProject');
+
+        $projects = [];
+        $filteredprojects = collect();
+        if($request->filters)
+        {
+            $filters = json_decode($request->get('filters'), true);
+        }
+        else
+        {
+            $filters = ['archived' => true, 'open' => true];
+        }
+
         if ($input == NULL) {
             $projects = Project::all();
-            return view('partials.searchproject', compact('projects'))->render();
         }
-        if ((strlen($input) > 2) and ($input[0] == '"') and ($input[strlen($input) - 1] == '"')) {
-            return $this->searchExactProject(substr($input, 1, strlen($input) - 2));
+        elseif ((strlen($input) > 2) and ($input[0] == '"') and ($input[strlen($input) - 1] == '"')) {
+            $projects = $this->searchExactProject(substr($input, 1, strlen($input) - 2));
         }
-        return $this->searchFtsProject($input);
+        else
+        {
+            $projects = $this->searchFtsProject($input);
+        }
+
+        foreach($projects as $project)
+        {
+            if(($filters['archived'] && $project->getArchived()) || ($filters['open'] && !$project->getArchived()) || (!$filters['open'] && !$filters['archived']))
+            {
+                $filteredprojects->push($project);
+            }
+        }
+        
+
+        return view('partials.searchproject', ['projects' => $filteredprojects])->render();
     }
 
     // Search Tasks
