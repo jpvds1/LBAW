@@ -1,10 +1,19 @@
-<div class="user">
-    <a href="/user/{{ $user->getId() }}">
-        <h3>{{ $user->username }}</h3>
-        <p>{{$user->name}}</p>
-        <p>{{ $user->email }}</p>
+<div class="user p-2 pt-4 pb-4 border border-2 border-primary">
+<a href="/user/{{ $user->getId() }}">
+<div class="d-flex align-items-center">
+    <div class="w-25">
+        <img src="{{ $user->getImage() }}" alt="User Image" class="rounded-circle">
+    </div>
+    <div class="ml-3 text-start">
+        <h3 >{{ $user->username }}</h3>
+        <div class="d-inline-block text-dark">
+        <p class="m-0">{{$user->name}}</p>
+        <p class="m-0">{{ $user->email }}</p>
         @if($user->getBlocked())
-        <p>Blocked</p>
+            <p class="m-0">Blocked</p>
         @endif
-    </a>
+        </div>
+    </div>
+</div>
+</a>
 </div>
