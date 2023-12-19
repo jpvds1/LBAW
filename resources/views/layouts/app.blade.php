@@ -17,14 +17,15 @@
 
     <!-- Styles -->
     <link href="{{ url('css/milligram.min.css') }}" rel="stylesheet">
-    <link href="{{ url('css/app.css') }}" rel="stylesheet">
     <link href="{{ url('css/createproject.css') }}" rel="stylesheet">
     <link href="{{ url('css/proj_info.css') }}" rel="stylesheet">
     <link href="{{ url('css/login_reg.css') }}" rel="stylesheet">
-    <link href="{{ url('css/admin.css') }}" rel="stylesheet">
     <link href="{{ url('css/profile.css') }}" rel="stylesheet">
+    <link href="{{ url('css/random.css') }}" rel="stylesheet">
+    <link href="{{ url('css/admin.css') }}" rel="stylesheet">
     <link href="{{ url('css/tasks.css') }}" rel="stylesheet">
     <link href="{{ url('css/team.css') }}" rel="stylesheet">
+    <link href="{{ url('css/app.css') }}" rel="stylesheet">
     <script type="text/javascript">
         // Fix for Firefox autofocus CSS bug
         // See: http://stackoverflow.com/questions/18943276/html-5-autofocus-messes-up-css-loading/18945951#18945951
@@ -35,13 +36,32 @@
 
 <body>
     <main>
-        <header>
-            <h1><a href="{{ url('/home') }}">TeamUp!</a></h1>
-            @if (Auth::check())
-            <a class="button" href="{{ url('/logout') }}"> Logout </a> <span><a
-                    href="/user/{{Auth::user()->getId()}}">{{ Auth::user()->getUsername() }}</a></span>
-            @endif
-        </header>
+    <header class="d-flex justify-content-left p-4 gap-5 ">
+        <h1><a href="{{ url('/home') }}">TeamUp!</a></h1>
+
+        <div class="btn-group mt-auto ">
+            <button type="ml-2 button" class="btn btn-info btn-2.5 dropdown-toggle dropdown-toggle-split w-200 " data-bs-toggle="dropdown"
+                aria-haspopup="true" aria-expanded="false">Help
+                <span class="visually-hidden">Toggle Dropdown</span>
+            </button>
+            <ul class="dropdown-menu">
+                <li><a href="{{ route('about-us') }}" class="dropdown-item" href="#">About Us</a></li>
+                <li><a href="{{ route('main-features') }}" class="dropdown-item" href="#">Features</a></li>
+                <li><a href="{{ route('contact-us') }}" class="dropdown-item" href="#">Contact Us</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a href="{{ route('faq') }}" class="dropdown-item" href="#">FAQ</a></li>
+            </ul>
+        </div>
+
+        @if (Auth::check())
+        <div class="ms-auto me-0">
+            <span><a href="/user/{{Auth::user()->getId()}}">{{ Auth::user()->getUsername() }}</a></span>
+            <a class="button" href="/user/{{Auth::user()->getId() }}/notifications">notifications</a>
+            <a class="button" href="/messages">messages</a>
+            <a class="button" href="{{ url('/logout') }}"> Logout </a>
+        </div>
+        @endif
+    </header>
         <section id="content">
             @yield('content')
         </section>

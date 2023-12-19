@@ -23,7 +23,7 @@ DROP TABLE IF EXISTS Appeals;
 
 -- Create ENUMs
 CREATE TYPE category_types AS ENUM('business', 'product development', 'service development', 'research', 'management', 'not defined');
-CREATE TYPE action_types AS ENUM('create task', 'assign task', 'complete task', 'delete task', 'add member', 'remove member', 'promote member', 'demote Project_coordinator', 'change description', 'archive');
+CREATE TYPE action_types AS ENUM('create task', 'edit task', 'assign task', 'unassign task', 'complete task', 'revert task status', 'delete task', 'add member', 'remove member', 'promote member', 'demote member', 'change description', 'archive', 'unarchive', 'create project', 'leave project', 'edit project');
 CREATE TYPE status_types AS ENUM('unfinished', 'finished', 'in progress', 'idle');
 CREATE TYPE priority_types AS ENUM('low', 'medium', 'high');
 
@@ -34,14 +34,16 @@ CREATE TABLE Users (
     username VARCHAR(30) NOT NULL UNIQUE,
 	name VARCHAR(30),
     email VARCHAR(50) NOT NULL UNIQUE,
-    password VARCHAR(200) NOT NULL,
+    password VARCHAR(200),
     description VARCHAR(400),
     date_of_entry DATE NOT NULL CHECK (date_of_entry <= CURRENT_DATE),
     date_of_birth DATE NOT NULL CHECK (date_of_birth <= CURRENT_DATE),
     image VARCHAR(100),
     deleted BOOLEAN NOT NULL DEFAULT false,
     private BOOLEAN NOT NULL DEFAULT false,
-    admin BOOLEAN NOT NULL DEFAULT false
+    admin BOOLEAN NOT NULL DEFAULT false,
+    idGoogle VARCHAR,
+    idGithub VARCHAR
 );
 
 /*
@@ -55,7 +57,7 @@ CREATE TABLE Blocked (
 
 -- Create the Follows table
 CREATE TABLE Follows (
-    idFollows serial PRIMARY KEY,
+    idFollow serial PRIMARY KEY,
     idFollowed INTEGER NOT NULL REFERENCES Users(idUser),
     idFollower INTEGER NOT NULL REFERENCES Users(idUser)
 );
@@ -90,16 +92,18 @@ CREATE TABLE ProjectMemberships (
 -- Create the Logbooks table
 CREATE TABLE Logbooks (
     idLogbook serial PRIMARY KEY,
-    date DATE NOT NULL CHECK (date <= CURRENT_DATE),
-    actions action_types NOT NULL,
-    idProject INTEGER NOT NULL REFERENCES Projects(idProject) ON UPDATE CASCADE
+    date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    action action_types NOT NULL,
+    idProject INTEGER NOT NULL REFERENCES Projects(idProject) ON UPDATE CASCADE,
+    idAuthor INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE,
+    description VARCHAR(400) NOT NULL
 );
 
 -- Create the Posts table
 CREATE TABLE Posts (
     idPost serial PRIMARY KEY,
     content VARCHAR(400) NOT NULL,
-    date DATE NOT NULL CHECK (date <= CURRENT_DATE),
+    date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     media VARCHAR(100),
     idAuthor INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE,
     idProject INTEGER NOT NULL REFERENCES Projects(idProject) ON UPDATE CASCADE
@@ -137,7 +141,7 @@ CREATE TABLE Comments (
 CREATE TABLE DirectMessages (
     idDirect_Message serial PRIMARY KEY,
     content VARCHAR(400) NOT NULL,
-    date DATE NOT NULL CHECK (date <= CURRENT_DATE),
+    date TIMESTAMP NOT NULL CHECK (date <= CURRENT_TIMESTAMP),
     read BOOLEAN NOT NULL DEFAULT false,
     sender INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE,
     receiver INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE
@@ -146,14 +150,15 @@ CREATE TABLE DirectMessages (
 -- Create the Notifications table
 CREATE TABLE Notifications (
     idNotification serial PRIMARY KEY,
-    date DATE NOT NULL CHECK (date <= CURRENT_DATE),
+    date TIMESTAMP NOT NULL CHECK (date <= CURRENT_TIMESTAMP),
     notification_type VARCHAR(100) NOT NULL CHECK (
-        (notification_type IN ('follow request', 'following', 'unfollow', 'ban', 'promoted') AND idUser IS NOT NULL) OR
-        (notification_type IN ('task assigned', 'coordinator change', 'task completed', 'accepted into project') AND idProject IS NOT NULL)
+        (notification_type IN ('follow request', 'follow', 'unfollow', 'unban', 'direct message') AND idSender IS NOT NULL) OR
+        (notification_type IN ('task assigned', 'task unassigned', 'task completed', 'task uncompleted', 'accepted into project', 'promoted', 'demoted', 'invite', 'coordinator change demoted', 'coordinator change promoted') AND idProject IS NOT NULL)
     ),
-    idUser INTEGER REFERENCES Users(idUser) ON UPDATE CASCADE,
-    idNotified INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE,
-    idProject INTEGER REFERENCES Projects(idProject) ON UPDATE CASCADE
+    idSender INTEGER REFERENCES Users(idUser) ON UPDATE CASCADE,
+    idReceiver INTEGER NOT NULL REFERENCES Users(idUser) ON UPDATE CASCADE,
+    idProject INTEGER REFERENCES Projects(idProject) ON UPDATE CASCADE,
+    idOther INTEGER
 );
 
 CREATE TABLE Reports (
@@ -186,7 +191,7 @@ CREATE TABLE Appeals (
 -- INDEXES
 
 --notification user hash table
-CREATE INDEX idx_user_notifications on Notifications USING hash(idNotified);
+CREATE INDEX idx_user_notifications on Notifications USING hash(idReceiver);
 
 --task author hash table
 CREATE INDEX idx_authorID_task ON Tasks USING hash(idAuthor);
@@ -669,33 +674,33 @@ EXECUTE FUNCTION delete_project_details();
 
 -- povoar
 
-INSERT INTO Users (username, name, email, password, description, date_of_entry, date_of_birth, image, private, admin)
+INSERT INTO Users (username, name, email, password, description, date_of_entry, date_of_birth, private, admin)
 VALUES 
-    ('user1', 'John Doe', 'user1@example.com', '$2y$10$OQxUmxZ0y8EJEpAi8Btgo.VGTDxL51wYSA35hRK01584eY2Rsxf/K', 'Description for user1', '2023-10-25', '1990-01-01', 'image1.jpg', false, true),
-    ('user2', 'Jane Doe', 'user2@example.com', '$2y$10$OQxUmxZ0y8EJEpAi8Btgo.VGTDxL51wYSA35hRK01584eY2Rsxf/K', 'Description for user2', '2023-10-25', '1985-02-15', 'image2.jpg', true, false),
-    ('user3', 'Bob Smith', 'user3@example.com', 'password3', 'Description for user3', '2023-10-25', '1998-07-30', 'image3.jpg', false, true),
-    ('user4', 'Samantha Johnson', 'user4@example.com', 'password4', 'Description for user4', '2023-10-25', '1982-11-10', 'image4.jpg', true, false),
-    ('user5', 'Michael Brown', 'user5@example.com', 'password5', 'Description for user5', '2023-10-25', '1995-04-20', 'image5.jpg', false, false),
-    ('user6', 'Emily Davis', 'user6@example.com', 'password6', 'Description for user6', '2023-10-25', '2000-09-05', 'image6.jpg', false, false),
-    ('user7', 'David Wilson', 'user7@example.com', '$2y$10$OQxUmxZ0y8EJEpAi8Btgo.VGTDxL51wYSA35hRK01584eY2Rsxf/K', 'Description for user7', '2023-10-25', '1993-03-25', 'image7.jpg', true, false),
-    ('user8', 'Olivia Taylor', 'user8@example.com', 'password8', 'Description for user8', '2023-10-25', '1989-06-15', 'image8.jpg', true, true),
-    ('user9', 'Ethan Anderson', 'user9@example.com', 'password9', 'Description for user9', '2023-10-25', '1996-08-08', 'image9.jpg', false, false),
-    ('user10', 'Ava Martinez', 'user10@example.com', 'password10', 'Description for user10', '2023-10-25', '1987-12-05', 'image10.jpg', false, false),
-    ('user11', 'Liam Thomas', 'user11@example.com', 'password11', 'Description for user11', '2023-10-25', '1994-01-02', 'image11.jpg', true, false),
-    ('user12', 'Emma Hernandez', 'user12@example.com', 'password12', 'Description for user12', '2023-10-25', '1997-02-18', 'image12.jpg', true, false),
-    ('user13', 'Noah Moore', 'user13@example.com', 'password13', 'Description for user13', '2023-10-25', '1986-06-21', 'image13.jpg', false, false),
-    ('user14', 'Sophia Davis', 'user14@example.com', 'password14', 'Description for user14', '2023-10-25', '1983-09-14', 'image14.jpg', false, true),
-    ('user15', 'Mason Johnson', 'user15@example.com', 'password15', 'Description for user15', '2023-10-25', '1991-04-03', 'image15.jpg', true, false),
-    ('user16', 'Isabella Wilson', 'user16@example.com', 'password16', 'Description for user16', '2023-10-25', '1988-10-27', 'image16.jpg', true, false),
-    ('user17', 'Logan Smith', 'user17@example.com', 'password17', 'Description for user17', '2023-10-25', '1999-03-07', 'image17.jpg', false, false),
-    ('user18', 'Avery Taylor', 'user18@example.com', 'password18', 'Description for user18', '2023-10-25', '1984-05-11', 'image18.jpg', false, false),
-    ('user19', 'Elijah Brown', 'user19@example.com', 'password19', 'Description for user19', '2023-10-25', '1992-08-22', 'image19.jpg', true, true),
-    ('user20', 'Charlotte Davis', 'user20@example.com', 'password20', 'Description for user20', '2023-10-25', '1997-12-17', 'image20.jpg', true, false),
-    ('user21', 'Carter Martinez', 'user21@example.com', 'password21', 'Description for user21', '2023-10-25', '1996-01-30', 'image21.jpg', false, false),
-    ('user22', 'Luna Hernandez', 'user22@example.com', 'password22', 'Description for user22', '2023-10-25', '1995-02-14', 'image22.jpg', false, false),
-    ('user23', 'Jackson Moore', 'user23@example.com', 'password23', 'Description for user23', '2023-10-25', '1981-07-26', 'image23.jpg', true, false),
-    ('user24', 'Mia Davis', 'user24@example.com', 'password24', 'Description for user24', '2023-10-25', '1980-11-09', 'image24.jpg', true, false),
-    ('user25', 'Aiden Wilson', 'user25@example.com', 'password25', 'Description for user25', '2023-10-25', '1998-09-03', 'image25.jpg', false, false);
+    ('user1', 'John Doe', 'user1@example.com', '$2y$10$OQxUmxZ0y8EJEpAi8Btgo.VGTDxL51wYSA35hRK01584eY2Rsxf/K', 'Description for user1', '2023-10-25', '1990-01-01', false, true),
+    ('user2', 'Jane Doe', 'user2@example.com', '$2y$10$OQxUmxZ0y8EJEpAi8Btgo.VGTDxL51wYSA35hRK01584eY2Rsxf/K', 'Description for user2', '2023-10-25', '1985-02-15', true, false),
+    ('user3', 'Bob Smith', 'user3@example.com', 'password3', 'Description for user3', '2023-10-25', '1998-07-30', false, true),
+    ('user4', 'Samantha Johnson', 'user4@example.com', 'password4', 'Description for user4', '2023-10-25', '1982-11-10', true, false),
+    ('user5', 'Michael Brown', 'user5@example.com', 'password5', 'Description for user5', '2023-10-25', '1995-04-20', false, false),
+    ('user6', 'Emily Davis', 'user6@example.com', 'password6', 'Description for user6', '2023-10-25', '2000-09-05', false, false),
+    ('user7', 'David Wilson', 'user7@example.com', '$2y$10$OQxUmxZ0y8EJEpAi8Btgo.VGTDxL51wYSA35hRK01584eY2Rsxf/K', 'Description for user7', '2023-10-25', '1993-03-25', true, false),
+    ('user8', 'Olivia Taylor', 'user8@example.com', 'password8', 'Description for user8', '2023-10-25', '1989-06-15', true, true),
+    ('user9', 'Ethan Anderson', 'user9@example.com', 'password9', 'Description for user9', '2023-10-25', '1996-08-08', false, false),
+    ('user10', 'Ava Martinez', 'user10@example.com', 'password10', 'Description for user10', '2023-10-25', '1987-12-05', false, false),
+    ('user11', 'Liam Thomas', 'user11@example.com', 'password11', 'Description for user11', '2023-10-25', '1994-01-02', true, false),
+    ('user12', 'Emma Hernandez', 'user12@example.com', 'password12', 'Description for user12', '2023-10-25', '1997-02-18', true, false),
+    ('user13', 'Noah Moore', 'user13@example.com', 'password13', 'Description for user13', '2023-10-25', '1986-06-21', false, false),
+    ('user14', 'Sophia Davis', 'user14@example.com', 'password14', 'Description for user14', '2023-10-25', '1983-09-14', false, true),
+    ('user15', 'Mason Johnson', 'user15@example.com', 'password15', 'Description for user15', '2023-10-25', '1991-04-03', true, false),
+    ('user16', 'Isabella Wilson', 'user16@example.com', 'password16', 'Description for user16', '2023-10-25', '1988-10-27', true, false),
+    ('user17', 'Logan Smith', 'user17@example.com', 'password17', 'Description for user17', '2023-10-25', '1999-03-07', false, false),
+    ('user18', 'Avery Taylor', 'user18@example.com', 'password18', 'Description for user18', '2023-10-25', '1984-05-11', false, false),
+    ('user19', 'Elijah Brown', 'user19@example.com', 'password19', 'Description for user19', '2023-10-25', '1992-08-22', true, true),
+    ('user20', 'Charlotte Davis', 'user20@example.com', 'password20', 'Description for user20', '2023-10-25', '1997-12-17', true, false),
+    ('user21', 'Carter Martinez', 'user21@example.com', 'password21', 'Description for user21', '2023-10-25', '1996-01-30', false, false),
+    ('user22', 'Luna Hernandez', 'user22@example.com', 'password22', 'Description for user22', '2023-10-25', '1995-02-14', false, false),
+    ('user23', 'Jackson Moore', 'user23@example.com', 'password23', 'Description for user23', '2023-10-25', '1981-07-26', true, false),
+    ('user24', 'Mia Davis', 'user24@example.com', 'password24', 'Description for user24', '2023-10-25', '1980-11-09', true, false),
+    ('user25', 'Aiden Wilson', 'user25@example.com', 'password25', 'Description for user25', '2023-10-25', '1998-09-03', false, false);
 
 
 INSERT INTO Follows (idFollowed, idFollower)
@@ -770,13 +775,13 @@ VALUES
 
 
 
-INSERT INTO Logbooks (date, actions, idProject)
+INSERT INTO Logbooks (date, action, idProject, idAuthor, description)
 VALUES 
-    ('2023-10-25', 'create task', 1),
-    ('2023-10-26', 'assign task', 2),
-	('2023-10-26', 'create task', 2),
-	('2023-10-26', 'add member', 3),
-	('2023-10-26', 'add member', 3);
+    ('2023-10-25', 'create task', 1, 2, 'Jane Doe created task ?'),
+    ('2023-10-26', 'assign task', 2, 2, 'Jane Doe assigned ? to ?'),
+	('2023-10-26', 'create task', 2, 2, 'Jane Doe created task ?'),
+	('2023-10-26', 'add member', 3, 2, 'Jane Doe added member ?'),
+	('2023-10-26', 'add member', 3, 2, 'Jane Doe added member ?');
 
 
 
@@ -833,14 +838,13 @@ VALUES
 
 
 
-INSERT INTO Notifications (date, notification_type, idUser, idNotified, idProject)
+INSERT INTO Notifications (date, notification_type, idSender, idReceiver, idProject)
 VALUES 
-    ('2023-10-25', 'follow request', 2, 1, null),
-    ('2023-10-25', 'following', 3, 2, null),
-    ('2023-10-25', 'unfollow', 4, 3, null),
-    ('2023-10-25', 'ban', 14, 1, null),
-    ('2023-10-25', 'promoted', 17, 15, null),
-    ('2023-10-25', 'task assigned', null, 6, 1);
+    ('2023-10-25 00:00:00', 'follow request', 2, 1, null),
+    ('2023-10-25 00:00:00', 'follow', 3, 2, null),
+    ('2023-10-25 00:00:00', 'unfollow', 4, 3, null),
+    ('2023-10-25 00:00:00', 'unban', 14, 1, null),
+    ('2023-10-25 00:00:00', 'task assigned', null, 6, 1);
 
 
 

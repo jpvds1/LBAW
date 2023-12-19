@@ -8,15 +8,29 @@ use App\Models\User;
 use App\Models\Project;
 use App\Models\Comment;
 use App\Models\Assigned;
+use App\Models\Logbook;
 use Illuminate\View\View;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
+use App\Models\Notification;
+use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\ValidationController;
+
 
 class TaskController extends Controller
 {
+    private $notificationController;
 
+    public function __construct()
+    {
+        $this->notificationController = new NotificationController();
+    }
     public function showTask(string $idproject, string $idtask): View
     {
+        if(ValidationController::validateUrl(null, $idproject, $idtask)){
+            return view('pages.invalidurl');
+        }
+
         $project = Project::findOrFail($idproject);
         $task = Task::findOrFail($idtask);
         $author = User::findOrFail($task->idauthor);
@@ -81,12 +95,22 @@ class TaskController extends Controller
             'status' => $request->status
         ]);
 
+        $logbook = new Logbook();
+        $logbook->idproject = $request->id;
+        $logbook->idauthor = $userid;
+        $logbook->date = date('Y-m-d H:i:s');
+        $logbook->action = 'create task';
+        $logbook->description = User::findOrFail($userid)->getName() . ' created task ' . $request->name;
+        $logbook->save();
+
         return redirect('project/' . strval($request->id) . '/tasks')->withSuccess('You have successfully created a task!');
     }
 
     public function showTaskEditForm(string $idproject, string $idtask): View
     {
-
+        if(ValidationController::validateUrl(null, $idproject, $idtask)){
+            return view('pages.invalidurl');
+        }
         $project = Project::findOrFail($idproject);
         $task = Task::findOrFail($idtask);
         $author = User::findOrFail($task->idauthor);
@@ -94,6 +118,52 @@ class TaskController extends Controller
         $this->authorize('showTaskEditForm', $task);
 
         return view('pages.edittask', ['task' => $task, 'project' => $project, 'author' => $author]);
+    }
+
+    public function completeTask(Request $request)
+    {
+        $task = Task::findOrFail($request->idtask);
+
+        $this->authorize('completeTask', $task);
+
+        $task->update([
+            'status' => 'finished'
+        ]);
+
+        $logbook = new Logbook();
+        $logbook->idproject = $task->getIdProject();
+        $logbook->idauthor = Auth::user()->getId();
+        $logbook->date = date('Y-m-d H:i:s');
+        $logbook->action = 'complete task';
+        $logbook->description = Auth::user()->getName() . ' completed task ' . $task->name;
+        $logbook->save();
+
+        $this->notificationController->sendTaskNotification('task completed', $task->getIdProject(), $task->getId());
+
+        return redirect('project/' . strval($task->getIdProject()) . '/tasks')->withSuccess('Task completed successfully!');
+    }
+
+    public function uncompleteTask(Request $request)
+    {
+        $task = Task::findOrFail($request->idtask);
+
+        $this->authorize('uncompleteTask', $task);
+
+        $task->update([
+            'status' => 'in progress'
+        ]);
+
+        $logbook = new Logbook();
+        $logbook->idproject = $task->getIdProject();
+        $logbook->idauthor = Auth::user()->getId();
+        $logbook->date = date('Y-m-d H:i:s');
+        $logbook->action = 'revert task status';
+        $logbook->description = Auth::user()->getName() . ' reverted status of task ' . $task->name;
+        $logbook->save();
+
+        $this->notificationController->sendTaskNotification('task uncompleted', $task->getIdProject(), $task->getId());
+
+        return redirect('project/' . strval($task->getIdProject()) . '/tasks')->withSuccess('Task completed successfully!');
     }
 
     public function editTask(Request $request)
@@ -106,6 +176,16 @@ class TaskController extends Controller
         ]);
         $task = Task::findOrFail($request->idtask);
         $this->authorize('editTask', $task);
+
+        if($task->status != 'finished' && $request->status == 'finished')
+        {
+            $this->notificationController->sendTaskNotification('task completed', $task->getIdProject(), $task->getId());
+        }
+        else if($task->status == 'finished' && $request->status != 'finished')
+        {
+            $this->notificationController->sendTaskNotification('task uncompleted', $task->getIdProject(), $task->getId());
+        }
+
         $task->update([
             'idauthor' => $task->idauthor,
             'name' => $request->name,
@@ -113,6 +193,14 @@ class TaskController extends Controller
             'priority' => $request->priority,
             'status' => $request->status
         ]);
+
+        $logbook = new Logbook();
+        $logbook->idproject = $request->idproject;
+        $logbook->idauthor = Auth::user()->getId();
+        $logbook->date = date('Y-m-d H:i:s');
+        $logbook->action = 'edit task';
+        $logbook->description = Auth::user()->getName() . ' edited task ' . $request->name;
+        $logbook->save();
 
         return redirect('project/' . strval($request->idproject) . '/task/' . strval($request->idtask))->withSuccess('You have successfully edited a task!');
     }
@@ -128,11 +216,24 @@ class TaskController extends Controller
             'idtask' => $request->idtask
         ]);
 
+        $logbook = new Logbook();
+        $logbook->idproject = $request->idproject;
+        $logbook->idauthor = Auth::user()->getId();
+        $logbook->date = date('Y-m-d H:i:s');
+        $logbook->action = 'assign task';
+        $logbook->description = Auth::user()->getName() . ' assigned member ' . User::findOrFail($request->iduser)->getName() . ' to task ' . $task->name;
+        $logbook->save();
+
+        $this->notificationController->sendUserProjectNotification($request->iduser, 'task assigned', $request->idproject, $request->idtask);
+
         return redirect('project/' . strval($request->idproject) . '/task/' . strval($request->idtask))->withSuccess('Member assigned successfully!');
     }
 
     public function unassignMember(string $idproject, string $idtask, string $iduser)
     {
+        if(ValidationController::validateUrl($iduser, $idproject, $idtask)){
+            return view('pages.invalidurl');
+        }
         $task = Task::findOrFail($idtask);
 
         $this->authorize('unassignMember', $task);
@@ -142,6 +243,17 @@ class TaskController extends Controller
 
         if ($assignment) {
             $assignment->delete();
+
+            $logbook = new Logbook();
+            $logbook->idproject = $idproject;
+            $logbook->idauthor = Auth::user()->getId();
+            $logbook->date = date('Y-m-d H:i:s');
+            $logbook->action = 'unassign task';
+            $logbook->description = Auth::user()->getName() . ' unassigned member ' . User::findOrFail($iduser)->getName() . ' from task ' . $task->name;
+            $logbook->save();
+
+            $this->notificationController->sendUserProjectNotification($iduser, 'task unassigned', $idproject, $idtask);
+
             return redirect('project/' . strval($idproject) . '/task/' . strval($idtask))->withSuccess('Member unassigned successfully!');
         } else {
             return redirect('project/' . strval($idproject) . '/task/' . strval($idtask))->withErrors('Member assignment not found!');

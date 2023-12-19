@@ -4,6 +4,9 @@ namespace App\Providers;
 
 use App\Models\Task;
 use App\Policies\TaskPolicy;
+use App\Policies\PostPolicy;
+use App\Models\Post;
+use App\Http\Controllers\PostController;
 
 // use Illuminate\Support\Facades\Gate;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
@@ -17,6 +20,7 @@ class AuthServiceProvider extends ServiceProvider
      */
     protected $policies = [
         Task::class => TaskPolicy::class,
+        Post::class => PostPolicy::class,
     ];
 
     /**

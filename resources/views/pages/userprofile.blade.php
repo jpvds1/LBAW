@@ -7,13 +7,35 @@
 
     <article class="image">
         <p>Image:</p>
+        <img id="image" src="{{ $user->getImage() }}">
     </article>
 
     <section id="userinfo">
-        <article class="username">
-            <p>{{$user->getUsername()}}</p>
-        </article>
-
+        <div class="row">
+            <div class="col">
+                <article class="username">
+                    <p>{{$user->getUsername()}}</p>
+                </article>
+            </div>
+            @if (!Auth::user()->getAdmin())
+                <a href="/messages/{{request('id')}}"><button type="submit">Message User</button></a>
+                @if (!Auth::user()->follows($user->getId()))
+                    <form class="col" method="POST" action="{{route('follow', ['id' => request('id')])}}">
+                        @method('POST')
+                        {{ csrf_field() }}
+                        <input id="iduser" type="hidden" name="iduser" value="{{ request('id') }}">
+                        <button type="submit">Follow</button>
+                    </form>
+                @else
+                    <form class="col" method="POST" action="{{route('unfollow', ['id' => request('id')])}}">
+                        @method('DELETE')
+                        {{ csrf_field() }}
+                        <input id="iduser" type="hidden" name="iduser" value="{{ request('id') }}">
+                        <button type="submit">Unfollow</button>
+                    </form>
+                @endif
+            @endif
+        </div>      
         <article class="name">
             <p>{{$user->getName()}}</p>
         </article>

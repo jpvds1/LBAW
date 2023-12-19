@@ -4,8 +4,10 @@
             <li><a href="/project/{{$id}}">Details</a></li>
             <li><a href="/project/{{$id}}/members">Team</a></li>
             <li><a href="/project/{{$id}}/tasks">Tasks</a></li>
-            <!--<li><a href="/project/{{$id}}">Logbook</a></li>
-                <li><a href="/project/{{$id}}">Forum</a></li>-->
+            <li><a href="/project/{{$id}}/forum">Forum</a></li>
+            @if (Auth::user()->isCoordinator($id))
+                <li><a href="/project/{{$id}}/logbook">Logbook</a></li>
+            @endif
         </ul>
     </nav>
 </aside>

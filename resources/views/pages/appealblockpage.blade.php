@@ -14,7 +14,7 @@
                 <p class="text-center">You already appealed:</p>
                 <p class="text-center">{{Auth::user()->getAppeal()->reason}}</p>
             @else
-                <form method="POST" action="{{route('appealblock')}}">
+                <form method="POST" action="{{route('appealblockpost')}}">
                     @method('POST')
                     {{ csrf_field() }}
                     <input id="idblock" type="hidden" name="idblock" value="{{ $block->idblock }}">

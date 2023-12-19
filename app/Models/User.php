@@ -14,6 +14,8 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\FileController;
 use App\Models\Block;
 use App\Models\Appeal;
+use App\Models\Follow;
+use App\Models\DirectMessage;
 
 
 // Added to define Eloquent relationships.
@@ -48,6 +50,7 @@ class User extends Authenticatable
         'private',
         'admin',
         'image',
+        'idgoogle',
     ];
 
     /**
@@ -129,7 +132,7 @@ class User extends Authenticatable
     public function getImage()
     {
         if ($this->getBlocked() == 1)
-            return "Blocked User";
+            return FileController::defaultAsset('profile');
         else
             return FileController::get('profile', $this->iduser);
     }
@@ -153,6 +156,38 @@ class User extends Authenticatable
         return Membership::where('iduser', $this->iduser)->where('idproject', $project->idproject)->exists();
     }
 
+    public function followers()
+    {
+        return $this->hasMany(Follow::class, 'idfollowed', 'iduser');
+    }
+
+    public function following()
+    {
+        return $this->hasMany(Follow::class, 'idfollower', 'iduser');
+    }
+
+    public function follows(string $userid)
+    {
+        return Follow::where('idfollower', $this->iduser)->where('idfollowed', $userid)->exists();
+    }
+
+    public function sender()
+    {
+        return $this->hasMany(DirectMessage::class, 'sender', 'iduser');
+
+    }
+
+    public function receiver()
+    {
+        return $this->hasMany(DirectMessage::class, 'receiver', 'iduser');
+
+    }
+
+    public function messages()
+    {
+        return DirectMessage::where('sender', $this->iduser)->orWhere('receiver', $this->iduser)->get();
+    }
+
     public function Favorites()
     {
         return $this->hasMany(Favorite::class, 'iduser', 'iduser');
@@ -166,5 +201,10 @@ class User extends Authenticatable
     public function getAppeal()
     {
         return Appeal::findOrFail($this->iduser);
+    }
+
+    public function isCoordinator(string $idproject)
+    {
+        return Membership::where('idproject', $idproject)->where('iduser', $this->iduser)->where('is_coordinator', true)->exists();
     }
 }

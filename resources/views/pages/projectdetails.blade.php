@@ -35,7 +35,7 @@
                 </div>
                 @if ($project->archived == FALSE)
                     <div class="col">
-                        <form method="GET" action="{{route('editproject', ['id' => $project->idproject])}}">
+                        <form method="GET" action="{{route('editprojectget', ['id' => $project->idproject])}}">
                             <input id="idproject" type="hidden" name="idproject" value="{{ $project->idproject }}">
                             <button type="submit">Edit Project</button>
                         </form>

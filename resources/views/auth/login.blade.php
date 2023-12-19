@@ -39,10 +39,45 @@
         </article>
     </form>
 
+    <a href="{{ route('google-auth') }}">
+        <div class="d-flex justify-content-center">
+            <button class="btn btn-primary">Continue with Google</button>
+        </div>
+    </a>
+
+    <a href="{{ route('github-auth') }}">
+        <div class="d-flex justify-content-center">
+            <button class="btn btn-primary">Continue with GitHub</button>
+        </div>
+    </a>
+
     <a href="{{ route('forgotpassword') }}">
         <div class="d-flex justify-content-center">
             <button class="btn btn-primary">Forgot</button>
         </div>
     </a>
 </section>
+
 @endsection
+
+<footer class="navbar fixed-bottom navbar-light border-top" style="background-color: #6699CC;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-4 text-center">
+                <a href="{{ route('main-features') }}" class="text-decoration-none text-white">
+                    <h3>Main Features</h3>
+                </a>
+            </div>
+            <div class="col-md-4 text-center">
+                <a href="{{ route('contact-us') }}" class="text-decoration-none text-white">
+                    <h3>AAAA</h3>
+                </a>
+            </div>
+            <div class="col-md-4 text-center">
+                <a href="{{ route('about-us') }}" class="text-decoration-none text-white">
+                    <h3>About Us</h3>
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>

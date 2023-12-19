@@ -6,6 +6,13 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+use App\Models\User;
+use App\Models\Task;
+use App\Models\Logbook;
+use App\Models\Favorite;
+use App\Models\Membership;
+use App\Models\Post;
+
 class Project extends Model
 {
     use HasFactory;
@@ -44,6 +51,21 @@ class Project extends Model
         return $this->idproject;
     }
 
+    public function getArchived()
+    {
+        return $this->archived;
+    }
+
+    public function getName()
+    {
+        return $this->name;
+    }
+
+    public function getAuthor()
+    {
+        return User::where('iduser', $this->idauthor)->firstOrFail();
+    }
+
     public function users()
     {
         return $this->belongsToMany(User::class, 'projectmemberships', 'idproject', 'iduser');
@@ -52,6 +74,26 @@ class Project extends Model
     public function tasks(): HasMany
     {
         return $this->hasMany(Task::class, 'idproject', 'idproject');
+    }
+
+    public function logbooks(): HasMany
+    {
+        return $this->hasMany(Logbook::class, 'idproject', 'idproject');
+    }
+
+    public function posts(): HasMany
+    {
+        return $this->hasMany(Post::class, 'idproject', 'idproject');
+    }
+
+    public function postsOrdered()
+    {
+        return $this->posts()->orderBy('date', 'desc')->get();
+    }
+
+    public function logbooksOrdered()
+    {
+        return $this->logbooks()->orderBy('date', 'desc')->get();
     }
 
     public function isCoordinator(string $iduser)
@@ -71,7 +113,7 @@ class Project extends Model
 
     public function getCoordinators()
     {
-        return $this->users()->where('projectmemberships.is_coordinator', true)->get();
+        return Membership::where('idproject', $this->idproject)->where('is_coordinator', true)->get();
     }
 
     public function isFavorite()

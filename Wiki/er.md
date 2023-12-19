@@ -140,7 +140,7 @@ For the TeamUp system, the actors are represented in Figure 1 and described in T
 | Administrator | Authenticated user that is responsible for the supervision and moderation of projects |
 | Project Coordinator | Authenticated user that can manage their projects members. (Promoting, depromoting or removing them from the project) |
 | Project Member | Authenticated user that participates in project development, therefore being able to view project information, check items on the to do list, etc... |
-| OAuth API | API that allows users to register and login with their Google account |
+| OAuth API | API that allows users to register and login with their Google or GitHub account |
 
 #### Table 1: TeamUp actors description
 
@@ -162,6 +162,8 @@ For The TeamUp system, consider the user stories presented in the following sect
 | US4        | Recover Password | Medium      | As a user, I want to be able to recover my password, so that I can access my account in case I forget or lose my password. |
 | US5        | Register with Google API   | Low      | As a user, I want to register a new account linked to my Google account, so that I can login with my Google account. |
 | US6        | Login with Google API      | Low      | As a user, I want to log in to the website with my Google account, so that I can browse the projects I am a part of. |
+| US7        | Register with GitHub API   | Low      | As a user, I want to register a new account linked to my GitHub account, so that I can login with my GitHub account. |
+| US8        | Login with GitHub API      | Low      | As a user, I want to log in to the website with my GitHub account, so that I can browse the projects I am a part of. |
 
 
 <p style="text-align: center"> Table 3: User User Stories
@@ -170,10 +172,10 @@ For The TeamUp system, consider the user stories presented in the following sect
 
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US7       | About Page | Medium      | As an unauthenticated user, I want to be able to see the about page, so that I can read up on the description of the website.              |
-| US8       | Services Page | Medium      | As an unauthenticated user, I want to be able to consult the services information, so that I can see what services the website provides and main feautures.    |
-| US9       | FAQ Page | Low      | As an unauthenticated user, I want to be able to access a FAQ page, so that I can get answers to commonly asked questions. |
-| US10       | Contacts Page  | Low      | As an unauthenticated user, I want to be able to access a list of contacts, so that I can get in contact with the creators of the website. |
+| US9       | About Page | Medium      | As an unauthenticated user, I want to be able to see the about page, so that I can read up on the description of the website.              |
+| US10       | Services Page | Medium      | As an unauthenticated user, I want to be able to consult the services information, so that I can see what services the website provides and main feautures.    |
+| US11       | FAQ Page | Low      | As an unauthenticated user, I want to be able to access a FAQ page, so that I can get answers to commonly asked questions. |
+| US12       | Contacts Page  | Low      | As an unauthenticated user, I want to be able to access a list of contacts, so that I can get in contact with the creators of the website. |
 
 
 <p style="text-align: center"> Table 3: Unauthenticated User User Stories
@@ -182,40 +184,40 @@ For The TeamUp system, consider the user stories presented in the following sect
 
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US11        | Create Project | High     | As an authenticated user, I want to be able to create a new project, so that I can organize my work and collaborate with my team. |
-| US12       | View Project  | High     | As an authenticated user, I want to view my projects, so that I can keep track of their progress and stay up-to-date with their status.    |
-| US13       | Logout | High   | As an authenticated user, I want to log out of my account, so that I can protect my privacy and security. |
-| US14       | View Profile Page | High      | As an authenticated user, I want to have access to a profile page, so that I can view my personal information, preferences, and settings.|
-| US15       | Edit Profile Page | High      | As an authenticated user, I want to be able to change the details of my profile, so that I can keep it up-to-date with relevant information. |
-| US16       | Mark Project As Favorite | Medium   | As an authenticated user, I want to mark projects as favorites, so that I can easily access them later. |
-| US17       | Report User | Medium   | As an authenticated user, I want to be able to report a user, so that I can alert the administrators about inappropriate behavior. |
-| US18       | Report Project | Medium   | As an authenticated user, I want to be able to report a project, so that I can alert the administrators about inappropriate content. |
-| US19       | Manage Project Invitation | Low      | As an authenticated user, I want to manage project invitations, so that I can accept or deny invitations from other users.                |
-| US20        | Profile Picure | Medium | As an authenticated user, I want to have a profile picture so that I can personalize my online presence and make it easier for others to identify me. |
-| US21       | Home Page | Low      | As an authenticated user, I want to be able to go to a home page, so that I can access different parts of the system more easily.          |
-| US22        | Personal Notifications | Medium      | As an authenticated user, I want to receive notifications about my account, so that I can stay up-to-date with any changes or updates. |
-| US23       | Appeal Unblock | Medium      | As an authenticated user, I want to be able to appeal my unblock, so that I can get my account back if I feel the ban was unjustified. |
-| US24       | Statistics Page | Low      | As an authenticated user, I want to be able to look at my statistics, so that I can keep track of my progress.                            |
-| US25       | View Other's Profile Page | Low      | As an authenticated user, I want to view other users’ profile pages, so that I can learn more about their skills, interests, and projects. |
-| US26       | Filter Projects | Low      | As an authenticated user, I want to have the ability to filter the projects I belong to, so that I can easily find and access the projects I'm looking for. |
-| US27       | Main Features Page | Low      | As an authenticated user, I want to have access to a main features page, so that I can explore and use the different functionalities and services offered by the website. |
-| US28       | Delete Account | Low      | As an authenticated user, I want to be able to delete my own account, so that I can permanently remove my personal data and information from the website. |
-| US29       | Follow User | Low      | As an authenticated user, I want to have the ability to follow other users, so that I can stay updated on their activities and projects. |
-| US30       | Accept Follow Request | Low      | As an authenticated user, I want to accept follow requests sent by other users, so that I can expand my social network and connect with more people who share my interests or goals. |
-| US31       | Unfollow | Low      | As an authenticated user, I want to be able to unfollow users I follow, so that I can manage my follows. |
-| US32       | Started Following Notification | Low      | As an authenticated user, I want to receive a notification when another user follows me, so that I can stay up-to-date with who's following my account. |
-| US33       | Follow Request Notification | Low      | As an authenticated user, I want to receive a notification when another user requests to follow me, so that I know when I have a request to accept or deny. |
-| US34       | Accept Follow Request Notification | Low    | As an authenticated user, I want to receive a notification when another user accepts one of my follow requests, so that I can start following their activities and projects. |
-| US35       | Unfollow Notification | Low      | As an authenticated user, I want to receive a notification when another user unfollows me, so that I can be aware of the changes in my social network. |
-| US36       | Users Follow Page | Low      | As an authenticated user, I want to see another user's follow page, so that I can discover new people who have similar interests or goals as the user I am interested in. |
-| US37       | Follow Page | Low      | As an authenticated user, I want to view my follow page, so that I can see who has similar interests to mine. |
-| US38       | Private Message | Low      | As an authenticated user, I want to be able to send private messages to other users, so that I can communicate with them directly and privately about any topic or issue. |
-| US39       | Message Status | Low      | As an authenticated user, I want to be able to check the status of a message, so that I can know if the message has been successfully sent, delivered, or read by the recipient. |
-| US40       | Ban Notification | Low      | As an authenticated user, I want to receive a notification in case I’m banned, so that I can know the reason and duration of the ban and appeal if necessary. |
-| US41       | Private Profile | Low      | As an authenticated user, I want to be able to set my profile as private, so that only the members of the projects I am involved in or followers can see my personal information and activity. |
-| US42       | Public Profile  | Low      | As an authenticated user, I want to be able to set my profile as public, so that anyone can see my personal information and activity. |
-| US43       | Profile Picture                 | Low      | As an authenticated user, I want to have a profile picture so that I can personalize my online presence and make it easier for others to identify me. |
-| US44       | Project Categories | Low      | As an authenticated user, I want to view the category of each project I belong to, so that I can easily recognize the projects I intend to work on. |
+| US13        | Create Project | High     | As an authenticated user, I want to be able to create a new project, so that I can organize my work and collaborate with my team. |
+| US14       | View Project  | High     | As an authenticated user, I want to view my projects, so that I can keep track of their progress and stay up-to-date with their status.    |
+| US15       | Logout | High   | As an authenticated user, I want to log out of my account, so that I can protect my privacy and security. |
+| US16       | View Profile Page | High      | As an authenticated user, I want to have access to a profile page, so that I can view my personal information, preferences, and settings.|
+| US17       | Edit Profile Page | High      | As an authenticated user, I want to be able to change the details of my profile, so that I can keep it up-to-date with relevant information. |
+| US18       | Mark Project As Favorite | Medium   | As an authenticated user, I want to mark projects as favorites, so that I can easily access them later. |
+| US19       | Report User | Medium   | As an authenticated user, I want to be able to report a user, so that I can alert the administrators about inappropriate behavior. |
+| US20       | Report Project | Medium   | As an authenticated user, I want to be able to report a project, so that I can alert the administrators about inappropriate content. |
+| US21       | Manage Project Invitation | Low      | As an authenticated user, I want to manage project invitations, so that I can accept or deny invitations from other users.                |
+| US22        | Profile Picure | Medium | As an authenticated user, I want to have a profile picture so that I can personalize my online presence and make it easier for others to identify me. |
+| US23       | Home Page | High      | As an authenticated user, I want to be able to go to a home page, so that I can access different parts of the system more easily.          |
+| US24        | Personal Notifications | Medium      | As an authenticated user, I want to receive notifications about my account, so that I can stay up-to-date with any changes or updates. |
+| US25       | Appeal Unblock | Medium      | As an authenticated user, I want to be able to appeal my unblock, so that I can get my account back if I feel the ban was unjustified. |
+| US26       | Statistics Page | Low      | As an authenticated user, I want to be able to look at my statistics, so that I can keep track of my progress.                            |
+| US27       | View Other's Profile Page | Low      | As an authenticated user, I want to view other users’ profile pages, so that I can learn more about their skills, interests, and projects. |
+| US28       | Filter Projects | Low      | As an authenticated user, I want to have the ability to filter the projects I belong to, so that I can easily find and access the projects I'm looking for. |
+| US29       | Main Features Page | Low      | As an authenticated user, I want to have access to a main features page, so that I can explore and use the different functionalities and services offered by the website. |
+| US30       | Delete Account | Low      | As an authenticated user, I want to be able to delete my own account, so that I can permanently remove my personal data and information from the website. |
+| US31       | Follow User | Low      | As an authenticated user, I want to have the ability to follow other users, so that I can stay updated on their activities and projects. |
+| US32       | Accept Follow Request | Low      | As an authenticated user, I want to accept follow requests sent by other users, so that I can expand my social network and connect with more people who share my interests or goals. |
+| US33       | Unfollow | Low      | As an authenticated user, I want to be able to unfollow users I follow, so that I can manage my follows. |
+| US34       | Started Following Notification | Low      | As an authenticated user, I want to receive a notification when another user follows me, so that I can stay up-to-date with who's following my account. |
+| US35       | Follow Request Notification | Low      | As an authenticated user, I want to receive a notification when another user requests to follow me, so that I know when I have a request to accept or deny. |
+| US36       | Accept Follow Request Notification | Low    | As an authenticated user, I want to receive a notification when another user accepts one of my follow requests, so that I can start following their activities and projects. |
+| US37       | Unfollow Notification | Low      | As an authenticated user, I want to receive a notification when another user unfollows me, so that I can be aware of the changes in my social network. |
+| US38       | Users Follow Page | Low      | As an authenticated user, I want to see another user's follow page, so that I can discover new people who have similar interests or goals as the user I am interested in. |
+| US39       | Follow Page | Low      | As an authenticated user, I want to view my follow page, so that I can see who has similar interests to mine. |
+| US40       | Private Message | Low      | As an authenticated user, I want to be able to send private messages to other users, so that I can communicate with them directly and privately about any topic or issue. |
+| US41       | Message Status | Low      | As an authenticated user, I want to be able to check the status of a message, so that I can know if the message has been successfully sent, delivered, or read by the recipient. |
+| US42       | Ban Notification | Low      | As an authenticated user, I want to receive a notification in case I’m banned, so that I can know the reason and duration of the ban and appeal if necessary. |
+| US43       | Private Profile | Low      | As an authenticated user, I want to be able to set my profile as private, so that only the members of the projects I am involved in or followers can see my personal information and activity. |
+| US44       | Public Profile  | Low      | As an authenticated user, I want to be able to set my profile as public, so that anyone can see my personal information and activity. |
+| US45       | Profile Picture                 | Low      | As an authenticated user, I want to have a profile picture so that I can personalize my online presence and make it easier for others to identify me. |
+| US46       | Project Categories | Low      | As an authenticated user, I want to view the category of each project I belong to, so that I can easily recognize the projects I intend to work on. |
 
 <p style="text-align: center"> Table 4: Authenticated User Stories
 
@@ -223,14 +225,14 @@ For The TeamUp system, consider the user stories presented in the following sect
 
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-| US45        | Browse Projects | High   | As an administrator, I want to browse projects, so that I can view all the projects in the system, in order to manage them effectively. |
-| US46        | View All Project Details  | High   | As an administrator, I want to view the details of any project, so that I can access all the information related to said project and manage it more effectively. |
-| US47        | View all users | High      | As an administrator, I want to view all the users in the system, so that I can manage them effectively. |
-| US48        | Ban Users | Medium      | As an administrator, I want to be able to ban a user, so that I can keep the behavior on the website appropriate. |
-| US49        | Unban Users | Medium      | As an administrator, I want to be able to unban a user, so that I can give them a second chance if they have improved their behavior. |
-| US50        | Delete Users | Medium      | As an administrator, I want to be able to delete a user, so that I can remove any unnecessary or inappropriate accounts from the system. |
-| US51        | Delete Projects | Medium      | As an administrator, I want to be able to delete a project, so that I can remove any unnecessary or inappropriate projects from the system. |
-| US52       | View Reports | Medium      | As an administrator, I want to be able to view reports, so that I can keep track of inappropriate behavior and take appropriate actions. |
+| US47        | Browse Projects | High   | As an administrator, I want to browse projects, so that I can view all the projects in the system, in order to manage them effectively. |
+| US48        | View All Project Details  | High   | As an administrator, I want to view the details of any project, so that I can access all the information related to said project and manage it more effectively. |
+| US49        | View all users | High      | As an administrator, I want to view all the users in the system, so that I can manage them effectively. |
+| US50        | Ban Users | Medium      | As an administrator, I want to be able to ban a user, so that I can keep the behavior on the website appropriate. |
+| US51        | Unban Users | Medium      | As an administrator, I want to be able to unban a user, so that I can give them a second chance if they have improved their behavior. |
+| US52        | Delete Users | Medium      | As an administrator, I want to be able to delete a user, so that I can remove any unnecessary or inappropriate accounts from the system. |
+| US53        | Delete Projects | Medium      | As an administrator, I want to be able to delete a project, so that I can remove any unnecessary or inappropriate projects from the system. |
+| US54       | View Reports | Medium      | As an administrator, I want to be able to view reports, so that I can keep track of inappropriate behavior and take appropriate actions. |
 
 
 <p style="text-align: center"> Table 2: Administrator User Stories
@@ -240,37 +242,37 @@ For The TeamUp system, consider the user stories presented in the following sect
 
 | Identifier | Name | Priority | Description |
 |------------|-------|----------|------------|
-| US53       | Create Task   | High     | As a project member, I want to be able to create tasks, so that I can organize the work and keep track of everyone's progress. |
-| US54       | Manage Tasks  | High     | As a project member, I want to manage tasks, so that I can update them and keep them up-to-date. |
-| US55       | View Task Details  | High     | As a project member, I want to be able to view task details, so that I can get more information about the tasks assigned to me and understand their requirements better. |
-| US56       | Complete an Assigned Task | High     | As a project member, I want to be able to complete an assigned task, so that I can keep track of my progress and ensure that the project is moving forward. |
-| US57       | Search Tasks | High     | As a project member, I want to be able to search for tasks, so that I can quickly find the tasks I need to work on and stay organized.|
-| US58       | Assign Users to Tasks  | Medium   | As a project member, I want to be able to assign users to tasks, so that I can delegate work, and collaborate with my team more effectively. |
-| US59       | Comment on Task  | Medium   | As a project member, I want to be able to comment on a task, so that I can provide additional information, ask questions, and collaborate with my team more effectively. |
-| US60       | Leave Project  | Medium   | As a project member, I want to be able to leave a project, so that I can discontinue my involvement in said project. |
-| US61       | View Project Team | Medium   | As a project member, I want to be able to view the project team, so that I can see who is working on the project and their roles. |
-| US62       | View Team Members Profiles | Medium   | As a project member, I want to be able to view profiles of team members, so that I can get to know my team members better and understand their roles and responsibilities. |
-| US63       | View Project Timeline | Low      | As a project member, I want to be able to view the timeline of a project, so that I can understand and keep track of the project schedule and deadlines. |
-| US64       | Browse the Project Message Chat | Low      | As a project member, I want to be able to browse the project message chat, so that I can view and participate in discussions related to the project. |
-| US65       | Post Message to Project Chat | Low      | As a project member, I want to be able to post messages to the project chat, so that I can communicate with other team members and share information related to the project. |
-| US66       | Edit Post  | Low      | As a project member who has posted before, I want to be able to edit a post I've made, so that I can correct any mistakes or update the information in my post. |
-| US67       | Delete Post | Low      | As a project member who has posted before, I want to be able to delete a post I’ve made, so that I can remove any outdated or incorrect information from the chat. |
-| US68       | Delete Own Comments | Low      | As a project member who has commented before, I want to be able to delete the comments I’ve made, so that I can correct my mistakes or avoid misunderstandings. |
-| US69       | Search Projects | Low      | As a project member, I want to be able to search for projects, so that I can easily find the project I’m looking for. |
-| US70       | Checklist | Low      | As a project member, I want to have a checklist, so that I can keep track of my tasks and progress. |
-| US71       | Filter Tasks | Low      | As a project member, I want to be able to filter tasks, so that I can focus on the most relevant or urgent tasks for me. |
-| US72       | Filter Tasks by priority | Low      | As a project member, I want to filter tasks by priority, so that I can prioritize the most important or urgent tasks for me and my project. |
-| US73       | Delete Task | Low      | As a project member, I want to have the ability to delete a task I’ve made, so that I can remove unnecessary or outdated tasks from my project. |
-| US74       | Media On Posts | Low      | As a project member, I want the ability to attach photos and videos to posts, so that I can share visual information or feedback with other project members. |
-| US75       | Files On Posts  | Low      | As a project member, I want to have the ability to attach files to a post, so that I can share documents or resources with other project members. |
-| US76       | Dates On Posts | Low      | As a project member, I want to be able to check the date of a post, so that I can keep track of the progress of the project.|
-| US77       | Dates On Comments  | Low      | As a project member, I want to be able to see when a comment was made, so that I can keep track of the progress of the project.  |
-| US78       | Backboard | Low      | As a project member, I want to have access to a project backboard, so that I can more easily see what tasks have been done and are yet to be done. |
-| US79       | Backboard Timeline | Low      | As a project member, I want to have a timeline in the project backboard, so that I can visualize the milestones, deadlines, and dependencies of the project tasks in a more iterative manner. |
-| US80       | Coordinator Notification | Low      | As a project member, I want to receive a notification in case I’m promoted to a coordinator, so that I keep myself informed about my current status on the project. |
-| US81       | Notification of Completed Task in Participating Task | Low  | As a project member, I want to receive a notification when a task I participate in gets completed, so that I can stay up-to-date with the progress of the project and adjust my plans if needed. |
-| US82       | Task Assignment Notification | Low      | As a project member, I want to receive a notification whenever I get assigned a task, so that I can stay informed about my responsibilities and adjust my plans accordingly. |
-| US83       | Change Coordinator Notification  | Low      | As a project member, I want to receive a notification when there is a change in project coordinator, so that I can stay informed about the new point of contact for the project. |
+| US55       | Create Task   | High     | As a project member, I want to be able to create tasks, so that I can organize the work and keep track of everyone's progress. |
+| US56       | Manage Tasks  | High     | As a project member, I want to manage tasks, so that I can update them and keep them up-to-date. |
+| US57       | View Task Details  | High     | As a project member, I want to be able to view task details, so that I can get more information about the tasks assigned to me and understand their requirements better. |
+| US58       | Complete an Assigned Task | High     | As a project member, I want to be able to complete an assigned task, so that I can keep track of my progress and ensure that the project is moving forward. |
+| US59       | Search Tasks | High     | As a project member, I want to be able to search for tasks, so that I can quickly find the tasks I need to work on and stay organized.|
+| US60       | Assign Users to Tasks  | Medium   | As a project member, I want to be able to assign users to tasks, so that I can delegate work, and collaborate with my team more effectively. |
+| US61       | Comment on Task  | Medium   | As a project member, I want to be able to comment on a task, so that I can provide additional information, ask questions, and collaborate with my team more effectively. |
+| US62       | Leave Project  | Medium   | As a project member, I want to be able to leave a project, so that I can discontinue my involvement in said project. |
+| US63       | View Project Team | Medium   | As a project member, I want to be able to view the project team, so that I can see who is working on the project and their roles. |
+| US64       | View Team Members Profiles | Medium   | As a project member, I want to be able to view profiles of team members, so that I can get to know my team members better and understand their roles and responsibilities. |
+| US65       | View Project Timeline | Low      | As a project member, I want to be able to view the timeline of a project, so that I can understand and keep track of the project schedule and deadlines. |
+| US66       | Browse the Project Message Chat | Low      | As a project member, I want to be able to browse the project message chat, so that I can view and participate in discussions related to the project. |
+| US67       | Post Message to Project Chat | Low      | As a project member, I want to be able to post messages to the project chat, so that I can communicate with other team members and share information related to the project. |
+| US68       | Edit Post  | Low      | As a project member who has posted before, I want to be able to edit a post I've made, so that I can correct any mistakes or update the information in my post. |
+| US69       | Delete Post | Low      | As a project member who has posted before, I want to be able to delete a post I’ve made, so that I can remove any outdated or incorrect information from the chat. |
+| US70       | Delete Own Comments | Low      | As a project member who has commented before, I want to be able to delete the comments I’ve made, so that I can correct my mistakes or avoid misunderstandings. |
+| US71       | Search Projects | Low      | As a project member, I want to be able to search for projects, so that I can easily find the project I’m looking for. |
+| US72       | Checklist | Low      | As a project member, I want to have a checklist, so that I can keep track of my tasks and progress. |
+| US73       | Filter Tasks | Low      | As a project member, I want to be able to filter tasks, so that I can focus on the most relevant or urgent tasks for me. |
+| US74       | Filter Tasks by priority | Low      | As a project member, I want to filter tasks by priority, so that I can prioritize the most important or urgent tasks for me and my project. |
+| US75       | Delete Task | Low      | As a project member, I want to have the ability to delete a task I’ve made, so that I can remove unnecessary or outdated tasks from my project. |
+| US76       | Media On Posts | Low      | As a project member, I want the ability to attach photos and videos to posts, so that I can share visual information or feedback with other project members. |
+| US77       | Files On Posts  | Low      | As a project member, I want to have the ability to attach files to a post, so that I can share documents or resources with other project members. |
+| US78       | Dates On Posts | Low      | As a project member, I want to be able to check the date of a post, so that I can keep track of the progress of the project.|
+| US79       | Dates On Comments  | Low      | As a project member, I want to be able to see when a comment was made, so that I can keep track of the progress of the project.  |
+| US80       | Backboard | Low      | As a project member, I want to have access to a project backboard, so that I can more easily see what tasks have been done and are yet to be done. |
+| US81       | Backboard Timeline | Low      | As a project member, I want to have a timeline in the project backboard, so that I can visualize the milestones, deadlines, and dependencies of the project tasks in a more iterative manner. |
+| US82       | Coordinator Notification | Low      | As a project member, I want to receive a notification in case I’m promoted to a coordinator, so that I keep myself informed about my current status on the project. |
+| US83       | Notification of Completed Task in Participating Task | Low  | As a project member, I want to receive a notification when a task I participate in gets completed, so that I can stay up-to-date with the progress of the project and adjust my plans if needed. |
+| US84       | Task Assignment Notification | Low      | As a project member, I want to receive a notification whenever I get assigned a task, so that I can stay informed about my responsibilities and adjust my plans accordingly. |
+| US85       | Change Coordinator Notification  | Low      | As a project member, I want to receive a notification when there is a change in project coordinator, so that I can stay informed about the new point of contact for the project. |
 
 
 
@@ -281,24 +283,24 @@ For The TeamUp system, consider the user stories presented in the following sect
 
 | Identifier | Name  | Priority | Description |
 |------------|-------|----------|-------------|
-| US84       | Add User to Project            | High  | As a project coordinator, I want to be able to add a user to a project, so that I can delegate work to new team members. |
-| US85       | Assign New Coordinator  | Medium   | As a project coordinator, I want to be able to assign new coordinators, so that other members are also able to delegate tasks and responsibilities to other team members. |
-| US86       | Edit Project Details | Medium   | As a project coordinator, I want to be able to edit project details, so that I can keep the project information up-to-date and accurate. |
-| US87       | Assign Task to Member  | Medium   | As a project coordinator, I want to be able to assign tasks to members, so that I can delegate work and ensure that the project is moving forward efficiently.  |
-| US88       | Remove Project Member | Medium   | As a project coordinator, I need to be able to remove project members, so that I can manage the project team effectively. |
-| US89       | Archive Project | Medium   | As a project coordinator, I want to be able to archive a project, so that I can keep track of completed projects and their details. |
-| US90       | Notification of Completed Task in Managed Project | Medium   | As a project coordinator, I want to receive a notification when a task, belonging to a project I manage, gets completed, so that I can stay up-to-date with the progress of the project and take necessary actions if needed.    |
-| US91       | Notification of Accepted Invitation to Project | Medium   | As a project coordinator, I want to receive a notification when an invitation to the project has been accepted, so that I can keep track of new members joining the project and delegate work as needed. |
-| US92       | Manage Members Permissions | Low      | As a project coordinator, I want to be able to manage members’ permissions, so that I can control who has access to the project and what they can do.|
-| US93       | Invite to Project by Email | Low      | As a project coordinator, I want to be able to invite members to the project by email, so that I can easily add new members to the project and keep them informed about project updates. |
-| US94       | View Project Statistics | Low      | As a project coordinator, I want to be able to look at the statistics of a project, so that I can keep track of its progress. |
-| US95       | Delete Comments | Low      | As a project coordinator, I want to have the ability to delete others’ comments, so that I can maintain the quality and relevance of the project discussion. |
-| US96       | Remove Tasks  | Low      | As a project coordinator, I want to have the ability to remove any task on the project, so that I can ensure the project is up to date and aligned with the project goals and scope. |
-| US97       | Step Down | Low      | As a project coordinator, I want to be able to step down as a coordinator, so that I can transfer the responsibility and authority of managing the project to another qualified member. |
-| US98       | Coordinator Backboard | Low      | As a project coordinator, I want to have access to a project backboard, so that I can assign tasks and check the progress of the project more easily. |
-| US99       | Logbook | Low | As a project coordinator, I want to have access to a logbook, so that I can keep track of the project's progress and updates. |
-| US100       | Manage Invites | Low      | As a project coordinator, I want to be able to manage the invitations I’ve sent, so that I can see who has accepted, declined, or ignored my invitations and take appropriate actions accordingly. |
-| US101       | Remove Invites  | Low      | As a project coordinator, I want to have the ability to remove invitations I’ve sent, so that I can cancel or modify the invitations if I made a mistake or changed my mind. |
+| US86       | Add User to Project            | High  | As a project coordinator, I want to be able to add a user to a project, so that I can delegate work to new team members. |
+| US87       | Assign New Coordinator  | Medium   | As a project coordinator, I want to be able to assign new coordinators, so that other members are also able to delegate tasks and responsibilities to other team members. |
+| US88       | Edit Project Details | Medium   | As a project coordinator, I want to be able to edit project details, so that I can keep the project information up-to-date and accurate. |
+| US89       | Assign Task to Member  | Medium   | As a project coordinator, I want to be able to assign tasks to members, so that I can delegate work and ensure that the project is moving forward efficiently.  |
+| US90       | Remove Project Member | Medium   | As a project coordinator, I need to be able to remove project members, so that I can manage the project team effectively. |
+| US91       | Archive Project | Medium   | As a project coordinator, I want to be able to archive a project, so that I can keep track of completed projects and their details. |
+| US92       | Notification of Completed Task in Managed Project | Medium   | As a project coordinator, I want to receive a notification when a task, belonging to a project I manage, gets completed, so that I can stay up-to-date with the progress of the project and take necessary actions if needed.    |
+| US93       | Notification of Accepted Invitation to Project | Medium   | As a project coordinator, I want to receive a notification when an invitation to the project has been accepted, so that I can keep track of new members joining the project and delegate work as needed. |
+| US94       | Manage Members Permissions | Low      | As a project coordinator, I want to be able to manage members’ permissions, so that I can control who has access to the project and what they can do.|
+| US95       | Invite to Project by Email | Low      | As a project coordinator, I want to be able to invite members to the project by email, so that I can easily add new members to the project and keep them informed about project updates. |
+| US96       | View Project Statistics | Low      | As a project coordinator, I want to be able to look at the statistics of a project, so that I can keep track of its progress. |
+| US97       | Delete Comments | Low      | As a project coordinator, I want to have the ability to delete others’ comments, so that I can maintain the quality and relevance of the project discussion. |
+| US98       | Remove Tasks  | Low      | As a project coordinator, I want to have the ability to remove any task on the project, so that I can ensure the project is up to date and aligned with the project goals and scope. |
+| US99       | Step Down | Low      | As a project coordinator, I want to be able to step down as a coordinator, so that I can transfer the responsibility and authority of managing the project to another qualified member. |
+| US100       | Coordinator Backboard | Low      | As a project coordinator, I want to have access to a project backboard, so that I can assign tasks and check the progress of the project more easily. |
+| US101       | Logbook | Low | As a project coordinator, I want to have access to a logbook, so that I can keep track of the project's progress and updates. |
+| US102       | Manage Invites | Low      | As a project coordinator, I want to be able to manage the invitations I’ve sent, so that I can see who has accepted, declined, or ignored my invitations and take appropriate actions accordingly. |
+| US103       | Remove Invites  | Low      | As a project coordinator, I want to have the ability to remove invitations I’ve sent, so that I can cancel or modify the invitations if I made a mistake or changed my mind. |
 
 
 <p style="text-align: center"> Table 5: Project Coordinator User Stories

@@ -13,9 +13,18 @@ use App\Models\Block;
 use App\Models\Appeal;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\FileController;
+use App\Models\Notification;
+use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\ValidationController;
 
 class UserController extends Controller
 {
+    private $notificationController;
+
+    public function __construct()
+    {
+        $this->notificationController = new NotificationController();
+    }
     public function showUserProjects()
     {
         $this->authorize('showUserProjects', User::class);
@@ -32,7 +41,11 @@ class UserController extends Controller
 
         if ($user->getBlocked() == TRUE)
         {
-            return redirect('appealblock');
+            return redirect()->route('appealblockget');
+        }
+
+        if($user->blocked == TRUE){
+            return view('pages.blocked');
         }
 
         $projects = $user->projects;
@@ -87,18 +100,20 @@ class UserController extends Controller
     public function appealBlock(Request $request)
     {
         $this->authorize('appealBlock', User::class);
+        $request->validate([
+            'reason' => 'required|string|max:400'
+        ]);
         $appeal = new Appeal();
         $appeal->reason = $request->reason;
         $appeal->date = date("Y-m-d");
         $appeal->iduser = Auth::user()->getId();
         $appeal->save();
-        return redirect('appealblock')->withSuccess('You have successfully appealed your block!');
+        return redirect()->route('appealblockget')->withSuccess('You have successfully appealed your block!');
     }
 
     public function deleteAppeal(Request $request)
     {
         $this->authorize('deleteAppeal', User::class);
-        log::info($request->idappeal);
         $appeal = Appeal::findOrFail($request->idappeal);
         $appeal->delete();
         return redirect('admin/appeals')->withSuccess('You have successfully deleted the appeal!');
@@ -107,6 +122,10 @@ class UserController extends Controller
     public function showUserProfile(string $id): View
     {
         $this->authorize('showUserProfile', User::class);
+    
+        if (ValidationController::validateUrl($id)){
+            return view('pages.invalidurl');
+        }
 
         $user = User::findOrFail($id);
         $authuserid = Auth::user()->getId();
@@ -179,6 +198,10 @@ class UserController extends Controller
     {
         $this->authorize('blockUser', User::class);
 
+        $request->validate([
+            'reason' => 'required|string|max:400'
+        ]);
+
         $block = new Block();
         $block->iduser = $request->iduser;
         $block->date = date("Y-m-d");
@@ -194,6 +217,8 @@ class UserController extends Controller
 
         $block = Block::where('iduser', $request->iduser)->first();
         $block->delete();
+
+        $this->notificationController->sendUserNotification($request->iduser, 'unban');
 
         return redirect('user/' . strval($request->iduser))->withSuccess('You have successfully unblocked the user!');
     }
@@ -386,5 +411,10 @@ class UserController extends Controller
             return $this->searchExactTask(substr($input, 1, strlen($input) - 2), $project);
         }
         return $this->searchFtsTask($input, $project);
+    }
+
+    public function getAPIUser(string $id){
+        $user = User::findOrFail($id);
+        return response()->json(['user' => $user]);
     }
 }

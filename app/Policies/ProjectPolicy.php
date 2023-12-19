@@ -5,6 +5,7 @@ namespace App\Policies;
 use App\Models\User;
 use App\Models\Project;
 use App\Models\Membership;
+use App\Models\Notification;
 
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
@@ -21,8 +22,7 @@ class ProjectPolicy
 
     public function show(User $user, Project $project)
     {
-        $membership = Membership::where('idproject', $project->getId())->where('iduser', $user->getId());
-        return Auth::check() && $membership && !$user->getBlocked();
+        return Auth::check() && Membership::where('idproject', $project->getId())->where('iduser', $user->getId())->exists() && !$user->getBlocked();
     }
 
     public function showProjectForm(User $user)
@@ -37,14 +37,12 @@ class ProjectPolicy
 
     public function showProjectTasks(User $user, Project $project)
     {
-        $membership = Membership::where('idproject', $project->getId())->where('iduser', $user->getId());
-        return Auth::check() && $membership && !$user->getBlocked();
+        return Auth::check() && Membership::where('idproject', $project->getId())->where('iduser', $user->getId())->exists() && !$user->getBlocked();
     }
 
     public function showProjectMembers(User $user, Project $project)
     {
-        $membership = Membership::where('idproject', $project->getId())->where('iduser', $user->getId());
-        return Auth::check() && $membership && !$user->getBlocked();
+        return Auth::check() && Membership::where('idproject', $project->getId())->where('iduser', $user->getId())->exists() && !$user->getBlocked();
     }
 
     public function demoteMember(User $user, Project $project)
@@ -77,11 +75,36 @@ class ProjectPolicy
 
     public function archiveProject(User $user, Project $project)
     {
-        return Auth::check() && $project->isCoordinator($user->getId());
+        return Auth::check() && $project->isCoordinator($user->getId()) && !$user->getBlocked();
     }
     
     public function editProject(User $user, Project $project)
     {
-        return Auth::check() && $project->isCoordinator($user->getId());
+        return Auth::check() && $project->isCoordinator($user->getId()) && !$user->getBlocked();
+    }
+
+    public function showProjectLogbook(User $user, Project $project)
+    {
+        return Auth::check() && $project->isCoordinator($user->getId()) && !$user->getBlocked();
+    }
+
+    public function showProjectForum(User $user, Project $project)
+    {
+        return Auth::check() && Membership::where('idproject', $project->getId())->where('iduser', $user->getId())->exists() && !$user->getBlocked();
+    }
+
+    public function showProjectChecklist(User $user, Project $project)
+    {
+        return Auth::check() && Membership::where('idproject', $project->getId())->where('iduser', $user->getId())->exists() && !$user->getBlocked();
+    }
+
+    public function inviteMember(User $user, Project $project)
+    {
+        return Auth::check() && $project->isCoordinator($user->getId()) && !$user->getBlocked();
+    }
+
+    public function showProjectNotMember(User $user, Project $project)
+    {
+        return Auth::check() && !$user->getBlocked() && Notification::where('idproject', $project->getId())->where('idreceiver', $user->getId())->where('notification_type', 'invite')->exists();
     }
 }

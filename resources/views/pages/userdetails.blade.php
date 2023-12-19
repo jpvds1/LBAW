@@ -7,14 +7,14 @@
 <section id="userprofile">
 
     <article class="image">
-        <img src="{{ $user->getImage() }}">
+        <img id="image" src="{{ $user->getImage() }}">
     </article>
 
     <section id="userinfo">
 
         <article class="top">
             <article class="username">
-                <p>{{$user->getUsername()}}</p>
+                <p>{{$user->username}}</p>
             </article>
 
             @if(Auth::user()->admin and $edit == FALSE)
@@ -45,32 +45,50 @@
         </article>
 
         <article class="name">
-            <p>{{$user->getName()}}</p>
+            <p>{{$user->name}}</p>
         </article>
 
         <article class="email">
-            <p>{{$user->getEmail()}}</p>
+            <p>{{$user->email}}</p>
         </article>
-
+        @if (Auth::user()->admin)
         <article class="id_user">
             <p>ID User:</p>
-            <p>{{$user->getId()}}</p>
+            <p>{{$user->iduser}}</p>
         </article>
+        @endif
+
+        <div class="row">
+            <article class="col">
+                <a href="/user/{{request('id')}}/followers" class="text-dark"><p>Followers</p></a>
+                <p>{{$user->followers->count()}}</p>
+            </article>
+            <article class="col">
+                <a href="/user/{{request('id')}}/following" class="text-dark"><p>Follows</p></a>
+                <p>{{$user->following->count()}}</p>
+            </article>
+        </div>
 
         <article class="date_of_entry">
             <p>Entry Date:</p>
-            <p>{{$user->getDateOfEntry()}}</p>
+            <p>{{$user->date_of_entry}}</p>
         </article>
 
         <article class="date_of_birth">
             <p>Date of Birth:</p>
-            <p>{{$user->getDateOfBirth()}}</p>
+            <p>{{$user->date_of_birth}}</p>
         </article>
 
         <article class="description">
             <p>Description:</p>
-            <p>{{$user->getDescription()}}</p>
+            <p>{{$user->description}}</p>
         </article>
+
+        @if ($user->getBlocked() == TRUE)
+        <article class="blocked fs-1">
+            <p>Blocked</p>
+        </article>
+        @endif
 
     </section>
 </section>
