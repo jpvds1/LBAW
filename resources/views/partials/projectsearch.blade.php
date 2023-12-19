@@ -1,6 +1,11 @@
 <div id="project-search">
     <div class="d-flex flex-column">
-        <h2>All Projects</h2>
+    <div class="d-flex flex-row justify-content-between">
+        <h2>All Projects:</h2>
+        @if (!Auth::user()->getAdmin())
+        <a class="button btn-primary button_letter mr-0" href="/createproject">Create Project</a>
+        @endif
+    </div>
         <label for="searchQuery">Search:</label>
         <div class="d-flex flex-row">
             <input type="text" id="searchProject" name="searchProject" placeholder="Enter your search query">
