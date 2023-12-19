@@ -4,11 +4,28 @@
   --bs-secondary: #4d66ca;
   --bs-tertiary: rgb(155, 189, 236);
   --bs-hover: #8c9caa;
+  --bs-light: #f8f9fa;
+}
+.btn{
+  font-size: 1.5rem;
+  font-weight: 500;
+  border-radius: 0.4em;
+  padding: 0.5rem 1rem;
+  border-width: 0.1em;
+  border-color: rgb(130, 128, 128);
+}
+.btn:hover{
+  background-color: var(--bs-tertiary);
+  border-color: var(--bs-tertiary);
 }
 
 .btn-primary{
   background-color: var(--bs-primary);
   border-color: var(--bs-primary);
+}
+.btn-check{
+  background-color: var(--bs-primary) !important;
+  border-color: var(--bs-primary) !important;
 }
 
 .btn-secondary{
@@ -87,6 +104,8 @@ main > header span
 {
   margin: 1em;
 }
+/*general*/
+
 
 /*home page*/
 
@@ -131,11 +150,23 @@ h3
     font-family: Arial, Helvetica, sans-serif;
 }
 
+/*register, login, forgot password*/
+#login, #register, #forgotPassword
+{
+  margin: 30%;
+  margin-top: 1%;
+  font-family: Arial, Helvetica, sans-serif;
+}
+/*admin*/
+#admin {
+  display: grid;
+  grid-template-columns:2fr 3fr;
+}
 
 /*html*/
 
 label {
-  font-size: 2.5rem;
+  font-size: 2rem;
 }
 
 select
