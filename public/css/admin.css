@@ -20,14 +20,3 @@
 {
     background-color: #6699CC;
 }
-.top input
-{
-    width: 100%;
-    margin-right: 1%;
-    border-radius: .4em;
-    border-color: rgb(130, 128, 128);
-}
-.top input:focus
-{
-    border-color: #6699CC;
-}

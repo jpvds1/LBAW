@@ -4,22 +4,18 @@
 <section id="admin" class="d-flex justify-content-center">
     <div class="container text-center">
         <div class="col">
-            <ul class="nav justify-content-center">
-                <li class="nav-item">
-                    <a class="nav-link" href="/admin/projects">Projects</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/admin/users">Users</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/admin/reports">Reports</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="/admin/appeals">Appeals</a>
-                </li>
-            </ul>
+            <div class="btn-group mb-5" role="group" aria-label="Basic outlined example">
+                <button type="button" class="btn btn-outline-primary"><a href="/admin/projects"
+                        class="text-dark">Projects</a></button>
+                <button type="button" class="btn btn-outline-primary"><a href="/admin/users"
+                        class="text-dark">Users</a></button>
+                <button type="button" class="btn btn-outline-primary"><a href="/admin/reports"
+                        class="text-dark">Reports</a></button>
+                <button type="button" class="btn btn-outline-primary"><a href="/admin/appeals"
+                        class="text-dark">Appeals</a></button>
+            </div>
         </div>
-        <div class="col">
+        <div class="col w-100">
             @include('partials.displayappeals', ['appeals' => $appeals])
         </div>
     </div>
