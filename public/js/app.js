@@ -43,11 +43,15 @@ async function fetchSenderUsername(senderId) {
   return userData.user.username || 'Unknown Sender';
 }
 
+const searchBarMember = document.querySelector("#searchMember");
+const searchBarUser = document.querySelector("#searchUser");
+const searchBarProject = document.querySelector("#searchProject");
+const searchBarTask = document.querySelector("#searchTask");
+
+const blockedCheckBox = document.querySelector("#blocked");
+const unblockedCheckBox = document.querySelector("#unblocked");
+
 function init() {
-  const searchBarMember = document.querySelector("#searchMember");
-  const searchBarUser = document.querySelector("#searchUser");
-  const searchBarProject = document.querySelector("#searchProject");
-  const searchBarTask = document.querySelector("#searchTask");
 
   handleSearch('', 'Member');
   handleSearch('', 'User');
@@ -166,5 +170,38 @@ async function handleSearch(value, type, filters) {
   await search(value, type, filters);
 }
 
+
+blockedCheckBox.addEventListener('change', async function(event){
+  filters = new Map();
+  if(event.target.checked){
+    filters.set('blocked', blockedCheckBox.checked);
+    filters.set('unblocked', unblockedCheckBox.checked);
+
+    handleSearch(searchBarUser.value, 'User', filters);
+  }
+  else{
+
+    filters.set('blocked', blockedCheckBox.checked);
+    filters.set('unblocked', unblockedCheckBox.checked);
+
+    handleSearch(searchBarUser.value, 'User', filters);
+  }
+});
+
+unblockedCheckBox.addEventListener('change', async function(event){
+  filters = new Map();
+  if(event.target.checked){
+    filters.set('blocked', blockedCheckBox.checked);
+    filters.set('unblocked', unblockedCheckBox.checked);
+
+    handleSearch(searchBarUser.value, 'User', filters);
+  }
+  else{
+    filters.set('blocked', blockedCheckBox.checked);
+    filters.set('unblocked', unblockedCheckBox.checked);
+
+    handleSearch(searchBarUser.value, 'User', filters);
+  }
+});
 
 init()
