@@ -86,7 +86,7 @@ function init() {
       const notdefined = document.querySelector("#notdefined");
       const favorite = document.querySelector("#favorite");
       const notfavorite = document.querySelector("#notfavorite");
-      
+
 
       filters.set('archived', archived.checked);
       filters.set('open', open.checked);
@@ -120,7 +120,7 @@ function init() {
       const finished = document.querySelector("#finished");
       const inprogress = document.querySelector("#inprogress");
       const idle = document.querySelector("#idle");
-      
+
       filters.set('assigned', assigned.checked);
       filters.set('unassigned', unassigned.checked);
       filters.set('unfinished', unfinished.checked);
@@ -131,43 +131,45 @@ function init() {
       handleSearch(this.value, 'Task', filters);
     });
   }
+  const createMessageForm = document.getElementById('createmessageform');
+  if (createMessageForm) {
+    createMessageForm.addEventListener('submit', function (event) {
+      event.preventDefault();
 
-  document.getElementById('createmessageform').addEventListener('submit', function (event) {
-    event.preventDefault();
+      const formData = new FormData(event.target);
 
-    const formData = new FormData(event.target);
+      // Create an XMLHttpRequest object
+      const xhr = new XMLHttpRequest();
 
-    // Create an XMLHttpRequest object
-    const xhr = new XMLHttpRequest();
+      // Set up the request
+      xhr.open('POST', event.target.action, true);
+      xhr.setRequestHeader('X-CSRF-TOKEN', formData.get('_token')); // Include CSRF token
 
-    // Set up the request
-    xhr.open('POST', event.target.action, true);
-    xhr.setRequestHeader('X-CSRF-TOKEN', formData.get('_token')); // Include CSRF token
+      // Define a callback function to handle the response
+      xhr.onload = function () {
+        if (xhr.status >= 200 && xhr.status < 300) {
+          // Success: append the new message to the messages container
+          const data = JSON.parse(xhr.responseText);
+          const messagesContainer = document.getElementById('messages');
+          messagesContainer.insertAdjacentHTML('beforeend', data.html);
 
-    // Define a callback function to handle the response
-    xhr.onload = function () {
-      if (xhr.status >= 200 && xhr.status < 300) {
-        // Success: append the new message to the messages container
-        const data = JSON.parse(xhr.responseText);
-        const messagesContainer = document.getElementById('messages');
-        messagesContainer.insertAdjacentHTML('beforeend', data.html);
+          // Clear the input field
+          event.target.querySelector('input[name="message"]').value = '';
+        } else {
+          // Error: handle the error
+          console.error('Error:', xhr.statusText);
+        }
+      };
 
-        // Clear the input field
-        event.target.querySelector('input[name="message"]').value = '';
-      } else {
-        // Error: handle the error
-        console.error('Error:', xhr.statusText);
-      }
-    };
+      // Define a callback function to handle network errors
+      xhr.onerror = function () {
+        console.error('Network error');
+      };
 
-    // Define a callback function to handle network errors
-    xhr.onerror = function () {
-      console.error('Network error');
-    };
-
-    // Send the request with the form data
-    xhr.send(formData);
-  });
+      // Send the request with the form data
+      xhr.send(formData);
+    });
+  }
 }
 
 async function handleSearch(value, type, filters) {
@@ -175,25 +177,23 @@ async function handleSearch(value, type, filters) {
 }
 
 
-if(blockedCheckBox)
-{
-  blockedCheckBox.addEventListener('change', async function(event){
+if (blockedCheckBox) {
+  blockedCheckBox.addEventListener('change', async function (event) {
     filters = new Map();
     filters.set('blocked', blockedCheckBox.checked);
-      filters.set('unblocked', unblockedCheckBox.checked);
-  
-      handleSearch(searchBarUser.value, 'User', filters);
+    filters.set('unblocked', unblockedCheckBox.checked);
+
+    handleSearch(searchBarUser.value, 'User', filters);
   });
 }
 
-if(unblockedCheckBox)
-{
-  unblockedCheckBox.addEventListener('change', async function(event){
+if (unblockedCheckBox) {
+  unblockedCheckBox.addEventListener('change', async function (event) {
     filters = new Map();
     filters.set('blocked', blockedCheckBox.checked);
-      filters.set('unblocked', unblockedCheckBox.checked);
-  
-      handleSearch(searchBarUser.value, 'User', filters);
+    filters.set('unblocked', unblockedCheckBox.checked);
+
+    handleSearch(searchBarUser.value, 'User', filters);
   });
 }
 
