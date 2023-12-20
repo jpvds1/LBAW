@@ -132,7 +132,7 @@ class User extends Authenticatable
     public function getImage()
     {
         if ($this->getBlocked() == 1 || $this->image == null)
-            return 'default.jpg';
+            return 'default.png';
         else
             return $this->image;
     }
