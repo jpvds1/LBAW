@@ -163,7 +163,7 @@ class UserController extends Controller
         $image = Auth::user()->image;
         if ($request->hasFile('file') && $request->file('file')->isValid()) {
             $image = FileController::upload($request);
-            FileController::delete('profile/'.Auth::user()->image);
+            FileController::delete(Auth::user()->image);
         }
         
         User::where("iduser", $user)->update([

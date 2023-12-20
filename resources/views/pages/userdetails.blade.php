@@ -9,7 +9,7 @@
             <section id="userprofile" class="d-grid align-items-start">
 
                 <article class="image h-100 text-center p-4 bg-light d-flex flex-column">
-                    <img id="image" src="{{ $user->getImage() }}" class="img-fluid mx-auto my-auto">
+                    <img id="image" src="{{URL::asset('storage/profile/'.$user->getImage())}}" class="img-fluid mx-auto my-auto">
                     <div class="row mt-auto">
                         <article class="col ">
                             <a href="/user/{{request('id')}}/followers" class="text-dark">
