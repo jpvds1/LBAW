@@ -133,10 +133,7 @@ class User extends Authenticatable
 
     public function getImage()
     {
-        if ($this->getBlocked() == 1 || $this->image == null)
-            return URL::asset('storage/profile/default.png');
-        else
-            return URL::asset('storage/profile/'.$this->image);
+        return FileController::get('profile', $this->iduser);
     }
 
     public function getBlocked()

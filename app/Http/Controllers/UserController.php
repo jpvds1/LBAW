@@ -159,21 +159,22 @@ class UserController extends Controller
             'name' => 'string|max:30',
             'description' => 'string|max:400'
         ]);
-        $user = Auth::user()->getId();
         $image = Auth::user()->image;
         if ($request->hasFile('file') && $request->file('file')->isValid()) {
+            if($image != null){
+                FileController::delete($image);
+            }
             $image = FileController::upload($request);
-            FileController::delete(Auth::user()->image);
         }
         
-        User::where("iduser", $user)->update([
+        Auth::user()->update([
             "username" => $request->username,
             "name" => $request->name,
             "description" => $request->description,
             "image" => $image
         ]);
 
-        return redirect('user/' . strval($user))->withSuccess('You have successfully registered & logged in!');
+        return redirect('user/' . strval(Auth::user()->getId()))->withSuccess('You have successfully registered & logged in!');
     }
 
     public function deleteProfile()
