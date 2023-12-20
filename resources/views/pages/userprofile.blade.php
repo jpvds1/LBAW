@@ -7,7 +7,7 @@
 
     <article class="image">
         <p>Image:</p>
-        <img id="image" src="{{URL::asset('storage/profile/'.$user->getImage())}}" class="img-fluid mx-auto my-auto">
+        <img id="image" src="{{$user->getImage()}}" class="img-fluid mx-auto my-auto">
     </article>
 
     <section id="userinfo">
