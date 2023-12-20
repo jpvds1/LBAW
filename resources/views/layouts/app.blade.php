@@ -37,13 +37,14 @@
 <body>
     <main>
     <header class="d-flex justify-content-left p-4 gap-5 ">
-        <h1><a href="{{ url('/home') }}">TeamUp!</a></h1>
+        <h1><a class="text-white" href="{{ url('/home') }}">TeamUp!</a></h1>
 
         <div class="btn-group mt-auto ">
-            <button type="ml-2 button" class="btn btn-info btn-2.5 dropdown-toggle dropdown-toggle-split w-200 " data-bs-toggle="dropdown"
-                aria-haspopup="true" aria-expanded="false">Help
-                <span class="visually-hidden">Toggle Dropdown</span>
+            <button type="button" class="text-uppercase btn-tertiary align-items-center remove_padding" data-bs-toggle="dropdown"
+                    aria-haspopup="true" aria-expanded="false">
+                Help<span class="dropdown-toggle m-3"></span>
             </button>
+            <span class="visually-hidden">Toggle Dropdown</span>
             <ul class="dropdown-menu">
                 <li><a href="{{ route('about-us') }}" class="dropdown-item" href="#">About Us</a></li>
                 <li><a href="{{ route('main-features') }}" class="dropdown-item" href="#">Features</a></li>
@@ -54,11 +55,11 @@
         </div>
 
         @if (Auth::check())
-        <div class="ms-auto me-0">
-            <span><a href="/user/{{Auth::user()->getId()}}">{{ Auth::user()->getUsername() }}</a></span>
-            <a class="button" href="/user/{{Auth::user()->getId() }}/notifications">notifications</a>
-            <a class="button" href="/messages">messages</a>
-            <a class="button" href="{{ url('/logout') }}"> Logout </a>
+        <div class="ms-auto me-0 ">
+            <span><a class="text-white" href="/user/{{Auth::user()->getId()}}">{{ Auth::user()->getUsername() }}</a></span>
+            <a class="button btn-tertiary text-uppercase " href="/user/{{Auth::user()->getId() }}/notifications">notifications</a>
+            <a class="button btn-tertiary text-uppercase" href="/messages">messages</a>
+            <a class="button btn-tertiary text-uppercase" href="{{ url('/logout') }}"> Logout </a>
         </div>
         @endif
     </header>

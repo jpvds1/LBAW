@@ -81,7 +81,19 @@ MAYBE ERROR/SUCCESS MESSAGES???
 
 ### 4. Input Validation
 
-> Describe how input data was validated, and provide examples to scenarios using both client-side and server-side validation.  
+> For back-end input validation we took advantage of the Illuminate\Http\Request package to use the validate method to employ different types of form validation. We also took advantage of the Illuminate\Support\Facades\Validator to validate Urls, in case the user tries to input an invalid url, for example: ```user/trytobreak```
+
+![](/Images/Backendformvalidation.png)
+<p style="text-align: center"> Figure 1: Back-end Form Validation </p>
+
+
+![](/Images/backendurlvalidation.png)
+<p style="text-align: center"> Figure 1: Back-end Url Validation </p>
+
+> For front-end we used the ```required``` keywork on certain inputs so that the user could not so a certain action without filling some inputs, for example, a user cannot create an account if the boxes for username, email, password and confirm password are empty.
+
+![](/Images/frontendvalidation.png)
+<p style="text-align: center"> Figure 1: Front-end Validation </p>
 
 ### 5. Check Accessibility and Usability
 
@@ -99,11 +111,68 @@ MAYBE ERROR/SUCCESS MESSAGES???
 
 ### 7. Revisions to the Project
 
-> Describe the revisions made to the project since the requirements specification stage.  
+> There were many revisions made:
 
-There were many revisions made:
+#### Database schema: 
+* There are 4 new attributes in the users table: 'deleted', 'idGoogle', 'idGithub' and 'remember_token';
+* New table for blocked users: 'Blocks';
+* New table for user appeals: 'Appeals';
+* 4 new notification types: 'direct_message', 'coordinator change demoted', 'coordinator change promoted' e 'invite';
 
-Database scheme: 
+#### Triggers
+O jpvds deu delete a alguns por isso ya dizer quais e que ele deu delete.
+
+#### Routes
+* **/deleteprofile**, to delete a user account;
+* **/mainfeatures**, to display the main features page;
+* **/aboutus**, to display the about us page;
+* **/contactus**, to display the contact us page;
+* **/faq**, to display the FAQs page;
+* **/user/{id}/report**, to report a certain user;
+* **/project/{id}/report**, to report a certain project;
+* **/reports/{id}/delete**, to delete a certain report;
+* **/admin/reports**, admin route that displays all reports.
+* **/user/{id}/block**, to block a certain user.
+* **/user/{id}/unblock**, to unblock a certain user;
+* **/appealblock**, page to appeal a user block;
+* **/admin/appeals**, admin route that displays all appeals;
+* **/deleteappeal**, to delete an appeal;
+* **/admin/appeals**, admin route that displays all appeals;
+* **/project/favorite**, to favourite a project;
+* **/project/unfavorite**, to unfavourite a project;
+* **/user/{iduser}/notifications**, to show a user's notifications.
+* **/notification/delete/{idnotification}**, to delete a certain notification.
+* **/project/{idproject}/members/{iduser}/invite**, to invite a certain user to a project.
+* **/project/{idproject}/members/{iduser}/add**, to accept a project invitation.
+* **/project/{id}/delete**, to delete a project.
+* **/project/{idproject}/task/{idtask}/comment**, create a comment on a task;
+* **/project/{idproject}/members/leave**, to leave a project or remove a member from a project;
+* **/project/{id}/members**, to display a projects team;
+* **/project/{idproject}/members/leave**, to leave a project or remove a member from a project;
+* **/project/{idproject}/members/{iduser}/promote**, to promote a user form member to coordinator;
+* **/project/{idproject}/members/{iduser}/demote**, to demote a coordinator;
+* **/project/{id}/edit**, to display and edit project details;
+* **/project/{idproject}/task/{idtask}/assignt**, to assign a user to a task;
+* **/project/{idproject}/task/{idtask}/unassign/{iduser}**, to remove a user from a task;
+* **/project/{id}/archive**, to archive a project;
+* **auth/oauthregister**, to register with an external API;
+* **auth/google**, to authenticate with google;
+* **auth/github**, to authenticate with github;
+* **/user/{id}/followers**, to display user followers;
+* **/user/{id}/following**, to display who is following a user;
+* **/user/{id}/follow**, to follow a user;
+* **/user/{id}/unfollow**, to unfollow a user;
+* **/user/{id}/followers**, to display user followers;
+* **/user/{id}/followers**, to display user followers;
+* **/user/{id}/followers**, to display user followers;
+* **/user/{id}/followers**, to display user followers;
+* **/messages**, for all private messages;
+* **/messages/{id}**, for specific private messages with a user;
+* **/messages/{id}/createmessage**, to create a message in a conversation with another user;
+* **/messages/{id}/deletemessage**, to delete a message;
+* **/project/{id}/forum**, to display a project's forum and create a post;
+* **/project/{idproject}/forum/{idpost}/delete**, to delete a post on a project forum.
+
 
 ### 8. Web Resources Specification
 

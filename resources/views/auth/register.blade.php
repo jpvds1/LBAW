@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
 @section('content')
-<section id="register">
-  <h2>Register</h2>
+<section id="register" class="border border-3 border-primary text-left">
+  <h2 class="text-center mt-2">Register</h2>
   <form method="POST" action="{{ route('register') }}">
     {{ csrf_field() }}
 
-    <article class="u_name">
+    <article class="text-left p-4 pt-0 pb-0">
       <label for="username">Username</label>
       <input id="name" type="text" name="username" value="{{ old('username') }}" required autofocus>
       @if ($errors->has('username'))
@@ -17,7 +17,7 @@
     </article>
 
 
-    <article class="email">
+    <article class="text-left p-4 pt-0 pb-0">
       <label for="email">E-Mail Address</label>
       <input id="email" type="email" name="email" value="{{ old('email') }}" required>
       @if ($errors->has('email'))
@@ -27,7 +27,7 @@
       @endif
     </article>
 
-    <article class="password">
+    <article class="text-left p-4 pt-0 pb-0">
       <label for="password">Password</label>
       <input id="password" type="password" name="password" required>
       @if ($errors->has('password'))
@@ -41,7 +41,7 @@
     </article>
 
 
-    <article class="birth">
+    <article class="text-left p-4 pt-0 pb-0">
       <label for="date_of_birth">Date of Birth</label>
       <input id="date_of_birth" type="date" name="date_of_birth" value="{{ old('date_of_birth') }}" required>
       @if ($errors->has('date_of_birth'))
@@ -52,11 +52,12 @@
     </article>
 
 
-    <article class="buttons">
-      <button class="button" type="submit">
+    <article class="text-center mt-4">
+    <a class="button btn-primary w-25" href="{{ route('login') }}">Login</a>
+      <button class="button btn-tertiary w-25" type="submit">
         Register
       </button>
-      <a class="button" href="{{ route('login') }}">Login</a>
+      
     </article>
   </form>
 </section>
