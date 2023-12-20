@@ -172,16 +172,6 @@ O jpvds deu delete a alguns por isso ya dizer quais e que ele deu delete.
 * **/messages/{id}/deletemessage**, to delete a message;
 * **/project/{id}/forum**, to display a project's forum and create a post;
 * **/project/{idproject}/forum/{idpost}/delete**, to delete a post on a project forum.
-* **/messages/{id}**, for specific private messages with a user;
-* **/messages/{id}**, for specific private messages with a user;
-* **/messages/{id}**, for specific private messages with a user;
-
-
-
-
-
-
-
 
 
 ### 8. Web Resources Specification
