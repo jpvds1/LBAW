@@ -110,7 +110,6 @@ Route::controller(NotificationController::class)->group(function () {
 
 Route::controller(FollowController::class)->group(function () {
     Route::get('/user/{id}/followers', 'showFollowers')->name('followers');
-    Route::get('/user/{id}/following', 'showFollowing')->name('following');
     Route::post('/user/{id}/follow', 'followUser')->name('follow');
     Route::delete('/user/{id}/unfollow', 'unfollowUser')->name('unfollow');
 });

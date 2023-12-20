@@ -52,7 +52,16 @@
   background-color: var(--bs-tertiary);
   border-color: var(--bs-tertiary);
 }
-
+.btn-outline-primary{
+  background-color: var(--bs-light) !important;
+  border-color: var(--bs-primary) !important;
+  color: var(--bs-primary) !important;
+}
+.btn-outline-primary-checked{
+  background-color: var(--bs-primary) !important;
+  border-color: var(--bs-primary) !important;
+  color: var(--bs-light) !important;
+}
 .bg-primary{
   background-color: var(--bs-primary) !important;
 }
@@ -69,6 +78,13 @@
 .min-height-not{
   min-height: 85vh;
   margin-bottom: 1rem;
+}
+.min-height-follow{
+  min-height: 75vh;
+  margin-bottom: 0.5rem;
+}
+.follow_hover:hover{
+  color: var(--bs-tertiary) !important;
 }
 
 .dropdown-menu{

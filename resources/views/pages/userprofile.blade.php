@@ -18,7 +18,7 @@
                             <p>{{$user->followers->count()}}</p>
                         </article>
                         <article class="col">
-                            <a href="/user/{{request('id')}}/following" class="text-dark">
+                            <a href="/user/{{request('id')}}/followers" class="text-dark">
                                 <p>Follows</p>
                             </a>
                             <p>{{$user->following->count()}}</p>

@@ -27,21 +27,9 @@ class FollowController extends Controller
 
         $user = User::findOrFail(Auth::user()->getId());
         $followers = $user->followers;
-        return view('pages.followers', ['followers' => $followers]);
-    }
-
-    public function showFollowing(Request $request)
-    {
-        $iduser = request('id');
-        if(ValidationController::validateUrl($iduser)){
-            return view('pages.invalidurl');
-        }
-        $this->authorize('showFollowing', Follow::class);
-
-        $user = User::findOrFail(Auth::user()->getId());
-        $followings = $user->following;
-        return view('pages.following', ['followings' => $followings]);
-    }
+        $following = $user->following;
+        return view('pages.followers', ['followers' => $followers, 'following' => $following, 'user' => $user]);
+    }    
 
     public function followUser(Request $request)
     {
