@@ -6,7 +6,7 @@
         <h1 class="text-center mb-4">About Us</h1>
         <section>
             <h2>Our Vision</h2>
-            <p>At TeamUP, we envision a world where project management is synonymous with simplicity, collaboration, and success. We are dedicated to revolutionizing the way teams collaborate, plan, and execute projects by providing an intuitive platform that empowers individuals and teams to achieve their goals with ease.</p>
+            <p> A At TeamUP, we envision a world where project management is synonymous with simplicity, collaboration, and success. We are dedicated to revolutionizing the way teams collaborate, plan, and execute projects by providing an intuitive platform that empowers individuals and teams to achieve their goals with ease.</p>
 
             <h2>Goals, Business Context, and Environment</h2>
             <p><strong>Streamlining Success through Effective Project Management</strong></p>
