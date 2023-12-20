@@ -17,6 +17,8 @@ use App\Models\Appeal;
 use App\Models\Follow;
 use App\Models\DirectMessage;
 
+use Illuminate\Support\Facades\URL;
+
 
 // Added to define Eloquent relationships.
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -132,9 +134,9 @@ class User extends Authenticatable
     public function getImage()
     {
         if ($this->getBlocked() == 1 || $this->image == null)
-            return 'default.jpg';
+            return URL::asset('storage/profile/default.png');
         else
-            return $this->image;
+            return URL::asset('storage/profile/'.$this->image);
     }
 
     public function getBlocked()
