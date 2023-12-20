@@ -1,8 +1,8 @@
 <div class="taskdetails">
-<h3><a href="/project/{{ $project->idproject }}">{{ $project->name }}</a></h3>
+<h3></h3>
 
     <article class="d-flex flex-row ">
-        <h3>{{$task->name}}</h3>
+        <h2 class="text-primary">{{$project->name}}</h2>
         <div class="ms-auto">
         @if (($task->idauthor == Auth::user()->getId() || $task->isUserAssigned(Auth::user()->getId())) && $project->archived == FALSE)
         <a href="/project/{{ $project->idproject }}/task/{{$task->idtask}}/edit">

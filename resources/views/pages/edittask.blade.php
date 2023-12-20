@@ -3,10 +3,11 @@
 @section('title', $project->name)
 
 @section('content')
+<div class="border border-2 border-primary w-50 mx-auto p-4">
 <form method="POST"
     action="{{ route('edittask', ['idproject' => request('idproject'), 'idtask' => request('idtask')])}}">
     {{ csrf_field() }}
-
+    <h2 class="text-center">Edit Task</h2>
     <label for="name">Name</label>
     <input id="name" type="text" name="name" value="{{ $task->name }}" required autofocus>
     @if ($errors->has('username'))
@@ -40,8 +41,11 @@
     </span>
     @endif
 
-    <button type="submit">
-        Edit
-    </button>
+    <div class="d-flex justify-content-end">
+            <button type="submit" class="button btn-primary">
+                Edit
+            </button>
+        </div>
 </form>
+</div>
 @endsection
