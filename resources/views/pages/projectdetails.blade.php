@@ -15,7 +15,7 @@
                             @method('DELETE')
                             {{ csrf_field() }}
                             <input id="idproject" type="hidden" name="idproject" value="{{ $project->idproject }}">
-                            <button type="submit" class="button btn-danger m-5 mr-0 mt-0">Delete Project</button>
+                            <button type="submit" class="btn btn-danger m-5 mr-0 mt-0">Delete Project</button>
                         </form>
                     @endif
 

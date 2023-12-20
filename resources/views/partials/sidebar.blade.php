@@ -5,7 +5,7 @@
             <li class="nav-item"><a class="nav-link text-black" href="/project/{{$id}}/members">Team</a></li>
             <li class="nav-item"><a class="nav-link text-black" href="/project/{{$id}}/tasks">Tasks</a></li>
             <li class="nav-item"><a class="nav-link text-black" href="/project/{{$id}}/forum">Forum</a></li>
-            @if (Auth::user()->isCoordinator($id))
+            @if (Auth::user()->isCoordinator($id) || Auth::user()->getAdmin())
                 <li class="nav-item"><a class="nav-link text-black" href="/project/{{$id}}/logbook">Logbook</a></li>
             @endif
         </ul>

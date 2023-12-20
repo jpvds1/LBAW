@@ -22,7 +22,7 @@ class ProjectPolicy
 
     public function show(User $user, Project $project)
     {
-        return Auth::check() && Membership::where('idproject', $project->getId())->where('iduser', $user->getId())->exists() && !$user->getBlocked();
+        return Auth::check() && ((Membership::where('idproject', $project->getId())->where('iduser', $user->getId())->exists() && !$user->getBlocked()) || $user->getAdmin());
     }
 
     public function showProjectForm(User $user)
@@ -37,12 +37,12 @@ class ProjectPolicy
 
     public function showProjectTasks(User $user, Project $project)
     {
-        return Auth::check() && Membership::where('idproject', $project->getId())->where('iduser', $user->getId())->exists() && !$user->getBlocked();
+        return Auth::check() && ((Membership::where('idproject', $project->getId())->where('iduser', $user->getId())->exists() && !$user->getBlocked()) || $user->getAdmin());
     }
 
     public function showProjectMembers(User $user, Project $project)
     {
-        return Auth::check() && Membership::where('idproject', $project->getId())->where('iduser', $user->getId())->exists() && !$user->getBlocked();
+        return Auth::check() && ((Membership::where('idproject', $project->getId())->where('iduser', $user->getId())->exists() && !$user->getBlocked()) || $user->getAdmin());
     }
 
     public function demoteMember(User $user, Project $project)
@@ -85,12 +85,12 @@ class ProjectPolicy
 
     public function showProjectLogbook(User $user, Project $project)
     {
-        return Auth::check() && $project->isCoordinator($user->getId()) && !$user->getBlocked();
+        return Auth::check() && (($project->isCoordinator($user->getId()) && !$user->getBlocked()) || $user->getAdmin());
     }
 
     public function showProjectForum(User $user, Project $project)
     {
-        return Auth::check() && Membership::where('idproject', $project->getId())->where('iduser', $user->getId())->exists() && !$user->getBlocked();
+        return Auth::check() && ((Membership::where('idproject', $project->getId())->where('iduser', $user->getId())->exists() && !$user->getBlocked()) || $user->getAdmin());
     }
 
     public function showProjectChecklist(User $user, Project $project)
