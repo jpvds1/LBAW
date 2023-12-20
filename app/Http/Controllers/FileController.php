@@ -11,7 +11,6 @@ use Intervention\Image\Image as Image;
 class FileController extends Controller
 {
     static $default = 'default.png';
-    static $diskName = 'public';
 
     static $systemTypes = [
         'profile' => ['png', 'jpg', 'jpeg', 'gif'],
@@ -22,38 +21,7 @@ class FileController extends Controller
         return array_key_exists($type, self::$systemTypes);
     }
     
-    public static function defaultAsset(String $type) {
-        return Storage::url($type . '/' . self::$default);
-    }
     
-    private static function getFileName (String $type, int $userId) {
-            
-        $fileName = null;
-        switch($type) {
-            case 'profile':
-                $fileName = User::find($userId)->image;
-                break;
-            }
-    
-        return $fileName;
-    }
-    
-    static function get(String $type, int $userId) {
-    
-        
-        if (!self::isValidType($type)) {
-            return self::defaultAsset($type);
-        }
-    
-        
-        $fileName = self::getFileName($type, $userId);
-        if ($fileName) {
-            return Storage::url($type . '/' . $fileName);
-        }
-    
-        
-        return self::defaultAsset($type);
-    }
 
     static function upload(Request $request) {
 
@@ -64,18 +32,15 @@ class FileController extends Controller
         $extension = $file->getClientOriginalExtension();
     
         
-        $fileName = $file->hashName();
-    
+        $filename = $file->hashName();
         
-        $file->storeAs($type, $fileName, self::$diskName);
+        $path = Storage::put("public/profile", $file);
         
-        return $fileName;
+        return $filename;
     }
 
     static function delete(String $image){
-        if (Storage::disk('public')->exists($image)) {
-            Storage::disk('public')->delete($image);
-        }
+        Storage::delete('public/profile/'.$image);
     }
     
     
