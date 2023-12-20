@@ -1,5 +1,5 @@
 <div id="task-search">
-        <h2>All Tasks</h2>
+        <h3>All Tasks</h3>
     <article class="task_search">
         <form action="/searchtask/{{$project->idproject}}" method="GET">
             <article class="d-flex flex-column">

@@ -3,7 +3,7 @@
 @section('title', $project->name)
 
 @section('content')
-<div class="container-flui">
+<div class="container-fluid">
     <div class="row">
         @include('partials.sidebar', ['id' => $project->idproject])
         <section id="project" class="d-flex flex-column">
