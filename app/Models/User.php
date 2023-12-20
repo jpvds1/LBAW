@@ -17,6 +17,8 @@ use App\Models\Appeal;
 use App\Models\Follow;
 use App\Models\DirectMessage;
 
+use Illuminate\Support\Facades\URL;
+
 
 // Added to define Eloquent relationships.
 use Illuminate\Database\Eloquent\Relations\HasMany;
