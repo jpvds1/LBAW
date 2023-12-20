@@ -101,6 +101,9 @@
 .border-tertiary{
   border-color: var(--bs-tertiary) !important;
 }
+.border-danger{
+  border-color: var(--bs-danger) !important;
+}
 
 .button_letter
 {
@@ -135,6 +138,10 @@ body
   width: 10rem;
   padding-right: 0;
   padding-left: 0;
+}
+
+.margin-left{
+  margin-left: 5rem;
 }
 
 main > header 
