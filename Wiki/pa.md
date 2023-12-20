@@ -111,11 +111,42 @@ MAYBE ERROR/SUCCESS MESSAGES???
 
 ### 7. Revisions to the Project
 
-> Describe the revisions made to the project since the requirements specification stage.  
+> There were many revisions made:
 
-There were many revisions made:
+#### Database schema: 
+* There are 4 new attributes in the users table: 'deleted', 'idGoogle', 'idGithub' and 'remember_token';
+* New table for blocked users: 'Blocks';
+* New table for user appeals: 'Appeals';
+* 4 new notification types: 'direct_message', 'coordinator change demoted', 'coordinator change promoted' e 'invite';
 
-Database scheme: 
+#### Triggers
+O jpvds deu delete a alguns por isso ya dizer quais e que ele deu delete.
+
+#### Routes
+* **/messages**, for all private messages;
+* **/messages/{id}**, for specific private messages with a user;
+* **/user/{id}/following**, to see who a certain user is following;
+* **/deleteprofile**, to delete the authenticated user account;
+* **/mainfeatures**, to display the main features page;
+* **/aboutus**, to display the about us page;
+* **/contactus**, to display the contact us page;
+* **/faq**, to display the FAQs page;
+* **/user/{id}/report**, to report a certain user;
+* **/project/{id}/report**, to report a certain project;
+* **/reports/{id}/delete**, to delete a certain report;
+* **/admin/reports**, admin route that displays all reports.
+* **/appealblock**, page to appeal a user block;
+* **/admin/appeals**, admin route that displays all appeals;
+* **/deleteappeal**, to delete an appeal;
+* **/admin/appeals**, admin route that displays all appeals;
+* **/admin/appeals**, admin route that displays all appeals;
+* **/admin/appeals**, admin route that displays all appeals;
+* **/admin/appeals**, admin route that displays all appeals;
+
+
+
+
+
 
 ### 8. Web Resources Specification
 
