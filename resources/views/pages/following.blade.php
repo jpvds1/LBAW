@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
+<a href="/user/{{Auth::user()->getId()}}/followers">Followers</a>
 <p>Following</p>
 @foreach($followings as $followed)
 <a href="/user/{{ $followed->getFollowed()->getId() }}">
