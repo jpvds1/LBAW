@@ -123,10 +123,7 @@ MAYBE ERROR/SUCCESS MESSAGES???
 O jpvds deu delete a alguns por isso ya dizer quais e que ele deu delete.
 
 #### Routes
-* **/messages**, for all private messages;
-* **/messages/{id}**, for specific private messages with a user;
-* **/user/{id}/following**, to see who a certain user is following;
-* **/deleteprofile**, to delete the authenticated user account;
+* **/deleteprofile**, to delete a user account;
 * **/mainfeatures**, to display the main features page;
 * **/aboutus**, to display the about us page;
 * **/contactus**, to display the contact us page;
@@ -135,13 +132,52 @@ O jpvds deu delete a alguns por isso ya dizer quais e que ele deu delete.
 * **/project/{id}/report**, to report a certain project;
 * **/reports/{id}/delete**, to delete a certain report;
 * **/admin/reports**, admin route that displays all reports.
+* **/user/{id}/block**, to block a certain user.
+* **/user/{id}/unblock**, to unblock a certain user;
 * **/appealblock**, page to appeal a user block;
 * **/admin/appeals**, admin route that displays all appeals;
 * **/deleteappeal**, to delete an appeal;
 * **/admin/appeals**, admin route that displays all appeals;
-* **/admin/appeals**, admin route that displays all appeals;
-* **/admin/appeals**, admin route that displays all appeals;
-* **/admin/appeals**, admin route that displays all appeals;
+* **/project/favorite**, to favourite a project;
+* **/project/unfavorite**, to unfavourite a project;
+* **/user/{iduser}/notifications**, to show a user's notifications.
+* **/notification/delete/{idnotification}**, to delete a certain notification.
+* **/project/{idproject}/members/{iduser}/invite**, to invite a certain user to a project.
+* **/project/{idproject}/members/{iduser}/add**, to accept a project invitation.
+* **/project/{id}/delete**, to delete a project.
+* **/project/{idproject}/task/{idtask}/comment**, create a comment on a task;
+* **/project/{idproject}/members/leave**, to leave a project or remove a member from a project;
+* **/project/{id}/members**, to display a projects team;
+* **/project/{idproject}/members/leave**, to leave a project or remove a member from a project;
+* **/project/{idproject}/members/{iduser}/promote**, to promote a user form member to coordinator;
+* **/project/{idproject}/members/{iduser}/demote**, to demote a coordinator;
+* **/project/{id}/edit**, to display and edit project details;
+* **/project/{idproject}/task/{idtask}/assignt**, to assign a user to a task;
+* **/project/{idproject}/task/{idtask}/unassign/{iduser}**, to remove a user from a task;
+* **/project/{id}/archive**, to archive a project;
+* **auth/oauthregister**, to register with an external API;
+* **auth/google**, to authenticate with google;
+* **auth/github**, to authenticate with github;
+* **/user/{id}/followers**, to display user followers;
+* **/user/{id}/following**, to display who is following a user;
+* **/user/{id}/follow**, to follow a user;
+* **/user/{id}/unfollow**, to unfollow a user;
+* **/user/{id}/followers**, to display user followers;
+* **/user/{id}/followers**, to display user followers;
+* **/user/{id}/followers**, to display user followers;
+* **/user/{id}/followers**, to display user followers;
+* **/messages**, for all private messages;
+* **/messages/{id}**, for specific private messages with a user;
+* **/messages/{id}/createmessage**, to create a message in a conversation with another user;
+* **/messages/{id}/deletemessage**, to delete a message;
+* **/project/{id}/forum**, to display a project's forum and create a post;
+* **/project/{idproject}/forum/{idpost}/delete**, to delete a post on a project forum.
+* **/messages/{id}**, for specific private messages with a user;
+* **/messages/{id}**, for specific private messages with a user;
+* **/messages/{id}**, for specific private messages with a user;
+
+
+
 
 
 
