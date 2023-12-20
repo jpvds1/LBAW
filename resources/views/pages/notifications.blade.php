@@ -4,6 +4,7 @@
 <div class="container content-justify-center bg-gray min-height-not shadow-lg p-4 h-100">
     <h1 class="text-center">Notifications</h1>
     @foreach($notifications as $notification)
+    <div class="m-3">
         @if($notification->getNotificationType() == 'invite')
             @include('partials.notifications.invite', ['notification' => $notification])
         @elseif($notification->getNotificationType() == 'promoted' || $notification->getNotificationType() == 'demoted')
@@ -23,6 +24,7 @@
         @elseif($notification->getNotificationType() == 'coordinator change promoted' || $notification->getNotificationType() == 'coordinator change demoted')
             @include('partials.notifications.coordinatorchange', ['notification' => $notification])
         @endif
+    </div>
     @endforeach
 </div>
 @endsection

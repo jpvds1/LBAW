@@ -36,4 +36,8 @@ class Membership extends Model
     {
         return $this->iduser;
     }
+    public function getUser()
+{
+    return User::findOrFail($this->iduser);
+}
 }
