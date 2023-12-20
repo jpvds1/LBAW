@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
 @section('content')
-<div class="container content-justify-center">
-    <h1>Notifications</h1>
+<div class="container content-justify-center bg-gray min-height-not shadow-lg p-4 h-100">
+    <h1 class="text-center">Notifications</h1>
     @foreach($notifications as $notification)
         @if($notification->getNotificationType() == 'invite')
             @include('partials.notifications.invite', ['notification' => $notification])

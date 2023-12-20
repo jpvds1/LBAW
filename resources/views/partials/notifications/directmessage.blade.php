@@ -1,19 +1,19 @@
-<div class="container-fluid border">
+<div class="container-fluid border border-primary p-2">
     <div class="row">
-        <div class="col">
+        <div class="col-9 p-4 pt-0 pb-0 bigger_letter ">
             New messages
         </div>
-        <div class="col">
+        <div class="col-3 text-center border-start border-2">
             {{$notification->getDate()}}
         </div>
     </div>
     <div class="row">
-        <div class="col">
-            <a href="/messages/{{$notification->getSender()->getId()}}" class="col text-dark">
+    <div class="col-9 p-4 pb-0">
+            <a href="/messages/{{$notification->getSender()->getId()}}">
                 {{$notification->getSender()->getName()}} sent you new messages
             </a>
         </div>
-        <div class="col">
+        <div class="col-3 d-flex flex-column align-items-center border-start border-2 p-5 pt-0 pb-0">
             <form action="{{route('deletenotification', ['idnotification' => $notification->getId()])}}" method="POST">
                 @csrf
                 @method('DELETE')

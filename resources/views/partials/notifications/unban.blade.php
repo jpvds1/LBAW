@@ -1,17 +1,17 @@
-<div class="container-fluid border">
+<div class="container-fluid border border-primary p-2">
     <div class="row">
-        <div class="col">
+        <div class="col-9 p-4 pt-0 pb-0 bigger_letter ">
             Unblocked
         </div>
-        <div class="col">
+        <div class="col-3 text-center border-start border-2">
             {{$notification->getDate()}}
         </div>
     </div>
     <div class="row">
-        <div class="col">
-            You have been unblocked, make sure to stick to the rules from now on.
+    <div class="col-9 p-4 pb-0">
+            <p>You have been unblocked, make sure to stick to the rules from now on.<p>
         </div>
-        <div class="col">
+        <div class="col-3 d-flex flex-column align-items-center border-start border-2 p-5 pt-0 pb-0">
             <form action="{{route('deletenotification', ['idnotification' => $notification->getId()])}}" method="POST">
                 @csrf
                 @method('DELETE')
