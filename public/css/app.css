@@ -238,6 +238,48 @@ h3
   width: 90%;
 }
 
+/*tasks*/
+#tasks
+{
+    width: 100%;
+    margin-left: 200px;
+}
+#create_task
+{
+    margin-left: 200px;
+}
+#task_details
+{
+    width: 90%;
+    margin-left: 200px;
+    padding: 1em;
+}
+
+.add_space
+{
+    margin-left: 3%;
+}
+
+/*checkmarks*/
+.square {
+  width: 30px;
+  height: 30px;
+  border: none;
+  position: relative;
+}
+
+.square.check::after {
+  content: '\2713';
+  font-size: 20px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+}
+
+
+
 /*html*/
 
 .nav-link:hover
