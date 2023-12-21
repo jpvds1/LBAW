@@ -5,7 +5,7 @@ const searchBarProject = document.querySelector("#searchProject");
 const searchBarTask = document.querySelector("#searchTask");
 
 // Check Boxes
-/*
+
 const blockedCheckBox = document.querySelector("#blocked");
 const unblockedCheckBox = document.querySelector("#unblocked");
 const assignedCheckBox = document.querySelector("#assigned");
@@ -24,12 +24,12 @@ const servicedevelopmentCheckBox = document.querySelector("#servicedevelopment")
 const researchCheckBox = document.querySelector("#research");
 const managementCheckBox = document.querySelector("#management");
 const notdefinedCheckBox = document.querySelector("#notdefined");
-*/
+
 
 // Get Filters Map
 function getProjectFilters() {
   filters = new Map();
-  /*
+
   filters.set('archived', archivedCheckBox.checked);
   filters.set('open', openCheckBox.checked);
   filters.set('business', businessCheckBox.checked);
@@ -40,47 +40,27 @@ function getProjectFilters() {
   filters.set('not defined', notdefinedCheckBox.checked);
   filters.set('favorite', favoriteCheckBox.checked);
   filters.set('not favorite', notfavoriteCheckBox.checked);
-  */
-  filters.set('archived', true);
-  filters.set('open', true);
-  filters.set('business', true);
-  filters.set('product development', true);
-  filters.set('service development', true);
-  filters.set('research', true);
-  filters.set('management', true);
-  filters.set('not defined', true);
-  filters.set('favorite', true);
-  filters.set('not favorite', true);
+  
   return filters;
 }
 
 function getTaskFilters() {
   filters = new Map();
-  /*
   filters.set('assigned', assignedCheckBox.checked);
   filters.set('unassigned', unassignedCheckBox.checked);
   filters.set('unfinished', unfinishedCheckBox.checked);
   filters.set('finished', finishedCheckBox.checked);
   filters.set('in progress', inprogressCheckBox.checked);
   filters.set('idle', idleCheckBox.checked);
-  */
-  filters.set('assigned', true);
-  filters.set('unassigned', true);
-  filters.set('unfinished', true);
-  filters.set('finished', true);
-  filters.set('in progress', true);
-  filters.set('idle', true);
+  
   return filters;
 }
 
 function getUserFilters() {
   filters = new Map();
-  /*
+  
   filters.set('blocked', blockedCheckBox.checked);
   filters.set('unblocked', unblockedCheckBox.checked);
-  */
-  filters.set('blocked', true);
-  filters.set('unblocked', true);
 
   return filters;
 }
@@ -145,6 +125,7 @@ function init() {
 
   if (searchBarProject) {
     searchBarProject.addEventListener('input', async function () {
+      console.log('a');
       handleSearch(this.value, 'Project', getProjectFilters());
     });
   }
@@ -207,7 +188,7 @@ async function handleSearch(value, type, filters) {
 }
 
 // Check Box Event Listeners
-/*
+
 if (blockedCheckBox) {
   blockedCheckBox.addEventListener('change', async function (event) {
     handleSearch(searchBarUser.value, 'User', getUserFilters());
@@ -315,5 +296,5 @@ if (notdefinedCheckBox) {
     handleSearch(searchBarProject.value, 'Project', getProjectFilters());
   });
 }
-*/
+
 init()

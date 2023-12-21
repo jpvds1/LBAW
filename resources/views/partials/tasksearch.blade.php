@@ -17,26 +17,30 @@
                         </button>
                         <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
                             <li class="dropdown-item">
-                                <input type="checkbox" id="assigned" name="assigned" value="assigned">
+                                <input type="checkbox" id="assigned" name="assigned">
                                 <label for="assigned">Assigned</label>
                             </li>
                             <li class="dropdown-item">
-                                <input type="checkbox" id="unassigned" name="unassigned" value="unassigned">
+                                <input type="checkbox" id="unassigned" name="unassigned">
                                 <label for="unassigned">unassigned</label>
                             </li>
                             <li><hr class="dropdown-divider"></li>
                             <li class="dropdown-item disabled"><p>Status:</p></li>
                             <li class="dropdown-item">
-                                <input type="checkbox" id="unfinished" name="unfinished" value="unfinished">
+                                <input type="checkbox" id="unfinished" name="unfinished">
                                 <label for="unfinished">Unfinished</label>
                             </li>
                             <li class="dropdown-item">
-                                <input type="checkbox" id="finished" name="finished" value="finished">
+                                <input type="checkbox" id="finished" name="finished">
                                 <label for="finished">Finished</label>
                             </li>
                             <li class="dropdown-item">
-                                <input type="checkbox" id="inprogress" name="inprogress" value="inprogress">
+                                <input type="checkbox" id="inprogress" name="inprogress">
                                 <label for="inprogress">In progress</label>
+                            </li>
+                            <li class="dropdown-item">
+                                <input type="checkbox" id="idle" name="idle">
+                                <label for="inprogress">Idle</label>
                             </li>
                         </ul>
                     </div>

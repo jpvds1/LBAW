@@ -15,38 +15,57 @@
                     Filter
                 </button>
                 <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
+                    @if (!Auth::user()->getAdmin())
                     <li class="dropdown-item">
-                        <input type="checkbox" id="archived" name="archived" value="archived">
+                        <input type="checkbox" id="favorite" name="favorite">
+                        <label for="archived">Favorite</label>
+                    </li>
+                    <li class="dropdown-item">
+                        <input type="checkbox" id="notfavorite" name="notfavorite">
+                        <label for="archived">Not Favorite</label>
+                    </li>
+                    @else
+                    <li class="dropdown-item">
+                        <input type="checkbox" id="favorite" name="favorite" style="display:none">
+                        <label for="archived">Favorite</label>
+                    </li>
+                    <li class="dropdown-item">
+                        <input type="checkbox" id="notfavorite" name="notfavorite" style="display:none">
+                        <label for="archived">Not Favorite</label>
+                    </li>
+                    @endif
+                    <li class="dropdown-item">
+                        <input type="checkbox" id="archived" name="archived">
                         <label for="archived">Archived</label>
                     </li>
                     <li class="dropdown-item">
-                        <input type="checkbox" id="open" name="open" value="open">
+                        <input type="checkbox" id="open" name="open">
                         <label for="open">Open</label>
                     </li>
                     <li><hr class="dropdown-divider"></li>
                     <li class="dropdown-item disabled"><p>Categories:</p></li>
                     <li class="dropdown-item">
-                        <input type="checkbox" id="business" name="business" value="business">
+                        <input type="checkbox" id="business" name="business">
                         <label for="business">Business</label>
                     </li>
                     <li class="dropdown-item">
-                        <input type="checkbox" id="productdevelopment" name="productdevelopment" value="productdevelopment">
+                        <input type="checkbox" id="productdevelopment" name="productdevelopment">
                         <label for="productdevelopment">Product development</label>
                     </li>
                     <li class="dropdown-item">
-                        <input type="checkbox" id="servicedevelopment" name="servicedevelopment" value="servicedevelopment">
+                        <input type="checkbox" id="servicedevelopment" name="servicedevelopment">
                         <label for="servicedevelopment">Service development</label>
                     </li>
                     <li class="dropdown-item">
-                        <input type="checkbox" id="research" name="research" value="research">
+                        <input type="checkbox" id="research" name="research">
                         <label for="research">Research</label>
                     </li>
                     <li class="dropdown-item">
-                        <input type="checkbox" id="management" name="management" value="management">
+                        <input type="checkbox" id="management" name="management">
                         <label for="management">Management</label>
                     </li>
                     <li class="dropdown-item">
-                        <input type="checkbox" id="notdefined" name="notdefined" value="notdefined">
+                        <input type="checkbox" id="notdefined" name="notdefined">
                         <label for="notdefined">Not defined</label>
                     </li>
                 </ul>
