@@ -83,6 +83,9 @@
   min-height: 75vh;
   margin-bottom: 0.5rem;
 }
+.min-height-dm{
+  min-height:  87vh;
+}
 .follow_hover:hover{
   color: var(--bs-tertiary) !important;
 }
@@ -297,6 +300,11 @@ h3
   color: white;
 }
 
+/*team*/
+#team
+{
+    margin-left: 200px;
+}
 
 
 /*html*/
