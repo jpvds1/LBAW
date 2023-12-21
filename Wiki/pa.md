@@ -441,10 +441,9 @@ URL to the product: http://lbaw23145.lbaw.fe.up.pt
 
 ### 2. Video presentation
 
-> Screenshot of the video plus the link to the lbawYYgg.mp4 file.
+![video_screenshot](https://cdn.discordapp.com/attachments/1187456503754530937/1187544092029227118/image.png?ex=6597459f&is=6584d09f&hm=b8aa81acad818a7483fbe8dc8b7b6011dcaacc791b4b8cbfbdefbe43e9609d4e&)
 
-> - Upload the lbawYYgg.mp4 file to Moodle.
-> - The video must not exceed 2 minutes.
+You can find the video presentation [here](https://git.fe.up.pt/lbaw/lbaw2324/lbaw23145/-/blob/main/video/teamup_video.mp4?ref_type=heads)
 
 
 ---
