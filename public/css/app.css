@@ -95,6 +95,9 @@
 .width-mess{
   width: 100%;
 }
+.width-input{
+  width: 50em;
+}
 
 .dropdown-menu{
   font-size: medium;
