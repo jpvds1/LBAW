@@ -177,7 +177,7 @@ Route::controller(OAuthController::class)->group(function () {
 // Direct Messages
 Route::controller(DirectMessageController::class)->group(function(){
     Route::get('/messages', 'showDMs');
-    Route::get('/messages/{id}', 'showMessages');
+    Route::get('/messages/{id}', 'showMessages')->name('messages');
     Route::post('/messages/{id}/createmessage', 'createMessage')->name('createmessage');
     Route::delete('/messages/{id}/deletemessage', 'deleteMessage')->name('deletemessage');
 });

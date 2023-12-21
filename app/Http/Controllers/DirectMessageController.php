@@ -35,8 +35,27 @@ class DirectMessageController extends Controller
         return view('pages.directmessages', ['users' => $usersWithMessages]);
     }
 
-    public function showMessages(string $iduser)
+    public function showMessages(Request $request)
     {
+        $iduser = $request->id;
+        
+        $user = Auth::user();
+
+        $messageSenderIds = DirectMessage::where('receiver', $user->getId())->pluck('sender')->unique();
+        $messageReceiverIds = DirectMessage::where('sender', $user->getId())->pluck('receiver')->unique();
+
+        $relatedUserIds = $messageSenderIds->merge($messageReceiverIds)->unique();
+
+        $users = User::whereIn('iduser', $relatedUserIds)->get();
+
+        if($users)
+        {
+            log::info('users is true');
+        }
+        else
+        {
+            log::info('users is false');
+        }
         if(ValidationController::validateUrl($iduser)){
             return view('pages.invalidurl');
         }
@@ -50,7 +69,7 @@ class DirectMessageController extends Controller
             $query->where('sender', $iduser)->where('receiver', $authid);
         })->limit(10)->orderBy('date', 'asc')->get();
 
-        return view('pages.messages', ['messages' => $messages]);
+        return view('pages.messages', ['messages' => $messages, 'users' => $users]);
     }
 
     public function createMessage(Request $request)
