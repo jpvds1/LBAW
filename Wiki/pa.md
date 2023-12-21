@@ -348,16 +348,16 @@ METER REFERENCIAS E DESCRIÇOES
 | ------------- | ---- | ------ | -------- | ------------ | ----- |
 | US01  | Authentication |  | High | |  100%  |
 | US02  | Registration |  | High | |   100%  | 
-| US03  | Delete Account |  | Medium | |  100%  |  TANTO USER CM ADMIN PODEM Q MODULE POR ????
+| US03  | Delete Account |  | Medium | |  100%  |
 | US04  | Recover Password |  | Medium |  100%  |
 | US05  | Register with Google Api |  | Low |100% |
 | US06  | Login with Google Api |  | Low | 100% |
 | US07   | Register with GitHub API   | Low      |
 | US08   | Login with GitHub API      | Low      | 
 | US09  | About us Page |  | Medium | 100% |
-| US10  | Main Features |  | Medium | 100% |
-| US11  | FAQ |  | Low | 100% |
-| US12  | Contact us |  | Low | 100% |
+| US10  | Features Page|  | Medium | 100% |
+| US11  | FAQ Page|  | Low | 100% |
+| US12  | Contact Us Page |  | Low | 100% |
 | US13  | Create Project |  | High | 100% |
 | US14  | View Project |  | High | 100% |
 | US15  | Logout |  | High | 100% |
@@ -366,13 +366,14 @@ METER REFERENCIAS E DESCRIÇOES
 | US18  | Mark Project as Favorite |  | Medium | 100% |
 | US19  | Report User |  | Medium | 100% |
 | US20  | Report Project |  | Medium | 100% |
-| US21       | Manage Project Invitation | Low      | As an authenticated user, I want to manage project invitations, so that I can accept or deny invitations from other users. 
+| US21  | Manage Project Invitation | | Low | 100% |
 | US21  | Profile Picture |  | Medium | 100% |
 | US22  | Home Page |  | High | 100% |
-| US24        | Personal Notifications | Medium      | As an authenticated user, I want to receive notifications about my account, so that I can stay up-to-date with any changes or updates. |
+| US24  | Personal Notifications | | Medium | 100% |
 | US23  | Appeal Unblock |  | Medium | 100% |
+| US24  | Statistics Page |  | Low | 0% |
 | US24  | View Other's Profile Page |  | Low | 100% |
-| US28       | Filter Projects | Low      | As an authenticated user, I want to have the ability to filter the projects I belong to, so that I can easily find and access the projects I'm looking for. |
+| US28  | Filter Projects | Low | As an authenticated user, I want to have the ability to filter the projects I belong to, so that I can easily find and access the projects I'm looking for. |
 | US30       | Delete Account | Low      | As an authenticated user, I want to be able to delete my own account, so that I can permanently remove my personal data and information from the website. |
 | US25  | Follow User |  | Low | 100% |
 | US26  | Unfollow User |  | Low | 100% |
