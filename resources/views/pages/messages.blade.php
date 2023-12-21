@@ -20,7 +20,7 @@
                 <input type="text" name="message" class="form-control button_letter width-input" placeholder="Type your message..."
                     required>
                 <input type="hidden" name="receiverid" value="{{ request('id') }}">
-                <button type="submit" class="btn btn-primary">Send</button>
+                <button type="submit" class="btn btn-primary" style="z-index:0">Send</button>
             </div>
         </form>
         <div id="messages" class="mb-3">
