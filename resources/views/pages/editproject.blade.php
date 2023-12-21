@@ -3,11 +3,12 @@
 @section('title', $project->name)
 
 @section('content')
+<div class="border border-2 border-tertiary p-4 w-50 mx-auto">
 <form method="POST"
     action="{{ route('editprojectpost', ['id' => $project->idproject])}}">
     @method('POST')
     {{ csrf_field() }}
-
+    <h4 class="text-center bigger_letter">Edit {{$project->name}}</h4>
     <label for="name">Name:</label>
     <input id="name" type="text" name="name" value="{{ $project->name }}" required autofocus>
     @if ($errors->has('name'))
@@ -31,7 +32,9 @@
         <option value="research" {{ $project->category === 'research' ? 'selected' : '' }}>Research</option>
         <option value="management" {{ $project->category === 'management' ? 'selected' : '' }}>Management</option>
     </select>
-    
-    <button type="submit">Edit</button>
+    <div class="d-flex flex-row justify-content-end">
+    <button type="submit" class="button btn-primary button_letter">Edit</button>
+</div>
 </form>
 @endsection
+</div>

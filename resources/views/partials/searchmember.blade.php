@@ -7,5 +7,5 @@
 @endif
 @endforeach
 @else
-<p>No users found.</p>
+<p class="margin-left">No users found.</p>
 @endif

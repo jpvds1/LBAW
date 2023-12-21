@@ -110,7 +110,6 @@ Route::controller(NotificationController::class)->group(function () {
 
 Route::controller(FollowController::class)->group(function () {
     Route::get('/user/{id}/followers', 'showFollowers')->name('followers');
-    Route::get('/user/{id}/following', 'showFollowing')->name('following');
     Route::post('/user/{id}/follow', 'followUser')->name('follow');
     Route::delete('/user/{id}/unfollow', 'unfollowUser')->name('unfollow');
 });
@@ -178,7 +177,7 @@ Route::controller(OAuthController::class)->group(function () {
 // Direct Messages
 Route::controller(DirectMessageController::class)->group(function(){
     Route::get('/messages', 'showDMs');
-    Route::get('/messages/{id}', 'showMessages');
+    Route::get('/messages/{id}', 'showMessages')->name('messages');
     Route::post('/messages/{id}/createmessage', 'createMessage')->name('createmessage');
     Route::delete('/messages/{id}/deletemessage', 'deleteMessage')->name('deletemessage');
 });

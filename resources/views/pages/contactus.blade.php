@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="container">
+    <div class="container shadow">
         <h1 class="text-center mb-4">Contact Us</h1>
         <p>If you have any questions or inquiries, feel free to contact our team:</p>
         <div class="row justify-content-center">

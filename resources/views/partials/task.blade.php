@@ -1,25 +1,27 @@
-<div class="container-fluid d-flex justify-content-start border border-5 border-primary">
-    <div class="d-flex justify-content-start row">
-        <div class="col flex-grow-1">
+<div class="container-fluid border border-5 border-primary m-3">
+    <div class="row">
+        <div class="col-8">
             <a href="/project/{{ $project->idproject }}/task/{{$task->idtask}}" class="text-dark">
-                <h3>{{$task->name}}</h3>
-                <p>{{$task->status}}</p>
+                <div class="d-flex flex-column">    
+                    <h3>{{$task->name}}</h3>
+                    <p class="flex-grow-1">{{$task->status}}</p>
+                </div>
                 <p>{{$task->description}}</p>
             </a>
         </div>
-        <div class="col-auto d-flex align-items-center">
+        <div class="col-4 d-flex flex-row align-items-center justify-content-end">
             @if($task->isUserAssigned(Auth::user()->getId()) || $task->getProject()->isCoordinator(Auth::user()->getId()))
                 @if($task->status == 'finished')
                     <form action="{{route('uncompletetask')}}" method="POST">
                         @csrf
                         <input type="hidden" name="idtask" value="{{$task->getId()}}">
-                        <button class="btn square check"></button>
+                        <button class="btn btn-primary square check" type="submit"></button>
                     </form>
                 @else
                     <form action="{{route('completetask')}}" method="POST">
                         @csrf
                         <input type="hidden" name="idtask" value="{{$task->getId()}}">
-                        <button class="btn square"></button>
+                        <button class="btn btn-primary square" type="submit"></button>
                     </form>
                 @endif
             @endif

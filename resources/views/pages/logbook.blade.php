@@ -9,9 +9,9 @@
     </div>
     <div style="margin-left: 10%" class="col d-flex flex-column">
         <div class="row">
-            <h1>{{$project->name}}</h1>
+            <h2>{{$project->name}}</h2>
         </div>
-        <div class="row">
+        <div>
             <h3>Logbook</h3>
         </div>
         <div class="row">

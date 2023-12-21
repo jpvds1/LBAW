@@ -2,7 +2,7 @@
 
 @section('content')
 
-    <div class="container">
+    <div class="container shadow">
         <p class="text-center mb-4"><strong>Elevate Your Project Management Experience with TeamUp!</strong></p>
         <h1 class="text-center mb-4">Key Features</h1>
         <p>Welcome to TeamUp!, your all-in-one solution for seamless project management. Dive into a world of efficiency, collaboration, and organization. Below are the main features that make TeamUp! an indispensable tool for your projects:</p>

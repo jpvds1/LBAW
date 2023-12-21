@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-    <div style="display: flex; justify-content: center; align-items: center; height: 100vh;">
-        <h2> Invalid url: Please input a valid url</h2>
+    <div class="border border-4 border-danger w-50 mx-auto my-auto">
+        <h2 class="text-center"> <strong>Invalid url:</strong> Please input a valid url</h2>
     </div>
 @endsection

@@ -11,7 +11,7 @@
                         class="text-dark">Users</a></button>
                 <button type="button" class="btn btn-outline-primary"><a href="/admin/reports"
                         class="text-dark">Reports</a></button>
-                <button type="button" class="btn btn-outline-primary"><a href="/admin/appeals"
+                <button type="button" class="btn btn-outline-primary-checked" disabled><a
                         class="text-dark">Appeals</a></button>
             </div>
         </div>

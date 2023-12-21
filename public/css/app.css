@@ -6,6 +6,16 @@
   --bs-hover: #8c9caa;
   --bs-light: #f8f9fa;
   --bs-danger: #ae2b38;
+  --bs--gray: #f0f0f0;
+}
+.text-primary{
+  color: var(--bs-primary) !important;
+}
+.text-secondary{
+  color: var(--bs-secondary) !important;
+}
+.text-tertiary{
+  color: var(--bs-tertiary) !important;
 }
 .btn{
   font-size: 1.5rem;
@@ -42,15 +52,57 @@
   background-color: var(--bs-tertiary);
   border-color: var(--bs-tertiary);
 }
+.btn-outline-primary{
+  background-color: var(--bs-light) !important;
+  border-color: var(--bs-primary) !important;
+  color: var(--bs-primary) !important;
+}
+.btn-outline-primary-checked{
+  background-color: var(--bs-primary) !important;
+  border-color: var(--bs-primary) !important;
+  color: var(--bs-light) !important;
+}
+.btn-outline-primary:hover{
+  background-color: var(--bs-primary) !important;
+  border-color: var(--bs-primary) !important;
+  color: var(--bs-light) !important;
+}
 
 .bg-primary{
-  background-color: var(--bs-primary);
+  background-color: var(--bs-primary) !important;
 }
 .bg-secondary{
-  background-color: var(--bs-secondary);
+  background-color: var(--bs-secondary) !important;
 }
 .bg-tertiary{
-  background-color: var(--bs-tertiary);
+  background-color: var(--bs-tertiary) !important;
+}
+
+.bg-gray{
+  background-color: var(--bs--gray) !important;
+}
+.min-height-not{
+  min-height: 85vh;
+  margin-bottom: 1rem;
+}
+.min-height-follow{
+  min-height: 75vh;
+  margin-bottom: 0.5rem;
+}
+.min-height-dm{
+  min-height:  87vh;
+}
+.follow_hover:hover{
+  color: var(--bs-tertiary) !important;
+}
+.width-dms{
+  width:15em;
+}
+.width-mess{
+  width: 100%;
+}
+.width-input{
+  width: 50em;
 }
 
 .dropdown-menu{
@@ -66,6 +118,9 @@
 }
 .border-tertiary{
   border-color: var(--bs-tertiary) !important;
+}
+.border-danger{
+  border-color: var(--bs-danger) !important;
 }
 
 .button_letter
@@ -103,6 +158,10 @@ body
   padding-left: 0;
 }
 
+.margin-left{
+  margin-left: 5rem;
+}
+
 main > header 
 {
   display: grid;
@@ -115,7 +174,7 @@ main > header
 }
 
 #content {
-  padding: 1em; /* Add padding to the content section to create space below the fixed header */
+  padding: 1em;
 }
 
 main > header h1 
@@ -137,6 +196,11 @@ main > header span
 
 
 /*home page*/
+#projects {
+  display: grid;
+  grid-template-columns: repeat(1, 5fr);
+  margin-top: 1%;
+}
 
 .grid
 {
@@ -151,20 +215,7 @@ main > header span
   margin-top: 0.5%;
 }
 
-
-#projects .project {
-  margin: 1%;
-  margin-top: 0;
-}
-
 /*each project*/
-.project_info
-{
-  border-style: solid;
-  border-width: 0.1em;
-  border-color: rgb(131, 175, 236);
-}
-
 h3
 {
   color: var(--bs-tertiary) !important;
@@ -204,8 +255,79 @@ h3
 #userinfo {
   min-height: 30em;
 }
+/*edit profile*/
+#editprofile {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/*proj page*/
+.sidebar {
+  margin-top: 4%;
+  position: fixed;
+  width: 10%;
+  top: 0;
+  left: 0;
+}
+
+
+#project {
+  margin-left: 20rem;
+  width: 90%;
+}
+
+/*tasks*/
+#tasks
+{
+    width: 100%;
+    margin-left: 200px;
+}
+#create_task
+{
+    margin-left: 200px;
+}
+#task_details
+{
+    width: 90%;
+    margin-left: 200px;
+    padding: 1em;
+}
+
+.add_space
+{
+    margin-left: 3%;
+}
+
+/*checkmarks*/
+.square {
+  width: 30px;
+  height: 30px;
+  border: none;
+  position: relative;
+}
+
+.square.check::after {
+  content: '\2713';
+  font-size: 20px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+}
+
+/*team*/
+#team
+{
+    margin-left: 200px;
+}
+
 
 /*html*/
+
+.nav-link:hover
+{
+  color: var(--bs-primary) !important;
+}
 
 label {
   font-size: 2rem;
@@ -273,61 +395,4 @@ span a:hover
 }
 #content > form input {
   background-color: white;
-}/*
-@media (max-width: 70em) {
-  #projects {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  main > header {
-    display: grid;
-    grid-template-columns: 1fr auto;
-  }
-  main > header h1 {
-    grid-row-end: span 2;
-  }
 }
-@media (max-width: 40em) {
-  #projects {
-    grid-template-columns: 1fr;
-  }
-}
-@media (max-width: 25em) {
-  body {
-    margin: 0;
-  }
-  main > header {
-    margin: 0;
-    padding: 0.5em;
-  }
-  main > header span {
-    margin: 0;
-  }
-  #content form {
-    margin: 0;
-    max-width: 25em;
-  }
-  article.project {
-    margin: 0;
-    border-bottom: 1px solid rgba(96, 108, 118, 0.4);
-  }
-}
-*/
-/**
-  * Override milligram colors
-  * Some styles might be missing
-  *
-/*
-a.button.button-outline 
-{
-  color:rgb(155, 189, 236);
-}
-a
-{
-  color:  rgb(255, 255, 255);
-}
-input[type=text]:focus,
-input[type=email]:focus,
-input[type=password]:focus {
-  border-color: #9b4dca;
-}
-  */

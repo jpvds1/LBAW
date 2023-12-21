@@ -48,10 +48,6 @@ class UserController extends Controller
             return redirect()->route('appealblockget');
         }
 
-        if($user->blocked == TRUE){
-            return view('pages.blocked');
-        }
-
         $projects = $user->projects;
 
         return view('pages.projects', compact('projects'));

@@ -2,12 +2,12 @@
 
 @section('content')
 
-    <div class="container">
+    <div class="container shadow">
         <h1 class="text-center mb-4">FAQ</h1>
         <div class="accordion accordion-flush" id="accordionFlushExample">
         <div class="accordion-item">
             <h2 class="accordion-header" id="flush-headingOne">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+            <button class="button_letter accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
                 What is TeamUP?
             </button>
             </h2>
@@ -18,7 +18,7 @@
         </div>
         <div class="accordion-item">
             <h2 class="accordion-header" id="flush-headingTwo">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
+            <button class="button_letter accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
                 How can I get started with TeamUP?
             </button>
             </h2>
@@ -30,7 +30,7 @@
         </div>
         <div class="accordion-item">
             <h2 class="accordion-header" id="flush-headingThree">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree">
+            <button class="button_letter accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree">
                 What types of roles are there in TeamUP?
             </button>
             </h2>
@@ -42,7 +42,7 @@
         </div>
         <div class="accordion-item">
             <h2 class="accordion-header" id="flush-headingFour">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseFour" aria-expanded="false" aria-controls="flush-collapseFour">
+            <button class="button_letter accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseFour" aria-expanded="false" aria-controls="flush-collapseFour">
                 How do I contact support for technical assistance?
             </button>
             </h2>
@@ -54,7 +54,7 @@
         </div>
         <div class="accordion-item">
             <h2 class="accordion-header" id="flush-headingFive">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseFive" aria-expanded="false" aria-controls="flush-collapseFive">
+            <button class="button_letter accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseFive" aria-expanded="false" aria-controls="flush-collapseFive">
                 How do I create a project?
             </button>
             </h2>
@@ -66,7 +66,7 @@
         </div>
         <div class="accordion-item">
             <h2 class="accordion-header" id="flush-headingSix">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseSix" aria-expanded="false" aria-controls="flush-collapseSix">
+            <button class="button_letter accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseSix" aria-expanded="false" aria-controls="flush-collapseSix">
                 How do I add members to my project?
             </button>
             </h2>
@@ -78,7 +78,7 @@
         </div>
         <div class="accordion-item">
             <h2 class="accordion-header" id="flush-headingSeven">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseSeven" aria-expanded="false" aria-controls="flush-collapseSeven">
+            <button class="button_letter accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseSeven" aria-expanded="false" aria-controls="flush-collapseSeven">
                 How do I create a task?
             </button>
             </h2>
@@ -90,7 +90,7 @@
         </div>
         <div class="accordion-item">
             <h2 class="accordion-header" id="flush-headingEight">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseEight" aria-expanded="false" aria-controls="flush-collapseEight">
+            <button class="button_letter accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseEight" aria-expanded="false" aria-controls="flush-collapseEight">
                 How do I assign a task to a member?
             </button>
             </h2>
@@ -102,7 +102,7 @@
         </div>
         <div class="accordion-item">
             <h2 class="accordion-header" id="flush-headingNine">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseNine" aria-expanded="false" aria-controls="flush-collapseNine">
+            <button class="button_letter accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseNine" aria-expanded="false" aria-controls="flush-collapseNine">
                 How do i see the logbook
             </button>
             </h2>
@@ -114,7 +114,7 @@
         </div>
         <div class="accordion-item">
             <h2 class="accordion-header" id="flush-headingTen">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTen" aria-expanded="false" aria-controls="flush-collapseTen">
+            <button class="button_letter accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTen" aria-expanded="false" aria-controls="flush-collapseTen">
                 How do I see the forum?
             </button>
             </h2>
@@ -126,7 +126,7 @@
         </div>
         <div class="accordion-item">
             <h2 class="accordion-header" id="flush-headingEleven">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseEleven" aria-expanded="false" aria-controls="flush-collapseEleven">
+            <button class="button_letter accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseEleven" aria-expanded="false" aria-controls="flush-collapseEleven">
                 How do I see the checklist?
             </button>
             </h2>
@@ -138,7 +138,7 @@
         </div>
         <div class="accordion-item">
             <h2 class="accordion-header" id="flush-headingTwelve">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwelve" aria-expanded="false" aria-controls="flush-collapseTwelve">
+            <button class="button_letter accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwelve" aria-expanded="false" aria-controls="flush-collapseTwelve">
                 How do I see the team?
             </button>
             </h2>
@@ -150,7 +150,7 @@
         </div>
         <div class="accordion-item">
             <h2 class="accordion-header" id="flush-headingThirteen">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseThirteen" aria-expanded="false" aria-controls="flush-collapseThirteen">
+            <button class="button_letter accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseThirteen" aria-expanded="false" aria-controls="flush-collapseThirteen">
                 How do I follow a user?
             </button>
             </h2>
@@ -162,7 +162,7 @@
         </div>
         <div class="accordion-item">
             <h2 class="accordion-header" id="flush-headingFourteen">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseFourteen" aria-expanded="false" aria-controls="flush-collapseFourteen">
+            <button class="button_letter accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseFourteen" aria-expanded="false" aria-controls="flush-collapseFourteen">
                 How do I see my messages?
             </button>
             </h2>
@@ -174,7 +174,7 @@
         </div>
         <div class="accordion-item">
             <h2 class="accordion-header" id="flush-headingFifteen">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseFifteen" aria-expanded="false" aria-controls="flush-collapseFifteen">
+            <button class="button_letter accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseFifteen" aria-expanded="false" aria-controls="flush-collapseFifteen">
                 How do I see my notifications?
             </button>
             </h2>
@@ -186,7 +186,7 @@
         </div>
         <div class="accordion-item">
             <h2 class="accordion-header" id="flush-headingsixteen">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapsesixteen" aria-expanded="false" aria-controls="flush-collapsesixteen">
+            <button class="button_letter accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapsesixteen" aria-expanded="false" aria-controls="flush-collapsesixteen">
                 How do I see my profile?
             </button>
             </h2>
@@ -198,7 +198,7 @@
         </div>
         <div class="accordion-item">
             <h2 class="accordion-header" id="flush-headingseventeen">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseseventeen" aria-expanded="false" aria-controls="flush-collapseseventeen">
+            <button class="button_letter accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseseventeen" aria-expanded="false" aria-controls="flush-collapseseventeen">
                 How do I edit my profile?
             </button>
             </h2>
@@ -210,7 +210,7 @@
         </div>
         <div class= "accordion-item">
             <h2 class="accordion-header" id="flush-headingeighteen">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseeighteen" aria-expanded="false" aria-controls="flush-collapseeighteen">
+            <button class="button_letter accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseeighteen" aria-expanded="false" aria-controls="flush-collapseeighteen">
                 How do I delete my profile?
             </button>
             </h2>

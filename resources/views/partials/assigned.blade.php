@@ -1,7 +1,7 @@
-<div class="m_assigned">
+<div class="d-flex flex-row mt-0">
     @if (($task->idauthor == Auth::user()->iduser || $task->isUserAssigned(Auth::user()->iduser)) && $project->archived == FALSE)
-    <p>
-        <a href="/user/{{ $assignment->iduser }}">
+    <p class="p-4 pt-0 pb-0">
+        <a href="/user/{{ $assignment->iduser }}"  >
             {{$assignment->get_user()}}
         </a>
     <article class="unassign">
@@ -9,7 +9,7 @@
             action="{{route('unassignmember', ['idproject' => request('idproject'), 'idtask' => request('idtask'), 'iduser' => $assignment->iduser])}}">
             {{ csrf_field() }}
             @method('DELETE')
-            <button class="unassign" type="submit">Unassign</button>
+            <button class="btn btn-primary button_letter" type="submit">Unassign</button>
         </form>
     </article>
     </p>

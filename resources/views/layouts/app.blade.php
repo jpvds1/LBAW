@@ -16,15 +16,7 @@
         integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
 
     <!-- Styles -->
-    <link href="{{ url('css/milligram.min.css') }}" rel="stylesheet">
-    <link href="{{ url('css/createproject.css') }}" rel="stylesheet">
-    <link href="{{ url('css/proj_info.css') }}" rel="stylesheet">
-    <link href="{{ url('css/login_reg.css') }}" rel="stylesheet">
-    <link href="{{ url('css/profile.css') }}" rel="stylesheet">
-    <link href="{{ url('css/random.css') }}" rel="stylesheet">
-    <link href="{{ url('css/admin.css') }}" rel="stylesheet">
-    <link href="{{ url('css/tasks.css') }}" rel="stylesheet">
-    <link href="{{ url('css/team.css') }}" rel="stylesheet">
+    <link href="{{ url('css/basic.css') }}" rel="stylesheet">
     <link href="{{ url('css/app.css') }}" rel="stylesheet">
     <script type="text/javascript">
         // Fix for Firefox autofocus CSS bug

@@ -2,7 +2,7 @@
 
 @section('content')
     
-    <div class="container">
+    <div class="container shadow">
         <h1 class="text-center mb-4">About Us</h1>
         <section>
             <h2>Our Vision</h2>
