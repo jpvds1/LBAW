@@ -15,6 +15,7 @@
         </div>
         <div class="col">
         <div class="col-3 d-flex flex-column align-items-center border-start border-2 p-5 pt-0 pb-0">
+        <form action="{{route('deletenotification', ['idnotification' => $notification->getId()])}}" method="POST">
                 @csrf
                 @method('DELETE')
                 <input type="hidden" name="idnotification" value="{{$notification->getId()}}">
