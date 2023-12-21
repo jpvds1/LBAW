@@ -342,85 +342,85 @@ Here are the user stories that were implemented in the prototype and some that w
 
 | US Identifier | Name | Module | Priority | Team Members | State |
 | ------------- | ---- | ------ | -------- | ------------ | ----- |
-| US01  | Authentication | M01 | High |AA |  100%  |
-| US02  | Registration | M01 | High |AA |   100%  | 
-| US15  | Logout | M02 | High |AA| 100% |
-| US16  | View Profile Page | M02 | High |AA| 100% |
-| US17  | Edit Profile Page | M02 | High |AA| 100% |
-| US13  | Create Project | M02 | High |AA| 100% |
-| US22  | Home Page | M02 | High |AA| 100% |
-| US14  | View Project | M02 | High |AA| 100% |
-| US39  | Admin Search Users | M07 | High |AA| 100% |
-| US40  | Admin Search Projects | M07 | High |AA| 100% |
-| US33  | Admin View All Projects Details | M08 | High |AA| 100% |
-| US34  | Admin View All Users | M08 | High |AA| 100% |
-| US42  | Create Task | M04 | High |AA| 100% |
-| US43  | Manage Task | M04 | High |AA| 100% |
-| US44  | View Task Details | M04 | High |AA| 100% |
-| US45  | Complete an Assigned Task | M04 | High |AA| 100% |
-| US47  | Search Tasks | M07 | High |AA| 100% |
-| US58  | Invite User to Project | M03 | High |AA| 100% |
-| US03  | Delete Account | M01 | Medium |AA |  100%  |
-| US04  | Recover Password | M01 | Medium |AA|  100%  |
-| US23  | Appeal Unblock | M02 | Medium |AA| 100% |
-| US28  | Filter Projects | M03 | Medium |AA| 100% |
-| US09  | About us Page | M02 | Medium |AA| 100% |
-| US10  | Features Page| M02 | Medium |AA| 100% |
-| US18  | Mark Project as Favorite | M02 | Medium |AA|100% |
-| US19  | Report User | M02 | Medium |AA| 100% |
-| US20  | Report Project | M02 | Medium |AA| 100% |
-| US24  | Personal Notifications | M02 | Medium |AA| 100% |
-| US21  | Profile Picture | M02 | Medium |AA| 100% |
-| US35  | Admin Filter Projects and Users | M08 | Medium |AA| 100% |
-| US39  | View All Reports | M08 | Medium |AA| 100% |
-| US35  | Admin Ban Users | M08 | Medium |AA| 100% |
-| US36  | Admin Delete Users | M08 | Medium |AA| 100% |
-| US38  | Admin Unban Users | M08 | Medium |AA| 100% |
-| US46  | Assign Users to Tasks | M04 | Medium |AA| 100% |
-| US47  | Comment on Tasks | M05 | Medium |AA| 100% |
-| US48  | Leave Project | M03 | Medium |AA| 100% |
-| US49  | View Project Team | M03 | Medium |AA| 100% |
-| US57  | Project notifications | M03 | Medium |AA| 100% |
-| US50  | View Team Member Profile | M03 | Medium |AA| 100% |
-| US59  | Assign new Coordinator | M03 | Medium |AA| 100% |
-| US61  | Edit Project Details | M03 | Medium |AA| 100% |
-| US62  | Remove Project Member | M03 | Medium |AA| 100% |
-| US63  | Archive Project | M03 | Medium |AA| 100% |
-| US05  | Register with Google Api | M01 | Low |AA| 100% |
-| US06  | Login with Google Api | M01 | Low |AA| 100% |
-| US07  | Register with GitHub API|  M01 | Low |AA| 100% |
-| US08  | Login with GitHub API| M01 | Low |AA| 100% | 
-| US11  | FAQ Page| M02 | Low |AA| 100% |
-| US12  | Contact Us Page | M02 | Low |AA| 100% |
-| US21  | Manage Project Invitation | M02 | Low |AA| 100% |
+| US01  | Authentication | M01 | High | Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond |  100%  |
+| US02  | Registration | M01 | High | Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond |   100%  | 
+| US15  | Logout | M02 | High |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US16  | View Profile Page | M02 | High |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US17  | Edit Profile Page | M02 | High |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US13  | Create Project | M02 | High |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US22  | Home Page | M02 | High |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US14  | View Project | M02 | High |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US39  | Admin Search Users | M07 | High |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US40  | Admin Search Projects | M07 | High |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US33  | Admin View All Projects Details | M08 | High |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US34  | Admin View All Users | M08 | High |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US42  | Create Task | M04 | High |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US43  | Manage Task | M04 | High |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US44  | View Task Details | M04 | High |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US45  | Complete an Assigned Task | M04 | High |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US47  | Search Tasks | M07 | High |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US58  | Invite User to Project | M03 | High |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US03  | Delete Account | M01 | Medium |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond |  100%  |
+| US04  | Recover Password | M01 | Medium |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond|  100%  |
+| US23  | Appeal Unblock | M02 | Medium |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US28  | Filter Projects | M03 | Medium |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US09  | About us Page | M02 | Medium |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US10  | Features Page| M02 | Medium |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US18  | Mark Project as Favorite | M02 | Medium |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond|100% |
+| US19  | Report User | M02 | Medium |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US20  | Report Project | M02 | Medium |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US24  | Personal Notifications | M02 | Medium |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US21  | Profile Picture | M02 | Medium |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US35  | Admin Filter Projects and Users | M08 | Medium |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US39  | View All Reports | M08 | Medium |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US35  | Admin Ban Users | M08 | Medium |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US36  | Admin Delete Users | M08 | Medium |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US38  | Admin Unban Users | M08 | Medium |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US46  | Assign Users to Tasks | M04 | Medium |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US47  | Comment on Tasks | M05 | Medium |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US48  | Leave Project | M03 | Medium |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US49  | View Project Team | M03 | Medium |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US57  | Project notifications | M03 | Medium |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US50  | View Team Member Profile | M03 | Medium |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US59  | Assign new Coordinator | M03 | Medium |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US61  | Edit Project Details | M03 | Medium |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US62  | Remove Project Member | M03 | Medium |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US63  | Archive Project | M03 | Medium |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US05  | Register with Google Api | M01 | Low |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US06  | Login with Google Api | M01 | Low |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US07  | Register with GitHub API|  M01 | Low |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US08  | Login with GitHub API| M01 | Low |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% | 
+| US11  | FAQ Page| M02 | Low |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US12  | Contact Us Page | M02 | Low |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US21  | Manage Project Invitation | M02 | Low |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
 | US24  | Statistics Page | M03 | Low |AA| 0% |
-| US24  | View Other's Profile Page | M02 | Low |AA| 100% |
-| US29  | Follow User | M02 | Low |AA| 100% |
-| US30  | Unfollow User | M02 | Low |AA| 100% |
-| US31  | View Following Page | M02 | Low |AA| 100% |
-| US32  | View other user following Page | M02 | Low |AA| 100% |
-| US33  | Follow and unfollow notifications | M02 | Low |AA| 100% |
-| US35  | Private Messages | M02 | Low |AA| 100% |
+| US24  | View Other's Profile Page | M02 | Low |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US29  | Follow User | M02 | Low |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US30  | Unfollow User | M02 | Low |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US31  | View Following Page | M02 | Low |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US32  | View other user following Page | M02 | Low |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US33  | Follow and unfollow notifications | M02 | Low |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US35  | Private Messages | M02 | Low |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
 | US36  | Message Status | M02 | Low |AA| 0% |
-| US37  | Project Categories | M03| Low |AA| 100% |
-| US37  | Admin Delete Projects | M08 | Low |AA| 100% |
-| US40  | View All Appeals | M08 | Low |AA| 100% |
+| US37  | Project Categories | M03| Low |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US37  | Admin Delete Projects | M08 | Low |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US40  | View All Appeals | M08 | Low |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
 | US51  | View Project Timeline | M03 | Low |AA| 0% |
-| US51  | Browse Project Forum | M06 | Low |AA| 100% |
-| US52  | Make a Post in the Forum | M06 | Low |AA| 100% |
+| US51  | Browse Project Forum | M06 | Low |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US52  | Make a Post in the Forum | M06 | Low |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
 | US53  | Edit Post | M03 | Low |AA| 0% |
-| US53  | Delete Post | M03 | Low |AA| 100% |
+| US53  | Delete Post | M03 | Low |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
 | US54  | Checklist | M03 | Low |AA| 0% |
-| US55  | Filter Task | M04 | Low |AA| 100% |
-| US55  | Delete Task | M04 | Low |AA| 100% |
+| US55  | Filter Task | M04 | Low |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US55  | Delete Task | M04 | Low |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
 | US56  | Media on Posts | M06 | Low |AA| 0% |
 | US56  | Files on Posts | M06 | Low |AA| 0% |
-| US56  | Dates on Posts | M06 | Low |AA| 100% |
-| US57  | Dates on Comments | M05 | Low |AA| 100% |
+| US56  | Dates on Posts | M06 | Low |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US57  | Dates on Comments | M05 | Low |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
 | US57  | Backboard | M03 | Low |AA| 0% |
-| US60  | Demote Coordinator | M03 | Low |AA| 100% |
-| US64  | Step Down | M03 | Low |AA| 100% |
-| US65  | Logbook | M03f | Low |AA| 100% |
+| US60  | Demote Coordinator | M03 | Low |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US64  | Step Down | M03 | Low |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
+| US65  | Logbook | M03f | Low |Gonçalo Pinho, Maria Sofia Minnemann, João Dias da Silva, Bruno Drumond| 100% |
 
 ---
 
