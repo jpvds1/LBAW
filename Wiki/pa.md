@@ -331,89 +331,96 @@ This sections identifies the web resources that were implemented in the prototyp
 
 #### 9.1. Libraries Used
 
-- Laravel for the server side management
-- Bootstrap 
-- Pusher
-- Integration
-- Socialite
-
-METER REFERENCIAS E DESCRIÇOES
-
-> Include reference to all the libraries and frameworks used in the product.  
-> Include library name and reference, description of the use, and link to the example where it's used in the product.  
+- [Laravel](https://laravel.com/) for the server side management
+- [Bootstrap](https://getbootstrap.com/) for the responsive design
+- [Pusher](https://pusher.com/) for the notifications
+- [Socialite](https://laravel.com/docs/10.x/socialite) for the external API authentication
 
 #### 9.2 User Stories
 
-> This subsection should include all high and medium priority user stories, sorted by order of implementation. Implementation should be sequential according to the order identified below. 
->
-> If there are new user stories, also include them in this table. 
-> The owner of the user story should have the name in **bold**.
-> This table should be updated when a user story is completed and another one started. 
+Here are the user stories that were implemented in the prototype and some that were not implemented.
 
 | US Identifier | Name | Module | Priority | Team Members | State |
 | ------------- | ---- | ------ | -------- | ------------ | ----- |
-| US01  | Authentication | M01 | High | AA |  100%  |
-| US02  | Registration | M01 | High | AA |   100%  |
-| US03  | Create Project | M02 | High | AA | 100% |
-| US04  | View Project | M02 | High | AA | 100% |
-| US05  | Logout | M02 | High | AA | 100% |
-| US06  | View Profile Page | M02 | High | AA | 100% |
-| US07  | Edit Profile Page | M02 | High | AA | 100% |
-| US08  | Home Page | M02 | High | AA | 100% |
-| US09  | Filter Projects | M03 | Medium | AA | 100% |
-| US10  | About us Page | M02 | Medium | AA | 100% |
-| US11  | Features Page| M02 | Medium | AA | 100% |
-| US12  | Personal Notifications | M02 | Medium | AA | 100% |
-| US13  | Mark Project as Favorite | M02 | Medium | AA | 100% |
-| US14  | Report User | M02 | Medium | AA | 100% |
-| US15  | Report Project | M02 | Medium | AA | 100% |
-| US16  | Manage Project Invitation | M02 | Low | AA | 100% |
-| US17  | Profile Picture | M02 | Medium | AA | 100% |
-| US18  | Project Categories | M03 | Low | AA | 100% |
-| US19  | Leave Project | M03 | Medium | AA | 100% |
-| US20  | View Project Team | M03 | Medium | AA | 100% |
-| US21  | View Team Member Profile | M03 | Medium | AA | 100% |
-| US22  | View Project Timeline | M03 | Low | AA | 0% |
-| US23  | Edit Post | M03 | Low | AA | 0% |
-| US24  | Delete Post | M03 | Low | AA | 100% |
-| US25  | Backboard | M03 | Low | AA | 0% |
-| US26  | Project notifications | M03 | Medium | AA | 100% |
-| US27  | Invite User to Project | M03 | High | AA | 100% |
-| US28  | Assign new Coordinator | M03 | Medium | AA | 100% |
-| US29  | Demote Coordinator | M03 | Low | AA | 100% |
-| US30  | Edit Project Details | M03 | Medium | AA | 100% |
-| US31  | Remove Project Member | M03 | Medium | AA | 100% |
-| US32  | Archive Project | M03 | Medium | AA | 100% |
-| US33  | Step Down | M03 | Low | AA | 100% |
-| US34  | Logbook | M03 | Low | AA | 100% |
-| US35  | Browse Project Forum | M06 | Low | AA | 100% |
-| US36  | Make a Post in the Forum | M06 | Low | AA | 100% |
-| US37  | Media on Posts | M06 | Low | AA | 0% |
-| US38  | Files on Posts | M06 | Low | AA | 0% |
-| US39  | Dates on Posts | M06 | Low | AA | 100% |
-| US40  | Message Status | M02 | Low | AA | 0% |
-| US41  | Filter Task | M04 | Low | AA | 100% |
-| US42  | Delete Task | M04 | Low | AA | 100% |
-| US43  | Comment on Tasks | M05 | Medium | AA | 100% |
-| US44  | Dates on Comments | M05 | Low | AA | 100% |
-| US45  | Create Task | M04 | High | AA | 100% |
-| US46  | Manage Task | M04 | High | AA | 100% |
-| US47  | View Task Details | M04 | High | AA | 100% |
-| US48  | Complete an Assigned Task | M04 | High | AA | 100% |
-| US49  | Assign Users to Tasks | M04 | Medium | AA | 100% |
-| US50  | Search Tasks | M07 | High | AA | 100% |
-| US51  | Admin Search Users | M07 | High | AA | 100% |
-| US52  | Admin Search Projects | M07 | High | AA | 100% |
-| US53  | Admin Filter Projects and Users | M08 | Medium | AA | 100% |
-| US54  | Admin Ban Users | M08 | Medium | AA | 100% |
-| US55  | Admin Delete Users | M08 | Medium | AA | 100% |
-| US56  | Admin Delete Projects | M08 | Low | AA | 100% |
-| US57  | Admin Unban Users | M08 | Medium | AA | 100% |
-| US58  | View All Reports | M08 | Medium | AA | 100% |
-| US59  | View All Appeals | M08 | Low | AA | 100% |
-| US60  | Admin Browse Projects | M08 | High | AA | 100% |
-| US61  | Admin View All Projects Details | M08 | High | AA | 100% |
-| US62  | Admin View All Users | M08 | High | AA | 100% |
+| US01  | Authentication | M01 | High |AA |  100%  |
+| US02  | Registration | M01 | High |AA |   100%  | 
+| US15  | Logout | M02 | High |AA| 100% |
+| US16  | View Profile Page | M02 | High |AA| 100% |
+| US17  | Edit Profile Page | M02 | High |AA| 100% |
+| US13  | Create Project | M02 | High |AA| 100% |
+| US22  | Home Page | M02 | High |AA| 100% |
+| US14  | View Project | M02 | High |AA| 100% |
+| US39  | Admin Search Users | M07 | High |AA| 100% |
+| US40  | Admin Search Projects | M07 | High |AA| 100% |
+| US33  | Admin View All Projects Details | M08 | High |AA| 100% |
+| US34  | Admin View All Users | M08 | High |AA| 100% |
+| US42  | Create Task | M04 | High |AA| 100% |
+| US43  | Manage Task | M04 | High |AA| 100% |
+| US44  | View Task Details | M04 | High |AA| 100% |
+| US45  | Complete an Assigned Task | M04 | High |AA| 100% |
+| US47  | Search Tasks | M07 | High |AA| 100% |
+| US58  | Invite User to Project | M03 | High |AA| 100% |
+| US03  | Delete Account | M01 | Medium |AA |  100%  |
+| US04  | Recover Password | M01 | Medium |AA|  100%  |
+| US23  | Appeal Unblock | M02 | Medium |AA| 100% |
+| US28  | Filter Projects | M03 | Medium |AA| 100% |
+| US09  | About us Page | M02 | Medium |AA| 100% |
+| US10  | Features Page| M02 | Medium |AA| 100% |
+| US18  | Mark Project as Favorite | M02 | Medium |AA|100% |
+| US19  | Report User | M02 | Medium |AA| 100% |
+| US20  | Report Project | M02 | Medium |AA| 100% |
+| US24  | Personal Notifications | M02 | Medium |AA| 100% |
+| US21  | Profile Picture | M02 | Medium |AA| 100% |
+| US35  | Admin Filter Projects and Users | M08 | Medium |AA| 100% |
+| US39  | View All Reports | M08 | Medium |AA| 100% |
+| US35  | Admin Ban Users | M08 | Medium |AA| 100% |
+| US36  | Admin Delete Users | M08 | Medium |AA| 100% |
+| US38  | Admin Unban Users | M08 | Medium |AA| 100% |
+| US46  | Assign Users to Tasks | M04 | Medium |AA| 100% |
+| US47  | Comment on Tasks | M05 | Medium |AA| 100% |
+| US48  | Leave Project | M03 | Medium |AA| 100% |
+| US49  | View Project Team | M03 | Medium |AA| 100% |
+| US57  | Project notifications | M03 | Medium |AA| 100% |
+| US50  | View Team Member Profile | M03 | Medium |AA| 100% |
+| US59  | Assign new Coordinator | M03 | Medium |AA| 100% |
+| US61  | Edit Project Details | M03 | Medium |AA| 100% |
+| US62  | Remove Project Member | M03 | Medium |AA| 100% |
+| US63  | Archive Project | M03 | Medium |AA| 100% |
+| US05  | Register with Google Api | M01 | Low |AA| 100% |
+| US06  | Login with Google Api | M01 | Low |AA| 100% |
+| US07  | Register with GitHub API|  M01 | Low |AA| 100% |
+| US08  | Login with GitHub API| M01 | Low |AA| 100% | 
+| US11  | FAQ Page| M02 | Low |AA| 100% |
+| US12  | Contact Us Page | M02 | Low |AA| 100% |
+| US21  | Manage Project Invitation | M02 | Low |AA| 100% |
+| US24  | Statistics Page | M03 | Low |AA| 0% |
+| US24  | View Other's Profile Page | M02 | Low |AA| 100% |
+| US29  | Follow User | M02 | Low |AA| 100% |
+| US30  | Unfollow User | M02 | Low |AA| 100% |
+| US31  | View Following Page | M02 | Low |AA| 100% |
+| US32  | View other user following Page | M02 | Low |AA| 100% |
+| US33  | Follow and unfollow notifications | M02 | Low |AA| 100% |
+| US35  | Private Messages | M02 | Low |AA| 100% |
+| US36  | Message Status | M02 | Low |AA| 0% |
+| US37  | Project Categories | M03| Low |AA| 100% |
+| US37  | Admin Delete Projects | M08 | Low |AA| 100% |
+| US40  | View All Appeals | M08 | Low |AA| 100% |
+| US51  | View Project Timeline | M03 | Low |AA| 0% |
+| US51  | Browse Project Forum | M06 | Low |AA| 100% |
+| US52  | Make a Post in the Forum | M06 | Low |AA| 100% |
+| US53  | Edit Post | M03 | Low |AA| 0% |
+| US53  | Delete Post | M03 | Low |AA| 100% |
+| US54  | Checklist | M03 | Low |AA| 0% |
+| US55  | Filter Task | M04 | Low |AA| 100% |
+| US55  | Delete Task | M04 | Low |AA| 100% |
+| US56  | Media on Posts | M06 | Low |AA| 0% |
+| US56  | Files on Posts | M06 | Low |AA| 0% |
+| US56  | Dates on Posts | M06 | Low |AA| 100% |
+| US57  | Dates on Comments | M05 | Low |AA| 100% |
+| US57  | Backboard | M03 | Low |AA| 0% |
+| US60  | Demote Coordinator | M03 | Low |AA| 100% |
+| US64  | Step Down | M03 | Low |AA| 100% |
+| US65  | Logbook | M03f | Low |AA| 100% |
 
 ---
 
