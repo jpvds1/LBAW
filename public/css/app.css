@@ -89,6 +89,12 @@
 .follow_hover:hover{
   color: var(--bs-tertiary) !important;
 }
+.width-dms{
+  width:15em;
+}
+.width-mess{
+  width: 100%;
+}
 
 .dropdown-menu{
   font-size: medium;

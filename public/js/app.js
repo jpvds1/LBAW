@@ -146,24 +146,30 @@ function init() {
   if (createMessageForm) {
     createMessageForm.addEventListener('submit', function (event) {
       event.preventDefault();
-
+  
       const formData = new FormData(event.target);
-
+  
       // Create an XMLHttpRequest object
       const xhr = new XMLHttpRequest();
-
+  
       // Set up the request
       xhr.open('POST', event.target.action, true);
       xhr.setRequestHeader('X-CSRF-TOKEN', formData.get('_token')); // Include CSRF token
-
+  
       // Define a callback function to handle the response
       xhr.onload = function () {
         if (xhr.status >= 200 && xhr.status < 300) {
           // Success: append the new message to the messages container
           const data = JSON.parse(xhr.responseText);
           const messagesContainer = document.getElementById('messages');
-          messagesContainer.insertAdjacentHTML('beforeend', data.html);
-
+  
+          // Create a new element for the new message
+          const newMessageElement = document.createElement('div');
+          newMessageElement.innerHTML = data.html;
+  
+          // Insert the new message as the first child in the messages container
+          messagesContainer.insertBefore(newMessageElement, messagesContainer.firstChild);
+  
           // Clear the input field
           event.target.querySelector('input[name="message"]').value = '';
         } else {
@@ -171,12 +177,12 @@ function init() {
           console.error('Error:', xhr.statusText);
         }
       };
-
+  
       // Define a callback function to handle network errors
       xhr.onerror = function () {
         console.error('Network error');
       };
-
+  
       // Send the request with the form data
       xhr.send(formData);
     });

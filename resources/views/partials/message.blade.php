@@ -1,12 +1,7 @@
-<div class="message">
+<div class="message" class="border border-2 border-primary bg-primary">
     <p>{{$message->getSender()->getUsername()}}</p>
     <p>{{$message->getContent()}}</p>
     <p>{{$message->getDate()}}</p>
-    @if($message->getRead())
-        <p>Read</p>
-    @else
-        <p>Unread</p>
-    @endif
     @if(Auth::user()->getId() == $message->getSenderId())
         <div id="deletemessageform">
             <form method="post" action="{{route('deletemessage', ['id' => request('id')])}}">

@@ -67,7 +67,7 @@ class DirectMessageController extends Controller
             $query->where('sender', $authid)->where('receiver', $iduser);
         })->orWhere(function ($query) use ($authid, $iduser) {
             $query->where('sender', $iduser)->where('receiver', $authid);
-        })->limit(10)->orderBy('date', 'asc')->get();
+        })->limit(10)->orderBy('date', 'desc')->get();
 
         return view('pages.messages', ['messages' => $messages, 'users' => $users]);
     }
