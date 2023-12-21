@@ -10,8 +10,7 @@ The objective of this project is the development of a project management product
 
 ### 1. Installation
 
-The final version of the product can be found in the group's Git Lab repository:
-METER LINK PARA A TAG PA NO FIM
+The final version of the product can be found in the group's Git Lab repository [here](https://git.fe.up.pt/lbaw/lbaw2324/lbaw23145/-/tags).
 
 The Docker command to start the image using the production database is:
 ```
@@ -106,7 +105,7 @@ Here is the [HTML Validation]() and the [CSS Validation]()
 
 ### 7. Revisions to the Project
 
-> There were many revisions made:
+There were some changes to the project:
 
 #### Database schema: 
 * There are 4 new attributes in the users table: 'deleted', 'idGoogle', 'idGithub' and 'remember_token';
@@ -171,10 +170,7 @@ Here is the [HTML Validation]() and the [CSS Validation]()
 
 ### 8. Web Resources Specification
 
-> Updated OpenAPI specification in YAML format to describe the final product's web resources.
-
-
-This sections identifys the web resources that were implemented in the prototype.
+This sections identifies the web resources that were implemented in the prototype.
 
 #### Module M01: Authentication
 
@@ -185,12 +181,11 @@ This sections identifys the web resources that were implemented in the prototype
 | R103: Logout Action | GET [/logout](http://lbaw23145.lbaw.fe.up.pt/logout) |
 | R104: Register Form | GET [/register](http://lbaw23145.lbaw.fe.up.pt/register) |
 | R105: Register Action | POST /register |
-| R106: Forgot Passowrd Form | GET [/forgotpassword](METER LINK INTEIRO)|
+| R106: Forgot Passowrd Form | GET [/forgotpassword](http://lbaw23145.lbaw.fe.up.pt/forgotpassword)|
 | R107 Send Email Action | Post /send|
-| R108 Reset Password Form | Get [/resetpassword](METER LINK INTEIRO)|
+| R108 Reset Password Form | Get [/resetpassword]http://lbaw23145.lbaw.fe.up.pt/resetpassword)|
 | R109 New password Action | Post /newpassword |
 
-<p style="text-align: center"> Table X: TeamUP Authenticatoin implementation </p>
 ...
 
 #### Module M02: User
@@ -202,15 +197,24 @@ This sections identifys the web resources that were implemented in the prototype
 | R203: Edit User Profile Form | GET [/editprofile](http://lbaw23145.lbaw.fe.up.pt/) |
 | R204: Edit User Profile Action | POST /editprofile |
 | R205: Delete User Profile Action | POST /deleteprofile |
-| R206: Appeal To Block Form | GET [/appealblock](METER LINK INTEIRO) |
+| R206: Appeal To Block Form | GET [/appealblock](http://lbaw23145.lbaw.fe.up.pt/appealblock) |
 | R207: Appeal To Block Action | POST /appealblock |
-| R208: View Followers | GET [/user/{iduser}/followers](METER LINK INTEIRO) |
-| R209: View Following | GET [/user/{iduser}/following](METER LINK INTEIRO) |
-| R210: Follow User Action | POST /user/{iduser}/follow |
-| R211: Unfollow User Action | POST /user/{iduser}/unfollow | post ou delete ?????
-| R212: Report User Action | POST /user/{iduser}/report | 
+| R208: View Followers and Following | GET [/user/{id}/followers](http://lbaw23145.lbaw.fe.up.pt/user/{id}/followers) |
+| R210: Follow User Action | POST /user/{id}/follow |
+| R211: Unfollow User Action | POST /user/{id}/unfollow |
+| R212: Report User Action | POST /user/{id}/report | 
 | R213: Report Project Action | POST /project/{idproject}/report |
-| R214: Upload Image Action | POST
+| R214: Upload Image Action | POST /file/upload|
+| R215: Get Notificactions | GET [/user/{id}/notifications](http://lbaw23145.lbaw.fe.up.pt/user/{id}/notifications) |
+| R216: Delete Notification | POST /notification/delete/{idnotification} |
+| R217: View Direct Messages | GET [/messages](http://lbaw23145.lbaw.fe.up.pt/messages) |
+| R218: View Direct Messages with User | GET [/messages/{id}](http://lbaw23145.lbaw.fe.up.pt/messages/{id}) |
+| R219: Create Direct Message Action | POST /messages/{id}/createmessage |
+| R220: Delete Direct Message Action | POST /messages/{id}/deletemessage |
+| R221: View About Us Page | GET [/aboutus](http://lbaw23145.lbaw.fe.up.pt/aboutus) |
+| R222: View Main Features Page | GET [/mainfeatures](http://lbaw23145.lbaw.fe.up.pt/mainfeatures) |
+| R223: View Contact Us Page | GET [/contactus](http://lbaw23145.lbaw.fe.up.pt/contactus) |
+| R224: View FAQ Page | GET [/faq](http://lbaw23145.lbaw.fe.up.pt/faq) |
 
 
 ...
@@ -221,22 +225,24 @@ This sections identifys the web resources that were implemented in the prototype
 | ---------------------- | ------------------------------ |
 | R301: Create Project Form | GET [/createproject](http://lbaw23145.lbaw.fe.up.pt/createproject) |
 | R302: Create Project Action | POST /createproject |
-| R303: View Project Details | GET [/project/{idproject}](http://lbaw23145.lbaw.fe.up.pt/project/{id}) |
+| R303: View Project Details | GET [/project/{id}](http://lbaw23145.lbaw.fe.up.pt/project/{id}) |
 | R304: Promote Member Action | POST /project/{idproject}/members/{iduser}/promote |
 | R305: Demote Member Action | POST /project/{idproject}/members/{iduser}/demote |
 | R306: Remove Member Action | POST /project/{idproject}/members/{iduser}/remove |
 | R307: Add Member Action | POST /project/{idproject}/members/{iduser}/add |
 | R308: Add Project to Favorite Action | POST /project/favorite|
 | R309: Remove Project from Favorite Action | POST /project/unfavorite|
-| R310: Delete Project Action Post/delete??? | POST /project/{idproject}/delete|
-| R311: Archive Project Action | POST project/{idproject}/archive| 
-| R312: Edit Project Form | GET [/project/{idproject}/edit](METER LINK INTEIRO)|
-| R313: Edit Project Action | POST /project/{idproject}/edit |
-| R314: View Project Logbook| GET [/project/{id}/logbook](METER LINK INTEIRO)|
-| R315: View Project Forum | GET [/project/{idproject}/forum](METER LINK INTEIRO)|
-| R316: View Project Checklist | GET [/project/{idproject}/checklist](METER LINK INTEIRO) |
-| R317: View Project Members | GET [/project/{idproject}/members](METER LINK INTEIRO) |
-| R318: Leave Project Action | POST /project/{idproject}/members/leave | 
+| R310: Delete Project Action | POST /project/{id}/delete|
+| R311: Archive Project Action | POST project/{id}/archive| 
+| R312: Edit Project Form | GET [/project/{id}/edit](http://lbaw23145.lbaw.fe.up.pt/project/{id}/edit)|
+| R313: Edit Project Action | POST /project/{id}/edit |
+| R314: View Project Logbook| GET [/project/{id}/logbook](http://lbaw23145.lbaw.fe.up.pt/project/{id}/logbook)|
+| R315: View Project Forum | GET [/project/{id}/forum](http://lbaw23145.lbaw.fe.up.pt/project/{id}/forum)|
+| R316: View Project Checklist | GET [/project/{id}/checklist](http://lbaw23145.lbaw.fe.up.pt/project/{id}/checklist) |
+| R317: View Project Members | GET [/project/{id}/members](http://lbaw23145.lbaw.fe.up.pt/project/{id}/members) |
+| R318: Leave Project Action | POST /project/{id}/members/leave | 
+| R319: View Details After Invite | GET [/project/{idproject}/view](http://lbaw23145.lbaw.fe.up.pt/project/{idproject}/view) |
+| R320: Invite User to Project Action | POST /project/{idproject}/members/{iduser}/invite |
 
 
 
@@ -255,9 +261,9 @@ This sections identifys the web resources that were implemented in the prototype
 | R405: Edit Task Form | GET [/project/{idproject}/task/{idtask}/edit](http://lbaw23145.lbaw.fe.up.pt/project/{idproject}/task/{idtask}/edit) |
 | R406: Edit Task Action | POST /project/{idproject}/task/{idtask}/edit |
 | R407: Assign Task Action | POST /project/{idproject}/task/{idtask}/assign |
-| R408: Unassign Task Action | POST /project/{idproject}/task/{idtask}/assign |
-| R409: Complete Task on Checklist Action | POST /task/complete |
-| R410: Uncomplete Task on Checklist | POST /task/uncomplete | 
+| R408: Unassign Task Action | POST /project/{idproject}/task/{idtask}/unassign/{iduser} |
+| R409: Complete Task Action | POST /task/complete |
+| R410: Uncomplete Task Action | POST /task/uncomplete | 
 
 ...
 
@@ -270,12 +276,11 @@ This sections identifys the web resources that were implemented in the prototype
 ...
 
 #### Module M06: Post
-??? deixo aqui ou meto nos projects 
 
 | Web Resource Reference | URL                            |
 | ---------------------- | ------------------------------ |
 | R601: Create Post Action | POST /project/{idproject}/forum |
-| R602: Delete Post Action | POST /project/{idproject}/forum/{idpost}/delete | post ou delete???
+| R602: Delete Post Action | POST /project/{idproject}/forum/{idpost}/delete |
 
 ...
 
@@ -288,9 +293,9 @@ This sections identifys the web resources that were implemented in the prototype
 | R701: Search Users | GET [/searchUser](http://lbaw23145.lbaw.fe.up.pt/searchUser) |
 | R702: Search Projects | GET [/searchProject](http://lbaw23145.lbaw.fe.up.pt/searchProject) |
 | R703: Search Task | GET [/project/{idproject}/searchTask](http://lbaw23145.lbaw.fe.up.pt/project/{idproject}/searchTask) |
-| R704: Admin Search User | GET [/searchUser](METER LINK INTEIRO)|
-| R705: Admin Search Project | GET [/searchProject](METER LINK INTEIRO) |
-| R706: Search Project Member | GET [/project/{idproject}/searchMember](METER LINK INTEIRO)|
+| R704: Admin Search User | GET [/searchUser](http://lbaw23145.lbaw.fe.up.pt/searchUser)|
+| R705: Admin Search Project | GET [/searchProject](http://lbaw23145.lbaw.fe.up.pt/searchProject) |
+| R706: Search Project Member | GET [/project/{idproject}/searchMember](http://lbaw23145.lbaw.fe.up.pt/searchMember)|
 
 
 ...
@@ -301,12 +306,12 @@ This sections identifys the web resources that were implemented in the prototype
 | R801: View admin page | GET [/home](http://lbaw23145.lbaw.fe.up.pt/home)  |
 | R802: Block User Action | POST /user/{id}/block |
 | R803: Unblock User Action | POST /user/{id}/unblock  |
-| R804: View All Users| GET [/admin/users](METER LINK INTEIRO) |
-| R804: View All Projects| GET [/admin/projects](METER LINK INTEIRO) |
-| R804: View Reports | GET [/admin/reports](METER LINK INTEIRO) |
-| R804: View Appeals | GET [/admin/appeals](METER LINK INTEIRO) |
-| R805: Delete an Appeal Action | POST /deleteappeal | post ou delete ???
-| R806: Delete a Report Acton | POST /reports/{idreport}/delete |
+| R804: View All Users| GET [/admin/users](http://lbaw23145.lbaw.fe.up.pt/admin/users) |
+| R804: View All Projects| GET [/admin/projects](http://lbaw23145.lbaw.fe.up.pt/admin/projects) |
+| R804: View Reports | GET [/admin/reports](http://lbaw23145.lbaw.fe.up.pt/admin/reports) |
+| R804: View Appeals | GET [/admin/appeals](http://lbaw23145.lbaw.fe.up.pt/admin/appeals) |
+| R805: Delete an Appeal Action | POST /deleteappeal |
+| R806: Delete a Report Action | POST /reports/{idreport}/delete |
 
 
 ...
@@ -440,9 +445,6 @@ URL to the product: http://lbaw23145.lbaw.fe.up.pt
 
 ## Revision history
 
-Changes made to the first submission:
-1. Item 1
-1. ..
 
 ***
 GROUP23145, 21/12/2023
