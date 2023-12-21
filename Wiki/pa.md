@@ -15,16 +15,14 @@ METER LINK PARA A TAG PA NO FIM
 
 The Docker command to start the image using the production database is:
 ```
-METER O COMANDO
+docker run -it -p 8000:80 --name=lbaw23145 -e DB_DATABASE="lbaw23145" -e DB_SCHEMA="lbaw23145" -e DB_USERNAME="lbaw23145" -e DB_PASSWORD="PkNgQvgl" git.fe.up.pt:5050/lbaw/lbaw23145/lbaw23145
 ```
 
 ### 2. Usage
 
-The final project is available at https://lbaw23145.lbaw.fe.up.pt
+The final project is available at https://lbaw23145.lbaw.fe.up.pt (however you need to be connected to FEUP VPN)
 
 #### 2.1. Administration Credentials
-
-> Administration URL: URL  
 
 | Username | Password |
 | -------- | -------- |
@@ -36,48 +34,44 @@ The final project is available at https://lbaw23145.lbaw.fe.up.pt
 
 | Username  | Password |
 | --------- | -------- |
-| user 1    | password |
-| user 1    | password |
+| test@example.com    | 1234 |
 
 <p style="text-align: center"> Table X: TeamUP User Credentials </p>
 
 
 ### 3. Application Help
-about us concat us FAQ features
 
-All features related to help can be found on the top header. There is the dropdown with the static pages "About us", "FAQ", "Contact us" and "Features" 
+The Help-related features were integrated alongside the primary functionalities from the outset. They are accessible on static pages such as "About Us", "Features", "Contact Us", and "FAQ" (Frequently Asked Questions).
 
-You can açsp access these pages using their url path, for example, "/about"
+You can navigate to these pages via their URL paths, such as "/aboutus", "/mainfeatures", "/contactus", and "/faq" or by utilizing the dedicated "HELP" button strategically positioned within the topbar.
 
-METER IMAGEM
+![help](https://cdn.discordapp.com/attachments/1187456503754530937/1187458279165677598/help.png?ex=6596f5b3&is=658480b3&hm=3310c684a0983684ff014e55f603c5f896bfa883fdc97d7bb2ffce8b9534eb2a&)
 
 <p style="text-align: center"> Figure X: TeamUP Static Pages </p>
 
 On the "About us" page, there is a small description of the product, along with our objectives and motivations.
 
-METER IMAGEM
+![aboutus](https://cdn.discordapp.com/attachments/1187456503754530937/1187456535614476418/aboutus.png?ex=6596f413&is=65847f13&hm=6634b3ebe8f5a6bf43ea12189b54528f095f43fc95fecf880a40fce292f0813b&)
 
 <p style="text-align: center"> Figure X: TeamUP About Us Static Page </p>
 
-On the "FAQ" page there are some common questions and answers.
+On the "FAQ" page there are some common asked questions and answers.
 
-METER IMAGEM
+![faq](https://cdn.discordapp.com/attachments/1187456503754530937/1187456534645592064/faq.png?ex=6596f413&is=65847f13&hm=d6d570dd1ba403edbbd8029b5a3c2baef8372849146d61dcfb535f804966649f&)
 
 <p style="text-align: center"> Figure X: TeamUP FAQ Static Page </p>
 
-On the "Contact us" page there is some information on how to contact the group
+On the "Contact us" page there is some information on how to contact each of the members of the group
 
-METER IMAGEM
+![contactus](https://cdn.discordapp.com/attachments/1187456503754530937/1187458278691704964/contactus.png?ex=6596f5b3&is=658480b3&hm=e5b7e8b99e84e8cd3edf83b3555a3a73670c36b157030d201de72ec83d35b385&)
 
 <p style="text-align: center"> Figure X: TeamUP Contact Us Static Page </p>
 
-On the "Features" page there is list of the implemented features.
+On the "Features" page there is list of the implemented features of the website.
 
-METER IMAGEM
+![features](https://cdn.discordapp.com/attachments/1187456503754530937/1187456535186649108/features.png?ex=6596f413&is=65847f13&hm=ba7a5b3a254eb5832af622ab91dc3091d421bb8f763bd8de43e836620b3e5031&)
 
 <p style="text-align: center"> Figure X: TeamUP Features Static Page </p>
-
-MAYBE ERROR/SUCCESS MESSAGES???
 
 ### 4. Input Validation
 
@@ -331,7 +325,7 @@ This sections identifys the web resources that were implemented in the prototype
 
 #### 9.1. Libraries Used
 
-- Laravel  for the server side management
+- Laravel for the server side management
 - Bootstrap 
 - Pusher
 - Integration
@@ -356,66 +350,71 @@ METER REFERENCIAS E DESCRIÇOES
 | US02  | Registration |  | High | |   100%  | 
 | US03  | Delete Account |  | Medium | |  100%  |  TANTO USER CM ADMIN PODEM Q MODULE POR ????
 | US04  | Recover Password |  | Medium |  100%  |
-| US04  | Register with Google Api |  | Low |100% |
-| US04  | Login with Google Api |  | Low | 100% |
-| US04  | About us Page |  | Medium | 100% |
-| US04  | Features |  | Medium | 100% |
-| US04  | FAQ |  | Low | 100% |
-| US04  | Contact us |  | Low | 100% |
-| US04  | Create Project |  | High | 100% |
-| US04  | View Project |  | High | 100% |
-| US04  | Logout |  | High | 100% |
-| US04  | View Profile Page |  | High | 100% |
-| US04  | Edit Profile Page |  | High | 100% |
-| US04  | Mark Project as Favorite |  | Medium | 100% |
-| US04  | Delete Project |  | Low | 100% |
-| US04  | Report User |  | Medium | 100% |
-| US04  | Report Project |  | Medium | 100% |
-| US04  | Profile Picture |  | Medium | 100% |
-| US04  | Home Page |  | High | 100% |
-| US04  | Appeal Unblock |  | Medium | 100% |
-| US04  | View Other's Profile Page |  | Low | 100% |
-| US04  | Follow User |  | Low | 100% |
-| US04  | Unfollow User |  | Low | 100% |
-| US04  | View Followers Page |  | Low | 100% |
-| US04  | View Following Page |  | Low | 100% |
-| US04  | View other user followers Page |  | Low | 100% |
-| US04  | View other user following Page |  | Low | 100% |
-| US04  | Project Categories |  | Low | 100% |
-| US04  | Admin Browse Projects |  | High | 100% |
-| US04  | Admin View All Projects Details |  | High | 100% |
-| US04  | Admin View All Users |  | High | 100% |
-| US04  | Admin Ban Users |  | Medium | 100% |
-| US04  | Admin Delete Users |  | Medium | 100% |
-| US04  | Admin Delete Projects |  | Low | 100% |
-| US04  | Admin Unban Users |  | Medium | 100% |
-| US04  | View All reports |  | Medium | 100% |
-| US04  | View All Appeals |  | Low | 100% |
-| US04  | Appeal to Ban |  | Low | 100% |
-| US04  | Create Task |  | High | 100% |
-| US04  | Manage Task |  | High | 100% |
-| US04  | View Task Details |  | High | 100% |
-| US04  | Complete an Assigned Task |  | High | 100% |
-| US04  | Assign Users to TAsks |  | Medium | 100% |
-| US04  | Comment on Tasks |  | Medium | 100% |
-| US04  | Leave Project |  | Medium | 100% |
-| US04  | View Project Team |  | Medium | 100% |
-| US04  | View Team Member Profile |  | Medium | 100% |
-| US04  | Browse Project Forum |  | Low | 100% |
-| US04  | Make a Post in the Forum |  | Low | 100% |
-| US04  | Delete Post |  | Low | 100% |
-| US04  | Checklist |  | Low | 100% |
-| US04  | Delete Task |  | Low | 100% |
-| US04  | Dates on Posts |  | Low | 100% |
-| US04  | Dates on Comments |  | Low | 100% |
-| US04  | Add User to Project |  | High | 100% |
-| US04  | Assign new Coordinator |  | Medium | 100% |
-| US04  | Demote Coordinator |  | Low | 100% |
-| US04  | Edit Project Details |  | Medium | 100% |
-| US04  | Remove Project Member |  | Medium | 100% |
-| US04  | Archive Project |  | Medium | 100% |
-| US04  | Step Down |  | Low | 100% |
-| US04  | Logbook |  | Low | 100% |
+| US05  | Register with Google Api |  | Low |100% |
+| US06  | Login with Google Api |  | Low | 100% |
+| US07   | Register with GitHub API   | Low      |
+| US08   | Login with GitHub API      | Low      | 
+| US09  | About us Page |  | Medium | 100% |
+| US10  | Main Features |  | Medium | 100% |
+| US11  | FAQ |  | Low | 100% |
+| US12  | Contact us |  | Low | 100% |
+| US13  | Create Project |  | High | 100% |
+| US14  | View Project |  | High | 100% |
+| US15  | Logout |  | High | 100% |
+| US16  | View Profile Page |  | High | 100% |
+| US17  | Edit Profile Page |  | High | 100% |
+| US18  | Mark Project as Favorite |  | Medium | 100% |
+| US19  | Report User |  | Medium | 100% |
+| US20  | Report Project |  | Medium | 100% |
+| US21       | Manage Project Invitation | Low      | As an authenticated user, I want to manage project invitations, so that I can accept or deny invitations from other users. 
+| US21  | Profile Picture |  | Medium | 100% |
+| US22  | Home Page |  | High | 100% |
+| US24        | Personal Notifications | Medium      | As an authenticated user, I want to receive notifications about my account, so that I can stay up-to-date with any changes or updates. |
+| US23  | Appeal Unblock |  | Medium | 100% |
+| US24  | View Other's Profile Page |  | Low | 100% |
+| US28       | Filter Projects | Low      | As an authenticated user, I want to have the ability to filter the projects I belong to, so that I can easily find and access the projects I'm looking for. |
+| US30       | Delete Account | Low      | As an authenticated user, I want to be able to delete my own account, so that I can permanently remove my personal data and information from the website. |
+| US25  | Follow User |  | Low | 100% |
+| US26  | Unfollow User |  | Low | 100% |
+| US34       | Started Following Notification | Low      | As an authenticated user, I want to receive a notification when another user follows me, so that I can stay up-to-date with who's following my account. |
+| US37       | Unfollow Notification | Low      | As an authenticated user, I want to receive a notification when another user unfollows me, so that I can be aware of the changes in my social network. |
+| US28  | View Following Page |  | Low | 100% |
+| US30  | View other user following Page |  | Low | 100% |
+| US31  | Project Categories |  | Low | 100% |
+| US32  | Admin Browse Projects |  | High | 100% |
+| US33  | Admin View All Projects Details |  | High | 100% |
+| US34  | Admin View All Users |  | High | 100% |
+| US35  | Admin Ban Users |  | Medium | 100% |
+| US36  | Admin Delete Users |  | Medium | 100% |
+| US37  | Admin Delete Projects |  | Low | 100% |
+| US38  | Admin Unban Users |  | Medium | 100% |
+| US39  | View All reports |  | Medium | 100% |
+| US40  | View All Appeals |  | Low | 100% |
+| US41  | Appeal to Ban |  | Low | 100% |
+| US42  | Create Task |  | High | 100% |
+| US43  | Manage Task |  | High | 100% |
+| US44  | View Task Details |  | High | 100% |
+| US45  | Complete an Assigned Task |  | High | 100% |
+| US46  | Assign Users to TAsks |  | Medium | 100% |
+| US47  | Comment on Tasks |  | Medium | 100% |
+| US48  | Leave Project |  | Medium | 100% |
+| US49  | View Project Team |  | Medium | 100% |
+| US50  | View Team Member Profile |  | Medium | 100% |
+| US51  | Browse Project Forum |  | Low | 100% |
+| US52  | Make a Post in the Forum |  | Low | 100% |
+| US53  | Delete Post |  | Low | 100% |
+| US54  | Checklist |  | Low | 100% |
+| US55  | Delete Task |  | Low | 100% |
+| US56  | Dates on Posts |  | Low | 100% |
+| US57  | Dates on Comments |  | Low | 100% |
+| US58  | Add User to Project |  | High | 100% |
+| US59  | Assign new Coordinator |  | Medium | 100% |
+| US60  | Demote Coordinator |  | Low | 100% |
+| US61  | Edit Project Details |  | Medium | 100% |
+| US62  | Remove Project Member |  | Medium | 100% |
+| US63  | Archive Project |  | Medium | 100% |
+| US64  | Step Down |  | Low | 100% |
+| US65  | Logbook |  | Low | 100% |
 
 
 
