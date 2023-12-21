@@ -22,21 +22,27 @@ docker run -it -p 8000:80 --name=lbaw23145 -e DB_DATABASE="lbaw23145" -e DB_SCHE
 
 The final project is available at https://lbaw23145.lbaw.fe.up.pt (however you need to be connected to FEUP VPN)
 
+mailtrap credentials:
+email: cobena3802@arensus.com
+pass: lbaw23145
+
 #### 2.1. Administration Credentials
 
 | Username | Password |
 | -------- | -------- |
 | user1@example.com   | 1234 |
 
-<p style="text-align: center"> Table X: TeamUP Administration Credentials  </p>
+<p style="text-align: center"> Table 1: TeamUP Administration Credentials  </p>
 
 #### 2.2. User Credentials
 
 | Username  | Password |
 | --------- | -------- |
-| test@example.com    | 1234 |
+|EmilyJohnson23@gmail.com | MCS2fYrwcmkI43a |
+|AlexSmith42@gmail.com | dgL0tuNDTtNti7T |
 
-<p style="text-align: center"> Table X: TeamUP User Credentials </p>
+
+<p style="text-align: center">Table 2: TeamUP User Credentials </p>
 
 
 ### 3. Application Help
@@ -47,61 +53,56 @@ You can navigate to these pages via their URL paths, such as "/aboutus", "/mainf
 
 ![help](https://cdn.discordapp.com/attachments/1187456503754530937/1187458279165677598/help.png?ex=6596f5b3&is=658480b3&hm=3310c684a0983684ff014e55f603c5f896bfa883fdc97d7bb2ffce8b9534eb2a&)
 
-<p style="text-align: center"> Figure X: TeamUP Static Pages </p>
+<p style="text-align: center"> Figure 1: TeamUP Static Pages </p>
 
 On the "About us" page, there is a small description of the product, along with our objectives and motivations.
 
 ![aboutus](https://cdn.discordapp.com/attachments/1187456503754530937/1187456535614476418/aboutus.png?ex=6596f413&is=65847f13&hm=6634b3ebe8f5a6bf43ea12189b54528f095f43fc95fecf880a40fce292f0813b&)
 
-<p style="text-align: center"> Figure X: TeamUP About Us Static Page </p>
+<p style="text-align: center"> Figure 2: TeamUP About Us Static Page </p>
 
 On the "FAQ" page there are some common asked questions and answers.
 
 ![faq](https://cdn.discordapp.com/attachments/1187456503754530937/1187456534645592064/faq.png?ex=6596f413&is=65847f13&hm=d6d570dd1ba403edbbd8029b5a3c2baef8372849146d61dcfb535f804966649f&)
 
-<p style="text-align: center"> Figure X: TeamUP FAQ Static Page </p>
+<p style="text-align: center"> Figure 3: TeamUP FAQ Static Page </p>
 
 On the "Contact us" page there is some information on how to contact each of the members of the group
 
 ![contactus](https://cdn.discordapp.com/attachments/1187456503754530937/1187458278691704964/contactus.png?ex=6596f5b3&is=658480b3&hm=e5b7e8b99e84e8cd3edf83b3555a3a73670c36b157030d201de72ec83d35b385&)
 
-<p style="text-align: center"> Figure X: TeamUP Contact Us Static Page </p>
+<p style="text-align: center"> Figure 4: TeamUP Contact Us Static Page </p>
 
 On the "Features" page there is list of the implemented features of the website.
 
 ![features](https://cdn.discordapp.com/attachments/1187456503754530937/1187456535186649108/features.png?ex=6596f413&is=65847f13&hm=ba7a5b3a254eb5832af622ab91dc3091d421bb8f763bd8de43e836620b3e5031&)
 
-<p style="text-align: center"> Figure X: TeamUP Features Static Page </p>
+<p style="text-align: center"> Figure 5: TeamUP Features Static Page </p>
 
 ### 4. Input Validation
 
 For back-end input validation we took advantage of the Illuminate\Http\Request package to use the validate method to employ different types of form validation. We also took advantage of the Illuminate\Support\Facades\Validator to validate Urls, in case the user tries to input an invalid url, for example: ```user/trytobreak```
 
 ![](/Images/Backendformvalidation.png)
-<p style="text-align: center"> Figure 1: Back-end Form Validation </p>
+<p style="text-align: center"> Figure 6: Back-end Form Validation </p>
 
 
 ![](/Images/backendurlvalidation.png)
-<p style="text-align: center"> Figure 1: Back-end Url Validation </p>
+<p style="text-align: center"> Figure 7: Back-end Url Validation </p>
 
 For front-end we used the ```required``` keywork on certain inputs so that the user could not so a certain action without filling some inputs, for example, a user cannot create an account if the boxes for username, email, password and confirm password are empty.
 
 ![](/Images/frontendvalidation.png)
-<p style="text-align: center"> Figure 1: Front-end Validation </p>
+<p style="text-align: center"> Figure 8: Front-end Validation </p>
 
 ### 5. Check Accessibility and Usability
 
-> Provide the results of accessibility and usability tests using the following checklists. Include the results as PDF files in the group's repository. Add individual links to those files here.
->
-> Accessibility: https://ux.sapo.pt/checklists/acessibilidade/  
-> Usability: https://ux.sapo.pt/checklists/usabilidade/  
+Here is the [Accessibility Validation](): 13/18
+And the [Usability Validation](): 17/28
 
 ### 6. HTML & CSS Validation
 
-> Provide the results of the validation of the HTML and CSS code using the following tools. Include the results as PDF files in the group's repository. Add individual links to those files here.
->   
-> HTML: https://validator.w3.org/nu/  
-> CSS: https://jigsaw.w3.org/css-validator/  
+Here is the [HTML Validation]() and the [CSS Validation]()
 
 ### 7. Revisions to the Project
 
@@ -114,7 +115,7 @@ For front-end we used the ```required``` keywork on certain inputs so that the u
 * 4 new notification types: 'direct_message', 'coordinator change demoted', 'coordinator change promoted' e 'invite';
 
 #### Triggers
-O jpvds deu delete a alguns por isso ya dizer quais e que ele deu delete.
+* Removed 6 triggers: check_coordinator(),task_assignement_authorization(), promote_to_coordinator_authorization(), coordinator_can_delete_project(), author_or_coordinator_can_delete_task(), delete_comments_on_task_delete(), post_fts();
 
 #### Routes
 * **/deleteprofile**, to delete a user account;
@@ -414,15 +415,16 @@ METER REFERENCIAS E DESCRIÇOES
 
 ## A10: Presentation
  
-> This artifact corresponds to the presentation of the product.
+This section has the presentation of the product and the video presentation
 
 ### 1. Product presentation
 
-> Brief presentation of the product and its main features (2 paragraphs max).  
->
-> URL to the product: http://lbawYYgg.lbaw.fe.up.pt  
->
-> Slides used during the presentation should be added, as a PDF file, to the group's repository and linked to here.
+TeamUp is a Project Management Website that is dedicated to simplify the way teams collaborate, plan and execute projects. Our intuitive design and powerfull features will make team management effortless as team members will be able to share information and communicate with ease while keeping track of their tasks, ensuring the workflow is as straightforward as possible.
+
+TeamUp is made with HTML for the structure, CSS for the styling, Javascript for the interactivity, PHP for the dynamic pages, Laravel for the server side management, Bootstrap for the responsive design, PostgreSQL for the database, Ajax for seamless interactivity, Pusher for the notifications and Socialite for the external API authentication.
+
+URL to the product: http://lbaw23145.lbaw.fe.up.pt
+
 
 
 ### 2. Video presentation
@@ -443,7 +445,7 @@ Changes made to the first submission:
 1. ..
 
 ***
-GROUPYYgg, 21/12/2023
+GROUP23145, 21/12/2023
 
 * Bruno Pinto da Silva Drumond - up201202666@up.pt
 * Gonçalo Pedro Nadais de Pinho - up202108672@up.pt
