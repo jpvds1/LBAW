@@ -75,7 +75,7 @@ On the "Features" page there is list of the implemented features of the website.
 
 ### 4. Input Validation
 
-> For back-end input validation we took advantage of the Illuminate\Http\Request package to use the validate method to employ different types of form validation. We also took advantage of the Illuminate\Support\Facades\Validator to validate Urls, in case the user tries to input an invalid url, for example: ```user/trytobreak```
+For back-end input validation we took advantage of the Illuminate\Http\Request package to use the validate method to employ different types of form validation. We also took advantage of the Illuminate\Support\Facades\Validator to validate Urls, in case the user tries to input an invalid url, for example: ```user/trytobreak```
 
 ![](/Images/Backendformvalidation.png)
 <p style="text-align: center"> Figure 1: Back-end Form Validation </p>
@@ -84,7 +84,7 @@ On the "Features" page there is list of the implemented features of the website.
 ![](/Images/backendurlvalidation.png)
 <p style="text-align: center"> Figure 1: Back-end Url Validation </p>
 
-> For front-end we used the ```required``` keywork on certain inputs so that the user could not so a certain action without filling some inputs, for example, a user cannot create an account if the boxes for username, email, password and confirm password are empty.
+For front-end we used the ```required``` keywork on certain inputs so that the user could not so a certain action without filling some inputs, for example, a user cannot create an account if the boxes for username, email, password and confirm password are empty.
 
 ![](/Images/frontendvalidation.png)
 <p style="text-align: center"> Figure 1: Front-end Validation </p>
@@ -346,90 +346,68 @@ METER REFERENCIAS E DESCRIÇOES
 
 | US Identifier | Name | Module | Priority | Team Members | State |
 | ------------- | ---- | ------ | -------- | ------------ | ----- |
-| US01  | Authentication |  | High | |  100%  |
-| US02  | Registration |  | High | |   100%  | 
-| US03  | Delete Account |  | Medium | |  100%  |
-| US04  | Recover Password |  | Medium |  100%  |
-| US05  | Register with Google Api |  | Low |100% |
-| US06  | Login with Google Api |  | Low | 100% |
-| US07   | Register with GitHub API   | Low      |
-| US08   | Login with GitHub API      | Low      | 
-| US09  | About us Page |  | Medium | 100% |
-| US10  | Features Page|  | Medium | 100% |
-| US11  | FAQ Page|  | Low | 100% |
-| US12  | Contact Us Page |  | Low | 100% |
-| US13  | Create Project |  | High | 100% |
-| US14  | View Project |  | High | 100% |
-| US15  | Logout |  | High | 100% |
-| US16  | View Profile Page |  | High | 100% |
-| US17  | Edit Profile Page |  | High | 100% |
-| US18  | Mark Project as Favorite |  | Medium | 100% |
-| US19  | Report User |  | Medium | 100% |
-| US20  | Report Project |  | Medium | 100% |
-| US21  | Manage Project Invitation | | Low | 100% |
-| US21  | Profile Picture |  | Medium | 100% |
-| US22  | Home Page |  | High | 100% |
-| US24  | Personal Notifications | | Medium | 100% |
-| US23  | Appeal Unblock |  | Medium | 100% |
-| US24  | Statistics Page |  | Low | 0% |
-| US24  | View Other's Profile Page |  | Low | 100% |
-| US28  | Filter Projects | Low | As an authenticated user, I want to have the ability to filter the projects I belong to, so that I can easily find and access the projects I'm looking for. |
-| US30       | Delete Account | Low      | As an authenticated user, I want to be able to delete my own account, so that I can permanently remove my personal data and information from the website. |
-| US25  | Follow User |  | Low | 100% |
-| US26  | Unfollow User |  | Low | 100% |
-| US34       | Started Following Notification | Low      | As an authenticated user, I want to receive a notification when another user follows me, so that I can stay up-to-date with who's following my account. |
-| US37       | Unfollow Notification | Low      | As an authenticated user, I want to receive a notification when another user unfollows me, so that I can be aware of the changes in my social network. |
-| US28  | View Following Page |  | Low | 100% |
-| US30  | View other user following Page |  | Low | 100% |
-| US31  | Project Categories |  | Low | 100% |
-| US32  | Admin Browse Projects |  | High | 100% |
-| US33  | Admin View All Projects Details |  | High | 100% |
-| US34  | Admin View All Users |  | High | 100% |
-| US35  | Admin Ban Users |  | Medium | 100% |
-| US36  | Admin Delete Users |  | Medium | 100% |
-| US37  | Admin Delete Projects |  | Low | 100% |
-| US38  | Admin Unban Users |  | Medium | 100% |
-| US39  | View All reports |  | Medium | 100% |
-| US40  | View All Appeals |  | Low | 100% |
-| US41  | Appeal to Ban |  | Low | 100% |
-| US42  | Create Task |  | High | 100% |
-| US43  | Manage Task |  | High | 100% |
-| US44  | View Task Details |  | High | 100% |
-| US45  | Complete an Assigned Task |  | High | 100% |
-| US46  | Assign Users to TAsks |  | Medium | 100% |
-| US47  | Comment on Tasks |  | Medium | 100% |
-| US48  | Leave Project |  | Medium | 100% |
-| US49  | View Project Team |  | Medium | 100% |
-| US50  | View Team Member Profile |  | Medium | 100% |
-| US51  | Browse Project Forum |  | Low | 100% |
-| US52  | Make a Post in the Forum |  | Low | 100% |
-| US53  | Delete Post |  | Low | 100% |
-| US54  | Checklist |  | Low | 100% |
-| US55  | Delete Task |  | Low | 100% |
-| US56  | Dates on Posts |  | Low | 100% |
-| US57  | Dates on Comments |  | Low | 100% |
-| US58  | Add User to Project |  | High | 100% |
-| US59  | Assign new Coordinator |  | Medium | 100% |
-| US60  | Demote Coordinator |  | Low | 100% |
-| US61  | Edit Project Details |  | Medium | 100% |
-| US62  | Remove Project Member |  | Medium | 100% |
-| US63  | Archive Project |  | Medium | 100% |
-| US64  | Step Down |  | Low | 100% |
-| US65  | Logbook |  | Low | 100% |
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+| US01  | Authentication | M01 | High | AA |  100%  |
+| US02  | Registration | M01 | High | AA |   100%  |
+| US03  | Create Project | M02 | High | AA | 100% |
+| US04  | View Project | M02 | High | AA | 100% |
+| US05  | Logout | M02 | High | AA | 100% |
+| US06  | View Profile Page | M02 | High | AA | 100% |
+| US07  | Edit Profile Page | M02 | High | AA | 100% |
+| US08  | Home Page | M02 | High | AA | 100% |
+| US09  | Filter Projects | M03 | Medium | AA | 100% |
+| US10  | About us Page | M02 | Medium | AA | 100% |
+| US11  | Features Page| M02 | Medium | AA | 100% |
+| US12  | Personal Notifications | M02 | Medium | AA | 100% |
+| US13  | Mark Project as Favorite | M02 | Medium | AA | 100% |
+| US14  | Report User | M02 | Medium | AA | 100% |
+| US15  | Report Project | M02 | Medium | AA | 100% |
+| US16  | Manage Project Invitation | M02 | Low | AA | 100% |
+| US17  | Profile Picture | M02 | Medium | AA | 100% |
+| US18  | Project Categories | M03 | Low | AA | 100% |
+| US19  | Leave Project | M03 | Medium | AA | 100% |
+| US20  | View Project Team | M03 | Medium | AA | 100% |
+| US21  | View Team Member Profile | M03 | Medium | AA | 100% |
+| US22  | View Project Timeline | M03 | Low | AA | 0% |
+| US23  | Edit Post | M03 | Low | AA | 0% |
+| US24  | Delete Post | M03 | Low | AA | 100% |
+| US25  | Backboard | M03 | Low | AA | 0% |
+| US26  | Project notifications | M03 | Medium | AA | 100% |
+| US27  | Invite User to Project | M03 | High | AA | 100% |
+| US28  | Assign new Coordinator | M03 | Medium | AA | 100% |
+| US29  | Demote Coordinator | M03 | Low | AA | 100% |
+| US30  | Edit Project Details | M03 | Medium | AA | 100% |
+| US31  | Remove Project Member | M03 | Medium | AA | 100% |
+| US32  | Archive Project | M03 | Medium | AA | 100% |
+| US33  | Step Down | M03 | Low | AA | 100% |
+| US34  | Logbook | M03 | Low | AA | 100% |
+| US35  | Browse Project Forum | M06 | Low | AA | 100% |
+| US36  | Make a Post in the Forum | M06 | Low | AA | 100% |
+| US37  | Media on Posts | M06 | Low | AA | 0% |
+| US38  | Files on Posts | M06 | Low | AA | 0% |
+| US39  | Dates on Posts | M06 | Low | AA | 100% |
+| US40  | Message Status | M02 | Low | AA | 0% |
+| US41  | Filter Task | M04 | Low | AA | 100% |
+| US42  | Delete Task | M04 | Low | AA | 100% |
+| US43  | Comment on Tasks | M05 | Medium | AA | 100% |
+| US44  | Dates on Comments | M05 | Low | AA | 100% |
+| US45  | Create Task | M04 | High | AA | 100% |
+| US46  | Manage Task | M04 | High | AA | 100% |
+| US47  | View Task Details | M04 | High | AA | 100% |
+| US48  | Complete an Assigned Task | M04 | High | AA | 100% |
+| US49  | Assign Users to Tasks | M04 | Medium | AA | 100% |
+| US50  | Search Tasks | M07 | High | AA | 100% |
+| US51  | Admin Search Users | M07 | High | AA | 100% |
+| US52  | Admin Search Projects | M07 | High | AA | 100% |
+| US53  | Admin Filter Projects and Users | M08 | Medium | AA | 100% |
+| US54  | Admin Ban Users | M08 | Medium | AA | 100% |
+| US55  | Admin Delete Users | M08 | Medium | AA | 100% |
+| US56  | Admin Delete Projects | M08 | Low | AA | 100% |
+| US57  | Admin Unban Users | M08 | Medium | AA | 100% |
+| US58  | View All Reports | M08 | Medium | AA | 100% |
+| US59  | View All Appeals | M08 | Low | AA | 100% |
+| US60  | Admin Browse Projects | M08 | High | AA | 100% |
+| US61  | Admin View All Projects Details | M08 | High | AA | 100% |
+| US62  | Admin View All Users | M08 | High | AA | 100% |
 
 ---
 
@@ -465,8 +443,9 @@ Changes made to the first submission:
 1. ..
 
 ***
-GROUPYYgg, DD/MM/20YY
+GROUPYYgg, 21/12/2023
 
-* Group member 1 name, email (Editor)
-* Group member 2 name, email
-* ...
+* Bruno Pinto da Silva Drumond - up201202666@up.pt
+* Gonçalo Pedro Nadais de Pinho - up202108672@up.pt
+* João Pacheco Veiga Dias da Silva - up202108713@up.pt
+* Maria Sofia Vasconcelos e Sousa Minnemann - up202007342@up.pt (Editor)
