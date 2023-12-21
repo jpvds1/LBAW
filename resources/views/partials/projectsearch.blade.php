@@ -18,20 +18,20 @@
                     @if (!Auth::user()->getAdmin())
                     <li class="dropdown-item">
                         <input type="checkbox" id="favorite" name="favorite">
-                        <label for="archived">Favorite</label>
+                        <label for="favorite">Favorite</label>
                     </li>
                     <li class="dropdown-item">
                         <input type="checkbox" id="notfavorite" name="notfavorite">
-                        <label for="archived">Not Favorite</label>
+                        <label for="favorite">Not Favorite</label>
                     </li>
                     @else
                     <li class="dropdown-item">
-                        <input type="checkbox" id="favorite" name="favorite" style="display:none">
-                        <label for="archived">Favorite</label>
+                        <input type="checkbox" id="favorite" name="favorite" style="display:none" disabled>
+                        <label for="favorite">Favorite</label>
                     </li>
                     <li class="dropdown-item">
-                        <input type="checkbox" id="notfavorite" name="notfavorite" style="display:none">
-                        <label for="archived">Not Favorite</label>
+                        <input type="checkbox" id="notfavorite" name="notfavorite" style="display:none" disabled>
+                        <label for="favorite" >Not Favorite</label>
                     </li>
                     @endif
                     <li class="dropdown-item">

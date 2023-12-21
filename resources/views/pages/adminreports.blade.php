@@ -9,7 +9,7 @@
                         class="text-dark">Projects</a></button>
                 <button type="button" class="btn btn-outline-primary"><a href="/admin/users"
                         class="text-dark">Users</a></button>
-                <button type="button" class="btn btn-outline-primary"><a href="/admin/reports"
+                <button type="button" class="btn btn-outline-primary-checked" disabled><a
                         class="text-dark">Reports</a></button>
                 <button type="button" class="btn btn-outline-primary"><a href="/admin/appeals"
                         class="text-dark">Appeals</a></button>
