@@ -31,7 +31,7 @@
                     </li>
                     <li class="dropdown-item">
                         <input type="checkbox" id="notfavorite" name="notfavorite" style="display:none" disabled>
-                        <label for="favorite" >Not Favorite</label>
+                        <label for="favorite">Not Favorite</label>
                     </li>
                     @endif
                     <li class="dropdown-item">

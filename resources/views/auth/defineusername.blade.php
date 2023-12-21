@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-
+<div class=" p-4 border border-2 border-primary w-50 mx-auto">
     <form method="POST" action="{{route('oauthregister')}}">
         @csrf
 
@@ -20,7 +20,9 @@
             </span>
             @endif
         </article>
-        <button type="submit">Submit</button>
+        <div class="d-flex flex-row">
+        <button type="submit" class="button btn-primary ms-auto">Submit</button>
+        </div>
     </form>
 
 @endsection
