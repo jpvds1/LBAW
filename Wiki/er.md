@@ -102,6 +102,7 @@ We are driven by the belief that effective project management is the cornerstone
 - Archive project
 - Manage member permissions
 - View project statistics
+- Delete project
 - Delete comment
 - Delete task
 - Manage invites
@@ -173,7 +174,7 @@ For The TeamUp system, consider the user stories presented in the following sect
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
 | US9       | About Page | Medium      | As an unauthenticated user, I want to be able to see the about page, so that I can read up on the description of the website.              |
-| US10       | Services Page | Medium      | As an unauthenticated user, I want to be able to consult the services information, so that I can see what services the website provides and main feautures.    |
+| US10       | Features Page | Medium      | As an unauthenticated user, I want to be able to consult the services information, so that I can see what services the website provides and main feautures.    |
 | US11       | FAQ Page | Low      | As an unauthenticated user, I want to be able to access a FAQ page, so that I can get answers to commonly asked questions. |
 | US12       | Contacts Page  | Low      | As an unauthenticated user, I want to be able to access a list of contacts, so that I can get in contact with the creators of the website. |
 
@@ -294,13 +295,14 @@ For The TeamUp system, consider the user stories presented in the following sect
 | US94       | Manage Members Permissions | Low      | As a project coordinator, I want to be able to manage members’ permissions, so that I can control who has access to the project and what they can do.|
 | US95       | Invite to Project by Email | Low      | As a project coordinator, I want to be able to invite members to the project by email, so that I can easily add new members to the project and keep them informed about project updates. |
 | US96       | View Project Statistics | Low      | As a project coordinator, I want to be able to look at the statistics of a project, so that I can keep track of its progress. |
-| US97       | Delete Comments | Low      | As a project coordinator, I want to have the ability to delete others’ comments, so that I can maintain the quality and relevance of the project discussion. |
-| US98       | Remove Tasks  | Low      | As a project coordinator, I want to have the ability to remove any task on the project, so that I can ensure the project is up to date and aligned with the project goals and scope. |
-| US99       | Step Down | Low      | As a project coordinator, I want to be able to step down as a coordinator, so that I can transfer the responsibility and authority of managing the project to another qualified member. |
-| US100       | Coordinator Backboard | Low      | As a project coordinator, I want to have access to a project backboard, so that I can assign tasks and check the progress of the project more easily. |
-| US101       | Logbook | Low | As a project coordinator, I want to have access to a logbook, so that I can keep track of the project's progress and updates. |
-| US102       | Manage Invites | Low      | As a project coordinator, I want to be able to manage the invitations I’ve sent, so that I can see who has accepted, declined, or ignored my invitations and take appropriate actions accordingly. |
-| US103       | Remove Invites  | Low      | As a project coordinator, I want to have the ability to remove invitations I’ve sent, so that I can cancel or modify the invitations if I made a mistake or changed my mind. |
+| US97       | Delete Project | Low      | As a project coordinator, I want the ability to delete projects I've created, So that I can manage and maintain an organized project list. |
+| US98       | Delete Comments | Low      | As a project coordinator, I want to have the ability to delete others’ comments, so that I can maintain the quality and relevance of the project discussion. |
+| US99       | Remove Tasks  | Low      | As a project coordinator, I want to have the ability to remove any task on the project, so that I can ensure the project is up to date and aligned with the project goals and scope. |
+| US100       | Step Down | Low      | As a project coordinator, I want to be able to step down as a coordinator, so that I can transfer the responsibility and authority of managing the project to another qualified member. |
+| US101       | Coordinator Backboard | Low      | As a project coordinator, I want to have access to a project backboard, so that I can assign tasks and check the progress of the project more easily. |
+| US102       | Logbook | Low | As a project coordinator, I want to have access to a logbook, so that I can keep track of the project's progress and updates. |
+| US103       | Manage Invites | Low      | As a project coordinator, I want to be able to manage the invitations I’ve sent, so that I can see who has accepted, declined, or ignored my invitations and take appropriate actions accordingly. |
+| US104       | Remove Invites  | Low      | As a project coordinator, I want to have the ability to remove invitations I’ve sent, so that I can cancel or modify the invitations if I made a mistake or changed my mind. |
 
 
 <p style="text-align: center"> Table 5: Project Coordinator User Stories
